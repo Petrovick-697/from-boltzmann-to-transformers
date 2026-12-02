@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs build",
     "check": "node scripts/build.mjs check",
     "test": "node --test",
-    "test:browser": "node scripts/browser-check.cjs && node scripts/probability-browser-check.cjs && node scripts/fluctuations-browser-check.cjs && node scripts/regularities-browser-check.cjs"
+    "test:browser": "node scripts/browser-check.cjs && node scripts/probability-browser-check.cjs && node scripts/fluctuations-browser-check.cjs && node scripts/regularities-browser-check.cjs && node scripts/entropy-browser-check.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

@@ -10,6 +10,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 2 · A construção matemática da probabilidade | [LaTeX](tex/sections/01-probabilidade.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/probabilidade.html) |
 | 3 · Variáveis aleatórias, médias e flutuações | [LaTeX](tex/sections/02-flutuacoes.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/flutuacoes.html) |
 | 4 · Por que as regularidades estatísticas emergem? | [LaTeX](tex/sections/03-regularidades.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/regularidades.html) |
+| 5 · Combinatória, multiplicidade e entropia | [LaTeX](tex/sections/04-combinatoria.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/combinatoria.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

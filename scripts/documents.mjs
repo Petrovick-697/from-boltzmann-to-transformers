@@ -26,5 +26,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 4 · Regularidades estatísticas', entry: 'sec:regularidades',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'flutuacoes.html', previousLabel: 'Variáveis aleatórias, médias e flutuações',
+    next: 'combinatoria.html', nextLabel: 'Combinatória, multiplicidade e entropia',
+  }),
+  Object.freeze({
+    id: 'entropia', source: 'combinatoria.tex', html: 'combinatoria.html', pdf: 'entropia.pdf',
+    scripts: Object.freeze(['entropy.js', 'entropy-lab.js']),
+    label: 'Capítulo 5 · Combinatória e entropia', entry: 'sec:combinatoria',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'regularidades.html', previousLabel: 'Por que as regularidades estatísticas emergem?',
   }),
 ]);

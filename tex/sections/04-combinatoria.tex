@@ -1,0 +1,785 @@
+\section{Combinatória, multiplicidade e entropia}
+\label{sec:combinatoria}
+
+O capítulo anterior mostrou que a fração de partículas à esquerda
+se estabiliza sob a preparação independente. Suponha agora que
+alguém tenha registrado apenas essa fração. Quantas configurações
+o registro deixa em aberto? Em uma caixa com quatro partículas,
+a leitura \emph{duas à esquerda} admite mais sequências do que
+\emph{todas à esquerda}. A diferença vem das maneiras de distribuir
+os rótulos das partículas entre os dois lados.
+
+Essa pergunta de contagem pode ser respondida antes de escolher
+uma preparação. Para convertê-la numa previsão probabilística,
+precisamos atribuir pesos às configurações. A distinção vai nos
+permitir identificar duas grandezas: o logaritmo da multiplicidade
+de uma ocupação e a entropia de uma distribuição de probabilidade.
+Veremos quando elas coincidem e o que cada uma descreve.
+
+\subsection{O que uma medida de ocupação distingue?}
+\label{sec:configuracoes-microscopicas}
+
+Tomemos \(N\geq1\) partículas identificadas por \(1,\ldots,N\)
+e \(m\geq2\) regiões, rotuladas de \(1\) a \(m\). Como na caixa
+dos capítulos anteriores, registramos de cada partícula apenas
+a região ocupada. Uma configuração desse registro é uma
+sequência \(\omega=(\omega_1,\ldots,\omega_N)\), com
+\(\omega_i\in\{1,\ldots,m\}\). Admitimos todas as \(m^N\)
+sequências, permitindo que vários rótulos ocupem a mesma região.
+
+Essas sequências são os microestados \emph{do modelo de ocupação}.
+Um microestado mecânico clássico incluiria as posições e os
+momentos das partículas.
+Restrições de volume, exclusão ou energia poderiam alterar o
+conjunto de sequências admissíveis.
+
+Para medir a ocupação, definimos
+\[
+n_j(\omega)=\#\{i:\omega_i=j\}.
+\]
+O vetor \(\mathbf n(\omega)=(n_1(\omega),\ldots,n_m(\omega))\)
+tem entradas inteiras não negativas que somam \(N\). Ele retém
+as contagens e descarta a identidade dos ocupantes. Chamaremos
+cada vetor admissível de macroestado deste registro.
+
+\begin{definition}[Multiplicidade de um macroestado]
+\label{def:multiplicidade}
+Seja \(\mathbf n\) um vetor de contagens admissível e
+\(A_{\mathbf n}\) o conjunto de sequências que o produzem.
+A multiplicidade da ocupação é
+\[
+W(\mathbf n)=\# A_{\mathbf n}.
+\]
+\end{definition}
+
+Os conjuntos \(A_{\mathbf n}\) formam uma partição: cada
+sequência pertence a exatamente um deles. Se quisermos a
+probabilidade de um macroestado para uma lei \(P\) do registro,
+devemos somar \(P(\omega)\) sobre \(A_{\mathbf n}\). Se a lei
+for uniforme em todas as \(m^N\) sequências, essa soma vale
+\(\frac{W(\mathbf n)}{m^N}\). Uma lei diferente pode atribuir
+pesos diferentes à mesma partição.
+
+\subsection{Coeficientes binomiais e multinomiais}
+\label{sec:coeficientes}
+
+Na caixa com dois lados, escrevamos \(K\) para a contagem
+à esquerda e \(W_N(k)\) para a multiplicidade da leitura
+\(K=k\). Escolher uma sequência que produz essa leitura
+equivale a escolher um subconjunto de \(k\) rótulos. Os
+complementares ficam à direita.
+
+\begin{proposition}[Contagem das ocupações]
+\phantomsection
+\label{prop:coeficientes-ocupacao}
+Para \(0\leq k\leq N\), a multiplicidade binária é
+\[
+W_N(k)=\binom Nk=\frac{N!}{k!(N-k)!}.
+\]
+Para uma ocupação admissível em \(m\) regiões, vale
+\[
+W(\mathbf n)=\frac{N!}{\prod_{j=1}^{m}n_j!}.
+\]
+Aqui \(0!=1\).
+\end{proposition}
+
+\begin{proof}
+Produza uma lista ordenada com \(k\) rótulos distintos.
+Há \(N\) escolhas para o primeiro, \(N-1\) para o segundo
+e assim por diante, num produto de \(k\) fatores.
+Cada conjunto de \(k\) rótulos aparece \(k!\) vezes,
+uma por ordem interna. Dividir dá a fórmula binomial.
+Quando \(k=0\), há um único subconjunto, o vazio, e
+a fórmula dá um.
+
+Para \(m\) regiões, ordene os \(N\) rótulos e divida a lista
+em blocos sucessivos de comprimentos \(n_1,\ldots,n_m\).
+O bloco \(j\) indica quem ocupa a região \(j\). A ordem
+interna dos rótulos de um bloco pode variar sem mudar a
+configuração. Para uma configuração fixada, há exatamente
+\(n_j!\) ordens internas no bloco \(j\). Como as ordens
+internas podem ser escolhidas separadamente, as \(N!\)
+listas contam cada configuração \(\prod_j n_j!\) vezes.
+\end{proof}
+
+Para \(N=4\), as cinco leituras têm as multiplicidades
+\[
+\begin{array}{c|ccccc}
+k & 0 & 1 & 2 & 3 & 4\\
+\hline
+W_4(k) & 1 & 4 & 6 & 4 & 1
+\end{array}
+\]
+da introdução. A soma é \(2^4\), pois cada sequência
+contribui uma vez. No caso de \(m\) regiões, o mesmo
+argumento dá \(m^N\) como soma das multiplicidades
+sobre todas as ocupações.
+
+Um quociente ajuda a localizar o máximo sem construir a
+linha inteira. Para \(0\leq k<N\),
+\[
+\frac{W_N(k+1)}{W_N(k)}=\frac{N-k}{k+1}.
+\]
+Esse fator é maior que um quando \(k<\frac{N-1}{2}\) e
+menor que um quando \(k>\frac{N-1}{2}\). Logo, se \(N\)
+é par, a única maior multiplicidade está em \(k=\frac N2\).
+Se \(N\) é ímpar, as duas contagens centrais dividem o
+máximo.
+
+Para mais regiões, considere mover um rótulo da região \(i\),
+com \(n_i\geq1\), para a região \(j\ne i\). A nova ocupação
+é \(\mathbf n'=\mathbf n-\mathbf e_i+\mathbf e_j\), onde
+\(\mathbf e_j\) é o vetor com um na entrada \(j\) e zero
+nas outras. Pela fórmula multinomial,
+\[
+\frac{W(\mathbf n')}{W(\mathbf n)}=\frac{n_i}{n_j+1}.
+\]
+Se \(n_i\geq n_j+2\), o fator excede um. Uma ocupação
+maximizadora tem, portanto, entradas que diferem entre
+si por no máximo um. Todas essas ocupações têm as mesmas
+contagens a menos da ordem, pois somam \(N\). Logo têm
+a mesma multiplicidade e são todas maximizadoras.
+
+\subsection{Da multiplicidade à lei das ocupações}
+\label{sec:leis-de-ocupacao}
+
+Voltemos aos dois lados. Em uma preparação independente,
+suponha que cada partícula esteja à esquerda com probabilidade
+\(p\) e à direita com probabilidade \(1-p\). Todas as
+sequências com \(k\) partículas à esquerda têm o mesmo peso,
+\(p^k(1-p)^{N-k}\). Somar esse peso uma vez por configuração dá
+\[
+\Prob_p(K=k)=\binom Nk p^k(1-p)^{N-k}.
+\]
+Essa é a lei binomial. Para \(p=0\) ou \(p=1\), apenas a
+ocupação inteiramente à direita ou à esquerda tem peso.
+Na fórmula, um fator com expoente zero vale um, inclusive
+quando a base é zero.
+
+Para \(m\) regiões, seja \(\mathbf p=(p_1,\ldots,p_m)\) uma
+lei discreta, e usemos a mesma lei para cada rótulo, com
+escolhas independentes. Se \(\mathbf K\) é o vetor aleatório
+de contagens, então
+\[
+\Prob_{\mathbf p}(\mathbf K=\mathbf n)
+=W(\mathbf n)\prod_{j=1}^{m}p_j^{n_j}.
+\]
+Cada fator \(p_j\) aparece \(n_j\) vezes no produto
+das probabilidades individuais. A soma da fórmula sobre
+as ocupações vale um porque agrupa, por classes disjuntas,
+todos os termos da expansão de \((\sum_j p_j)^N\).
+Chamamos essa lei de multinomial.
+
+O fator \(W\) é o mesmo para todas as escolhas de \(\mathbf p\).
+O produto dos pesos muda. Quando os \(p_j\) valem
+\(\frac1m\), o peso comum é \(m^{-N}\) e as maiores
+multiplicidades correspondem às maiores massas de probabilidade.
+Se \(0<p<\frac{1}{N+1}\), a ocupação mais provável no caso
+binário é \(k=0\). De fato, o quociente entre as massas em
+\(k+1\) e \(k\) é \(\frac{N-k}{k+1}\frac{p}{1-p}\), no máximo
+\(\frac{Np}{1-p}<1\). A multiplicidade continua máxima no centro.
+
+A hipótese de independência também importa. Sob a preparação
+compartilhada dos capítulos anteriores, cada partícula tem
+probabilidade \(\frac12\) em cada lado. Contudo, \(K\) vale
+zero ou \(N\), com probabilidade \(\frac12\) para cada.
+Para \(N=4\), a multiplicidade de \(K=2\) continua sendo
+seis no registro da caixa, mas todas essas seis sequências
+têm peso zero nessa preparação. Sob escolhas independentes
+com a mesma marginal, \(K=2\) tem probabilidade
+\(\frac{6}{16}=\frac38\).
+
+\subsection{A aproximação de Stirling}
+\label{sec:stirling}
+
+As fórmulas exatas resolvem a contagem para \(N\) finito,
+mas a forma fatorial esconde a escala do crescimento.
+Queremos separar o fator exponencial da correção que ainda
+depende de \(N\). Para isso, escreveremos \(a_N\sim b_N\)
+quando \(b_N>0\) e \(\frac{a_N}{b_N}\to1\).
+
+\begin{proposition}[Fórmula de Stirling]
+\phantomsection
+\label{prop:stirling}
+Para inteiros \(n\to\infty\),
+\[
+n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n.
+\]
+\end{proposition}
+
+\begin{proof}
+Integração por partes dá
+\[
+\int_0^\infty t^n e^{-t}\,dt=n!.
+\]
+Para \(n=0\) a integral vale um. Para \(n\geq1\),
+a integração por partes dá \(n\) vezes a integral com
+expoente \(n-1\). O termo de borda em zero é nulo e em
+infinito tende a zero, pois \(t^n e^{-t}\to0\).
+
+O integrando é máximo em \(t=n\), pelo sinal da derivada
+de \(n\ln t-t\). A mudança \(t=n+x\sqrt n\) o observa
+em torno do máximo. Para \(x>-\sqrt n\), ponha
+\(u=\frac{x}{\sqrt n}\) e
+\[
+g_n(x)=\exp\bigl(n[\ln(1+u)-u]\bigr).
+\]
+Estenda \(g_n\) por zero no restante da reta. A troca
+de variável na integral dá
+\[
+n!=n^n e^{-n}\sqrt n\int_{\R}g_n(x)\,dx.
+\]
+Para \(x\) fixo, a expansão de \(\ln(1+u)\) perto de zero
+dá \(n[\ln(1+u)-u]\to-\frac{x^2}{2}\).
+Logo \(g_n(x)\to e^{-\frac{x^2}{2}}\).
+
+Para passar o limite pela integral, usamos a identidade
+válida para \(u>-1\),
+\[
+u-\ln(1+u)=\int_0^u\frac{v}{1+v}\,dv.
+\]
+Se \(-1<u\leq0\), inverter os limites mostra que essa
+integral é pelo menos \(\frac{u^2}{2}\). Assim,
+\(g_n(x)\leq e^{-\frac{x^2}{2}}\) para \(x\leq0\).
+Se \(u\geq0\), podemos usar \(1+v\leq1+u\) no intervalo
+de integração. A integral é pelo menos
+\(\frac{u^2}{2(1+u)}\). Para \(x\geq1\), com \(n\geq1\),
+segue que
+\[
+\frac{x^2}{2(1+\frac{x}{\sqrt n})}
+\geq\frac{x^2}{2(1+x)}
+\geq\frac{x}{4}.
+\]
+Portanto \(g_n(x)\leq e^{-\frac{x}{4}}\) para \(x\geq1\)
+e \(g_n(x)\leq1\) para \(0\leq x\leq1\).
+Juntas, essas cotas dão uma função dominante integrável.
+
+Pela convergência dominada para a medida de Lebesgue
+\citep[teorema 3.31]{axler-integracao}, a integral de \(g_n\)
+tende à integral gaussiana \(\sqrt{2\pi}\), calculada no
+capítulo 3. Substituir esse limite na expressão de \(n!\)
+dá a equivalência.
+\end{proof}
+
+A aproximação vem da vizinhança do máximo do integrando
+original. A variação em escala \(\sqrt n\) de \(t\) deixa no
+expoente um termo quadrático de ordem um. A integral
+gaussiana fornece a constante. A forma geral para a função
+gama está na seção 5.11 do \emph{Digital Library of
+Mathematical Functions} \citep{nist-stirling}.
+
+Um exemplo conecta a aproximação ao capítulo 4. Para \(N\)
+par que tende a infinito, dividir a aproximação para \(N!\)
+pelo quadrado da aproximação para \((\frac N2)!\) dá
+\[
+\binom N{\frac N2}\sim 2^N\sqrt{\frac{2}{\pi N}}.
+\]
+Logo a contagem central da caixa independente e equiprovável
+tem probabilidade assintótica \(\sqrt{\frac{2}{\pi N}}\).
+O valor pontual mais provável perde massa no limite. Isso é
+compatível com a concentração da fração \(\frac KN\):
+uma faixa em torno de \(\frac12\) reúne muitas contagens,
+enquanto o evento \(K=\frac N2\) contém só uma delas.
+
+\subsection{O logaritmo da multiplicidade}
+\label{sec:entropia-combinatoria}
+
+As multiplicidades se multiplicam para duas caixas cujas
+configurações admissíveis podem ser combinadas livremente.
+Se fixamos as duas ocupações, o conjunto de configurações
+do par é o produto cartesiano dos conjuntos correspondentes.
+O logaritmo transforma esse produto em soma e deixa visível
+a escala por partícula.
+
+\begin{definition}[Entropia de Boltzmann no modelo de contagem]
+\label{def:entropia-boltzmann}
+Para a ocupação admissível \(\mathbf n\), definimos
+\[
+S_{\mathrm B}(\mathbf n)=k_{\mathrm B}\ln W(\mathbf n).
+\]
+Usamos logaritmos naturais. \(k_{\mathrm B}\) é a constante
+de Boltzmann, com unidade \(\mathrm{J}\,\mathrm{K}^{-1}\)
+\citep{bipm-kelvin}.
+\end{definition}
+
+Para identificar a escala por partícula, escreva
+\(q_j=\frac{n_j}{N}\). Definimos a função
+\[
+H(\mathbf q)=-\sum_{j:q_j>0}q_j\ln q_j.
+\]
+O valor da parcela em \(q_j=0\) é zero pela
+extensão contínua de \(x\ln x\). Para \(m\) fixo e
+todas as contagens \(n_j\to\infty\), Stirling dá
+\[
+W(\mathbf n)\sim
+\frac{e^{N H(\mathbf q)}}
+{(2\pi N)^{\frac{m-1}{2}}\prod_{j=1}^{m}\sqrt{q_j}}.
+\]
+De fato, na razão dos fatoriais os fatores \(e^{-N}\) e
+\(\prod_j e^{-n_j}\) se cancelam. A razão das potências
+\(\frac{N^N}{\prod_j n_j^{n_j}}\) é \(e^{NH(\mathbf q)}\),
+pois \(n_j=Nq_j\) e \(\sum_j n_j=N\). A razão dos fatores
+de raiz quadrada fornece o denominador. Cada erro relativo
+tende a zero, e o número de fatores é fixo.
+
+A versão com prefator exige que os fatoriais do denominador
+também estejam no regime assintótico. Para incluir ocupações
+com regiões vazias ou com poucas partículas, vamos obter
+um limite uniforme diretamente da contagem.
+
+\begin{proposition}[Limites finitos para o logaritmo da multiplicidade]
+\phantomsection
+\label{prop:entropia-finita}
+Para uma ocupação com \(N\geq1\) em \(m\) regiões, escreva
+\(D_N=H(\mathbf q)-\frac{\ln W(\mathbf n)}{N}\). Então
+\[
+0\leq D_N\leq\frac{(m-1)\ln(N+1)}{N}.
+\]
+\end{proposition}
+
+\begin{proof}
+Use a lei multinomial com pesos escolhidos exatamente
+como \(\mathbf q\). A probabilidade de obter a ocupação
+\(\mathbf n\) é
+\[
+\Prob_{\mathbf q}(\mathbf K=\mathbf n)
+=W(\mathbf n)e^{-NH(\mathbf q)}.
+\]
+Ela é no máximo um, o que dá a primeira desigualdade.
+Para a segunda, comparamos sua probabilidade com a de
+outra ocupação \(\mathbf b=(b_1,\ldots,b_m)\). Se
+\(b_j>0\) para algum \(n_j=0\), a outra ocupação tem
+probabilidade zero. Nos demais casos, omitimos os
+índices com \(n_j=0\). Como ambas as contagens somam
+\(N\), os fatores de \(N\) se cancelam no quociente.
+Resta
+\[
+\begin{gathered}
+\frac{\Prob_{\mathbf q}(\mathbf K=\mathbf b)}
+{\Prob_{\mathbf q}(\mathbf K=\mathbf n)}
+=\prod_{j:n_j>0} c_j,\\
+c_j=\frac{n_j!}{b_j!}n_j^{\,b_j-n_j}.
+\end{gathered}
+\]
+Se \(b_j>n_j\), \(c_j\) é produto dos quocientes
+\(\frac{n_j}{n_j+1},\ldots,\frac{n_j}{b_j}\), cada um
+menor que um. Se \(b_j<n_j\), os quocientes são
+\(\frac{b_j+1}{n_j},\ldots,\frac{n_j}{n_j}\), cada um
+no máximo um. Para \(b_j=n_j\), temos \(c_j=1\).
+Assim, \(\mathbf n\) é uma ocupação de probabilidade máxima
+na lei escolhida para a prova.
+
+Há no máximo \((N+1)^{m-1}\) ocupações, pois as primeiras
+\(m-1\) contagens determinam a última. A maior probabilidade
+é pelo menos o inverso desse número. Aplicar o logaritmo
+à identidade inicial dá o limite superior para a diferença.
+\end{proof}
+
+Com \(m\) fixo, a cota tende a zero, inclusive quando
+algumas \(q_j\) se aproximam de zero. Assim, se as frações
+\(\mathbf q\) convergem para \(\mathbf r\) conforme \(N\)
+cresce, então
+\[
+\lim_{N\to\infty}\frac{S_{\mathrm B}(\mathbf n)}
+{Nk_{\mathrm B}}=H(\mathbf r).
+\]
+Aqui a continuidade de \(H\) na fronteira vem da
+convenção para a parcela nula. Quando \(m\) também cresce,
+é preciso controlar novamente a cota, que depende de \(m\).
+
+Na caixa binária, escreva \(q=\frac{k}{N}\) e
+\[
+h(q)=-q\ln q-(1-q)\ln(1-q).
+\]
+Para \(N=4\) e \(k=2\), os dois valores são
+\(\frac{\ln 6}{4}\) e \(h(\frac12)=\ln 2\). A função \(h\)
+descreve a escala limite, enquanto a contagem finita dá
+\(\frac{\ln W_N(k)}{N}\). Nas extremidades, \(k=0\)
+e \(k=N\), há uma única configuração e os dois valores
+são exatamente zero.
+
+\hypertarget{lab-entropia}{\textbf{Bancada web: da contagem finita à curva de entropia.}
+Escolha \(N\) e percorra as ocupações \(k\). No eixo horizontal
+está \(q=\frac{k}{N}\). Os pontos dão
+\(\frac{1}{N}\ln W_N(k)\) e a curva tracejada dá \(h(q)\),
+ambos em nats por partícula. O segmento vertical marca a
+diferença na ocupação escolhida. Compare as extremidades com
+o centro e aumente \(N\). A bancada calcula \(W_N(k)\)
+como inteiro exato, e aproxima os logaritmos numericamente.}
+
+No corte central \(q=\frac12\), a diferença é
+\(\ln 2-\frac{\ln 6}{4}\approx0{,}24521\) para \(N=4\)
+e \(\ln 2-\frac{\ln(12870)}{16}\approx0{,}10173\) para \(N=16\).
+Nos dois casos, comparamos a mesma composição em caixas de
+tamanhos diferentes.
+
+\subsection{Entropia de uma lei finita}
+\label{sec:lei-entropia}
+
+A expressão \(H(\mathbf q)\) surgiu da contagem de configurações com
+frações de ocupação prescritas. Ali, \(\mathbf q\) é calculado a partir
+de uma configuração. Agora o argumento de \(H\) será uma lei:
+os pesos que uma preparação atribui a resultados possíveis.
+Podemos usar a mesma função em ambos os cálculos porque as
+frações de ocupação e as probabilidades são vetores de
+números não negativos que somam um. O conjunto que recebe os
+pesos é que muda. As frações de ocupação estão associadas
+às células. A lei microscópica atribui pesos às configurações.
+Para uma lei finita, essa função é a entropia de Shannon
+\citep[seção 6]{shannon1948}.
+
+\begin{definition}[Entropia discreta]
+\phantomsection
+\label{def:entropia-finita}
+Para uma lei \(p\) sobre um conjunto finito não vazio
+\(\mathcal A\), sua entropia é
+\[
+H(p)=-\sum_{a\in\mathcal A}p(a)\ln p(a).
+\]
+Em uma coordenada com peso zero, adotamos \(0\ln 0=0\).
+Se \(X\) tem lei \(p_X\), escrevemos \(H(X)=H(p_X)\).
+\end{definition}
+
+A convenção no zero é a extensão contínua, pois
+\(t\ln t\to0\) quando \(t\downarrow0\). Cada termo da
+soma é não negativo, e é estritamente positivo quando
+o peso está entre zero e um. Logo \(H(p)\geq0\), com
+igualdade exatamente quando toda a massa está em um resultado.
+Para a lei uniforme sobre \(w\geq1\) resultados, cada
+um tem peso \(\frac1w\). A soma vale
+\[
+H(p)=\ln w.
+\]
+Nesse caso, recuperamos o logaritmo da contagem a partir
+dos pesos da lei.
+
+Voltemos a uma leitura que agrupa estados. Conhecer a
+configuração determina sua contagem de ocupação. Já a
+contagem sozinha pode corresponder a várias configurações,
+e a preparação ainda decide como distribuir peso entre elas.
+Queremos separar, na entropia da lei microscópica, a
+incerteza sobre a leitura e o que resta dentro de cada classe.
+
+\begin{proposition}[Entropia de uma leitura agrupada]
+\phantomsection
+\label{prop:entropia-agrupamento}
+Suponha que \(X\) tenha lei sobre um conjunto finito
+e que a leitura \(M=g(X)\) seja determinada por \(X\).
+Então
+\[
+H(X)=H(M)+H(X\mid M).
+\]
+Seja \(\mathcal M_+=\{m:p_M(m)>0\}\) o suporte de \(M\).
+Para \(m\in\mathcal M_+\), escrevemos \(h_m=H(X\mid M=m)\)
+para a entropia da lei condicional.
+A média dessas entropias é a entropia condicional
+\[
+H(X\mid M)=\sum_{m\in\mathcal M_+}p_M(m)h_m.
+\]
+\end{proposition}
+
+\begin{proof}
+Para \(x\) de peso positivo, ponha \(m=g(x)\).
+Temos \(p_X(x)=p_M(m)p_{X\mid M=m}(x)\), pela
+definição da probabilidade condicional. Logo
+\[
+\begin{aligned}
+-\ln p_X(x)
+  &=-\ln p_M(m)\\
+  &\quad-\ln p_{X\mid M=m}(x).
+\end{aligned}
+\]
+Multiplique a identidade por \(p_X(x)\) e some apenas
+em \(x\) de peso positivo. Para um \(m\) fixo, a soma
+dos pesos \(p_X(x)\) dentro da classe \(g(x)=m\) é
+\(p_M(m)\). O primeiro termo, portanto, contribui com
+\(H(M)\). No segundo, escreva novamente \(p_X(x)\)
+como o produto dos dois pesos e some primeiro em \(x\)
+dentro da classe. Obtém-se \(p_M(m)H(X\mid M=m)\).
+Classes de peso zero não entram na soma.
+\end{proof}
+
+Se \(X\) é uma configuração da caixa e \(K\) é a contagem
+das partículas à esquerda, a classe de valor \(k\) tem
+tamanho \(W_N(k)=\binom Nk\). Para a preparação independente
+com lados equiprováveis, todas as configurações têm peso
+\(2^{-N}\). Condicionada a \(K=k\), a lei é uniforme na
+classe, então
+\[
+H(X)=H(K)+\E\ln W_N(K).
+\]
+A uniformidade \emph{dentro} de cada classe é suficiente para
+essa identidade. Mesmo se as escolhas independentes tiverem
+um viés comum, as configurações de mesma contagem têm o
+mesmo peso. As classes que não ocorrem ficam fora da média.
+
+Para \(N=2\) com lados equiprováveis, as multiplicidades
+são \(1,2,1\). A lei de \(K\) tem pesos
+\(\frac14,\frac12,\frac14\). O registro completo tem quatro
+resultados equiprováveis e \(H(X)=2\ln2\). Temos
+\[
+\begin{gathered}
+H(K)=\tfrac32\ln2,\\
+\E\ln W_N(K)=\tfrac12\ln2.
+\end{gathered}
+\]
+Somente a classe \(K=1\) esconde duas configurações.
+É por isso que o segundo termo contribui apenas com
+\(\frac12\ln 2\). Para uma preparação que diferencia pesos
+dentro dessa classe, precisamos saber como \(H\) varia
+quando mudamos os pesos.
+
+\subsection{Concavidade e mistura de leis}
+\label{sec:entropia-concavidade}
+
+Uma maneira de preparar uma amostra é escolher, por sorteio,
+entre dois procedimentos. Se os procedimentos produzem
+leis \(p\) e \(r\) no mesmo conjunto, e o primeiro é escolhido
+com probabilidade \(t\), a lei observada sem o registro dessa
+escolha é \(tp+(1-t)r\). Como sua entropia se compara com
+a média das entropias dos dois procedimentos?
+
+\begin{proposition}[Concavidade estrita da entropia]
+\phantomsection
+\label{prop:entropia-concavidade}
+Para leis \(p\) e \(r\) no mesmo conjunto finito e
+\(0\leq t\leq1\), vale
+\[
+\begin{gathered}
+s=tp+(1-t)r,\\
+H(s)\geq tH(p)+(1-t)H(r).
+\end{gathered}
+\]
+Se \(0<t<1\), há igualdade exatamente quando \(p=r\).
+\end{proposition}
+
+\begin{proof}
+Ponha \(f(u)=-u\ln u\) para \(0<u\leq1\) e \(f(0)=0\).
+Para \(0<u<1\), vale \(f''(u)=-\frac1u<0\). Logo
+\(f\) é estritamente côncava em todo intervalo fechado
+contido em \(]0;1]\), pelo critério da segunda derivada.
+Para tratar um intervalo com ponta em zero, fixe \(v>0\)
+e \(0<\alpha<1\). Temos
+\[
+f(\alpha v)=\alpha f(v)-\alpha v\ln\alpha.
+\]
+O último termo à direita é estritamente positivo.
+Assim, o valor em \(\alpha v\) fica estritamente acima
+da corda que liga \(0\) a \(v\).
+
+Aplicamos a concavidade de \(f\) a cada par
+\(p(a),r(a)\) e somamos. Se \(p\ne r\), alguma
+coordenada é diferente, e a desigualdade nessa
+coordenada é estrita para \(0<t<1\).
+\end{proof}
+
+A entropia da mistura é pelo menos a média das entropias
+medidas com o procedimento de preparação conhecido.
+Quando os dois procedimentos têm efeitos diferentes sobre
+a lei observada, perder o rótulo do procedimento aumenta
+essa incerteza. Em particular, misturar com pesos iguais
+duas leis concentradas em pontos distintos produz entropia
+\(\ln2\). As duas entropias que entraram na média eram zero.
+
+A concavidade estrita vale também para combinações de
+várias leis com pesos positivos. Aplica-se o resultado a
+uma lei e à média normalizada das restantes, repetindo
+o passo até chegar a duas leis. Para verificar a
+igualdade, podemos começar agrupando qualquer par de leis
+distintas, se existir. Esse primeiro agrupamento já produz
+uma desigualdade estrita, que se conserva ao calcular o
+resto da combinação. O mesmo argumento vale para a função
+escalar \(f\) da prova.
+
+\subsection{O máximo em um conjunto fixo de estados}
+\label{sec:entropia-maxima}
+
+Fixar o conjunto de estados possíveis ainda deixa livres
+os pesos. A contagem dá o valor \(\ln w\) para \(w\) estados
+equiprováveis. Queremos estabelecer se alguma redistribuição
+de peso consegue ultrapassar esse valor.
+
+\begin{proposition}[Máximo finito]
+\phantomsection
+\label{prop:entropia-maxima}
+Em um conjunto com \(w\geq1\) estados,
+\[
+0\leq H(p)\leq\ln w.
+\]
+O máximo é realizado unicamente pela lei uniforme sobre
+os \(w\) estados.
+\end{proposition}
+
+\begin{proof}
+Escreva \(p_i\) para o peso do estado \(i\) e use
+\(f(u)=-u\ln u\), com a convenção anterior em zero.
+A concavidade de \(f\) aplicada à média das \(w\)
+coordenadas dá
+\[
+\begin{aligned}
+\frac1w\sum_{i=1}^w f(p_i)
+&\leq f\left(\frac1w\sum_{i=1}^w p_i\right)\\
+&= f\left(\frac1w\right).
+\end{aligned}
+\]
+Multiplicar por \(w\) dá o limite \(\ln w\).
+Para \(w>1\), a condição de igualdade na concavidade
+exige que todas as coordenadas sejam iguais.
+A normalização então lhes dá o valor \(\frac1w\).
+Para \(w=1\), há uma única lei e \(H=0\).
+\end{proof}
+
+Podemos agora voltar à leitura \(M=g(X)\) sem supor
+equiprobabilidade. Para uma classe de tamanho \(W(m)\)
+e probabilidade positiva,
+\[
+H(X\mid M=m)\leq\ln W(m).
+\]
+O procedimento de amostragem pode excluir estados
+dentro da classe. Se atribui peso zero a algum deles,
+com \(W(m)>1\), a entropia condicional fica abaixo desse
+limite. Substituindo na
+\hyperref[prop:entropia-agrupamento]{fórmula de agrupamento},
+obtemos
+\[
+H(X)\leq H(M)+\E\ln W(M),
+\]
+com igualdade exatamente quando toda classe de peso
+positivo tem lei condicional uniforme. A multiplicidade
+mede a incerteza máxima compatível com aquela leitura.
+Para conhecer a incerteza efetiva, precisamos da lei
+condicional.
+
+Aplicando o máximo finito às frações \(\mathbf q\) em \(m\) regiões,
+obtemos \(H(\mathbf q)\leq\ln m\). Para que \(\mathbf q\) seja exatamente
+uniforme em uma contagem de \(N\) partículas, \(N\) precisa
+ser múltiplo de \(m\). A cota é sobre o conjunto contínuo
+de vetores de probabilidade. Para \(N\) finito, as
+multiplicidades são comparadas entre as contagens inteiras
+admitidas.
+
+\subsection{Aditividade e independência}
+\label{sec:entropia-aditividade}
+
+Quando um estado do primeiro sistema pode ser combinado
+com qualquer estado do segundo, a contagem do conjunto
+produto é \(W_AW_B\). Seu logaritmo é
+\(\ln W_A+\ln W_B\). Para leis de probabilidade, a
+pergunta correspondente é se conhecer o primeiro resultado
+muda os pesos dos resultados do segundo. Ter um conjunto
+produto como espaço de resultados ainda permite que a lei
+conjunta atribua pesos dependentes.
+
+\begin{proposition}[Entropia conjunta]
+\phantomsection
+\label{prop:entropia-aditividade}
+Se \(X\) e \(Y\) têm valores em conjuntos finitos,
+\[
+H(X,Y)\leq H(X)+H(Y).
+\]
+Há igualdade se, e somente se, \(X\) e \(Y\) são
+independentes.
+\end{proposition}
+
+\begin{proof}
+Na
+\hyperref[prop:entropia-agrupamento]{fórmula de agrupamento},
+tome o resultado completo como o par \((X,Y)\) e a
+leitura como \(Y\). Com \(Y=y\) conhecido, os pesos
+condicionais dos pares \((x,y)\) são os pesos da lei
+de \(X\) dada essa leitura. Assim,
+\[
+\begin{gathered}
+H(X,Y)=H(Y)+H(X\mid Y),\\
+p_X=\sum_{y:p_Y(y)>0}p_Y(y)p_{X\mid Y=y}.
+\end{gathered}
+\]
+A segunda identidade é a lei da probabilidade total,
+aplicada a cada \(x\). Pela
+\hyperref[prop:entropia-concavidade]{concavidade da entropia},
+\[
+H(X)\geq H(X\mid Y).
+\]
+Somar \(H(Y)\) dá a desigualdade. Pela condição de
+igualdade, todas as leis condicionais correspondentes
+a pesos positivos devem coincidir. Sua média é \(p_X\),
+logo cada uma delas precisa ser igual a \(p_X\).
+Isso equivale à fatoração
+\(p_{X,Y}(x,y)=p_X(x)p_Y(y)\) para \(y\) de peso
+positivo. Para \(y\) de peso zero, ambos os lados são
+zero. A fatoração, por sua vez, garante a igualdade.
+\end{proof}
+
+No modelo da caixa, compare as duas preparações usadas
+para estudar as flutuações. Na preparação independente
+e equiprovável, o registro dos lados de \(N\) partículas
+tem entropia \(N\ln2\). Na preparação que sorteia um
+único lado comum, cada partícula ainda tem
+entropia \(\ln2\). O registro completo admite apenas
+duas configurações de peso positivo, cada qual com peso
+\(\frac12\), e sua entropia é \(\ln2\). Para \(N>1\),
+somar as entropias individuais superestima a do registro.
+É a mesma escolha que determina todos os lados.
+
+\subsection{Contagem, informação e entropia termodinâmica}
+\label{sec:sentidos-entropia}
+
+A \hyperref[def:entropia-finita]{entropia discreta}
+é uma função matemática de uma lei. Para interpretar
+seu valor em termos de informação, podemos atribuir
+a um resultado \(a\) de peso \(p(a)>0\) a quantidade
+\[
+I_p(a)=-\ln p(a).
+\]
+Um resultado menos provável tem \(I_p(a)\) maior. A
+entropia \(H(p)\) é a média dessa quantidade antes de
+observar o resultado. Com o logaritmo natural, ela é
+medida em nats. Se o logaritmo for tomado na base dois,
+obtemos \(H_2(p)=\frac{H(p)}{\ln2}\), medido em bits.
+Essa mudança multiplica todos os valores pela mesma
+constante e preserva as desigualdades demonstradas.
+
+A entropia de Boltzmann \(S_{\mathrm B}(m)=k_{\mathrm B}\ln W(m)\),
+no modelo de contagem, atribui um valor ao macroestado
+\(m\). Seu argumento é a leitura macroscópica, e a
+contagem abrange as configurações microscópicas
+compatíveis com ela. O número \(k_{\mathrm B}H(X)\) é calculado
+a partir de uma lei sobre configurações. Se essa lei é
+uniforme em uma única classe \(M=m\), então
+\[
+k_{\mathrm B}H(X)=k_{\mathrm B}\ln W(m)=S_{\mathrm B}(m).
+\]
+Se a lei abrange mais de uma classe e é uniforme dentro
+de cada uma delas, a regra de agrupamento dá
+\[
+k_{\mathrm B}H(X)=k_{\mathrm B}H(M)+\E S_{\mathrm B}(M).
+\]
+A entropia da lei microscópica inclui a incerteza
+sobre qual macroestado é observado. Por exemplo, no
+sorteio de um único lado comum para a caixa, as duas
+classes de peso positivo têm \(W=1\) e \(S_{\mathrm B}=0\).
+A lei dos microestados tem uma incerteza de \(\ln2\)
+nats, toda ela associada à escolha entre as duas classes.
+
+Em termodinâmica de equilíbrio, a entropia é uma
+função de estado com unidade de energia por temperatura.
+Multiplicar um logaritmo adimensional por \(k_{\mathrm B}\) dá essa
+unidade. Identificar o valor com a entropia termodinâmica
+requer, além da unidade, justificar o modelo físico.
+É preciso especificar quais microestados são acessíveis
+sob as restrições macroscópicas e qual peso ou medida
+representa a preparação de equilíbrio
+\citep{goldstein-lebowitz-boltzmann}. Na caixa, contamos
+registros de lados de partículas rotuladas. Esses
+registros captam a contribuição de uma descrição limitada
+da ocupação espacial. A energia e os demais graus de
+liberdade de um gás não entram naquela contagem.
+
+Uma grande multiplicidade torna uma classe provável quando
+os pesos microscópicos são equiprováveis. A contagem então
+explica quais leituras predominam na preparação considerada.
+Uma afirmação sobre como um sistema evolui entre classes
+depende também da dinâmica e da preparação inicial. Até
+para estados descritos pelas mesmas variáveis macroscópicas,
+as restrições e os pesos mudam o problema sobre o qual
+calculamos a entropia.

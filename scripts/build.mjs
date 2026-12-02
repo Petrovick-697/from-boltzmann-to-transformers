@@ -120,6 +120,7 @@ export function webFiles() {
     ['bayes.cjs', 'bayes.js'], ['bayes-lab.js', 'bayes-lab.js'],
     ['fluctuations.cjs', 'fluctuations.js'], ['fluctuations-lab.js', 'fluctuations-lab.js'],
     ['regularities.cjs', 'regularities.js'], ['regularities-lab.js', 'regularities-lab.js'],
+    ['entropy.cjs', 'entropy.js'], ['entropy-lab.js', 'entropy-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

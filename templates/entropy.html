@@ -1,0 +1,36 @@
+<div data-entropy-interactive hidden>
+<div class="fluctuations-controls entropy-controls">
+<label for="entropy-size">Número de partículas</label>
+<select id="entropy-size"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select>
+<label for="entropy-count">Partículas à esquerda <span data-entropy-selection aria-hidden="true"></span></label>
+<button type="button" data-entropy-center>Divisão igual</button>
+<input id="entropy-count" type="range" min="0" max="16" step="1" value="8">
+</div>
+<figure class="fluctuations-plot entropy-plot">
+<div class="fluctuations-chart entropy-chart">
+<div aria-hidden="true" class="probability-axis" data-entropy-y></div>
+<svg viewBox="0 0 600 260" role="img" aria-label="Logaritmo da multiplicidade por partícula e entropia binária" data-entropy-chart>
+<g data-entropy-grid></g>
+<path class="entropy-reference" data-entropy-reference></path>
+<g data-entropy-points></g>
+<line class="entropy-gap" data-entropy-gap></line>
+<circle r="5" class="entropy-current" data-entropy-current></circle>
+</svg>
+</div>
+<div aria-hidden="true" class="fluctuations-axis entropy-axis" data-entropy-x></div>
+<figcaption class="plot-legend">
+<span><i class="entropy-legend-point" aria-hidden="true"></i> <span data-entropy-formula="finite"></span></span>
+<span><i class="legend-mean" aria-hidden="true"></i> <span data-entropy-formula="limit"></span></span>
+<span class="entropy-units">Altura em nats</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results entropy-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Fração à esquerda</dt><dd data-entropy-value="fraction"></dd></div>
+<div><dt><span data-entropy-formula="finite"></span> no ponto</dt><dd data-entropy-value="finite"></dd></div>
+<div><dt><span data-entropy-formula="limit"></span> no ponto</dt><dd data-entropy-value="limit"></dd></div>
+<div><dt>Diferença de altura</dt><dd data-entropy-value="gap"></dd></div>
+<div class="variance-total"><dt>Multiplicidade exata <span data-entropy-formula="count"></span></dt><dd class="entropy-count" role="math" data-entropy-value="count"></dd></div>
+</dl>
+</div>
+</div>
