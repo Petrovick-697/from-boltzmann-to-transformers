@@ -4,7 +4,7 @@ Edição de Gabriel sobre mecânica estatística e fundamentos probabilísticos,
 
 Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxplain.io/), de Renato Vicente, e aproveita recursos tipográficos do protótipo de Cálculo. A edição tem repositório próprio e reúne os textos, as provas e as bancadas da série. Os créditos e os termos aplicáveis aos recursos reaproveitados estão em [Atribuições](THIRD_PARTY_NOTICES.md).
 
-| Unidade | Fonte científica | Leitura online |
+| Unidade | Fonte científica | Leitura |
 | --- | --- | --- |
 | Introdução · A necessidade de uma descrição estatística | [LaTeX](tex/sections/00-introducao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/) |
 | 2 · A construção matemática da probabilidade | [LaTeX](tex/sections/01-probabilidade.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/probabilidade.html) |
@@ -13,6 +13,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 5 · Combinatória, multiplicidade e entropia | [LaTeX](tex/sections/04-combinatoria.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/combinatoria.html) |
 | 6 · Estruturas matemáticas para problemas variacionais | [LaTeX](tex/sections/05-variacional.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/variacional.html) |
 | 7 · Da mecânica microscópica à descrição estatística | [LaTeX](tex/sections/06-mecanica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/mecanica.html) |
+| 8 · O teorema de Liouville e o problema do equilíbrio | [LaTeX](tex/sections/07-liouville.tex) | Prévia na edição compilada |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

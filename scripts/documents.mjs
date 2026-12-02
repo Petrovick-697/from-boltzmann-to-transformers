@@ -50,5 +50,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 7 · Mecânica microscópica', entry: 'sec:mecanica',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'variacional.html', previousLabel: 'Estruturas matemáticas para problemas variacionais',
+    next: 'liouville.html', nextLabel: 'O teorema de Liouville e o problema do equilíbrio',
+  }),
+  Object.freeze({
+    id: 'liouville', source: 'liouville.tex', html: 'liouville.html', pdf: 'liouville.pdf',
+    scripts: Object.freeze(['liouville.js', 'liouville-lab.js']),
+    label: 'Capítulo 8 · Liouville e equilíbrio', entry: 'sec:liouville',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'mecanica.html', previousLabel: 'Da mecânica microscópica à descrição estatística',
   }),
 ]);

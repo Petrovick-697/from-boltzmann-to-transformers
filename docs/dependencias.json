@@ -20,13 +20,15 @@
     { "from": "variacional.html#prop:lagrange-afim", "to": "variacional.html#prop:criterios-variacionais", "kind": "lógica" },
     { "from": "mecanica.html#sec:formulacao-hamiltoniana", "to": "variacional.html#sec:otimizacao-restrita", "kind": "analogia" },
     { "from": "mecanica.html#sec:transporte-fases", "to": "flutuacoes.html#prop:transferencia", "kind": "lógica" },
-    { "from": "mecanica.html#sec:transporte-fases", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" }
+    { "from": "mecanica.html#sec:transporte-fases", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
+    { "from": "mecanica.html#sec:transporte-fases", "to": "liouville.html#prop:teorema-liouville", "kind": "aprofundamento" },
+    { "from": "liouville.html#sec:conservacao-probabilidade", "to": "mecanica.html#sec:transporte-fases", "kind": "lógica" },
+    { "from": "liouville.html#prop:teorema-liouville", "to": "mecanica.html#sec:fluxo-hamiltoniano", "kind": "lógica" },
+    { "from": "liouville.html#sec:volume-fases", "to": "liouville.html#prop:teorema-liouville", "kind": "lógica" },
+    { "from": "liouville.html#prop:media-ergodica", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "lógica" },
+    { "from": "liouville.html#sec:reversibilidade", "to": "combinatoria.html#def:entropia-finita", "kind": "aplicação" }
   ],
   "pending": [
-    {
-      "from": "mecanica.html#sec:transporte-fases",
-      "question": "Invariância do volume de fases para fluxos hamiltonianos gerais e distinção entre estacionariedade e equilíbrio. Desenvolvimento previsto com o teorema de Liouville."
-    },
     {
       "from": "variacional.html#sec:simplex-variacional",
       "question": "Determinação da lei de máxima entropia com média prescrita. O capítulo demonstra existência e unicidade; o cálculo explícito pertence ao princípio variacional de Gibbs."

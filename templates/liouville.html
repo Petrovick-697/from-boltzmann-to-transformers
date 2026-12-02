@@ -1,0 +1,32 @@
+<div data-liouville-interactive hidden>
+<div class="fluctuations-controls phase-controls">
+<label for="liouville-time">Fração da volta <span data-liouville-time aria-hidden="true"></span></label>
+<button type="button" data-liouville-eighth>Um oitavo de volta</button>
+<input type="range" id="liouville-time" min="0" value="0">
+</div>
+<figure class="fluctuations-plot">
+<div class="phase-chart liouville-chart">
+<svg viewBox="-1.26 -1.26 2.52 2.52" role="img" aria-label="Disco dividido em quatro quadrantes fixos. O setor azul gira no sentido horário.">
+<path data-liouville-sector d="M0 0H1 A1 1 0 0 1 0 1Z"></path>
+<circle cx="0" cy="0" r="1" data-phase-orbit></circle>
+<path d="M-1.08 0H1.08 M0-1.08V1.08" data-phase-axes></path>
+<text x=".8" y=".87">C₀</text>
+<text x="-.8" y=".87">C₁</text>
+<text x="-.8" y="-.78">C₂</text>
+<text x=".8" y="-.78">C₃</text>
+</svg>
+<span data-phase-axis="q" aria-hidden="true"></span>
+<span data-phase-axis="p" aria-hidden="true"></span>
+</div>
+<figcaption class="plot-legend">
+<span><i class="phase-legend-density" aria-hidden="true"></i> Setor transportado</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div class="phase-covariance"><dt>Pesos dos quadrantes</dt><dd data-liouville-weights></dd></div>
+<div><dt>Entropia fina</dt><dd data-liouville-fine></dd></div>
+<div><dt>Entropia da partição</dt><dd data-liouville-measured></dd></div>
+</dl>
+</div>
+</div>

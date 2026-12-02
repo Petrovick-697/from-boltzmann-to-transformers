@@ -158,6 +158,12 @@
 .phase-legend-state { background:var(--ink) }
 .phase-legend-mean { background:var(--paper); border:1.5px solid var(--accent) }
 .phase-covariance { grid-column:1 / -1 }
+.liouville-chart { max-width:320px }
+[data-liouville-time] { display:block; white-space:nowrap }
+.liouville-chart text { fill:var(--ink); font-size:.13px; text-anchor:middle }
+[data-liouville-sector] { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.8 }
+.liouville-chart [data-phase-axis="q"] { right:0; top:43% }
+.liouville-chart [data-phase-axis="p"] { left:54%; top:4% }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -186,7 +192,7 @@
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
 }
 @media print {
-  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive] { display:none !important }
+  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
   .wrap { padding:0; width:100% }
   .chapter { max-width:none; margin-top:24px }
