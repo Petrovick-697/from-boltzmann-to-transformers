@@ -1,0 +1,267 @@
+\section{Introdução: a necessidade de uma descrição estatística}
+\label{sec:introducao}
+
+Um gás empurra a parede de um recipiente. Para descrever esse empurrão,
+podemos acompanhar as colisões de suas moléculas ou instalar um sensor de
+pressão. As duas descrições se referem ao mesmo sistema, mas não respondem
+à mesma pergunta. A primeira procura saber o que cada constituinte está
+fazendo. A segunda registra um efeito coletivo e deixa de distinguir uma
+quantidade enorme de movimentos que o produzem.
+
+Essa perda de detalhe parece, à primeira vista, um obstáculo. Se não sabemos
+onde estão as moléculas nem como se movem, por que confiar na previsão de uma
+pressão? Por outro lado, conhecer cada trajetória parece oferecer muito mais
+informação do que um experimento macroscópico consegue utilizar. Precisamos
+entender quais detalhes podem ser dispensados, por que podem ser dispensados
+e quanto erro essa escolha introduz.
+
+É nesse intervalo entre a dinâmica dos constituintes e a regularidade de suas
+medidas que começa a mecânica estatística. A teoria cinética dos gases oferece
+uma motivação física para esse problema; o capítulo de Feynman, Leighton e
+Sands é uma leitura de apoio, cuja exposição não seguiremos como roteiro
+\citep{feynman-kinetic}.
+
+\subsection{O que uma medida realmente reúne}
+\label{sec:medida}
+
+Consideremos uma parede plana e rígida, de área sensível \(A\), atingida pelas
+partículas de um gás diluído. Durante um intervalo \(\tau>0\), cada colisão
+transfere à parede uma quantidade de movimento na direção perpendicular à sua
+superfície. Chamemos de \(\Delta p_{\perp,j}\) a componente dessa transferência
+na direção da força que o gás exerce sobre a parede. Se houver \(M_\tau\)
+colisões na região observada, a pressão média registrada nesse intervalo será
+\[
+ P_\tau=\frac{1}{A\tau}
+ \sum_{j=1}^{M_\tau}\Delta p_{\perp,j}.
+\]
+Estamos usando a relação entre impulso e força média: somamos os impulsos,
+dividimos pelo tempo de observação e, depois, pela área. As unidades conferem:
+\[
+ [P_\tau]=\frac{\mathrm{kg}\,\mathrm{m}\,\mathrm{s}^{-1}}
+ {\mathrm{m}^{2}\,\mathrm{s}}
+ =\mathrm{kg}\,\mathrm{m}^{-1}\,\mathrm{s}^{-2}
+ =\mathrm{Pa}.
+\]
+O sensor não informa qual partícula produziu cada parcela. Tampouco distingue
+duas sequências de colisões que transferem o mesmo impulso total. A leitura
+é, portanto, uma reunião de contribuições microscópicas durante um tempo
+finito, e não uma fotografia de todas as partículas.
+
+Essa expressão é um modelo de medida por impactos em uma parede; não é uma
+fórmula geral para o tensor de tensões de qualquer material. A geometria da
+parede, a resolução do instrumento e a duração da medida fazem parte do
+problema físico. Ainda não demonstramos que leituras sucessivas de
+\(P_\tau\) ficam próximas umas das outras. A própria estabilidade da pressão
+é algo que uma descrição estatística deverá explicar, sob condições
+especificadas.
+
+\subsection{O estado do sistema e o estado de nosso conhecimento}
+\label{sec:microestado}
+
+Adotemos provisoriamente um modelo clássico de \(N\) partículas pontuais em
+três dimensões. Num instante, registramos a posição \(\mathbf q_i\) e o
+momento \(\mathbf p_i\) da partícula de índice \(i\). Uma descrição
+microscópica pode ser reunida em um único objeto,
+\[
+ \Gamma=(\mathbf q_1,\ldots,\mathbf q_N;
+          \mathbf p_1,\ldots,\mathbf p_N)\in\R^{6N}.
+\]
+O símbolo \(\Gamma\) designa uma configuração completa nesse modelo, um
+\emph{microestado}. As posições permitidas pelas paredes e outras restrições
+selecionam apenas uma parte desse espaço. Mais tarde construiremos sua
+estrutura com cuidado. Aqui basta perceber o tamanho da informação reunida:
+há três coordenadas de posição e três de momento por partícula.
+
+Se tomarmos \(N\) da ordem de \(10^{23}\), como ilustração de uma amostra
+macroscópica, teremos da ordem de \(6\times10^{23}\) coordenadas. Não se trata
+de uma estimativa válida para toda amostra, nem de uma justificativa lógica
+para usar probabilidade. Mesmo um sistema pequeno pode ter um estado inicial
+mal conhecido; um sistema grande pode admitir uma solução especial muito
+simples. O número de constituintes torna mais aguda uma dificuldade que
+precisamos formular de outro modo: \emph{qual informação está disponível e
+qual previsão queremos fazer com ela?}
+
+Uma leitura macroscópica costuma restringir o microestado sem determiná-lo.
+Saber quantas partículas estão na metade esquerda de uma caixa, por exemplo,
+não revela suas posições dentro dessa metade nem seus momentos. Chamaremos
+de \emph{macroestado}, neste exemplo, o conjunto de microestados que dão a
+mesma contagem. Essa identificação depende da grandeza que escolhemos
+observar e de sua resolução.
+
+O próprio modelo tem um domínio de validade. Coordenadas clássicas de
+partículas identificadas não constituem uma descrição fundamental de toda
+matéria. Efeitos quânticos, estrutura interna e interações podem exigir
+outros graus de liberdade. Começamos com esse modelo porque ele permite
+separar problemas conceituais sem esconder suas hipóteses.
+
+\subsection{Por que o determinismo não basta}
+\label{sec:determinismo}
+
+Suponhamos que as equações de movimento admitam uma evolução única para
+cada condição inicial considerada. Podemos então escrever
+\[
+ \Gamma_t=\Phi_t(\Gamma_0),
+\]
+onde \(\Gamma_0\) é o microestado inicial e \(\Phi_t\) é a regra que o leva ao
+microestado no instante \(t\). Essa é uma afirmação sobre a dinâmica. Ela
+não afirma que conhecemos \(\Gamma_0\) com precisão ilimitada, nem que
+conseguimos calcular \(\Phi_t\) para o sistema de interesse.
+
+Também convém separar informação incompleta e sensibilidade às condições
+iniciais. A primeira existe sempre que a preparação não fixa um estado
+conhecido. A segunda pode ampliar certas incertezas durante a evolução e
+precisa ser investigada para a dinâmica em questão. Não é necessário invocar
+caos para justificar uma descrição estatística; tampouco a dificuldade de
+prever uma trajetória demonstra que qualquer distribuição de estados seja
+aceitável.
+
+Se várias condições iniciais são compatíveis com a preparação, ainda falta
+decidir como pesá-las. Listar possibilidades e atribuir probabilidades são
+operações distintas. Uma medida de volume, uma condição de energia ou uma
+simetria pode restringir os pesos, mas precisamos explicar em cada caso
+quais conclusões essas informações autorizam. Ignorância, por si só, não é
+uma demonstração de equiprobabilidade.
+
+\subsection{Dezesseis possibilidades, cinco leituras}
+\label{sec:contagem}
+
+Podemos examinar essa distinção com uma contagem inteiramente finita.
+Dividamos uma caixa em duas metades de mesmo volume e consideremos quatro
+partículas identificadas. Registremos apenas o lado de cada partícula:
+\(\mathrm E\) para esquerda e \(\mathrm D\) para direita. O registro
+\(\mathrm{EEDD}\), por exemplo, coloca as partículas de índices um e dois
+à esquerda e as outras duas à direita. São registros reduzidos: muitos
+microestados com posições e momentos distintos produzem cada sequência.
+
+Agora precisamos de uma hipótese de preparação. Neste modelo, cada lado é
+escolhido com probabilidade \(\dfrac12\), independentemente para cada
+partícula. Uma preparação com posições uniformes e independentes nas duas
+metades iguais realizaria essa hipótese. Não a deduzimos das leis de
+Newton, nem afirmamos que descreve qualquer gás real.
+
+Há duas escolhas para cada um dos quatro índices. Portanto existem
+\(2^4=16\) sequências, e a hipótese de independência atribui a cada uma o
+peso
+\[
+ \frac12\,\frac12\,\frac12\,\frac12=\frac1{16}.
+\]
+Se observarmos somente o número \(n\) de partículas à esquerda, essas
+dezesseis sequências se agrupam em cinco resultados possíveis. A contagem é
+\[
+ \begin{array}{c|rrrrr}
+ n&0&1&2&3&4\\ \hline
+ \text{sequências}&1&4&6&4&1
+ \end{array}
+\]
+Podemos conferir o número central sem recorrer a uma fórmula de combinatória.
+As sequências com duas partículas de cada lado são
+\[
+ \begin{aligned}
+ &\mathrm{EEDD},\quad\mathrm{EDED},\quad\mathrm{EDDE},\\
+ &\mathrm{DEED},\quad\mathrm{DEDE},\quad\mathrm{DDEE}.
+ \end{aligned}
+\]
+Ao definir \(\Prob(n=2)\) como a probabilidade de a contagem ser igual a
+dois, somamos os pesos dessas seis possibilidades:
+\[
+ \Prob(n=2)=\frac6{16}=\frac38.
+\]
+A distinção decisiva está aqui. Sequências equiprováveis não produzem
+contagens equiprováveis. Se atribuíssemos o peso \(\dfrac15\) a cada um dos
+cinco valores de \(n\), teríamos escolhido outra distribuição, incompatível
+com a preparação que acabamos de especificar.
+
+Nem sequer a contagem mais provável é garantida: a divisão exatamente ao
+meio ocorre em apenas \(\dfrac38\) das preparações. Se aceitarmos uma faixa
+mais larga, de uma a três partículas à esquerda, a probabilidade será
+\[
+ \Prob(1\leq n\leq3)
+ =\frac{4+6+4}{16}=\frac{14}{16}=\frac78.
+\]
+Assim, a precisão pedida à previsão faz parte do resultado. Prever uma faixa
+de leituras e prever um valor exato são tarefas diferentes.
+
+\subsection{O que as correlações podem mudar}
+\label{sec:correlacoes}
+
+A edição interativa permite repetir a contagem com outros números de
+partículas. No gráfico, cada barra corresponde a uma contagem possível; a
+altura é a probabilidade dessa leitura. A faixa realçada reúne as contagens
+em que a fração à esquerda fica entre \(\dfrac14\) e \(\dfrac34\), incluindo
+os extremos. Para quatro partículas, ela reproduz o evento de probabilidade
+\(\dfrac78\) que acabamos de calcular.
+
+\hypertarget{lab-ocupacao}{\textbf{Investigar a hipótese de independência.}
+Varie o número \(N\) de partículas e compare duas preparações. Na primeira,
+os lados são escolhidos independentemente, com probabilidades iguais. Na
+segunda, uma única escolha coloca todas as partículas no mesmo lado,
+também com probabilidades iguais. O gráfico mostra distribuições exatas
+desses modelos finitos; não mostra trajetórias, equilibração nem resultados
+de uma simulação molecular. O eixo horizontal indica a contagem à esquerda;
+o vertical mantém a escala de probabilidade de zero a um nas duas
+preparações. As barras roxas identificam a faixa central.}
+
+Na preparação independente, muitas sequências distintas contribuem para
+leituras intermediárias. A contagem permite investigar a concentração da
+fração \(\dfrac nN\) em torno de \(\dfrac12\). Uma demonstração geral da
+escala das flutuações exigirá ferramentas que ainda vamos construir. O
+gráfico fornece exemplos e comparações, sem substituir essa demonstração.
+
+Na segunda preparação, cada partícula ainda tem probabilidade \(\dfrac12\)
+de estar em cada lado. Entretanto, seus lados estão perfeitamente
+correlacionados: quando uma está à esquerda, todas estão. Agora,
+\[
+ \Prob(n=0)=\Prob(n=N)=\frac12,
+\]
+e as demais contagens têm probabilidade zero. Nenhum aumento de \(N\)
+aproxima a fração observada de \(\dfrac12\): em toda realização ela vale
+zero ou um. A média entre preparações vale \(\dfrac12\) nas duas situações,
+mas não descreve, sozinha, o que uma realização costuma mostrar.
+
+Esse contraexemplo não pretende modelar um gás em equilíbrio. Ele isola uma
+questão lógica: conhecer a probabilidade de cada constituinte, separadamente,
+não determina a distribuição do conjunto. O tamanho do sistema e a simetria
+entre os lados não bastam para garantir pequenas flutuações. Precisamos
+conhecer também as dependências entre seus constituintes.
+
+\subsection{De uma configuração a uma distribuição}
+\label{sec:distribuicao}
+
+Voltemos à pergunta inicial. Um microestado especifica uma possibilidade
+completa dentro do modelo. Uma distribuição atribui pesos às possibilidades
+compatíveis com uma preparação ou com a informação disponível. No exemplo
+finito, podemos chamar de \(p_i\) o peso da sequência de índice \(i\).
+Esses pesos satisfazem
+\[
+ p_i\geq0,\qquad\sum_{i=1}^{16}p_i=1.
+\]
+Se \(n_i\) for a contagem à esquerda nessa sequência, o valor médio previsto
+para a contagem é a soma ponderada
+\[
+ \langle n\rangle=\sum_{i=1}^{16}p_i n_i.
+\]
+Essa média não é uma nova configuração da caixa. É uma propriedade da
+distribuição. O caso de preparação totalmente correlacionada mostrou por que precisamos
+perguntar também pela dispersão das leituras e pela probabilidade de
+desvios de determinado tamanho.
+
+Há uma passagem adicional que não faremos silenciosamente. A distribuição
+de muitas preparações de um sistema não é automaticamente a distribuição
+das leituras ao longo de uma única trajetória. Compará-las requer conhecer
+a dinâmica, o tempo de observação e as condições em que o sistema explora
+seus estados. Da mesma forma, uma distribuição que não muda com o tempo
+não deve ser identificada com equilíbrio termodinâmico sem análise
+adicional.
+
+O caminho até os mecanismos de aprendizagem e atenção anunciados no título
+passará por estruturas matemáticas que merecem ser construídas em seu
+próprio contexto. Quando uma relação entre elas aparecer, precisaremos
+estabelecer exatamente o que coincide e o que depende de hipóteses físicas
+ou computacionais diferentes. Por enquanto, temos uma tarefa anterior e
+bem definida: transformar possibilidades, eventos e pesos em uma linguagem
+que permita formular previsões e demonstrar seus limites.
+
+A próxima etapa será construir essa linguagem de probabilidade. O problema
+que a exige já está diante de nós: dadas as restrições que conhecemos, como
+especificar uma distribuição, obter a distribuição de uma medida e decidir
+se suas previsões representam o sistema observado?

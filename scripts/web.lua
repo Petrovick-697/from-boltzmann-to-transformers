@@ -1,0 +1,84 @@
+-- O leitor LaTeX do Pandoc é o único parser. Comandos perdidos interrompem o build.
+-- Estes comandos de apresentação têm equivalentes explícitos na saída web:
+-- metadados no cabeçalho, sumário do writer e bibliografia do citeproc.
+local presentation = {
+  ['\\maketitle'] = true,
+  ['\\tableofcontents'] = true,
+  ['\\bibliographystyle{plainnat}'] = true,
+  ['\\bibliography{../references}'] = true,
+  ['\\setcounter{section}{1}'] = true,
+  ['\\setcounter{section}{2}'] = true,
+  ['\\setcounter{section}{3}'] = true,
+  ['\\phantomsection'] = true,
+}
+-- A auditoria raw_tex não expande \input. Este capítulo é auditado à parte
+-- pelo build; a leitura definitiva expande o arquivo com o leitor nativo.
+local audited_inputs = {
+  ['\\input{sections/00-introducao}'] = true,
+  ['\\input{sections/01-probabilidade}'] = true,
+  ['\\input{sections/02-flutuacoes}'] = true,
+  ['\\input{sections/03-regularidades}'] = true,
+}
+function Div(el)
+  local labs = {
+    ['lab-ocupacao'] = 'occupancy', ['lab-bayes'] = 'bayes',
+    ['lab-flutuacoes'] = 'fluctuations', ['lab-medida'] = 'measurement',
+    ['lab-regularidades'] = 'regularities'
+  }
+  if labs[el.identifier] then
+    local kind = labs[el.identifier]
+    local f = assert(io.open('../templates/' .. kind .. '.html', 'r'))
+    local controls = f:read('*a')
+    f:close()
+    -- Preservar os nós científicos (inclusive Math) para renderização no build.
+    return pandoc.Div({
+      pandoc.Div(el.content, pandoc.Attr('', {'occupancy-caption'})),
+      pandoc.RawBlock('html', controls)
+    }, pandoc.Attr(el.identifier, {'occupancy-bench', kind .. '-bench'}))
+  end
+  -- O leitor numera até ambientes estrelados. As definições desta edição
+  -- são sem número; manter o nome e o título, removendo só o contador gerado.
+  local names = { definition = 'Definição', proposition = 'Proposição' }
+  for _, class in ipairs(el.classes) do
+    if names[class] and el.content[1] and el.content[1].t == 'Para' then
+      local first = el.content[1].content[1]
+      if first and first.t == 'Strong' then first.content = {pandoc.Str(names[class])} end
+    end
+    if class == 'proof' and el.content[1] and el.content[1].t == 'Para' then
+      local first = el.content[1].content[1]
+      if first and first.t == 'Emph' then first.content = {pandoc.Str('Demonstração.')} end
+    end
+  end
+  return el
+end
+
+function Link(el)
+  if el.attributes['reference-type'] or el.target:match('^#def:') or el.target:match('^#prop:') then
+    el.attributes.target = '_blank'
+    el.attributes.rel = 'noopener noreferrer'
+    el.classes:insert('xref')
+  end
+  return el
+end
+
+function RawBlock(el)
+  if (el.format == 'latex' or el.format == 'tex') and audited_inputs[el.text] then return {} end
+  if (el.format == 'latex' or el.format == 'tex') and presentation[el.text] then return {} end
+  if el.format == 'latex' or el.format == 'tex' then error('LaTeX não convertido: ' .. el.text) end
+end
+
+function RawInline(el)
+  if el.format == 'latex' or el.format == 'tex' then
+    -- raw_tex conserva citações, rótulos e hiperlinks. Aceitar somente os
+    -- nós estruturados reconhecidos pelo leitor; preservar o texto dos links.
+    local parsed = pandoc.read(el.text, 'latex')
+    if #parsed.blocks == 1 and parsed.blocks[1].t == 'Para' then
+      local content = parsed.blocks[1].content
+      if #content == 1 and content[1].t == 'Cite' then return content end
+      if #content == 1 and content[1].t == 'Span' and content[1].identifier ~= ''
+          and content[1].attributes.label == content[1].identifier then return content end
+      if #content == 1 and content[1].t == 'Link' then return {Link(content[1])} end
+    end
+    error('LaTeX não convertido: ' .. el.text)
+  end
+end

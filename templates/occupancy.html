@@ -1,0 +1,24 @@
+<div class="occupancy-interactive" data-interactive hidden>
+<div class="occupancy-controls">
+<label for="particle-count">Número de partículas <span data-particle-label></span></label>
+<select id="particle-count"><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select>
+<fieldset><legend>Preparação</legend>
+<label><input type="radio" name="preparation" value="independent" checked> Independentes</label>
+<label><input type="radio" name="preparation" value="together"> Todas no mesmo lado</label>
+</fieldset>
+</div>
+<figure class="occupancy-plot">
+<div class="occupancy-chart">
+<div class="probability-axis" aria-hidden="true"><span data-probability-tick="0"></span><span data-probability-tick="1"></span><span data-probability-tick="2"></span></div>
+<svg viewBox="0 0 640 220" role="img" aria-labelledby="occupancy-title occupancy-desc">
+<title id="occupancy-title">Distribuição da contagem de partículas à esquerda</title>
+<desc id="occupancy-desc">As alturas das barras representam probabilidades. Os valores exatos estão na tabela a seguir.</desc>
+<g data-grid></g><g data-bars></g>
+</svg>
+</div>
+<div class="occupancy-axis" aria-hidden="true"><span data-tick="0"></span><span data-tick="1"></span><span data-tick="2"></span></div>
+<figcaption>Os valores exatos de todas as barras estão na tabela abaixo.</figcaption>
+</figure>
+<div class="occupancy-results" role="status" aria-live="polite" aria-atomic="true"><div data-mean></div><div class="occupancy-band"><span data-band-event></span><span data-band-value></span><span data-band-percent></span></div></div>
+<details class="occupancy-table"><summary>Conferir os valores exatos</summary><div class="table-scroll"><table><thead><tr><th scope="col" aria-label="Contagem à esquerda"><span data-column-n></span></th><th scope="col">Probabilidade</th></tr></thead><tbody data-probabilities></tbody></table></div></details>
+</div>

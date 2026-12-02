@@ -1,0 +1,214 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { documents } from './documents.mjs';
+
+export const sourceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const publicRoot = path.join(sourceRoot, 'dist');
+const calculus = path.join(sourceRoot, 'vendor/calculus');
+const katexRoot = path.join(sourceRoot, 'vendor/katex');
+const katex = createRequire(import.meta.url)(path.join(katexRoot, 'katex.min.js'));
+const sha256 = data => crypto.createHash('sha256').update(data).digest('hex');
+const portablePath = (root, file) => path.relative(root, file).split(path.sep).join('/');
+
+function walk(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
+    .flatMap(entry => {
+      const file = path.join(directory, entry.name);
+      if (entry.isSymbolicLink()) throw new Error(`Link simbólico inesperado: ${file}`);
+      return entry.isDirectory() ? walk(file) : [file];
+    });
+}
+
+export function inputHashes() {
+  const files = ['tex', 'assets', 'templates', 'scripts', 'vendor'].flatMap(dir => walk(path.join(sourceRoot, dir)));
+  files.push(path.join(sourceRoot, 'references.bib'));
+  return Object.fromEntries(files.sort().map(file => [portablePath(sourceRoot, file), sha256(fs.readFileSync(file))]));
+}
+
+function run(executable, args, cwd, extraEnv = {}, input) {
+  const result = spawnSync(executable, args, {
+    cwd, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+    env: { ...process.env, SOURCE_DATE_EPOCH: '1796083200', ...extraEnv },
+  });
+  if (result.error) throw new Error(`Não foi possível executar ${executable}: ${result.error.message}`);
+  if (result.status !== 0) throw new Error(`${executable} terminou com erro:\n${result.stdout}\n${result.stderr}`);
+  if (result.stderr) process.stderr.write(result.stderr);
+  return result.stdout.replaceAll('\r\n', '\n');
+}
+
+function tool(name, version) {
+  const executable = process.env[name.toUpperCase()] || name;
+  const actual = run(executable, ['--version'], sourceRoot).split('\n')[0];
+  if (!actual.includes(`${name} ${version}`)) throw new Error(`Exigido ${name} ${version}; recebido ${actual}`);
+  return executable;
+}
+
+export function webFiles() {
+  const pandoc = tool('pandoc', '3.8.3');
+  const cwd = path.join(sourceRoot, 'tex');
+  // raw_tex é desativado por padrão no leitor LaTeX e também desativa a
+  // expansão de \input quando ligado. Auditar main e cada capítulo primeiro;
+  // só depois ler a árvore completa com a expansão nativa do Pandoc.
+  const audit = ['--from=latex+raw_tex', '--to=json', '--lua-filter=../scripts/web.lua', '--fail-if-warnings'];
+  for (const document of documents) run(pandoc, [document.source, ...audit], cwd);
+  const preamble = fs.readFileSync(path.join(cwd, 'preamble.tex'), 'utf8');
+  for (const file of walk(path.join(cwd, 'sections')).filter(file => file.endsWith('.tex'))) {
+    run(pandoc, audit, cwd, {}, '\\documentclass{article}\n' + preamble + '\n\\begin{document}\n' + fs.readFileSync(file, 'utf8') + '\n\\end{document}\n');
+  }
+  // Renderizar nós Math do AST, sem extrair LaTeX ou HTML por regex.
+  // A web fica legível com JavaScript desativado e conserva MathML acessível.
+  function renderMath(node) {
+    if (Array.isArray(node)) return node.map(renderMath);
+    if (!node || typeof node !== 'object') return node;
+    if (node.t === 'Math') {
+      const [kind, source] = node.c;
+      const displayMode = kind.t === 'DisplayMath';
+      const rendered = katex.renderToString(source, { displayMode, throwOnError: true, strict: 'error', trust: false });
+      return { t: 'RawInline', c: ['html', `<span class="math ${displayMode ? 'display' : 'inline'}">${rendered}</span>`] };
+    }
+    return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, renderMath(value)]));
+  }
+  const files = { '.nojekyll': Buffer.alloc(0) };
+  for (const document of documents) {
+    const ast = JSON.parse(run(pandoc, [
+      document.source, '--from=latex', '--to=json', '--citeproc', '--bibliography=../references.bib',
+      '--metadata=lang:pt-BR', '--metadata=reference-section-title:Referências',
+      '--lua-filter=../scripts/web.lua', '--fail-if-warnings',
+    ], cwd));
+    const metadata = {
+      'unit-label': document.label, 'unit-entry': document.entry,
+      'unit-read': document.read, 'unit-outline': document.outline, 'unit-pdf': document.pdf,
+      'previous-url': document.previous || '', 'previous-label': document.previousLabel || '',
+      'next-url': document.next || '', 'next-label': document.nextLabel || '',
+    };
+    for (const [key, value] of Object.entries(metadata)) ast.meta[key] = { t: 'MetaString', c: value };
+    ast.meta['unit-script'] = {
+      t: 'MetaList', c: document.scripts.map(script => ({ t: 'MetaString', c: script })),
+    };
+    ast.meta['edition-home'] = { t: 'MetaBool', c: document.id === 'introducao' };
+    ast.meta['edition-units'] = {
+      t: 'MetaList',
+      c: documents.map(unit => ({
+        t: 'MetaMap',
+        c: {
+          url: { t: 'MetaString', c: unit.html },
+          label: { t: 'MetaString', c: unit.label },
+          current: { t: 'MetaBool', c: unit.id === document.id },
+        },
+      })),
+    };
+    const html = run(pandoc, [
+      '--from=json', '--to=html5', '--standalone', '--toc', '--toc-depth=2',
+      '--template=../templates/page.html', '--fail-if-warnings',
+    ], cwd, {}, JSON.stringify(renderMath(ast)));
+    files[document.html] = Buffer.from(`<!-- GERADO de tex/${document.source}; não editar. -->\n` + html);
+  }
+  for (const file of ['course.css', 'latex.js']) {
+    files['assets/' + file] = fs.readFileSync(path.join(calculus, file));
+  }
+  files['assets/vendor/calculus/LICENSE'] = fs.readFileSync(path.join(calculus, 'LICENSE'));
+  for (const file of walk(katexRoot)) {
+    files['assets/vendor/katex/' + portablePath(katexRoot, file)] = fs.readFileSync(file);
+  }
+  for (const [from, to] of [
+    ['edition.css', 'edition.css'], ['occupancy.cjs', 'occupancy.js'], ['lab.js', 'lab.js'],
+    ['bayes.cjs', 'bayes.js'], ['bayes-lab.js', 'bayes-lab.js'],
+    ['fluctuations.cjs', 'fluctuations.js'], ['fluctuations-lab.js', 'fluctuations-lab.js'],
+    ['regularities.cjs', 'regularities.js'], ['regularities-lab.js', 'regularities-lab.js'],
+  ]) {
+    files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
+  }
+  return files;
+}
+
+function compilePdf(document) {
+  const output = path.join(sourceRoot, 'tmp/pdf', document.id);
+  fs.mkdirSync(output, { recursive: true });
+  const cache = path.join(output, 'fontcache');
+  fs.mkdirSync(cache, { recursive: true });
+  const xml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+  const config = path.join(output, 'fonts.conf');
+  fs.writeFileSync(config, `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>${xml(output)}</dir><cachedir>${xml(cache)}</cachedir></fontconfig>`);
+  run(tool('tectonic', '0.15.0'), [
+    '--reruns', '2', '--keep-logs', '--outdir', output, document.source,
+  ], path.join(sourceRoot, 'tex'), { FONTCONFIG_FILE: config });
+  const basename = path.basename(document.source, '.tex');
+  const log = fs.readFileSync(path.join(output, basename + '.log'), 'utf8');
+  if (/undefined references|Citation .* undefined|Overfull \\hbox|Overfull \\vbox|Missing character|Rerun to get cross-references right|Label\(s\) may have changed|multiply defined/.test(log)) {
+    throw new Error(`O PDF contém problemas de referências ou diagramação: ${path.join(output, basename + '.log')}`);
+  }
+  return fs.readFileSync(path.join(output, basename + '.pdf'));
+}
+
+function atomicWrite(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const pending = `${file}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(pending, data);
+    fs.renameSync(pending, file);
+  } finally {
+    if (fs.existsSync(pending)) fs.unlinkSync(pending);
+  }
+}
+
+export function build() {
+  const inputs = inputHashes();
+  // Só gravar a edição depois que ambos os compiladores concluírem sem erro.
+  const outputs = webFiles();
+  for (const document of documents) outputs[document.pdf] = compilePdf(document);
+  if (JSON.stringify(inputHashes()) !== JSON.stringify(inputs)) {
+    throw new Error('Os fontes mudaram durante a compilação. Repita o build.');
+  }
+  for (const [file, data] of Object.entries(outputs)) atomicWrite(path.join(publicRoot, file), data);
+  atomicWrite(path.join(publicRoot, 'build.json'), JSON.stringify({
+    schema: 1, tools: { pandoc: '3.8.3', tectonic: '0.15.0' }, inputs,
+    outputs: Object.fromEntries(Object.entries(outputs).map(([file, data]) => [file, sha256(data)])),
+  }, null, 2) + '\n');
+  verify();
+  console.log('Unidades compiladas: cada página e PDF vêm do mesmo LaTeX.');
+}
+
+export function verify(directory = publicRoot) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'build.json'), 'utf8'));
+  if (manifest.schema !== 1 || documents.some(document => !manifest.outputs[document.html] || !manifest.outputs[document.pdf])) {
+    throw new Error('Manifesto incompleto ou incompatível.');
+  }
+  if (JSON.stringify(manifest.inputs) !== JSON.stringify(inputHashes())) {
+    throw new Error('Os fontes mudaram. Recompile a edição antes de usar os derivados.');
+  }
+  for (const [file, hash] of Object.entries(manifest.outputs)) {
+    if (sha256(fs.readFileSync(path.join(directory, file))) !== hash) {
+      throw new Error(`Derivado alterado: ${file}`);
+    }
+  }
+  const extras = walk(directory).map(file => portablePath(directory, file))
+    .filter(file => file !== 'build.json' && !Object.hasOwn(manifest.outputs, file));
+  if (extras.length) throw new Error('Arquivos fora do manifesto em dist: ' + extras.join(', '));
+  return manifest;
+}
+
+export function check() {
+  verify();
+  for (const [file, data] of Object.entries(webFiles())) {
+    if (!fs.readFileSync(path.join(publicRoot, file)).equals(data)) throw new Error(`Saída não reproduzível: ${file}`);
+  }
+  console.log('Página e recursos reproduzidos byte a byte. PDF e fontes conferidos por SHA-256.');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const mode = process.argv[2] || 'build';
+    if (mode === 'build') build();
+    else if (mode === 'check') check();
+    else if (mode === 'verify') { verify(); console.log('Fontes e derivados íntegros.'); }
+    else throw new Error('Uso: build.mjs build|check|verify');
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

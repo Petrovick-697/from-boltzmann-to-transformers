@@ -1,0 +1,924 @@
+\section{Por que as regularidades estatísticas emergem?}
+\label{sec:regularidades}
+
+Para estimar a contribuição média de uma partícula, poderíamos
+repetir a preparação e medi-la a cada vez. Uma medida do total
+oferece outro caminho: dividir a leitura pelo número de
+partículas e obter uma média em uma única preparação. Em que
+condições essa média fica próxima do valor esperado? Quanto da
+informação sobre as flutuações sobrevive à divisão?
+
+A caixa dos capítulos anteriores oferece um teste. Em cada partícula,
+a probabilidade de ocupação à esquerda é \(\frac12\). Quando as
+escolhas são independentes, a fração à esquerda raramente se afasta
+muito de \(\frac12\) em caixas grandes. Quando um único lado é
+escolhido para todas, essa fração fica sempre a uma distância
+\(\frac12\) do mesmo valor médio. A diferença entre os dois
+resultados está na lei conjunta da preparação.
+
+Na lei fraca dos grandes números, fixamos uma tolerância e
+perguntamos se a probabilidade de ultrapassá-la tende a zero.
+No teorema central do limite, ampliamos a escala do erro para
+conhecer a lei que o descreve. Usaremos esperança,
+variância, covariância e os teoremas de convergência do capítulo 3.
+Na prova do limite central, a exponencial complexa será tratada
+pelas suas partes real e imaginária. Os resultados de análise
+usados sem prova serão identificados onde entrarem.
+
+\subsection{Flutuações de grandezas extensivas}
+\label{sec:extensivas}
+
+Considere uma sequência de variáveis reais \(X_1,X_2,\ldots\) no mesmo
+espaço de probabilidade. Cada \(X_i\) representa a contribuição do
+constituinte \(i\) a uma grandeza aditiva. Para \(N\) constituintes,
+definimos a soma e a média
+\[
+S_N=\sum_{i=1}^N X_i,
+\qquad
+\bar X_N=\frac{S_N}{N}.
+\]
+Essa decomposição é uma hipótese sobre a grandeza observada.
+Em um sistema com interações, uma contribuição pode depender de
+outras. O fato de podermos escrevê-la em uma soma não especifica
+a dependência entre seus termos.
+
+Se todos os \(X_i\) têm média \(\mu\), então
+\(\E S_N=N\mu\) e \(\E\bar X_N=\mu\), por linearidade. Para
+segundos momentos finitos, escreva
+\(\gamma_{ij}=\operatorname{Cov}(X_i,X_j)\). A fórmula de variância
+do capítulo 3 dá
+\[
+\begin{gathered}
+\Var(S_N)=\sum_{i=1}^N\sum_{j=1}^N\gamma_{ij},\\
+\Var(\bar X_N)=\frac{\Var(S_N)}{N^2}.
+\end{gathered}
+\]
+Os termos com \(i=j\) são as variâncias individuais. Os demais
+medem como dois desvios entram juntos no total.
+
+Suponha agora variância comum \(\sigma^2<\infty\) e covariâncias
+nulas para \(i\ne j\), como acontece sob independência. Os desvios
+padrão da soma e da média são, respectivamente,
+\[
+\sigma_{S_N}=\sigma\sqrt N,
+\qquad
+\sigma_{\bar X_N}=\frac{\sigma}{\sqrt N}.
+\]
+Em particular, para \(\mu\ne0\), a flutuação relativa, medida pelo
+desvio padrão dividido pelo módulo do valor esperado, é
+\[
+\frac{\sigma_{S_N}}{|\E S_N|}
+=\frac{\sigma}{|\mu|\sqrt N}.
+\]
+O desvio absoluto do total cresce com \(\sqrt N\). Seu centro
+cresce com \(N\), e a razão entre as escalas diminui. Se
+\(\mu=0\), a flutuação relativa assim definida não existe.
+O desvio padrão da média ainda tem unidade e interpretação:
+é a escala quadrática do erro em relação a zero.
+
+Até aqui calculamos momentos. Queremos agora responder uma pergunta
+sobre eventos. Dada uma tolerância \(\varepsilon>0\), qual garantia
+podemos dar de que a média ficará dentro dela?
+
+\subsection{Desigualdade de Markov}
+\label{sec:markov}
+
+Uma observação não negativa contribui para sua média em todo o
+espaço de resultados. Quando ela supera um limiar, sabemos pelo
+menos quanto contribui naquela parte. Essa comparação permite
+limitar a probabilidade de cauda mesmo sem conhecer a distribuição.
+
+\begin{proposition}[Markov]
+\phantomsection
+\label{prop:markov}
+Se \(Y\geq0\) é integrável e \(b>0\), então
+\[
+\Prob(Y\geq b)\leq\frac{\E Y}{b}.
+\]
+\end{proposition}
+\begin{proof}
+Em \(\{Y\geq b\}\), temos \(Y\geq b\). Fora desse evento,
+\(Y\geq0\). Portanto \(Y\geq b\mathbf1_{\{Y\geq b\}}\)
+pontualmente. Tomar esperanças dá
+\(\E Y\geq b\Prob(Y\geq b)\), de onde vem a desigualdade.
+\end{proof}
+
+O limiar \(b\) tem a unidade de \(Y\), logo o quociente é
+adimensional. Se esse quociente excede um, o limite um é melhor.
+Com \(Y\) apoiada em \(\{0,b\}\), cada lado é a probabilidade de
+\(Y=b\). Assim, a informação da média sozinha pode ser insuficiente
+para melhorar a estimativa. Para controlar afastamentos em ambas as
+direções, precisamos aplicar a mesma ideia a uma leitura que transforme
+desvios negativos e positivos em quantidades não negativas.
+
+\subsection{Desigualdade de Chebyshev}
+\label{sec:chebyshev}
+
+O quadrado do desvio em relação à média preserva a informação
+necessária à estimativa: se a distância excede \(\varepsilon\),
+o quadrado é pelo menos \(\varepsilon^2\).
+
+\begin{proposition}[Chebyshev]
+\phantomsection
+\label{prop:chebyshev}
+Se \(X\) tem segundo momento finito e \(\varepsilon>0\), então
+\[
+\Prob(|X-\E X|\geq\varepsilon)
+\leq\frac{\Var(X)}{\varepsilon^2}.
+\]
+\end{proposition}
+\begin{proof}
+Use a \hyperref[prop:markov]{desigualdade de Markov} com
+\(Y=(X-\E X)^2\) e \(b=\varepsilon^2\). O evento
+\(\{Y\geq b\}\) coincide com
+\(\{|X-\E X|\geq\varepsilon\}\), e \(\E Y=\Var(X)\).
+\end{proof}
+
+Chebyshev não exige simetria ou um formato particular para a
+distribuição. O preço dessa generalidade aparece no exemplo
+seguinte. Fixe \(0<v\leq\varepsilon^2\) e coloque probabilidade
+\(\frac{v}{2\varepsilon^2}\) em cada um dos pontos
+\(-\varepsilon\) e \(\varepsilon\), com a massa restante em zero.
+A média vale zero e o segundo momento é \(v\). A probabilidade
+do evento de afastamento é \(\frac{v}{\varepsilon^2}\), exatamente
+o limite dado pela desigualdade. Para obter uma estimativa melhor
+em um modelo particular, precisaremos usar alguma outra
+informação sobre ele.
+
+\subsection{Lei fraca dos grandes números}
+\label{sec:lei-fraca}
+
+Uma regularidade pode surgir mesmo que a sequência de médias
+continue diferente a cada \(N\). Fixamos uma resolução
+\(\varepsilon\) e perguntamos como a probabilidade de sair
+da faixa muda quando incluímos mais constituintes.
+
+\begin{definition}[Convergência em probabilidade]
+\label{def:conv-prob}
+Dizemos que \(Y_N\) converge em probabilidade para \(Y\),
+escrevendo \(Y_N\xrightarrow{\Prob}Y\), se para todo
+\(\varepsilon>0\),
+\[
+\lim_{N\to\infty}\Prob(|Y_N-Y|\geq\varepsilon)=0.
+\]
+\end{definition}
+
+A convenção \(\geq\varepsilon\) é equivalente a usar
+\(>\varepsilon\). Para voltar da segunda à primeira, por exemplo,
+basta aplicar a condição à tolerância \(\frac{\varepsilon}{2}\).
+
+\begin{proposition}[Lei fraca com controle de variância]
+\phantomsection
+\label{prop:lei-fraca-variancia}
+Suponha que \(\E X_i=\mu\) e que cada \(X_i\) tenha segundo
+momento finito. Se \(\Var(S_N)\) cresce mais devagar que \(N^2\),
+isto é, se \(\frac{\Var(S_N)}{N^2}\to0\), então
+\(\bar X_N\xrightarrow{\Prob}\mu\). Em particular, se
+os \(X_i\) são dois a dois não correlacionados e
+\(\Var(X_i)\leq C<\infty\), vale
+\[
+\Prob(|\bar X_N-\mu|\geq\varepsilon)
+\leq\frac{C}{N\varepsilon^2}.
+\]
+\end{proposition}
+\begin{proof}
+Como \(\E\bar X_N=\mu\), pela
+\hyperref[prop:chebyshev]{desigualdade de Chebyshev} a
+probabilidade de afastamento é limitada por
+\(\frac{\Var(S_N)}{N^2\varepsilon^2}\), que tende a zero
+para cada \(\varepsilon>0\). No caso de covariâncias nulas,
+\(\Var(S_N)=\sum_i\Var(X_i)\leq CN\). Substituir dá o
+limite anunciado.
+\end{proof}
+
+A prova também mostra convergência em média quadrática, pois
+\(\E[(\bar X_N-\mu)^2]=\Var(\bar X_N)\). No modelo independente
+da caixa, \(X_i\) é o indicador de ocupação à esquerda e
+\(\mu=\frac12\), \(C=\frac14\). A condição de variância é
+uma via de demonstração. Para observações independentes de
+uma mesma lei, a existência da média já basta para a lei fraca.
+
+\begin{proposition}[Lei fraca para observações integráveis]
+\phantomsection
+\label{prop:lei-fraca}
+Se \(X_1,X_2,\ldots\) são independentes e identicamente
+distribuídas e \(\E|X_1|<\infty\), então
+\(\bar X_N\xrightarrow{\Prob}\E X_1\).
+\end{proposition}
+\begin{proof}
+Corte cada \(X_i\) em uma parte limitada
+\(Y_i=X_i\mathbf1_{\{|X_i|\leq M\}}\) e uma cauda
+\(R_i=X_i-Y_i\). Temos
+\[
+\bar X_N-\mu
+=\bar Y_N-\E Y_1+\bar R_N-\E R_1.
+\]
+Aqui \(M>0\) é fixo inicialmente, e as barras são médias
+dos primeiros \(N\) termos. As variáveis \(Y_i\) são
+independentes, têm a mesma lei e são limitadas. A
+\hyperref[prop:lei-fraca-variancia]{lei fraca com controle de variância}
+se aplica a elas. Já a cauda satisfaz
+\[
+\E|\bar R_N|\leq\E|R_1|,
+\qquad
+|\E R_1|\leq\E|R_1|.
+\]
+A quantidade \(\E|R_1|\) tende a zero com \(M\), pela
+convergência dominada por \(|X_1|\).
+
+Dados \(\varepsilon>0\) e \(\eta>0\), escolha \(M\)
+com \(\E|R_1|<\min\{\frac{\varepsilon}{3},
+\frac{\eta\varepsilon}{6}\}\). Se o desvio de \(\bar X_N\)
+é pelo menos \(\varepsilon\), então
+\(|\bar Y_N-\E Y_1|\geq\frac{\varepsilon}{3}\) ou
+\(|\bar R_N|\geq\frac{\varepsilon}{3}\). A probabilidade
+do segundo evento é menor que \(\frac{\eta}{2}\) por Markov.
+A do primeiro também fica abaixo de \(\frac{\eta}{2}\)
+para \(N\) suficientemente grande, agora com \(M\) fixo.
+Assim, a probabilidade do desvio fica abaixo de \(\eta\).
+\end{proof}
+
+O limite não fornece por si só um tamanho de amostra para uma
+precisão desejada. Na prova integrável, esse tamanho depende
+de quanto da média fica na cauda além do corte. Nos casos de
+variância finita, a primeira prova fornece um controle explícito.
+
+\subsection{Lei forte dos grandes números}
+\label{sec:lei-forte}
+
+A lei fraca mede a probabilidade de erro em um tamanho escolhido.
+Podemos também acompanhar uma sequência inteira de medidas, retendo
+em \(\bar X_{N+1}\) os \(N\) resultados que entraram em \(\bar X_N\).
+Nesse caso, a pergunta é se, para quase toda sequência, existe um
+instante depois do qual a média permanece dentro de cada tolerância.
+
+\begin{definition}[Convergência quase certa]
+\label{def:conv-qc}
+Dizemos que \(Y_N\xrightarrow{\mathrm{q.c.}}Y\) se
+o evento
+\[
+A=\{\omega:\lim_{N\to\infty}Y_N(\omega)=Y(\omega)\}
+\]
+tem probabilidade um.
+\end{definition}
+
+Para cada \(\varepsilon>0\), o limiar a partir do qual a condição
+\(|Y_N(\omega)-Y(\omega)|<\varepsilon\) vale pode depender da
+sequência \(\omega\). Uma vez fixada a sequência, todos os
+tamanhos posteriores ao limiar satisfazem a tolerância. A
+convergência quase certa implica convergência em probabilidade:
+para cada \(\varepsilon>0\), os indicadores de desvio
+\(\mathbf1_{\{|Y_N-Y|\geq\varepsilon\}}\) tendem a zero
+quase certamente, e são dominados pela constante um.
+
+A implicação inversa falha. Tome \(U\) uniforme em
+\([0;1[\). Para cada \(m\geq1\), divida o intervalo em
+\(2^m\) partes iguais, fechadas à esquerda e abertas à direita.
+Percorra suas partes \(j=0,\ldots,2^m-1\), definindo
+\[
+\begin{gathered}
+I_{m,j}=\left[\frac j{2^m};\frac{j+1}{2^m}\right[,\\
+Y_{2^m+j}=\mathbf1_{\{U\in I_{m,j}\}}.
+\end{gathered}
+\]
+Esses blocos cobrem os índices \(N\geq2\).
+Em um índice do bloco \(m\), a chance de \(Y_N=1\) vale
+\(2^{-m}\) e tende a zero. Mas cada \(U\) cai em exatamente
+uma parte de cada bloco, de modo que a sequência exibe
+uns e zeros indefinidamente. Não há convergência quase certa.
+
+\begin{proposition}[Lei forte para observações integráveis]
+\phantomsection
+\label{prop:lei-forte}
+Se \(X_1,X_2,\ldots\) são independentes e identicamente
+distribuídas no mesmo espaço e \(\E|X_1|<\infty\), então
+\[
+\bar X_N\xrightarrow{\mathrm{q.c.}}\E X_1.
+\]
+\end{proposition}
+
+Usaremos o enunciado geral como resultado externo
+\citep[teorema 2.5.10]{durrett-probability}. Mais adiante, a
+estimativa exponencial da caixa dará uma prova direta no caso dos
+indicadores independentes de peso \(\frac12\). Se \(X_i\) indica
+a ocorrência de um evento em repetições independentes de um
+mesmo experimento, a lei forte afirma que a frequência acumulada
+converge quase certamente à probabilidade do evento. A afirmação
+depende da hipótese de preparação ou amostragem. Para uma série
+de medidas sucessivas de um sistema físico, a dependência
+temporal precisa ser analisada no modelo.
+
+A convergência para \(\mu\) ainda deixa em aberto a forma
+das flutuações. Para vê-las conforme a média se estabiliza,
+precisamos ampliar o erro antes de tomar o limite.
+
+\subsection{Teorema central do limite}
+\label{sec:limite-central}
+
+Sob independência e variância comum positiva, o erro da média
+tem desvio padrão \(\frac{\sigma}{\sqrt N}\). Se dividimos o erro
+por essa escala, a variância passa a valer um, qualquer que
+seja \(N\). Ainda não sabemos como a massa de probabilidade
+se distribui nessa escala. Variância um, por si só, permite
+muitas formas diferentes.
+
+\begin{definition}[Convergência em distribuição na reta]
+\label{def:conv-distribuicao}
+Dizemos que \(Y_N\) converge em distribuição para uma
+variável \(Y\), e escrevemos \(Y_N\xrightarrow{\mathrm{d}}Y\),
+se \(\Prob(Y_N\leq x)\to\Prob(Y\leq x)\) em cada ponto \(x\)
+de continuidade da função de distribuição de \(Y\).
+\end{definition}
+
+Essa noção compara leis. A variável limite pode estar definida
+em outro espaço de probabilidade. Exigir convergência apenas
+nos pontos de continuidade é importante. Por exemplo, variáveis
+constantes iguais a \(\frac1N\) tendem a zero, mas suas
+probabilidades de serem menores ou iguais a zero continuam
+nulas. O valor em zero é justamente o ponto em que a função
+de distribuição da constante zero salta.
+
+Seja \(G\) uma normal padrão. Vamos denotar sua densidade por
+\(\varphi\) e sua função de distribuição por \(\Phi\):
+\[
+\begin{gathered}
+\varphi(x)=\frac{1}{\sqrt{2\pi}}
+              \exp\!\left(-\frac{x^2}{2}\right),\\
+\Phi(x)=\int_{-\infty}^{x}\varphi(u)\,du .
+\end{gathered}
+\]
+A normalização da densidade foi demonstrada no capítulo 3.
+Como \(\Phi\) é contínua, a convergência para ela pode ser
+testada em todo ponto real.
+
+\begin{proposition}[Teorema central do limite]
+\phantomsection
+\label{prop:limite-central}
+Se \(X_1,X_2,\ldots\) são independentes e identicamente
+distribuídas, com média \(\mu\) e \(0<\sigma^2<\infty\), então
+\[
+Z_N=\frac{S_N-N\mu}{\sigma\sqrt N}
+\xrightarrow{\mathrm{d}}G .
+\]
+Em particular, \(\Prob(Z_N\leq x)\to\Phi(x)\) para
+todo \(x\in\R\).
+\end{proposition}
+
+Há duas tarefas na prova. Primeiro, descrevemos como
+as contribuições independentes se multiplicam em uma
+transformada. Depois mostramos que o limite dessas
+transformadas determina a distribuição dos desvios.
+Se \(\sigma=0\), todos os termos valem \(\mu\)
+quase certamente, e essa padronização fica indefinida.
+
+\begin{proof}
+\textbf{A transformada da soma.}
+Defina \(Y_i=\frac{X_i-\mu}{\sigma}\), com média zero e
+segundo momento um. Assim \(Z_N=\frac1{\sqrt N}\sum_{i=1}^N Y_i\).
+Para uma variável real \(Y\), a função característica é
+\[
+\psi_Y(t)=\E e^{itY},\qquad t\in\R,
+\]
+onde \(i\) no expoente é a unidade imaginária. Seu módulo
+é no máximo um. A esperança existe para todo \(t\) porque
+\(|e^{itY}|=1\). A função geradora real do capítulo 3 pode
+ser infinita mesmo perto de zero, por isso não a usamos
+como hipótese desta prova.
+
+Escreva \(\psi=\psi_{Y_1}\). A independência permite
+fatorar a esperança do produto. A regra para funções limitadas
+segue primeiro para indicadores e funções simples e depois
+por aproximação dominada. Para as funções complexas,
+aplicamos a regra às parcelas reais e imaginárias.
+Obtemos
+\[
+\psi_{Z_N}(t)
+=\left[\psi\!\left(\frac{t}{\sqrt N}\right)\right]^N.
+\]
+Só nos interessam, portanto, valores de \(\psi(u)\) perto de zero.
+Para \(v\in\R\), duas integrações da derivada da exponencial dão
+\[
+e^{iv}=1+iv-\frac{v^2}{2}+v^2 r(v),
+\]
+onde
+\[
+r(v)=\int_0^1(1-s)(1-e^{isv})\,ds .
+\]
+De fato, o resto integral depois do termo linear é
+\(-v^2\int_0^1(1-s)e^{isv}\,ds\). Somar e subtrair
+\(\frac{v^2}{2}\) dá a forma acima. Temos \(|r(v)|\leq1\)
+e \(r(v)\to0\) quando \(v\to0\).
+
+Substituímos \(v=uY_1\) na expansão. O termo linear
+desaparece pela média zero, e o segundo momento produz
+\(-\frac{u^2}{2}\). O resto, dividido por \(u^2\), é
+\(\E[Y_1^2r(uY_1)]\), que tende a zero por convergência
+dominada por \(Y_1^2\). Isso justifica
+\[
+\psi(u)=1-\frac{u^2}{2}+o(u^2).
+\]
+Para cada \(t\) fixo, \(b_N=N[\psi(\frac{t}{\sqrt N})-1]\)
+tende a \(b=-\frac{t^2}{2}\). Vale
+\((1+\frac{b_N}{N})^N\to e^b\), inclusive para \(b_N\)
+complexo. Para ver isso, expanda pelo binômio. Para cada
+potência \(k\) fixa, o termo tende a \(\frac{b^k}{k!}\).
+Com \(|b_N|\leq M\), todos os termos são dominados por
+\(\frac{M^k}{k!}\), cuja série converge. Podemos passar
+ao limite termo a termo, obtendo a série de \(e^b\).
+Portanto
+\[
+\lim_{N\to\infty}\psi_{Z_N}(t)=e^{-\frac{t^2}{2}}.
+\]
+
+\textbf{A transformada gaussiana.}
+Se \(h(t)=\psi_G(t)\), podemos diferenciar sob a integral,
+pois o módulo da derivada de \(e^{itx}\) é \(|x|\), cuja
+integral contra \(\varphi\) é finita. A mesma cota domina
+os quocientes de diferenças pela fórmula integral da derivada.
+Como \(\varphi'(x)=-x\varphi(x)\), uma integração por partes
+dá
+\[
+\begin{aligned}
+h'(t)&=-i\int_{\R} e^{itx}\varphi'(x)\,dx\\
+     &=-t h(t).
+\end{aligned}
+\]
+O termo de fronteira some porque \(\varphi(x)\to0\)
+nas duas extremidades da reta. Com \(h(0)=1\), a equação
+fornece \(h(t)=e^{-\frac{t^2}{2}}\). Para \(\eta>0\),
+a densidade de \(\eta G\) é
+\(g_\eta(x)=\frac1\eta\varphi(\frac{x}{\eta})\).
+Da mesma transformada resulta a identidade
+\[
+g_\eta(x)
+=\frac1{2\pi}\int_{\R}e^{-itx}e^{-\frac{\eta^2t^2}{2}}\,dt.
+\]
+Com a substituição \(s=\eta t\), a integral do lado
+direito se reduz a \(\frac{h(-\frac{x}{\eta})}{\eta\sqrt{2\pi}}\),
+que é \(g_\eta(x)\).
+
+\textbf{Das transformadas às probabilidades.}
+A convergência de \(\psi_{Z_N}\) foi obtida ponto a
+ponto. Para transferi-la às probabilidades, adicionamos
+por enquanto um ruído gaussiano \(\eta G\). Tomamos
+\(G\) independente da sequência no espaço produto e
+escrevemos \(W_{N,\eta}=Z_N+\eta G\).
+A densidade de \(W_{N,\eta}\) é
+\[
+q_{N,\eta}(x)=\E[g_\eta(x-Z_N)] .
+\]
+De fato, fixe \(z\) como variável de integração na lei
+de \(Z_N\). A densidade de \(z+\eta G\) é \(g_\eta(x-z)\).
+Integrar em \(x\) sobre um evento boreliano e depois na
+lei de \(Z_N\) dá a probabilidade desse evento para
+\(W_{N,\eta}\). Tonelli permite inverter essas integrais
+porque o integrando é mensurável e não negativo.
+
+Usamos aqui o teorema da medida produto e as trocas de
+integrais de Tonelli e Fubini como resultados de análise
+\citep[seção 5B, resultados 5.28 e 5.32]{axler-produto}.
+Aplicando a identidade para \(g_\eta\), a esperança e a
+integral em \(t\) podem ser trocadas por Fubini. Nas partes
+real e imaginária, o módulo do integrando é limitado por
+\(e^{-\frac{\eta^2t^2}{2}}\), integrável em \(t\) e
+independente de \(Z_N\). Obtemos, com
+\(b_\eta(t)=e^{-\frac{\eta^2t^2}{2}}\),
+\[
+q_{N,\eta}(x)
+=\frac1{2\pi}\int_{\R}
+e^{-itx}\psi_{Z_N}(t)b_\eta(t)\,dt .
+\]
+Fixe \(\eta>0\). Pelo limite das funções características
+e pela convergência dominada, \(q_{N,\eta}(x)\) converge
+à integral com \(\psi_{Z_N}(t)\) trocada por \(h(t)\).
+O produto \(h(t)b_\eta(t)\) é
+\(e^{-\frac{(1+\eta^2)t^2}{2}}\). A identidade para
+\(g_\eta\) identifica a nova densidade como
+\(g_{\sqrt{1+\eta^2}}(x)\).
+
+As densidades \(q_{N,\eta}\) são limitadas pela constante
+\(g_\eta(0)\), então suas integrais em qualquer intervalo
+limitado convergem. Para chegar à função de distribuição,
+fixe \(x\) e integre a partir de \(-L\), com \(L>|x|\).
+A massa omitida à esquerda é no máximo
+\(\frac{1+\eta^2}{L^2}\) por Chebyshev: \(W_{N,\eta}\)
+é centrada e tem variância \(1+\eta^2\), como a lei
+limite da etapa suavizada. Seja
+\(F_{N,\eta}(x)=\Prob(W_{N,\eta}\leq x)\).
+Fazendo \(L\to\infty\), obtemos
+\[
+\lim_{N\to\infty}F_{N,\eta}(x)
+=\Phi\!\left(\frac{x}{\sqrt{1+\eta^2}}\right).
+\]
+
+Por fim, ponha \(F_N(x)=\Prob(Z_N\leq x)\).
+No evento \(\{|\eta G|\leq d\}\), as duas variáveis
+diferem por no máximo \(d>0\). Escrevendo
+\(p=\Prob(|\eta G|>d)\), temos
+\[
+\begin{gathered}
+F_N(x)\geq F_{N,\eta}(x-d)-p,\\
+F_N(x)\leq F_{N,\eta}(x+d)+p.
+\end{gathered}
+\]
+Escolha \(d=\sqrt\eta\), de modo que \(p\leq\eta\)
+por Chebyshev. Tomamos primeiro os limites inferior
+e superior em \(N\) com \(\eta\) fixo. Ao fazer
+\(\eta\downarrow0\), as duas cotas tendem a
+\(\Phi(x)\), pela sua continuidade. Isso prova a
+convergência em distribuição sem o ruído.
+\end{proof}
+
+O passo que seleciona a gaussiana é a multiplicação
+das contribuições independentes. Depois de centrar e
+escalar, o termo quadrático sobrevive e os restos
+controlados pelo segundo momento desaparecem da transformada.
+Nenhuma variável individual precisou ter uma densidade.
+
+\subsection{Concentração em tamanho finito}
+\label{sec:concentracao}
+
+Um resultado assintótico em um limiar fixo na escala
+padronizada não informa, por si só, quanto vale uma
+cauda a \(N\) finito. Para a caixa independente,
+podemos obter uma cota mais forte que a de Chebyshev
+para desvios em uma tolerância fixa da fração.
+
+Escreva \(n_N=S_N\) para a contagem e
+\(R_N=\frac{n_N}{N}\) para a fração à esquerda.
+Aqui os \(X_i\) são indicadores em \(\{0,1\}\) e
+\(\E X_i=\frac12\). Em uma cauda superior,
+Markov também pode ser aplicada à exponencial de
+\(n_N-\frac N2\). Ela dá o peso maior a desvios
+grandes, utilizando informação além da variância.
+
+\begin{proposition}[Concentração na preparação independente]
+\phantomsection
+\label{prop:concentracao}
+Para escolhas independentes e equiprováveis dos lados,
+e para \(\varepsilon>0\),
+\[
+\Prob\!\left(\left|R_N-\frac12\right|
+\geq\varepsilon\right)
+\leq 2e^{-2N\varepsilon^2}.
+\]
+\end{proposition}
+\begin{proof}
+O desvio de um indicador é \(\frac12\) ou \(-\frac12\)
+com pesos iguais. Para \(t\in\R\),
+\[
+\E e^{t(X_i-\frac12)}
+=\frac{e^{\frac t2}+e^{-\frac t2}}{2}
+=\cosh\!\left(\frac t2\right).
+\]
+Usaremos \(\cosh(u)\leq e^{\frac{u^2}{2}}\). Isso segue das
+séries, pois \((2k)!\geq 2^k k!\): os \(k\) fatores
+pares do fatorial já têm produto \(2^k k!\),
+e os fatores ímpares têm produto pelo menos um.
+Cada termo \(u^{2k}\) tem então coeficiente menor ou
+igual na série de \(\cosh(u)\).
+
+Pela independência, a esperança da exponencial da
+soma centrada é no máximo \(e^{\frac{Nt^2}{8}}\). Para
+\(t>0\), o evento \(R_N-\frac12\geq\varepsilon\)
+implica que a exponencial é pelo menos \(e^{tN\varepsilon}\).
+Escreva \(p_+=\Prob(R_N-\frac12\geq\varepsilon)\).
+Por Markov,
+\[
+p_+\leq\exp\!\left(-tN\varepsilon+\frac{Nt^2}{8}\right).
+\]
+O mínimo da expressão à direita ocorre em
+\(t=4\varepsilon\) e vale \(e^{-2N\varepsilon^2}\).
+Trocar esquerda por direita preserva a lei e fornece
+a mesma cota para a outra cauda. Somar as duas
+probabilidades dá o resultado.
+\end{proof}
+
+Para o mesmo evento, Chebyshev fornece
+\(\frac1{4N\varepsilon^2}\). O limite exponencial usa
+a forma da lei de cada contribuição e a independência.
+Quando uma cota excede um, ainda vale a cota trivial um.
+Como as desigualdades são cotas superiores, nenhuma delas
+pretende fornecer o valor exato da probabilidade.
+
+A cota exponencial também prova a lei forte para esta
+preparação. Para uma tolerância fixa, sejam
+\(A_N=\{|R_N-\frac12|\geq\varepsilon\}\). O evento de
+haver algum desvio a partir de \(M\) tem probabilidade
+\[
+\Prob\!\left(\bigcup_{N\geq M}A_N\right)
+\leq\sum_{N\geq M}2e^{-2N\varepsilon^2}.
+\]
+A cauda da série geométrica tende a zero com \(M\).
+Pela continuidade por cima, a probabilidade da
+interseção dessas uniões, o evento de desvios
+infinitamente frequentes, é zero. Aplique o argumento
+às tolerâncias positivas \(\frac1j\) com \(j\) inteiro
+e tome a união enumerável dos eventos excepcionais.
+Fora de um conjunto nulo, a fração fica, a partir de
+algum tamanho, dentro de cada uma dessas tolerâncias.
+Logo \(R_N\) converge quase certamente para \(\frac12\).
+O argumento controla a chance de algum desvio após \(M\)
+e vale mesmo com a dependência entre as médias acumuladas.
+
+\subsection{O tamanho típico de uma flutuação}
+\label{sec:escala-tipica}
+
+Na lei fraca, \(\varepsilon\) fica fixo conforme \(N\)
+cresce. Para ver o que acontece dentro de uma tolerância
+que também encolhe, escreva a largura da faixa como
+\(z\frac{\sigma}{\sqrt N}\), com \(z>0\). O evento
+\[
+\left|\bar X_N-\mu\right|
+\leq z\frac{\sigma}{\sqrt N}
+\]
+é exatamente \(\{|Z_N|\leq z\}\). Sob as hipóteses do
+\hyperref[prop:limite-central]{teorema central do limite},
+segue que
+\[
+\lim_{N\to\infty}\Prob(|Z_N|\leq z)
+=\Phi(z)-\Phi(-z).
+\]
+Para a extremidade inferior, a probabilidade
+\(\Prob(Z_N<-z)\) fica entre \(F_N(-z-d)\) e
+\(F_N(-z)\), para todo \(d>0\). Ao passar ao limite
+e depois fazer \(d\downarrow0\), as cotas coincidem
+porque \(\Phi\) é contínua. Isso justifica a fórmula
+mesmo quando \(Z_N\) tem átomos no limite inferior
+do intervalo observado para algum \(N\).
+
+A largura dessa faixa é comparável à flutuação típica:
+a cobertura tende a uma probabilidade estritamente entre
+zero e um. Se uma sequência de tolerâncias \(\varepsilon_N\)
+decresce tão depressa que
+\(\frac{\sqrt N\varepsilon_N}{\sigma}\to0\), a cobertura
+tende a zero. Ela é limitada, para \(N\) grande, pela cobertura
+de qualquer faixa padronizada fixa \(z>0\), que pode ser
+levada a zero escolhendo \(z\) pequeno. Se, ao contrário,
+\(\frac{\sqrt N\varepsilon_N}{\sigma}\to\infty\), a cobertura
+tende a um por Chebyshev. Essas comparações especificam
+o sentido probabilístico da escala \(\frac1{\sqrt N}\).
+
+Para a ocupação independente, \(\mu=\frac12\) e
+\(\sigma=\frac12\). As duas leituras são
+\[
+R_N=\frac{n_N}{N},
+\qquad
+Z_N=\frac{2n_N-N}{\sqrt N}.
+\]
+A primeira converge em probabilidade a \(\frac12\).
+A segunda tem variância um e converge em distribuição a
+uma normal padrão. A contagem ainda é inteira para cada
+\(N\). De fato, o conjunto finito de valores de \(Z_N\)
+tem probabilidade um sob sua própria lei e probabilidade
+zero sob a normal. O teorema aproxima as probabilidades
+acumuladas em limiares fixos e, por diferença, as
+probabilidades de intervalos fixos nessa escala. Ele
+não dá um erro relativo para probabilidades muito
+pequenas em limiares que mudam com \(N\).
+
+Para conferir a escala finita, tome \(N=16\) e
+\(\varepsilon=\frac14\). O evento de afastamento da
+fração equivale a \(n_N\leq4\) ou \(n_N\geq12\).
+A simetria da contagem dá
+\[
+\begin{aligned}
+\Prob\!\left(\left|R_{16}-\frac12\right|
+\geq\frac14\right)
+&=\frac{2}{2^{16}}\sum_{k=0}^4\binom{16}{k}\\
+&=\frac{2517}{32768}.
+\end{aligned}
+\]
+Chebyshev fornece \(\frac14\), e a cota exponencial
+é \(2e^{-2}\). Neste tamanho e nessa tolerância, a
+primeira cota é menor. Para \(\varepsilon\) fixo e
+\(N\) suficientemente grande, o decaimento exponencial
+supera o controle proporcional a \(\frac1N\).
+
+\subsection{O papel das correlações}
+\label{sec:correlacoes}
+
+A fórmula para a variância da soma permite investigar
+dependência sem pressupor um teorema de limite. Considere
+uma sequência com média comum \(\mu\) e covariância
+dependente apenas da separação:
+\[
+\operatorname{Cov}(X_i,X_{i+h})=\gamma(h),
+\qquad h\geq0.
+\]
+O índice pode representar uma ordem espacial ou temporal,
+desde que essa hipótese seja adequada ao sistema.
+Para cada \(h\geq1\), há \(N-h\) pares separados
+por \(h\) e cada um aparece duas vezes na soma de
+covariâncias. Portanto,
+\[
+\begin{aligned}
+\Var(S_N)
+&=N\gamma(0)\\
+&\quad+2\sum_{h=1}^{N-1}(N-h)\gamma(h).
+\end{aligned}
+\]
+O peso \(N-h\) importa. Mesmo uma covariância pequena
+pode ser relevante se persistir para muitos pares.
+
+\begin{proposition}[Escala com covariâncias somáveis]
+\phantomsection
+\label{prop:covariancias-somaveis}
+Se \(\sum_{h\geq1}|\gamma(h)|<\infty\), então
+\[
+\begin{gathered}
+\frac{\Var(S_N)}N\longrightarrow v,\\
+v=\gamma(0)+2\sum_{h\geq1}\gamma(h)\geq0.
+\end{gathered}
+\]
+Em particular, \(\bar X_N\) converge para \(\mu\) em
+média quadrática e em probabilidade. Se \(v>0\),
+o desvio padrão da média é assintoticamente
+\(\frac{\sqrt v}{\sqrt N}\).
+\end{proposition}
+\begin{proof}
+Após dividir a expressão de \(\Var(S_N)\) por \(N\),
+cada \(\gamma(h)\) recebe o peso
+\(w_{N,h}=\max(1-\frac hN,0)\) além do fator dois.
+Para cada \(h\) fixo, \(w_{N,h}\to1\), e
+\(|w_{N,h}\gamma(h)|\leq|\gamma(h)|\).
+Podemos passar ao limite na série: a soma além de
+qualquer corte é limitada pela cauda da série absoluta,
+uniformemente em \(N\). O limite \(v\) é não negativo
+porque é limite de variâncias divididas por \(N\).
+
+Temos então \(\Var(\bar X_N)\to0\). Pela identidade
+\(\E\bar X_N=\mu\), isso dá convergência em média
+quadrática. A
+\hyperref[prop:lei-fraca-variancia]{lei fraca com controle de variância}
+dá a convergência em probabilidade. Se \(v>0\), a razão
+entre o desvio padrão da média e
+\(\frac{\sqrt v}{\sqrt N}\) tende a um ao tomar a raiz
+da razão entre as variâncias.
+\end{proof}
+
+Pode acontecer \(v=0\). Se \(U_0,U_1,\ldots\) são
+independentes, centradas e de variância comum
+\(\tau^2>0\), ponha \(X_i=U_i-U_{i-1}\).
+Temos \(\gamma(0)=2\tau^2\), \(\gamma(1)=-\tau^2\)
+e \(\gamma(h)=0\) para \(h\geq2\). A soma de
+covariâncias se anula no limite porque
+\(S_N=U_N-U_0\). A variância da soma vale \(2\tau^2\)
+para todo \(N\geq1\), e o desvio padrão da média
+decai proporcionalmente a \(\frac1N\).
+
+Também pode acontecer que as covariâncias não decaiam.
+Retome a mistura da caixa. Escolhe-se a preparação
+compartilhada \(C\) com probabilidade \(a\) e a
+independente \(I\) com probabilidade \(1-a\).
+Para pensar a sequência de tamanhos no mesmo espaço,
+sorteie o protocolo uma vez. Sob \(I\), use os primeiros
+\(N\) termos da sequência de escolhas independentes.
+Sob \(C\), use um mesmo lado para todos os termos
+da sequência. Cada \(X_i\) tem média \(\frac12\) e
+variância \(\frac14\). Para \(h\geq1\),
+\(\gamma(h)=\frac a4\), como calculamos no capítulo 3.
+Logo,
+\[
+\Var(R_N)=\frac{1-a}{4N}+\frac a4 .
+\]
+Para \(a>0\) fixo, o segundo termo permanece. O número
+de contribuintes cresce, mas só existe uma escolha
+compartilhada, e ela afeta todas as contribuições.
+
+Escreva \(p_{N,a}(\varepsilon)\) para a probabilidade de
+\(\left|R_N-\frac12\right|\geq\varepsilon\) sob a mistura.
+No protocolo compartilhado, a distância é exatamente
+\(\frac12\). Para \(0<\varepsilon\leq\frac12\),
+\[
+p_{N,a}(\varepsilon)
+=a+(1-a)p_{N,0}(\varepsilon).
+\]
+Assim, \(p_{N,a}(\varepsilon)\to a\) para tolerância
+fixa nesse intervalo, pela lei fraca sob \(I\).
+Chebyshev com a variância da mistura fornece uma cota.
+Outra cota vem de limitar apenas a parcela independente
+pela
+\hyperref[prop:concentracao]{estimativa exponencial}.
+Restringindo ambas ao máximo possível de um, obtemos
+\[
+\begin{gathered}
+B_{\mathrm{Ch}}=\min\!\left(1;
+\frac{\Var(R_N)}{\varepsilon^2}\right),\\
+B_{\mathrm{exp}}=\min\!\left(1;
+a+(1-a)2e^{-2N\varepsilon^2}\right).
+\end{gathered}
+\]
+A segunda cota preserva explicitamente o peso do protocolo
+que produz um desvio coletivo.
+
+\subsection{Quando a forma gaussiana deixa de descrever o coletivo}
+\label{sec:limites-gaussiana}
+
+Na mistura, use \(Z_N=\frac{2n_N-N}{\sqrt N}\) como
+escala de referência. Esse é o desvio dividido pelo
+desvio padrão da preparação independente. Sob a
+mistura sua variância é \(1+a(N-1)\). Para um limiar
+real fixo \(x\), sob \(C\) os dois desvios possíveis
+são \(-\sqrt N\) e \(\sqrt N\), com pesos iguais.
+Quando \(N\) é suficientemente grande, só o primeiro
+fica abaixo de \(x\). Sob \(I\) vale o limite central.
+Portanto, para cada \(x\in\R\),
+\[
+\lim_{N\to\infty}\Prob(Z_N\leq x)
+=\frac a2+(1-a)\Phi(x).
+\]
+Quando \(a>0\), essa curva de limite pontual não é
+uma função de distribuição na reta. Seus limites
+nas extremidades são \(\frac a2\) e \(1-\frac a2\).
+Uma parte da massa se desloca para fora de qualquer
+janela fixa nessa escala.
+
+Se dividirmos pelo desvio padrão da própria mistura,
+a normalização tem outro limite, ainda discreto.
+Sob \(I\), \(R_N\) tende a \(\frac12\) quase certamente.
+Sob \(C\), é sempre zero ou um. Para \(a>0\), o
+desvio padrão de \(R_N\) tende a
+\(\frac{\sqrt a}{2}\). Assim,
+\(\frac{R_N-\frac12}{\sigma_{R_N}}\) converge
+quase certamente para uma variável com massa
+\(\frac a2\) em cada ponto
+\(-\frac1{\sqrt a}\) e \(\frac1{\sqrt a}\),
+e massa \(1-a\) em zero. No caso \(a=1\),
+restam apenas os dois pontos extremos.
+
+\hypertarget{lab-regularidades}{\textbf{Bancada web: duas escalas de uma contagem.}
+Varie \(N\) primeiro com \(a=0\) e depois com \(a>0\).
+O peso \(a\) muda em passos de \(\frac18\).
+Na escala da fração, a faixa marca a tolerância
+\(\varepsilon\) em torno de \(\frac12\). A probabilidade
+de desvio inclui a borda da faixa.
+Na escala ampliada, compare a distribuição de \(Z_N\)
+com a normal padrão tracejada na janela \([-4;4]\).
+Os degraus vêm da contagem exata, com arredondamento
+na tela. A curva normal é integrada numericamente.}
+
+O desvio padrão da soma proporcional a \(\sqrt N\) pode
+coexistir com um limite não gaussiano. Tome sinais \(U_i\)
+independentes, iguais a \(1\) ou \(-1\) com pesos iguais,
+e uma amplitude comum \(A\), independente dos sinais,
+igual a um ou dois com pesos iguais. Ponha \(X_i=A U_i\).
+Cada \(X_i\) é centrada, e para \(i\ne j\)
+\[
+\E(X_iX_j)=\E(A^2)\E(U_iU_j)=0.
+\]
+Segue que \(\Var(S_N)=N\E A^2\). No entanto,
+\(|X_i|=A\) para todo \(i\). A dependência permanece
+na amplitude das observações.
+
+Condicionada ao valor de \(A\), a soma dos sinais
+satisfaz o limite central. Então \(S_N\) dividido
+por \(\sqrt N\) converge em distribuição para
+uma mistura de duas normais centradas, com variâncias
+um e quatro. Sua função de distribuição é
+\[
+x\longmapsto\frac12\Phi(x)+\frac12\Phi\!\left(\frac x2\right).
+\]
+Essa mistura tem variância \(\frac52\) e quarto momento
+\(\frac12(3+3\cdot 2^4)=\frac{51}{2}\).
+Uma normal centrada de variância \(\frac52\) teria quarto
+momento \(3(\frac52)^2=\frac{75}{4}\), conforme o
+cálculo gaussiano do capítulo 3. Assim, a forma limite
+distingue leis que a matriz de covariância sozinha não
+distingue.
+
+Outro mecanismo aparece mesmo com independência, quando a
+lei elementar muda com \(N\). Seja \(K_N\) uma contagem de
+\(N\) eventos independentes, cada um de probabilidade
+\(\frac{\lambda}{N}\), para \(\lambda>0\) fixo e
+\(N\geq\lambda\). A contagem média é \(\lambda\), e a
+variância \(\lambda(1-\frac{\lambda}{N})\) permanece limitada.
+Para cada inteiro \(k\geq0\) e \(N\) suficientemente grande,
+\[
+\begin{gathered}
+\Prob(K_N=k)\\
+=\binom Nk\left(\frac{\lambda}{N}\right)^k
+  \left(1-\frac{\lambda}{N}\right)^{N-k}\\
+\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.
+\end{gathered}
+\]
+De fato, \(\binom Nk N^{-k}\) tende a \(\frac1{k!}\)
+pela fórmula do produto de \(k\) fatores, e
+\((1-\frac{\lambda}{N})^{N-k}\to e^{-\lambda}\).
+As massas limite somam um pela série exponencial. Em
+cada ponto de continuidade da função de distribuição
+limite, basta somar um número finito dessas massas.
+Obtemos, portanto, uma lei de Poisson. Aqui a
+independência é válida dentro de cada tamanho. À
+medida que \(N\) cresce, cada evento se torna mais
+raro, e a quantidade esperada de ocorrências continua
+finita. A normalização da soma de uma mesma lei
+elementar, usada no limite central, não descreve
+esse regime.
+
+Uma média estável e um limite gaussiano são previsões
+distintas. Para a caixa, pudemos separar as duas
+porque conhecíamos os pesos das sequências de lados.
+Quando diferentes configurações produzem uma mesma
+leitura macroscópica, uma nova pergunta se torna
+natural: como contar as configurações que a produzem?

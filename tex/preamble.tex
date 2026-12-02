@@ -1,0 +1,22 @@
+% Novo projeto LaTeX; convenções AMS e geometria da edição anterior.
+% A referência de Cálculo é HTML/KaTeX e não fornece um preâmbulo .tex.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{color}
+\definecolor{editorial}{rgb}{0.231,0.247,0.847}
+\usepackage[colorlinks=true,linkcolor=editorial,citecolor=editorial,urlcolor=editorial]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definição}
+\newtheorem*{proposition}{Proposição}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=2em

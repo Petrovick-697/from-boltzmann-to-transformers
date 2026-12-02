@@ -1,0 +1,859 @@
+\section{A construção matemática da probabilidade}
+\label{sec:probabilidade}
+
+Na introdução, dezesseis sequências de lados produziram somente cinco
+contagens de partículas. Foi possível calcular a probabilidade de uma
+contagem porque sabíamos quais sequências a produziam e quais pesos lhes
+havíamos atribuído. Essas duas informações desempenham papéis diferentes.
+O conjunto de possibilidades define as perguntas que podemos formular;
+a distribuição determina as respostas probabilísticas que o modelo oferece.
+
+Agora queremos tornar esse procedimento preciso. Como combinar perguntas
+sem contar uma possibilidade duas vezes? O que muda quando o resultado é
+uma posição real, para a qual não podemos distribuir pesos positivos por
+todos os pontos? E como incorporar a informação de que uma observação já
+ocorreu, preservando a coerência dos pesos restantes?
+
+Vamos pressupor operações elementares com conjuntos, séries de termos não
+negativos e limites de sequências reais. Não pressuporemos teoria da medida.
+A existência de uma medida de comprimento será indicada, no ponto em que
+for usada, como um resultado externo; as regras probabilísticas centrais
+serão demonstradas a partir dos axiomas que adotarmos.
+
+\subsection{Resultados e perguntas sobre resultados}
+\label{sec:resultados}
+
+Retomemos quatro partículas identificadas, registrando apenas em qual metade
+da caixa cada uma está. Um resultado completo desse registro é uma sequência
+\[
+ \omega=(s_1,s_2,s_3,s_4),\qquad
+ s_i\in\{\mathrm E,\mathrm D\}.
+\]
+O conjunto de todos os resultados é
+\[
+ \Omega_0=\{\mathrm E,\mathrm D\}^{4}.
+\]
+Chamaremos \(\Omega_0\) de \emph{espaço amostral}. O índice zero apenas
+distingue esse exemplo dos espaços mais gerais que construiremos. Cada
+\(\omega\) é um registro reduzido, não uma lista completa das posições e
+dos momentos das partículas. A escolha do espaço amostral já contém uma
+decisão sobre o que será observado.
+
+Uma pergunta como ``a primeira partícula está à esquerda?'' recebe resposta
+afirmativa em alguns resultados e negativa nos demais. Podemos representá-la
+pelo conjunto
+\[
+ A=\{\omega\in\Omega_0:s_1=\mathrm E\}.
+\]
+Esse conjunto é um \emph{evento}. Dizemos que o evento ocorre quando o
+resultado registrado pertence a ele. Se \(n(\omega)\) é o número de letras
+\(\mathrm E\) na sequência, a pergunta ``há duas partículas à esquerda?''
+é o evento
+\[
+ B_2=\{\omega\in\Omega_0:n(\omega)=2\}.
+\]
+O resultado \(\omega\), o evento \(A\) e o número \(n(\omega)\) são objetos
+distintos. Um resultado pertence ao espaço; um evento reúne resultados;
+uma contagem atribui um número a cada resultado.
+
+As operações lógicas entre perguntas se tornam operações de conjuntos.
+Para eventos \(A\) e \(B\), \(A\cap B\) exige que ambos ocorram;
+\(A\cup B\) aceita que pelo menos um ocorra, incluindo a ocorrência de ambos.
+O complemento \(A^c=\Omega_0\setminus A\) representa a resposta negativa à
+pergunta de \(A\). O conjunto \(B\setminus A\) reúne os resultados em que
+\(B\) ocorre e \(A\) não ocorre. Dois eventos são \emph{disjuntos} se
+\(A\cap B=\varnothing\): nenhum resultado satisfaz os dois simultaneamente.
+
+O evento \(\Omega_0\) corresponde a aceitar qualquer resultado do modelo;
+o evento vazio \(\varnothing\), a não aceitar nenhum. Essas interpretações
+dependem de o espaço amostral descrever corretamente as alternativas do
+experimento. Deixar uma possibilidade física de fora não a torna impossível
+por uma decisão de notação.
+
+\subsection{Construir uma lei em um espaço finito}
+\label{sec:pesos-finitos}
+
+Conhecer os eventos ainda não fornece seus pesos. Num espaço finito não vazio
+\(\Omega\), atribuamos a cada resultado \(\omega\) um número \(w_\omega\)
+tal que
+\[
+ w_\omega\geq0,\qquad
+ \sum_{\omega\in\Omega}w_\omega=1.
+\]
+Esses números descrevem uma preparação ou uma hipótese sobre ela. Para
+responder a uma pergunta representada por \(A\subseteq\Omega\), reunimos os
+pesos de todos os resultados que a satisfazem:
+\[
+ \Prob(A)=\sum_{\omega\in A}w_\omega.
+\]
+A soma sobre o conjunto vazio vale zero. Se \(A\) e \(B\) são disjuntos,
+cada peso aparece em apenas uma das duas somas; por isso
+\[
+ \Prob(A\cup B)=\Prob(A)+\Prob(B).
+\]
+Se há sobreposição, os pesos de \(A\cap B\) aparecem duas vezes na soma
+\(\Prob(A)+\Prob(B)\). A distinção entre somar alternativas exclusivas e
+somar perguntas sobrepostas será preservada no formalismo geral.
+
+\begin{proposition}[O modelo finito é determinado pelos pesos]
+\label{prop:pesos-finitos}
+Os pesos acima definem uma função não negativa e normalizada em todos os
+subconjuntos de \(\Omega\), aditiva em uniões disjuntas. Reciprocamente,
+qualquer função com essas propriedades em um espaço finito tem essa forma,
+com \(w_\omega=\Prob(\{\omega\})\).
+\end{proposition}
+\begin{proof}
+A não negatividade e a normalização seguem das condições sobre os pesos.
+A aditividade resulta da ausência de termos repetidos em conjuntos
+disjuntos. Para a recíproca, a união disjunta de \(\Omega\) e
+\(\varnothing\) mostra que o peso do vazio é zero. Decomponha cada evento \(A\) na união disjunta
+dos conjuntos de um único elemento \(\{\omega\}\), com \(\omega\in A\).
+A aditividade finita dá a expressão da probabilidade como soma desses
+pesos; aplicando-a a \(\Omega\), obtemos que sua soma é um. Isso também
+estabelece a unicidade da função quando os pesos são fixados.
+\end{proof}
+
+Se acrescentarmos a hipótese de que todos os resultados têm o mesmo peso,
+a normalização determina esse peso. Escrevendo \(\lvert\Omega\rvert\) para
+o número de elementos do espaço, obtemos
+\[
+ w_\omega=\frac{1}{\lvert\Omega\rvert},\qquad
+ \Prob(A)=\frac{\lvert A\rvert}{\lvert\Omega\rvert}.
+\]
+A razão entre casos favoráveis e casos possíveis é, portanto, consequência
+de uma \emph{hipótese de equiprobabilidade}. Não é uma definição que sirva
+para qualquer preparação. No modelo independente da introdução,
+\(\lvert\Omega_0\rvert=16\), mas as cinco contagens não são equiprováveis:
+cada uma reúne um número diferente de sequências.
+
+Podemos perceber aqui outra escolha possível. Se o aparelho registra somente
+a contagem, ele distingue os cinco conjuntos \(B_0,\ldots,B_4\), definidos
+por \(n(\omega)=k\). Perguntas formuladas apenas com essa informação são
+uniões desses conjuntos. A pergunta sobre a primeira partícula não pertence
+a essa coleção: \(\mathrm{EDDD}\) e \(\mathrm{DEDD}\) têm a mesma contagem,
+mas dão respostas diferentes a ela. Precisamos distinguir o conjunto dos
+resultados da coleção de perguntas que nossa descrição resolve.
+
+\subsection{Por que fechar a coleção de eventos?}
+\label{sec:sigma-algebra}
+
+No espaço finito, podemos trabalhar com todos os subconjuntos, coleção
+denotada por \(2^\Omega\). Uma descrição menos detalhada pode usar somente
+as uniões das classes que o aparelho distingue. Em ambos os casos, queremos
+que a resposta negativa a uma pergunta também seja uma pergunta admitida,
+e que possamos combinar perguntas por ``e'' e ``ou''.
+
+Quando o registro envolve uma posição contínua ou uma sequência de
+observações sem um limite fixado de etapas, operações finitas podem deixar
+de bastar. Se \(A_j\) significa ``a condição foi satisfeita na etapa de
+índice \(j\)'', a ocorrência em pelo menos uma etapa é a união
+\(\bigcup_{j=1}^{\infty}A_j\). A ocorrência em todas as etapas é a
+interseção \(\bigcap_{j=1}^{\infty}A_j\). Admitir essas perguntas requer
+fechamento sob operações enumeráveis, e não apenas sob operações finitas.
+
+\begin{definition}[\(\sigma\)-álgebra e espaço mensurável]
+\label{def:sigma}
+Seja \(\Omega\) um conjunto não vazio. Uma \(\sigma\)-álgebra em \(\Omega\)
+é uma coleção \(\mathcal F\) de subconjuntos de \(\Omega\) tal que
+\(\Omega\in\mathcal F\), o complemento de cada elemento de \(\mathcal F\)
+pertence a \(\mathcal F\), e toda união enumerável de elementos de
+\(\mathcal F\) pertence a \(\mathcal F\). O par \((\Omega,\mathcal F)\)
+é um \emph{espaço mensurável}; seus elementos de \(\mathcal F\) serão os
+eventos aos quais atribuímos probabilidades.
+\end{definition}
+
+O complemento é sempre relativo ao espaço \(\Omega\). A definição implica
+que \(\varnothing=\Omega^c\) pertence à coleção. Uniões finitas também
+pertencem a ela: basta completar uma lista finita com eventos vazios. Pelas
+leis de De Morgan,
+\[
+ \bigcap_{j=1}^{\infty} A_j
+ =\left(\bigcup_{j=1}^{\infty} A_j^c\right)^c,
+\]
+o fechamento por interseções enumeráveis vem das duas operações já exigidas.
+Diferenças também são admitidas, pois \(A\setminus B=A\cap B^c\).
+
+Essa escolha inclui perguntas um pouco mais sutis. Um resultado pertence a
+infinitos eventos de uma sequência se, para toda etapa de índice \(m\),
+pertence a algum \(A_j\) com \(j\geq m\). Logo esse evento é
+\[
+ \bigcap_{m=1}^{\infty}\;
+ \bigcup_{j=m}^{\infty} A_j,
+\]
+e pertence a \(\mathcal F\). Não demonstramos com isso que ele tem
+probabilidade alta ou baixa; estabelecemos que é uma pergunta admitida pelo
+modelo. Tampouco postulamos fechamento sob uniões de qualquer cardinalidade.
+O requisito é especificamente enumerável.
+
+Se começarmos por uma coleção \(\mathcal C\subseteq2^\Omega\) de perguntas de interesse,
+podemos formar a menor \(\sigma\)-álgebra que as contém, denotada por
+\(\sigma(\mathcal C)\). Sua existência não precisa ser presumida. Há pelo
+menos uma \(\sigma\)-álgebra que contém \(\mathcal C\), a coleção
+\(2^\Omega\). Tome a interseção de todas as que a contêm. Essa interseção
+contém \(\Omega\); se contém um evento, cada uma das coleções contém seu
+complemento; se contém uma sequência de eventos, cada coleção contém sua
+união. A interseção é, portanto, uma \(\sigma\)-álgebra, contém
+\(\mathcal C\) e está contida em qualquer outra com essa propriedade.
+
+No intervalo \([0;1]\), chamamos de \(\mathcal B([0;1])\) a
+\(\sigma\)-álgebra gerada pelos abertos relativos do intervalo, os
+\emph{conjuntos de Borel}. Um aberto relativo é a interseção de um aberto da
+reta com \([0;1]\). Em particular, os intervalos fechados \([a;b]\) são
+borelianos: seu complemento relativo é a união dos abertos relativos
+\([0;a[\) e \(]b;1]\). Essa coleção fornece um domínio para um modelo de
+posição contínua. Ainda falta construir uma função de probabilidade nele.
+
+\subsection{Os axiomas e o que eles deixam em aberto}
+\label{sec:axiomas}
+
+Ao reunir uma sequência de alternativas mutuamente exclusivas, queremos
+que o peso do conjunto seja a soma de seus pesos. Para uma sequência
+infinita, a soma significa o limite das somas parciais. A não negatividade
+torna esse limite bem definido, possivelmente infinito antes de impormos
+a normalização. Preservar essa regra é uma escolha estrutural da teoria
+que adotaremos, a aditividade enumerável.
+
+\begin{definition}[Espaço de probabilidade]
+\label{def:espaco-probabilidade}
+Seja \(\mathcal F\) uma \(\sigma\)-álgebra em \(\Omega\). Uma medida de
+probabilidade é uma função \(\Prob:\mathcal F\to[0;1]\) com
+\(\Prob(\Omega)=1\) e a seguinte propriedade: para toda sequência
+\((A_j)_{j\geq1}\) de eventos dois a dois disjuntos,
+\[
+ \Prob\!\left(\bigcup_{j=1}^{\infty}A_j\right)
+ =\sum_{j=1}^{\infty}\Prob(A_j).
+\]
+A tripla \((\Omega,\mathcal F,\Prob)\) é um espaço de probabilidade.
+Não negatividade, normalização e aditividade enumerável constituem os
+axiomas de Kolmogorov usados aqui.
+\end{definition}
+
+No caso finito, a construção por pesos satisfaz esses axiomas. Uma família
+disjunta de subconjuntos não vazios de um espaço finito possui apenas um
+número finito de membros; os demais termos têm peso zero. A aditividade
+enumerável se reduz então à aditividade finita já demonstrada.
+
+Os três componentes da tripla têm funções próprias. \(\Omega\) especifica
+resultados; \(\mathcal F\), eventos admitidos; \(\Prob\), seus pesos.
+Os axiomas restringem a coerência da última escolha, mas não selecionam
+uma distribuição física. A lei independente e a lei totalmente correlacionada
+da introdução satisfazem os mesmos axiomas no mesmo espaço de sequências.
+
+Há, contudo, restrições matemáticas reais. Não existe uma probabilidade
+enumeravelmente aditiva que torne todos os inteiros positivos equiprováveis.
+Se cada conjunto de um único inteiro tivesse peso \(c\), a aditividade
+enumerável exigiria \(1=\sum_{j=1}^{\infty}c\). Para \(c>0\), uma soma
+parcial com mais de \(\dfrac1c\) termos excederia um; para \(c=0\), a série
+teria soma zero. Esse argumento mostra por que a regra uniforme finita não
+pode ser transferida sem exame para um espaço infinito.
+
+\subsection{As primeiras consequências: decompor sem repetir}
+\label{sec:regras-basicas}
+
+Antes de fazer inferências, precisamos garantir que operações diferentes
+sobre as mesmas perguntas não produzam respostas incompatíveis.
+
+\begin{proposition}[Complementos, monotonicidade e sobreposição]
+\label{prop:regras}
+Em qualquer espaço de probabilidade, o evento vazio tem probabilidade zero
+e a probabilidade é finitamente aditiva em eventos disjuntos. Para eventos
+\(A\) e \(B\), valem
+\[
+ \Prob(A^c)=1-\Prob(A)
+\]
+e, se \(A\subseteq B\),
+\[
+ \begin{gathered}
+ \Prob(B\setminus A)=\Prob(B)-\Prob(A),\\
+ \Prob(A)\leq\Prob(B).
+ \end{gathered}
+\]
+Sem exigir inclusão ou disjunção, vale ainda
+\[
+ \begin{aligned}
+ \Prob(A\cup B)&=\Prob(A)+\Prob(B)\\
+              &\quad-\Prob(A\cap B).
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Aplique a aditividade enumerável à sequência em que todos os eventos são
+vazios. O número \(p=\Prob(\varnothing)\) satisfaz
+\(p=\sum_{j=1}^{\infty}p\geq2p\). Como \(p\) é finito e não negativo,
+\(p=0\). Podemos agora completar qualquer lista finita disjunta com eventos
+vazios, obtendo a aditividade finita.
+
+A decomposição disjunta \(\Omega=A\cup A^c\) dá a fórmula do complemento.
+Se \(A\subseteq B\), a decomposição disjunta
+\(B=A\cup(B\setminus A)\) dá a fórmula da diferença; sua não negatividade
+dá a monotonicidade. Finalmente,
+\[
+ A\cup B=A\cup(B\setminus A)
+\]
+é uma união disjunta, e
+\[
+ B=(A\cap B)\cup(B\setminus A)
+\]
+também o é. Aplicar a aditividade às duas decomposições e eliminar
+\(\Prob(B\setminus A)\) produz a última identidade.
+\end{proof}
+
+Há uma versão útil quando não conhecemos as sobreposições. Para qualquer
+sequência de eventos,
+\[
+ \Prob\!\left(\bigcup_{j=1}^{\infty}A_j\right)
+ \leq\sum_{j=1}^{\infty}\Prob(A_j).
+\]
+Para demonstrá-la, substitua cada pergunta pela parte que ainda não foi
+contada: defina \(D_1=A_1\) e, para \(j\geq2\),
+\[
+ D_j=A_j\setminus\bigcup_{k=1}^{j-1}A_k.
+\]
+Os eventos \(D_j\) são mensuráveis e dois a dois disjuntos. Todo resultado
+que está em algum \(A_j\) tem um primeiro índice em que aparece, e pertence
+ao \(D_j\) desse índice. Assim, as duas uniões coincidem. A aditividade
+para \(D_j\), seguida da monotonicidade \(\Prob(D_j)\leq\Prob(A_j)\), prova
+a desigualdade, chamada \emph{limite da união} ou subaditividade enumerável.
+
+\subsection{Passar ao limite em perguntas mensuráveis}
+\label{sec:continuidade}
+
+Um instrumento pode aumentar progressivamente a região aceita por uma
+pergunta. Se \(A_1\subseteq A_2\subseteq\cdots\), o evento final é a união
+de todas essas regiões. Gostaríamos de saber se suas probabilidades
+acompanham esse aumento. A resposta virá dos axiomas, sem uma hipótese
+adicional sobre a forma das regiões.
+
+\begin{proposition}[Continuidade da probabilidade]
+\label{prop:continuidade}
+Para eventos crescentes \(A_j\), escrevendo
+\(A=\bigcup_{j=1}^{\infty}A_j\), temos
+\[
+ \lim_{j\to\infty}\Prob(A_j)=\Prob(A).
+\]
+Para eventos decrescentes \(A_j\), a mesma identidade vale com
+\(A=\bigcap_{j=1}^{\infty}A_j\).
+\end{proposition}
+\begin{proof}
+No caso crescente, separe o que entrou em cada etapa: \(D_1=A_1\) e
+\(D_j=A_j\setminus A_{j-1}\), para \(j\geq2\). Esses eventos são disjuntos,
+sua união é \(A\), e os primeiros \(m\) deles têm união \(A_m\). Portanto
+\[
+ \Prob(A_m)=\sum_{j=1}^{m}\Prob(D_j).
+\]
+O limite dessas somas parciais é, pela aditividade enumerável,
+\(\sum_{j=1}^{\infty}\Prob(D_j)=\Prob(A)\).
+
+No caso decrescente, os complementos \(A_j^c\) são crescentes e sua união é
+\(A^c\). Aplicando o caso já demonstrado e a fórmula do complemento,
+obtemos \(\Prob(A_j)=1-\Prob(A_j^c)\to1-\Prob(A^c)=\Prob(A)\).
+A finitude necessária para essa subtração é garantida pela normalização
+da probabilidade.
+\end{proof}
+
+A palavra continuidade se refere aqui a sequências monótonas de eventos.
+Não estamos supondo continuidade de uma densidade nem ausência de pontos
+com probabilidade positiva. A decomposição em incrementos disjuntos é o
+mecanismo que liga a passagem ao limite à aditividade enumerável.
+
+\subsection{Um modelo contínuo e o significado de probabilidade zero}
+\label{sec:continuo}
+
+Para modelar uma posição em \([0;1]\), uma ideia natural é atribuir a cada
+intervalo uma probabilidade proporcional ao seu comprimento. Isso não é
+consequência da escolha do espaço: é a hipótese de uniformidade espacial.
+Tampouco basta escrever a regra para intervalos e supor que sua extensão a
+uma \(\sigma\)-álgebra esteja demonstrada.
+
+Usaremos o seguinte resultado de existência da teoria da medida: existe uma
+medida de comprimento \(\lambda\), definida nos borelianos de \([0;1]\),
+enumeravelmente aditiva, não negativa, com
+\[
+ \lambda([a;b])=b-a,
+ \qquad 0\leq a\leq b\leq1.
+\]
+Sua construção não será demonstrada neste capítulo. Ela é desenvolvida por
+Axler na seção 2D, em particular no resultado 2.68 e na definição 2.69
+\citep{axler-measure}. Aqui usamos esse resultado somente para garantir que
+o exemplo contínuo existe. Como \(\lambda([0;1])=1\), tomar
+\(\Prob=\lambda\) fornece um espaço de probabilidade no intervalo.
+
+Para todo \(x\in[0;1]\), o intervalo \([x;x]=\{x\}\) tem comprimento zero.
+Assim, cada resultado individual tem probabilidade zero, embora o espaço
+inteiro tenha probabilidade um. Não há contradição: a união dos conjuntos
+de um ponto é não enumerável, e os axiomas não prescrevem aditividade para
+uma união desse tipo.
+
+Mais ainda, os pesos dos pontos não determinam a lei contínua. Na mesma
+\(\sigma\)-álgebra, defina
+\[
+ Q(A)=2\lambda\!\left(A\cap\left[0;\frac12\right]\right).
+\]
+Essa função é não negativa, tem valor um no espaço inteiro e herda a
+aditividade enumerável de \(\lambda\): as interseções de eventos disjuntos
+com a meia caixa continuam disjuntas. Portanto \(Q\) é outra probabilidade.
+Ela também dá peso zero a todo ponto, mas dá probabilidade um à primeira
+metade, enquanto \(\lambda\) lhe dá \(\dfrac12\). A soma de pesos pontuais,
+que bastava no espaço finito, perdeu a informação que distingue essas leis.
+
+Um evento mensurável de probabilidade zero será chamado \emph{nulo}.
+No modelo uniforme, qualquer conjunto enumerável de pontos é nulo: o
+limite da união o majoriza por uma soma de zeros. Em particular, a
+probabilidade de a posição ser racional é zero e a de ser irracional é um.
+Um evento tem ocorrência \emph{quase certa} quando seu complemento é nulo.
+Isso permite exceções não vazias. A distinção entre vazio e nulo precisará
+ser mantida quando começarmos a condicionar previsões.
+
+\subsection{Condicionar: restringir e renormalizar}
+\label{sec:condicional}
+
+No modelo independente das quatro partículas, voltemos a \(A\), o evento
+de a primeira estar à esquerda. Seu peso inicial é \(\dfrac12\). Suponhamos
+que agora recebemos a informação de que há exatamente uma partícula à
+esquerda, o evento \(B_1\). Das quatro sequências compatíveis, somente
+\(\mathrm{EDDD}\) pertence a \(A\). A previsão depois dessa informação passa
+a ser \(\dfrac14\).
+
+O que fizemos nessa conta? Excluímos os resultados de fora de \(B_1\),
+preservamos as proporções dos pesos dentro dele e escolhemos uma nova
+normalização, para que o conjunto restante tivesse peso total um. Se os
+pesos iniciais não fossem iguais, contar os resultados restantes não
+bastaria: teríamos de preservar seus pesos relativos.
+
+\begin{definition}[Probabilidade condicional a um evento]
+\label{def:condicional}
+Em um espaço de probabilidade, sejam \(A,B\in\mathcal F\), com
+\(\Prob(B)>0\). Definimos
+\[
+ \Prob(A\mid B)=\frac{\Prob(A\cap B)}{\Prob(B)}.
+\]
+Lemos essa expressão como a probabilidade de \(A\), dado \(B\).
+\end{definition}
+
+A razão não é arbitrária: o numerador retém somente os resultados de \(A\)
+que satisfazem a informação, e o denominador é o peso que precisamos
+transformar em unidade. A definição prescreve uma atualização dentro de um
+modelo previamente especificado. Não demonstra que uma observação física
+seja isenta de perturbação, nem equivale a intervir no mecanismo que produz
+o sistema.
+
+\begin{proposition}[Uma nova probabilidade]
+\label{prop:condicionada}
+Fixado \(B\in\mathcal F\) com \(\Prob(B)>0\), a função
+\(\Prob_B(A)=\Prob(A\mid B)\), para \(A\in\mathcal F\), é uma medida de
+probabilidade no mesmo espaço mensurável. Além disso,
+\(\Prob_B(B)=1\).
+\end{proposition}
+\begin{proof}
+Como \(A\cap B\subseteq B\), a monotonicidade garante
+\(0\leq\Prob_B(A)\leq1\). A normalização é
+\(\Prob_B(\Omega)=\dfrac{\Prob(B)}{\Prob(B)}=1\). Aqui a divisão é uma operação
+com números reais, cujo denominador é positivo por hipótese.
+
+Se \(A_j\) são disjuntos, seus eventos \(A_j\cap B\) também são disjuntos,
+e a interseção com \(B\) distribui-se sobre a união. Assim,
+\[
+ \begin{aligned}
+ \Prob_B\!\left(\bigcup_{j=1}^{\infty} A_j\right)
+ &=\frac{\sum_{j=1}^{\infty}\Prob(A_j\cap B)}{\Prob(B)}\\
+ &=\sum_{j=1}^{\infty}\Prob_B(A_j).
+ \end{aligned}
+\]
+A última igualdade usa a definição da série por somas parciais e a divisão
+por uma constante positiva. Por fim, \(B\cap B=B\) dá
+\(\Prob_B(B)=1\).
+\end{proof}
+
+Para conferir o exemplo inicial, \(\Prob(A\cap B_1)=\dfrac1{16}\) e
+\(\Prob(B_1)=\dfrac4{16}\). Logo
+\[
+ \Prob(A\mid B_1)
+ =\frac1{16}\,\frac{16}{4}
+ =\frac14.
+\]
+A mesma definição fornece a regra da multiplicação,
+\[
+ \Prob(A\cap B)=\Prob(A\mid B)\Prob(B),
+\]
+sempre que \(\Prob(B)>0\). É uma identidade, sem hipótese de independência.
+
+Essa regra organiza também uma sequência de informações. Para eventos
+\(A_1,\ldots,A_m\), com \(m\geq2\), escreva
+\(C_j=\bigcap_{k=1}^{j}A_k\). Se \(\Prob(C_j)>0\) para
+\(1\leq j<m\), então
+\[
+ \Prob(C_m)=\Prob(A_1)
+ \prod_{j=2}^{m}\Prob(A_j\mid C_{j-1}).
+\]
+De fato, \(C_j=C_{j-1}\cap A_j\), de modo que a regra da multiplicação
+dá \(\Prob(C_j)=\Prob(A_j\mid C_{j-1})\Prob(C_{j-1})\).
+Substituir sucessivamente essas identidades até \(C_1=A_1\) demonstra a
+\emph{regra da cadeia}. O último fator pode ser zero; os denominadores
+usados para defini-lo precisam ser positivos. Se algum prefixo tem peso
+zero, a interseção final também é nula por monotonicidade, mas não podemos
+escrever condicionais indefinidas e tratá-las como fatores numéricos.
+
+Se \(\Prob(B)=0\), todo \(A\cap B\) também tem peso zero. A razão da
+\hyperref[def:condicional]{definição de probabilidade condicional} torna-se
+indefinida; não fornece zero, um ou qualquer outro valor. No exemplo
+contínuo, condicionar à posição ser exatamente um ponto exige uma construção
+mais geral do que essa razão. Há teorias que permitem fazer isso sob
+hipóteses adicionais, mas elas não serão desenvolvidas aqui. A existência
+dessas teorias não autoriza dividir por zero na fórmula atual.
+
+\subsection{Independência e informação compartilhada}
+\label{sec:independencia}
+
+Em algumas preparações, saber que \(B\) ocorreu não muda a previsão de
+\(A\). Quando \(\Prob(B)>0\), isso significa
+\(\Prob(A\mid B)=\Prob(A)\). Pela definição de condicionamento, essa
+igualdade equivale a uma relação simétrica que não exige divisão.
+
+\begin{definition}[Independência de eventos]
+\label{def:independencia}
+Dois eventos \(A\) e \(B\) são independentes, relativamente à medida
+\(\Prob\), quando
+\[
+ \Prob(A\cap B)=\Prob(A)\Prob(B).
+\]
+\end{definition}
+
+A referência à medida importa: os mesmos conjuntos podem ser independentes
+em uma preparação e dependentes em outra. Além disso, um evento nulo é
+independente de qualquer evento, pois a interseção é nula e o produto das
+probabilidades também é zero. Nesse caso a definição faz sentido, mesmo
+que não possamos condicionar ao evento nulo pela razão anterior.
+
+Disjunção e independência respondem a questões diferentes. Se dois eventos
+disjuntos têm probabilidades positivas, sua interseção tem probabilidade
+zero e o produto tem valor positivo; portanto eles não são independentes.
+Saber que um ocorreu exclui o outro. Já dois eventos independentes de
+probabilidade positiva possuem interseção de probabilidade positiva.
+
+Algumas consequências podem ser verificadas sem um novo postulado. Se
+\(A\) e \(B\) são independentes, então \(A\) e \(B^c\) também são, porque
+\[
+ \begin{aligned}
+ \Prob(A\cap B^c)
+ &=\Prob(A)-\Prob(A\cap B)\\
+ &=\Prob(A)\bigl(1-\Prob(B)\bigr)\\
+ &=\Prob(A)\Prob(B^c).
+ \end{aligned}
+\]
+A primeira igualdade decompõe \(A\) nas partes disjuntas de dentro e de fora
+de \(B\). A segunda usa a hipótese de independência.
+
+Para uma família finita, exigir independência apenas de cada par deixa
+uma lacuna. Dizemos que \(A_1,\ldots,A_m\) são \emph{mutuamente
+independentes} se, para todo subconjunto não vazio
+\(J\subseteq\{1,\ldots,m\}\),
+\[
+ \Prob\!\left(\bigcap_{j\in J}A_j\right)
+ =\prod_{j\in J}\Prob(A_j).
+\]
+Para uma família infinita, exigimos essa propriedade de todas as subfamílias
+finitas. A definição não depende de atribuir um significado a um produto
+infinito de probabilidades.
+
+Para ver por que os pares não bastam, observe somente as duas primeiras
+partículas da preparação independente. Os quatro registros
+\(\mathrm{EE},\mathrm{ED},\mathrm{DE},\mathrm{DD}\) têm peso
+\(\dfrac14\). Sejam \(A\) o evento de a primeira estar à esquerda,
+\(C\) o de a segunda estar à esquerda e \(D\) o de ambas estarem no mesmo
+lado. Cada evento tem probabilidade \(\dfrac12\). As interseções
+\(A\cap C\), \(A\cap D\) e \(C\cap D\) são todas o conjunto
+\(\{\mathrm{EE}\}\), de peso \(\dfrac14\). Logo os três pares são
+independentes. Entretanto,
+\[
+ \begin{aligned}
+ \Prob(A\cap C\cap D)&=\frac14,\\
+ \Prob(A)\Prob(C)\Prob(D)&=\frac18.
+ \end{aligned}
+\]
+Portanto a família não é mutuamente independente. A terceira pergunta é determinada conjuntamente pelas duas primeiras,
+embora nenhuma delas, sozinha, altere sua probabilidade.
+
+Há ainda um efeito diretamente ligado às medidas coletivas da introdução.
+Voltemos às quatro partículas independentes. Antes de conhecer a contagem,
+os eventos \(A\) e \(C\), relativos às duas primeiras partículas, têm
+interseção de peso \(\dfrac14\) e são independentes. Se condicionarmos ao
+evento \(B_2\), de haver duas partículas à esquerda, restam as seis
+sequências enumeradas na introdução. Em três delas a primeira está à
+esquerda; em três a segunda está à esquerda; em apenas uma ambas estão.
+Portanto
+\[
+ \begin{gathered}
+ \Prob(A\mid B_2)=\Prob(C\mid B_2)=\frac12,\\
+ \Prob(A\cap C\mid B_2)=\frac16\neq\frac14.
+ \end{gathered}
+\]
+Os eventos deixam de ser independentes sob a nova medida
+\(\Prob_{B_2}\). Fixar a contagem impõe uma restrição compartilhada:
+se soubermos que a primeira partícula está à esquerda, o total fixado
+exige que apenas uma das três restantes também esteja à esquerda.
+Essa dependência da descrição
+condicionada não exige introduzir uma força entre as partículas.
+
+Em geral, para \(\Prob(B)>0\), chamamos \(A\) e \(C\) de
+\emph{condicionalmente independentes dado \(B\)} quando são independentes
+sob \(\Prob_B\). Assim, independência e independência condicional são
+afirmações sobre medidas diferentes e precisam ser verificadas separadamente.
+
+\subsection{Partições, probabilidade total e inversão de uma previsão}
+\label{sec:bayes}
+
+Podemos conhecer a previsão de uma observação para cada um de vários
+protocolos de preparação, mas não saber qual protocolo foi empregado.
+Precisamos combinar as previsões de acordo com os pesos atribuídos aos
+protocolos. Depois da observação, queremos refazer esses pesos. Uma
+partição do espaço expressa exatamente essa situação.
+
+Uma família finita ou enumerável \((H_i)_{i\in I}\) é uma \emph{partição}
+de \(\Omega\) quando seus conjuntos são não vazios, dois a dois disjuntos
+e têm união \(\Omega\). Vamos supor que todos sejam mensuráveis. Cada
+resultado pertence a uma e somente uma das alternativas \(H_i\).
+
+\begin{proposition}[Probabilidade total e teorema de Bayes]
+\label{prop:bayes}
+Seja \((H_i)_{i\in I}\) uma partição mensurável finita ou enumerável.
+Escreva \(I_+=\{i\in I:\Prob(H_i)>0\}\). Para todo evento \(B\),
+\[
+ \Prob(B)=\sum_{i\in I_+}
+ \Prob(B\mid H_i)\Prob(H_i).
+\]
+Se \(\Prob(B)>0\) e \(j\in I_+\), então
+\[
+ \begin{gathered}
+ \Prob(H_j\mid B)\\
+ =
+ \frac{\Prob(B\mid H_j)\Prob(H_j)}
+ {\sum_{i\in I_+}\Prob(B\mid H_i)\Prob(H_i)}.
+ \end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+Os conjuntos \(B\cap H_i\) são disjuntos e têm união \(B\). A
+aditividade dá \(\Prob(B)=\sum_{i\in I}\Prob(B\cap H_i)\).
+Quando \(\Prob(H_i)=0\), a monotonicidade implica
+\(\Prob(B\cap H_i)=0\). Podemos excluir esses termos. Nos demais,
+a regra da multiplicação fornece
+\(\Prob(B\cap H_i)=\Prob(B\mid H_i)\Prob(H_i)\), o que demonstra
+a primeira identidade.
+
+Para a segunda, a definição de condicionamento dá
+\(\Prob(H_j\mid B)=\dfrac{\Prob(B\cap H_j)}{\Prob(B)}\).
+Substitua a regra da multiplicação no numerador e a primeira identidade
+no denominador. A hipótese \(\Prob(B)>0\) garante que essa divisão está
+definida.
+\end{proof}
+
+Se \(\Prob(H_j)=0\), a posterior \(\Prob(H_j\mid B)\), com
+\(\Prob(B)>0\), vale zero por monotonicidade. Isso não exige escrever
+\(\Prob(B\mid H_j)\), que não está definida pela razão de probabilidades.
+A restrição a \(I_+\) impede que um termo indefinido seja disfarçado pelo
+produto com zero.
+
+O teorema torna explícita a diferença entre prever dados sob uma hipótese
+e atualizar a hipótese com dados. \(\Prob(B\mid H_j)\) recebe o nome de
+\emph{verossimilhança} de \(H_j\) para a observação \(B\). Com \(B\)
+fixado, esses valores não precisam somar um sobre as hipóteses. As
+probabilidades anteriores \(\Prob(H_j)\) fornecem os pesos que faltam;
+o denominador normaliza os produtos para a observação recebida.
+
+Consideremos dois protocolos da introdução: \(H_{\mathrm I}\), em que os
+lados das quatro partículas são escolhidos independentemente, e
+\(H_{\mathrm C}\), em que todas recebem o mesmo lado. Em cada protocolo,
+esquerda e direita têm chances iguais. Suponhamos, adicionalmente, uma
+escolha inicial entre os protocolos com probabilidades
+\(\dfrac12\) e \(\dfrac12\). Um resultado dessa experiência ampliada é
+o par \((h,\omega)\), em \(\{\mathrm I,\mathrm C\}\times\Omega_0\):
+registramos qual protocolo foi escolhido e qual sequência ele produziu.
+Os eventos \(H_{\mathrm I}\) e \(H_{\mathrm C}\) especificam o valor da
+primeira coordenada; a contagem é lida na segunda. Cada par recebe o peso do protocolo multiplicado pelo
+peso da sequência na lei desse protocolo. A soma desses pesos é um,
+pois cada lei interna é normalizada.
+
+Ao observar todas as partículas à esquerda, temos o evento \(B_4\).
+As previsões são
+\[
+ \begin{aligned}
+ \Prob(B_4\mid H_{\mathrm I})&=\frac1{16},\\
+ \Prob(B_4\mid H_{\mathrm C})&=\frac12.
+ \end{aligned}
+\]
+Uma observação extrema é mais compatível com a preparação compartilhada,
+mas essa comparação ainda não é uma probabilidade da hipótese. Pelo
+teorema da probabilidade total e depois por Bayes,
+\[
+ \begin{aligned}
+ \Prob(B_4)
+ &=\frac1{16}\frac12+\frac12\frac12=\frac9{32},\\
+ \Prob(H_{\mathrm C}\cap B_4)
+ &=\frac12\frac12=\frac14,\\
+ \Prob(H_{\mathrm C}\mid B_4)
+ &=\frac14\,\frac{32}{9}=\frac89.
+ \end{aligned}
+\]
+A posterior \(\dfrac89\) combina as verossimilhanças com os pesos
+anteriores. Ela difere da verossimilhança \(\dfrac12\), e outra escolha de
+pesos anteriores modificaria o resultado. A observação de uma contagem
+intermediária, por sua vez, teria verossimilhança zero no protocolo
+compartilhado e positiva no independente. Sob esse modelo de duas
+alternativas, a posterior do protocolo independente seria um. Isso é uma
+consequência das hipóteses especificadas; não demonstra que elas esgotem
+as preparações de um experimento real.
+
+\subsection{Distribuições conjuntas, marginais e condicionais}
+\label{sec:conjuntas}
+
+Para guardar todos os resultados desse problema, precisamos registrar tanto
+o protocolo quanto a contagem. Esse é um exemplo da necessidade de uma
+\emph{distribuição conjunta}. Comecemos pelo caso em que duas grandezas
+\(X\) e \(Y\) assumem valores em conjuntos finitos \(S\) e \(T\).
+São funções sobre o mesmo espaço amostral. Escrevemos \(\{X=x\}\) como
+abreviação de \(\{\omega\in\Omega:X(\omega)=x\}\), e exigimos que os
+eventos de cada valor de ambas as grandezas pertençam a \(\mathcal F\).
+Isso é automático quando \(\mathcal F=2^\Omega\).
+
+A distribuição conjunta é a tabela
+\[
+ \begin{gathered}
+ p_{XY}(x,y)\\
+ =\Prob(\{X=x\}\cap\{Y=y\}).
+ \end{gathered}
+\]
+Suas entradas são não negativas e somam um, pois as interseções são
+disjuntas e cobrem \(\Omega\). Reciprocamente, qualquer tabela finita não
+negativa com soma um define um modelo no espaço \(S\times T\), pela
+\hyperref[prop:pesos-finitos]{construção por pesos finitos}.
+
+Se o aparelho passa a registrar apenas \(X\), não escolhemos novos pesos.
+Somamos os pesos das alternativas que deixaram de ser distinguidas:
+\[
+ \begin{aligned}
+ p_X(x)&=\sum_{y\in T}p_{XY}(x,y),\\
+ p_Y(y)&=\sum_{x\in S}p_{XY}(x,y).
+ \end{aligned}
+\]
+Essas são as distribuições \emph{marginais}. Para provar a primeira
+identidade, decomponha \(\{X=x\}\) na união disjunta dos eventos
+\(\{X=x\}\cap\{Y=y\}\) sobre todos os \(y\in T\). A aditividade
+fornece a soma. A segunda identidade usa a decomposição de \(\{Y=y\}\)
+pelos possíveis valores de \(X\).
+
+Quando \(p_Y(y)>0\), a distribuição condicional de \(X\), dado \(Y=y\), é
+\[
+ p_{X\mid Y}(x\mid y)=\frac{p_{XY}(x,y)}{p_Y(y)}.
+\]
+A soma sobre \(x\in S\) é um porque o numerador, somado, é exatamente
+\(p_Y(y)\). Se \(p_Y(y)=0\), cada entrada da coluna também é zero; a
+normalização não define a distribuição condicional nessa coluna.
+
+Nesse contexto finito, dizemos que \(X\) e \(Y\) são independentes se,
+para todos \(U\subseteq S\) e \(V\subseteq T\), os eventos
+\(\{X\in U\}\) e \(\{Y\in V\}\) são independentes. Essa condição equivale a
+\[
+ p_{XY}(x,y)=p_X(x)p_Y(y)
+ \quad\text{para todo }(x,y)\in S\times T.
+\]
+Em uma direção, basta tomar \(U=\{x\}\) e \(V=\{y\}\).
+Na outra, suponha a fatorização de cada entrada. A probabilidade da
+interseção das duas perguntas é a soma das entradas no retângulo
+\(U\times V\). Distribuir o produto das somas finitas dá
+\[
+ \begin{gathered}
+ \sum_{x\in U}\sum_{y\in V}p_{XY}(x,y)\\
+ =\left(\sum_{x\in U}p_X(x)\right)
+   \left(\sum_{y\in V}p_Y(y)\right),
+ \end{gathered}
+\]
+que é a independência dos dois eventos. Conhecer apenas as marginais não
+impõe essa fatorização: ela é uma propriedade adicional da tabela conjunta.
+
+No exemplo dos protocolos com pesos anteriores iguais, escrevamos
+\(p(h,k)\) para o peso de empregar o protocolo de índice \(h\) e obter
+\(n=k\). Cada entrada da tabela abaixo deve ser dividida por \(32\):
+\[
+ \begin{array}{c|rrrrr}
+     &0&1&2&3&4\\ \hline
+ \mathrm I&1&4&6&4&1\\
+ \mathrm C&8&0&0&0&8
+ \end{array}
+\]
+Somar cada linha recupera o peso \(\dfrac12\) do protocolo. Somar as
+colunas dá, para as contagens de zero a quatro, a distribuição marginal
+\[
+ \frac1{32}(9,4,6,4,9).
+\]
+Na coluna da contagem quatro, a entrada do protocolo compartilhado é
+\(\dfrac8{32}\) e a soma da coluna é \(\dfrac9{32}\).
+Dividi-las recupera a posterior \(\dfrac89\). A tabela reúne, em uma
+única estrutura, a contagem, a mistura das preparações e o condicionamento
+que antes fizemos em etapas.
+
+\subsection{Investigar como uma informação muda os pesos}
+\label{sec:investigacao-bayes}
+
+Podemos variar a escolha inicial entre os dois protocolos sem modificar suas
+leis internas. Denote por \(a\in[0;1]\) o peso anterior do protocolo
+compartilhado; o peso do independente será \(1-a\). Escreva \(q_h(k)\)
+para a probabilidade de a contagem ser \(k\) ao executar o protocolo
+\(h\in\{\mathrm I,\mathrm C\}\). Essas duas leis foram especificadas
+separadamente e permanecem definidas mesmo quando o protocolo recebe peso
+anterior zero. Definimos o modelo conjunto por
+\[
+ \begin{aligned}
+ p_a(\mathrm I,k)&=(1-a)q_{\mathrm I}(k),\\
+ p_a(\mathrm C,k)&=a\,q_{\mathrm C}(k).
+ \end{aligned}
+\]
+As leis \(q_{\mathrm I}\) e \(q_{\mathrm C}\) somam um, de modo que a
+soma da tabela é \((1-a)+a=1\). A marginal da contagem e a posterior
+do protocolo compartilhado são
+\[
+ p_a(k)=(1-a)q_{\mathrm I}(k)+a\,q_{\mathrm C}(k)
+\]
+e, quando \(p_a(k)>0\),
+\[
+ \Prob_a(H_{\mathrm C}\mid n=k)
+ =\frac{a\,q_{\mathrm C}(k)}{p_a(k)}.
+\]
+Para protocolos de peso anterior positivo, \(q_h(k)\) coincide com a
+probabilidade condicional calculada da tabela conjunta. Para um protocolo
+de peso anterior zero, essa razão condicional não está definida; \(q_h\)
+continua sendo a lei de preparação que fornecemos para construir o modelo.
+Essa distinção evita introduzir uma divisão por zero nos extremos do controle.
+
+\hypertarget{lab-bayes}{\textbf{Distinguir preparações por uma observação coletiva.}
+As quatro partículas têm probabilidade \(\dfrac12\) de estar em cada lado,
+nos dois protocolos. Escolha o peso anterior \(a\) do protocolo compartilhado
+e a contagem observada \(k\). Compare o peso anterior, a verossimilhança
+\(q_h(k)\), o peso conjunto \(p_a(h,k)\) e a probabilidade posterior.
+O controle percorre pesos anteriores em passos de \(\dfrac18\).
+O caso \(a=\dfrac12\), \(k=4\), reproduz o cálculo de \(\dfrac89\).
+Se \(a=1\) e a contagem é intermediária, o modelo dá peso zero à observação:
+a posterior fica indefinida, e não recebe artificialmente o valor zero.
+A bancada faz contas exatas em um modelo finito; não estima parâmetros
+a partir de dados experimentais.}
+
+Uma contagem extrema favorece a preparação compartilhada quando ambas têm
+peso anterior positivo. Contudo, o tamanho da atualização depende desse
+peso. Se a hipótese foi excluída pelo peso anterior zero, uma observação de
+probabilidade positiva não a recupera por condicionamento. Se a observação
+tem peso zero no modelo inteiro, é o próprio procedimento de atualização
+por essa razão que deixa de fornecer uma resposta. Esses casos separam
+uma mudança legítima de informação de uma revisão das hipóteses do modelo.
+
+O formalismo permite agora duas operações bem determinadas: somar pesos
+quando deixamos de distinguir alternativas e restringir e renormalizar
+quando recebemos uma informação. Axiomas e demonstrações garantem a
+coerência dessas operações; a adequação dos pesos a uma preparação continua
+sendo uma questão de modelagem. Para uma leitura complementar sobre
+condicionamento e independência, ver Bertsekas e Tsitsiklis
+\citep{bertsekas-tsitsiklis-summary}.
+
+O passo seguinte será tratar sistematicamente as grandezas que medimos como
+funções sobre um espaço de probabilidade. Aqui já fizemos isso em tabelas
+finitas de contagens. Precisaremos estender a ideia, explicar quais funções
+preservam a mensurabilidade e construir médias e flutuações. Essa será a
+pergunta do próximo capítulo.

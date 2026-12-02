@@ -1,0 +1,19 @@
+<div data-bayes-interactive hidden>
+<div class="bayes-controls">
+<label for="bayes-prior">Peso anterior da preparação compartilhada <span data-bayes-prior></span></label>
+<input id="bayes-prior" type="range" min="0" max="8" step="1" value="4">
+<label for="bayes-count">Contagem observada à esquerda</label>
+<select id="bayes-count"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+</div>
+<div class="bayes-observation" role="status" aria-live="polite" aria-atomic="true"><span data-bayes-observation></span><span data-bayes-status></span></div>
+<div class="bayes-cards">
+<section class="bayes-card" aria-labelledby="bayes-independent-title" data-hypothesis="I">
+<h3 id="bayes-independent-title"><span data-bayes-symbol="I"></span> · Independente</h3>
+<dl><div><dt>Anterior</dt><dd data-value="prior"></dd></div><div><dt>Verossimilhança</dt><dd data-value="likelihood"></dd></div><div><dt>Conjunta</dt><dd data-value="joint"></dd></div><div><dt>Posterior</dt><dd data-value="posterior"></dd></div></dl>
+</section>
+<section class="bayes-card" aria-labelledby="bayes-shared-title" data-hypothesis="C">
+<h3 id="bayes-shared-title"><span data-bayes-symbol="C"></span> · Compartilhada</h3>
+<dl><div><dt>Anterior</dt><dd data-value="prior"></dd></div><div><dt>Verossimilhança</dt><dd data-value="likelihood"></dd></div><div><dt>Conjunta</dt><dd data-value="joint"></dd></div><div><dt>Posterior</dt><dd data-value="posterior"></dd></div></dl>
+</section>
+</div>
+</div>

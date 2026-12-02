@@ -1,0 +1,20 @@
+<div data-fluctuations-interactive hidden>
+<div class="fluctuations-controls">
+<label for="measure-size">Número de partículas</label>
+<select id="measure-size" data-size><option selected>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select>
+<label class="weight-label" for="measure-prior">Peso da preparação compartilhada <span data-prior aria-hidden="true"></span></label>
+<input id="measure-prior" data-prior-input type="range" min="0" max="8" step="1" value="4">
+<label for="measure-observed">Lado observado da primeira partícula</label>
+<select id="measure-observed" data-observed><option value="0">Direita</option><option value="1" selected>Esquerda</option></select>
+</div>
+<div class="measurement-observation"><span data-observation></span><span data-observation-probability></span></div>
+<figure class="fluctuations-plot">
+<div class="fluctuations-chart"><div class="probability-axis" aria-hidden="true" data-y-axis></div><svg viewBox="0 0 600 260" role="img" aria-label="Comparação das probabilidades antes e depois da medida" data-chart></svg></div>
+<div class="fluctuations-axis" aria-hidden="true" data-x-axis></div>
+<div class="plot-legend"><span><i class="legend-outline"></i>Antes</span><span><i class="legend-fill"></i>Depois</span><span><i class="legend-mean"></i>Média após a medida</span></div>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl><div><dt>Média após a medida</dt><dd data-result="mean"></dd></div><div><dt>Variância restante</dt><dd data-result="variance"></dd></div><div><dt>Dispersão dentro das classes</dt><dd data-result="within"></dd></div><div><dt>Dispersão entre médias</dt><dd data-result="between"></dd></div><div class="variance-total"><dt>Variância total antes da medida</dt><dd data-result="total"></dd></div></dl>
+</div>
+<details class="fluctuations-table"><summary>Consultar as probabilidades exatas</summary><div class="table-scroll"><table><caption>Lei após a medida</caption><thead><tr><th scope="col" data-count-heading></th><th scope="col" data-law-heading></th></tr></thead><tbody data-probabilities></tbody></table></div></details>
+</div>

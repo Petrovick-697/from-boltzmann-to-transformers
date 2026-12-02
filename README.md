@@ -1,0 +1,48 @@
+# From Boltzmann to Transformers
+
+Edição de Gabriel sobre mecânica estatística e fundamentos probabilísticos, em revisão para leitura e discussão com os orientadores. [Abrir a edição online](https://petrovick-697.github.io/from-boltzmann-to-transformers/)
+
+Este trabalho nasceu no contexto do [Explicações Visuais](https://vxplain.io/), de Renato Vicente, e aproveita recursos tipográficos do protótipo de Cálculo. A edição tem repositório próprio e reúne os textos, as provas e as bancadas da série. Os créditos e os termos aplicáveis aos recursos reaproveitados estão em [Atribuições](THIRD_PARTY_NOTICES.md).
+
+| Unidade | Fonte científica | Leitura online |
+| --- | --- | --- |
+| Introdução · A necessidade de uma descrição estatística | [LaTeX](tex/sections/00-introducao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/) |
+| 2 · A construção matemática da probabilidade | [LaTeX](tex/sections/01-probabilidade.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/probabilidade.html) |
+| 3 · Variáveis aleatórias, médias e flutuações | [LaTeX](tex/sections/02-flutuacoes.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/flutuacoes.html) |
+| 4 · Por que as regularidades estatísticas emergem? | [LaTeX](tex/sections/03-regularidades.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/regularidades.html) |
+
+Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
+
+## Estrutura
+
+| Diretório | Conteúdo |
+| --- | --- |
+| `tex/` | Entradas compiláveis, preâmbulo compartilhado e capítulos |
+| `assets/` | Modelos matemáticos e interface das bancadas |
+| `templates/` | Layout comum e controles das páginas |
+| `scripts/` | Compilação, conversão e checagem no navegador |
+| `tests/` | Testes de matemática, conversão e publicação |
+| `vendor/` | Recursos reaproveitados e suas licenças |
+| `docs/` | Registros de revisão e verificação |
+
+A bibliografia está em `references.bib`. A saída `dist/` é gerada pelo build e fica fora do versionamento.
+
+## Compilar e conferir
+
+Use Node.js **24.22.3**, Pandoc **3.8.3** e Tectonic **0.15.0**. Ponha os compiladores no PATH ou indique seus caminhos em `PANDOC` e `TECTONIC`. A primeira compilação do PDF pode precisar baixar os pacotes TeX. As fórmulas e as bancadas usam recursos locais no site.
+
+```sh
+npm ci
+npm run build
+npm test
+npm run check
+npx playwright install chromium
+npm run test:browser
+python -m http.server 8771 --bind 127.0.0.1 --directory dist
+```
+
+Para ler localmente, abra [127.0.0.1:8771](http://127.0.0.1:8771/). O comando `check` reproduz a saída web e confere o manifesto SHA-256. Os PDFs podem variar em bytes entre sistemas de compilação. Os [registros históricos](docs/historico/VERIFICACAO.md) descrevem as verificações feitas durante a autoria, antes da publicação neste repositório.
+
+## Atualizações
+
+Edite o capítulo e suas referências em uma branch. Rode a compilação e os testes antes de propor a mudança. Ao integrar uma revisão à `main`, o GitHub Actions compila uma edição limpa, executa os testes e entrega ao GitHub Pages somente `dist/`. O manifesto identifica os arquivos daquela compilação.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="From Boltzmann to Transformers · Mecânica estatística e fundamentos probabilísticos.">
+<title>$pagetitle$ · $unit-label$</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/edition.css">
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/latex.js"></script>
+$for(unit-script)$
+<script defer src="assets/$unit-script$"></script>
+$endfor$
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main class="wrap">
+<nav class="topbar" aria-label="Principal"><a class="brand" href="index.html">Início da edição</a><span class="edition-label">$unit-label$</span></nav>
+<header class="hero">
+<p class="eyebrow">Mecânica estatística · Em revisão</p>
+<h1>$title$</h1>
+<div class="lede">$abstract$</div>
+<p class="meta">$author$ · $date$</p>
+<div class="downloads"><a class="read-start" href="#$unit-entry$">$unit-read$</a><a href="$unit-pdf$">Versão em PDF</a></div>
+</header>
+$if(edition-home)$
+<aside class="edition-note" aria-label="Sobre esta edição">
+<p><strong>Sobre esta edição.</strong> O material de Gabriel nasceu no contexto do <a href="https://vxplain.io/">Explicações Visuais</a>, de Renato Vicente, e aproveita recursos tipográficos do protótipo de Cálculo. Esta edição tem repositório próprio e está em revisão para discussão com os orientadores.</p>
+</aside>
+$endif$
+<details class="contents edition-contents" $if(edition-home)$open$endif$>
+<summary>Capítulos da edição</summary>
+<nav aria-label="Capítulos da edição">
+<ul>
+$for(edition-units)$
+<li><a href="$edition-units.url$"$if(edition-units.current)$ aria-current="page"$endif$>$edition-units.label$</a></li>
+$endfor$
+</ul>
+</nav>
+</details>
+$if(toc)$
+<details id="unit-contents" class="contents"><summary>$unit-outline$</summary><nav aria-label="Sumário">$table-of-contents$</nav></details>
+$endif$
+<article id="conteudo" class="chapter">
+$body$
+</article>
+<nav class="unit-nav" aria-label="Percurso">
+$if(previous-url)$<a href="$previous-url$">$previous-label$</a>$endif$
+$if(next-url)$<a class="next-unit" href="$next-url$">$next-label$</a>$endif$
+</nav>
+<footer class="colophon">
+<p>Texto de Gabriel, desenvolvido com assistência de Codex. Edição em revisão.</p>
+<p>Projeto de origem e referência visual: <a href="https://vxplain.io/">Explicações Visuais</a>, de Renato Vicente. Recursos do curso de Cálculo de Gabriel, preservados sob <a href="assets/vendor/calculus/LICENSE">CC BY-NC-ND 4.0</a>. KaTeX: <a href="assets/vendor/katex/LICENSE">licença MIT</a>.</p>
+</footer>
+</main>
+</body>
+</html>

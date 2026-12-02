@@ -1,0 +1,151 @@
+/* Extensão local: course.css, latex.js e KaTeX são copiados sem alterações. */
+[hidden] { display:none !important }
+.edition-label { color:var(--muted) }
+.edition-note { margin-top:24px; padding:14px 18px; border-left:3px solid var(--accent); background:var(--soft); font-size:16px }
+.edition-note p { margin:0 }
+.edition-contents [aria-current="page"] { color:var(--ink); font-weight:700 }
+.hero h1 { max-width:18ch }
+.hero .lede { max-width:70ch }
+.downloads { display:flex; flex-wrap:wrap; gap:12px; font-size:16px }
+.downloads a { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px }
+.read-start { background:var(--accent); color:white; border-radius:8px; text-decoration:none; font-weight:700 }
+.contents { margin-top:32px; font-size:16px }
+.contents nav { padding-top:14px }
+.contents ul { padding-left:22px }
+.contents a { text-decoration:none }
+.chapter { max-width:900px; margin:52px auto 0; min-width:0 }
+.chapter h1 { max-width:none; font-size:clamp(30px,4vw,44px); margin-bottom:28px }
+.chapter h2 { font-size:clamp(26px,3vw,33px); margin:44px 0 20px; scroll-margin-top:24px }
+.chapter p { margin:0 0 20px; overflow-wrap:break-word }
+.chapter .math.display { display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; margin:24px 0 }
+.chapter .math.inline { max-width:100% }
+.chapter .katex-display { margin:0; padding:10px 2px }
+.chapter .citation { white-space:nowrap }
+.chapter .xref { text-decoration-style:dotted }
+.chapter #refs { font-size:16px }
+.csl-entry { margin-bottom:18px; overflow-wrap:anywhere }
+.occupancy-bench { margin:28px 0; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.occupancy-caption { padding:22px; font-size:16px }
+.occupancy-caption p:last-child { margin-bottom:0 }
+.occupancy-controls { padding:20px 22px; background:var(--soft); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; font-size:16px }
+.occupancy-controls select { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); min-height:44px }
+.occupancy-controls fieldset { grid-column:1 / -1; margin:6px 0 0; padding:10px 0 0; border:0; display:flex; flex-wrap:wrap; gap:8px 24px }
+.occupancy-controls legend { padding:0; font-weight:700 }
+.occupancy-controls fieldset label { display:flex; gap:8px; align-items:center; min-height:44px }
+.occupancy-controls input { accent-color:var(--accent); min-width:20px; min-height:20px }
+.occupancy-plot { margin:0; padding:22px 28px }
+.occupancy-plot svg { display:block; width:100%; height:auto; background:var(--paper) }
+.occupancy-chart { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px }
+.probability-axis { display:flex; flex-direction:column; justify-content:space-between; align-items:center; font-size:15px }
+.occupancy-axis { position:relative; min-width:0; height:32px; font-size:15px; margin:6px 0 0 38px }
+.occupancy-axis>span { position:absolute; transform:translateX(-50%); white-space:nowrap }
+.occupancy-plot figcaption { margin-top:14px; font-size:15px; line-height:1.6; color:var(--muted) }
+.occupancy-results { padding:18px 22px; background:var(--accent-soft); display:grid; gap:14px; font-size:17px; border-top:1px solid var(--line) }
+.occupancy-results .katex { font-size:1.02em }
+.occupancy-band { display:flex; flex-wrap:wrap; gap:10px; align-items:center; min-width:0 }
+.occupancy-table { margin:18px; font-size:16px }
+.table-scroll { overflow-x:auto; max-height:420px }
+.occupancy-table table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:left; font-size:16px }
+.occupancy-table thead th:first-child { width:25% }
+.occupancy-table th,.occupancy-table td { padding:10px 12px; border-bottom:1px solid var(--line) }
+.occupancy-table tbody th { font-weight:400 }
+.occupancy-table [data-central=true] { background:var(--accent-soft) }
+.colophon { max-width:900px; margin:56px auto 0; border-top:1px solid var(--line) }
+.unit-nav { max-width:900px; margin:40px auto 0; display:flex; flex-wrap:wrap; gap:20px; align-items:center; font-size:17px }
+.next-unit { margin-left:auto }
+.chapter .definition,.chapter .proposition { margin:28px 0; padding:20px 22px; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:0 10px 10px 0 }
+.chapter :is(.definition,.proposition)>p>em { font-style:normal }
+.chapter :is(.definition,.proposition) p:last-child { margin-bottom:0 }
+.chapter .proof { display:block; margin:0 0 28px; padding:0 0 20px; border:0; border-bottom:1px solid var(--line); border-radius:0; font-size:inherit }
+.chapter .proof p:last-child { margin-bottom:0 }
+.bayes-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:20px 22px; background:var(--soft); font-size:16px }
+.bayes-controls label:first-child { grid-column:1 / -1 }
+.bayes-controls input { grid-column:1 / -1; min-height:44px }
+.bayes-controls select { font:inherit; min-height:44px; padding:6px 12px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px }
+.bayes-observation { padding:18px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; background:var(--accent-soft); font-size:17px }
+.bayes-cards { display:grid; gap:16px; padding:22px }
+.bayes-card { border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0 }
+.bayes-card h3 { font-size:20px; letter-spacing:0; margin:0 0 18px }
+.bayes-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px; margin:0 }
+.bayes-card dl>div { min-width:0 }
+.bayes-card dt { font-size:15px; color:var(--muted); margin-bottom:8px }
+.bayes-card dd { margin:0; font-size:17px }
+.bayes-bench[data-observation-null=true] .bayes-observation { background:var(--soft) }
+.fluctuations-controls { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:20px 22px; background:var(--soft); font-size:16px }
+.fluctuations-controls select { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px; min-height:44px; padding:8px 12px; max-width:100% }
+.fluctuations-controls .weight-label,.fluctuations-controls input { grid-column:1 / -1 }
+.fluctuations-controls input { min-height:44px; accent-color:var(--accent) }
+.fluctuations-plot { margin:0; padding:24px 28px }
+.fluctuations-chart { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px }
+.fluctuations-chart .probability-axis { position:relative }
+.fluctuations-chart .probability-axis>span { position:absolute; top:50%; transform:translateY(-50%) }
+.fluctuations-chart .probability-axis>span:first-child { top:0 }
+.fluctuations-chart .probability-axis>span:last-child { top:100% }
+.fluctuations-chart svg { display:block; width:100%; height:auto; overflow:visible }
+.chart-grid { stroke:var(--line); stroke-width:1 }
+.chart-bar { fill:var(--accent); fill-opacity:.7 }
+.chart-before { fill:none; stroke:var(--muted); stroke-width:1.5; vector-effect:non-scaling-stroke }
+.chart-mean { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4; vector-effect:non-scaling-stroke }
+.fluctuations-axis { position:relative; margin:8px 0 0 38px; height:32px; font-size:15px }
+.fluctuations-axis>span { position:absolute; transform:translateX(-50%) }
+.plot-legend { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:12px; font-size:15px; color:var(--muted) }
+.plot-legend>span { display:inline-flex; gap:8px; align-items:center }
+.plot-legend i { display:inline-block; width:18px; height:12px }
+.legend-fill { background:var(--accent); opacity:.7 }
+.legend-outline { border:1.5px solid var(--muted) }
+.plot-legend .legend-mean { height:0; border-top:2px dashed var(--ink) }
+.measurement-observation { display:flex; flex-wrap:wrap; gap:20px 32px; padding:20px 22px; font-size:17px }
+.fluctuations-results { padding:22px; background:var(--accent-soft); border-top:1px solid var(--line) }
+.fluctuations-results dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:0 }
+.fluctuations-results dt { font-size:15px; color:var(--muted); margin-bottom:10px }
+.fluctuations-results dd { margin:0; font-size:17px }
+.fluctuations-results .katex { font-size:1.02em }
+.variance-total { grid-column:1 / -1; padding-top:20px; border-top:1px solid var(--line) }
+.fluctuations-table { padding:20px 22px; font-size:16px }
+.fluctuations-table summary { min-height:44px; cursor:pointer }
+.fluctuations-table table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:16px }
+.fluctuations-table caption { text-align:left; padding:12px 0 }
+.fluctuations-table th,.fluctuations-table td { text-align:left; padding:12px 4px; border-bottom:1px solid var(--line) }
+.fluctuations-table th:first-child { width:40px }
+.fluctuations-table tbody th { font-weight:400 }
+.fluctuations-table .katex { font-size:1em }
+.regularities-band,.regularities-legend-band { fill:var(--accent-soft); background:var(--accent-soft) }
+.regularities-cdf,.regularities-normal { fill:none; vector-effect:non-scaling-stroke; stroke-linejoin:round }
+.regularities-cdf { stroke:var(--accent); stroke-width:2.2 }
+.regularities-normal { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4 }
+.plot-legend .regularities-legend-law { height:0; border-top:2px solid var(--accent) }
+.regularities-table th:first-child { width:22% }
+.regularities-bench [data-regularities-epsilon] { display:inline-block }
+@media(max-width:560px) {
+  .chapter { margin-top:36px }
+  .chapter h2 { margin-top:36px }
+  .occupancy-caption,.occupancy-controls,.occupancy-results { padding:16px }
+  .occupancy-plot { padding:16px 28px }
+  .occupancy-table { margin:12px }
+  .occupancy-results { font-size:16px }
+  .topbar { align-items:flex-start }
+  .edition-label { text-align:right; max-width:50% }
+  .chapter .definition,.chapter .proposition { padding:16px 12px }
+  .bayes-controls,.bayes-observation { padding:16px }
+  .bayes-cards { padding:12px }
+  .bayes-card { padding:14px }
+  .bayes-card dt { font-size:15px }
+  .bayes-card dd,.bayes-observation { font-size:16px }
+  .bayes-observation { display:grid; grid-template-columns:minmax(0,1fr) }
+  .bayes-card h3 { font-size:18px }
+  .fluctuations-controls,.fluctuations-results,.measurement-observation,.fluctuations-table { padding:16px }
+  .fluctuations-controls label { overflow-wrap:break-word }
+  .fluctuations-results dl { grid-template-columns:minmax(0,1fr); gap:22px }
+  .fluctuations-results dd,.measurement-observation { font-size:16px }
+  .fluctuations-plot { padding:20px 24px }
+  .plot-legend { font-size:14px }
+  .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
+}
+@media print {
+  .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
+  .wrap { padding:0; width:100% }
+  .chapter { max-width:none; margin-top:24px }
+  .hero h1 { font-size:40px }
+  .chapter h2 { break-after:avoid }
+  .chapter p { orphans:3; widows:3 }
+}

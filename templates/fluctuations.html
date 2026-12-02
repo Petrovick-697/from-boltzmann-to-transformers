@@ -1,0 +1,17 @@
+<div data-fluctuations-interactive hidden>
+<div class="fluctuations-controls">
+<label for="fluc-size">Número de partículas</label>
+<select id="fluc-size" data-size><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option></select>
+<label class="weight-label" for="fluc-prior">Peso da preparação compartilhada <span data-prior aria-hidden="true"></span></label>
+<input id="fluc-prior" data-prior-input type="range" min="0" max="8" step="1" value="4">
+</div>
+<figure class="fluctuations-plot">
+<div class="fluctuations-chart"><div class="probability-axis" aria-hidden="true" data-y-axis></div><svg viewBox="0 0 600 260" role="img" aria-label="Probabilidades da contagem antes de observar uma partícula" data-chart></svg></div>
+<div class="fluctuations-axis" aria-hidden="true" data-x-axis></div>
+<div class="plot-legend"><span><i class="legend-fill"></i>Distribuição</span><span><i class="legend-mean"></i>Média</span></div>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl><div><dt>Média da contagem</dt><dd data-result="mean"></dd></div><div><dt>Variância da contagem</dt><dd data-result="variance"></dd></div><div><dt>Covariância entre partículas distintas</dt><dd data-result="covariance"></dd></div><div><dt>Variância da fração à esquerda</dt><dd data-result="fraction"></dd></div></dl>
+</div>
+<details class="fluctuations-table"><summary>Consultar as probabilidades exatas</summary><div class="table-scroll"><table><caption>Lei da contagem</caption><thead><tr><th scope="col" data-count-heading></th><th scope="col" data-law-heading></th></tr></thead><tbody data-probabilities></tbody></table></div></details>
+</div>

@@ -1,0 +1,14 @@
+/dist/
+/node_modules/
+/tmp/
+/playwright-report/
+/test-results/
+.env
+.env.*
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz

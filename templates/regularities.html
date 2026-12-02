@@ -1,0 +1,27 @@
+<div data-regularities-interactive hidden>
+<div class="fluctuations-controls">
+<label for="regularities-size">Número de partículas</label>
+<select id="regularities-size"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select>
+<label class="weight-label" for="regularities-prior">Peso da preparação compartilhada <span data-regularities-prior></span></label>
+<input id="regularities-prior" type="range" min="0" max="8" step="1" value="0">
+<label for="regularities-scale">Escala do gráfico</label>
+<select id="regularities-scale"><option value="fraction">Fração à esquerda</option><option value="scaled">Desvio ampliado</option></select>
+<label for="regularities-epsilon">Tolerância <span data-regularities-epsilon></span></label>
+<select id="regularities-epsilon"><option value="16">Um dezesseis avos</option><option value="8">Um oitavo</option><option value="4" selected>Um quarto</option></select>
+</div>
+<figure class="fluctuations-plot regularities-plot">
+<div class="fluctuations-chart"><div aria-hidden="true" class="probability-axis" data-regularities-y></div><svg viewBox="0 0 600 260" role="img" aria-label="Funções de distribuição" data-regularities-chart></svg></div>
+<div aria-hidden="true" class="fluctuations-axis" data-regularities-x></div>
+<div class="plot-legend"><span><i class="regularities-legend-law"></i>Lei da contagem</span><span data-regularities-band><i class="regularities-legend-band"></i>Faixa de tolerância</span><span data-regularities-reference hidden><i class="legend-mean"></i>Normal padrão</span></div>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Probabilidade de desvio da fração</dt><dd data-regularities-value="tail"></dd></div>
+<div><dt>Variância na escala do gráfico</dt><dd data-regularities-value="variance"></dd></div>
+<div><dt>Cota de Chebyshev</dt><dd data-regularities-value="chebyshev"></dd></div>
+<div><dt>Cota exponencial por protocolo</dt><dd data-regularities-value="exponential"></dd></div>
+<div class="variance-total" data-regularities-outside hidden><dt>Probabilidade fora da janela do gráfico</dt><dd data-regularities-value="outside"></dd></div>
+</dl>
+</div>
+<details class="fluctuations-table regularities-table"><summary>Ler valores da função de distribuição</summary><div class="table-scroll"><table><caption>Probabilidades acumuladas nos pontos do eixo</caption><thead><tr><th scope="col" data-regularities-threshold></th><th scope="col" data-regularities-cdf></th><th scope="col" data-regularities-normal hidden></th></tr></thead><tbody data-regularities-rows></tbody></table></div></details>
+</div>

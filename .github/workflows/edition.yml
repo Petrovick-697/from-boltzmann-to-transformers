@@ -1,0 +1,74 @@
+name: Compilar e publicar a edição
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edicao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Instalar os compiladores fixados
+        run: |
+          mkdir -p tmp/tools/bin
+          curl --fail --location --retry 3 https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz -o tmp/tools/pandoc.tar.gz
+          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  tmp/tools/pandoc.tar.gz' | sha256sum -c -
+          tar -xzf tmp/tools/pandoc.tar.gz -C tmp/tools
+          curl --fail --location --retry 3 https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-gnu.tar.gz -o tmp/tools/tectonic.tar.gz
+          echo '875fbbc9ab48560d7776088c608e0beee49197b57ab4a2f6c5385b2c661c842f  tmp/tools/tectonic.tar.gz' | sha256sum -c -
+          tar -xzf tmp/tools/tectonic.tar.gz -C tmp/tools/bin
+          echo "$PWD/tmp/tools/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
+          echo "$PWD/tmp/tools/bin" >> "$GITHUB_PATH"
+      - name: Instalar dependências de teste
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install playwright install --with-deps chromium
+      - name: Compilar e testar
+        run: |
+          npm run build
+          npm test
+          npm run check
+          npm run test:browser
+      - name: Guardar a edição compilada
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: edicao
+          path: dist/
+          include-hidden-files: true
+      - name: Preparar a publicação
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: dist/
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
