@@ -1,0 +1,35 @@
+{
+  "relations": [
+    { "from": "index.html#sec:determinismo", "to": "mecanica.html#sec:fluxo-hamiltoniano", "kind": "aprofundamento" },
+    { "from": "index.html#sec:correlacoes", "to": "regularidades.html#prop:concentracao", "kind": "antecipação" },
+    { "from": "probabilidade.html#sec:resultados", "to": "index.html#sec:contagem", "kind": "motivação" },
+    { "from": "probabilidade.html#prop:continuidade", "to": "probabilidade.html#def:espaco-probabilidade", "kind": "lógica" },
+    { "from": "probabilidade.html#prop:bayes", "to": "probabilidade.html#def:condicional", "kind": "lógica" },
+    { "from": "flutuacoes.html#def:variavel", "to": "probabilidade.html#def:sigma", "kind": "lógica" },
+    { "from": "flutuacoes.html#def:independencia-variaveis", "to": "probabilidade.html#sec:independencia", "kind": "generalização" },
+    { "from": "flutuacoes.html#prop:transferencia", "to": "flutuacoes.html#prop:monotona", "kind": "lógica" },
+    { "from": "flutuacoes.html#prop:matriz-covariancia", "to": "flutuacoes.html#prop:variancia-soma", "kind": "lógica" },
+    { "from": "flutuacoes.html#prop:matriz-covariancia", "to": "mecanica.html#lab-fases", "kind": "aplicação" },
+    { "from": "regularidades.html#prop:limite-central", "to": "flutuacoes.html#def:independencia-variaveis", "kind": "lógica" },
+    { "from": "regularidades.html#prop:limite-central", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
+    { "from": "regularidades.html#prop:lei-fraca-variancia", "to": "regularidades.html#prop:chebyshev", "kind": "lógica" },
+    { "from": "combinatoria.html#sec:stirling", "to": "flutuacoes.html#sec:gaussiana", "kind": "lógica" },
+    { "from": "combinatoria.html#sec:stirling", "to": "regularidades.html#prop:concentracao", "kind": "aplicação" },
+    { "from": "combinatoria.html#prop:entropia-maxima", "to": "combinatoria.html#prop:entropia-concavidade", "kind": "lógica" },
+    { "from": "variacional.html#sec:simplex-variacional", "to": "combinatoria.html#prop:entropia-concavidade", "kind": "lógica" },
+    { "from": "variacional.html#prop:lagrange-afim", "to": "variacional.html#prop:criterios-variacionais", "kind": "lógica" },
+    { "from": "mecanica.html#sec:formulacao-hamiltoniana", "to": "variacional.html#sec:otimizacao-restrita", "kind": "analogia" },
+    { "from": "mecanica.html#sec:transporte-fases", "to": "flutuacoes.html#prop:transferencia", "kind": "lógica" },
+    { "from": "mecanica.html#sec:transporte-fases", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" }
+  ],
+  "pending": [
+    {
+      "from": "mecanica.html#sec:transporte-fases",
+      "question": "Invariância do volume de fases para fluxos hamiltonianos gerais e distinção entre estacionariedade e equilíbrio. Desenvolvimento previsto com o teorema de Liouville."
+    },
+    {
+      "from": "variacional.html#sec:simplex-variacional",
+      "question": "Determinação da lei de máxima entropia com média prescrita. O capítulo demonstra existência e unicidade; o cálculo explícito pertence ao princípio variacional de Gibbs."
+    }
+  ]
+}

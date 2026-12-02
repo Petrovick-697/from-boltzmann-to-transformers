@@ -65,11 +65,11 @@ test('probabilidade: entradas fora do modelo não produzem probabilidades', () =
   for (const n of [-1, 5, 0.5, NaN, '2']) assert.throws(() => prepare(4, n), RangeError);
 });
 
-test('probabilidade: a introdução canônica permanece preservada e a nova unidade é separada', () => {
-  const { createHash } = require('node:crypto');
-  const file = 'tex/sections/00-introducao.tex';
-  // Hash da versão entregue na introdução; funciona também em checkouts rasos de CI.
-  const old = '83bcf91480a041a96e9a1c20290fff7aa3c32407d8fa04c17f289f8b38bfcfa6';
-  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex'), old);
+test('probabilidade: a introdução e o capítulo de probabilidade conservam destinos próprios', () => {
+  const introduction = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+  const probability = fs.readFileSync(path.join(root, 'dist/probabilidade.html'), 'utf8');
+  assert.match(introduction, /id="sec:introducao"/);
+  assert.match(probability, /id="def:espaco-probabilidade"/);
+  assert.match(probability, /href="index\.html#sec:contagem"/);
   assert.ok(fs.existsSync(path.join(root, 'dist/probabilidade.pdf')));
 });

@@ -1,8 +1,9 @@
 \section{A construção matemática da probabilidade}
 \label{sec:probabilidade}
 
-Na introdução, dezesseis sequências de lados produziram somente cinco
-contagens de partículas. Foi possível calcular a probabilidade de uma
+Na \href{introducao.pdf#sec:contagem}{caixa de quatro partículas},
+dezesseis sequências de lados produziram somente cinco contagens.
+Foi possível calcular a probabilidade de uma
 contagem porque sabíamos quais sequências a produziam e quais pesos lhes
 havíamos atribuído. Essas duas informações desempenham papéis diferentes.
 O conjunto de possibilidades define as perguntas que podemos formular;
@@ -96,6 +97,7 @@ Se há sobreposição, os pesos de \(A\cap B\) aparecem duas vezes na soma
 somar perguntas sobrepostas será preservada no formalismo geral.
 
 \begin{proposition}[O modelo finito é determinado pelos pesos]
+\phantomsection
 \label{prop:pesos-finitos}
 Os pesos acima definem uma função não negativa e normalizada em todos os
 subconjuntos de \(\Omega\), aditiva em uniões disjuntas. Reciprocamente,
@@ -152,6 +154,7 @@ interseção \(\bigcap_{j=1}^{\infty}A_j\). Admitir essas perguntas requer
 fechamento sob operações enumeráveis, e não apenas sob operações finitas.
 
 \begin{definition}[\(\sigma\)-álgebra e espaço mensurável]
+\phantomsection
 \label{def:sigma}
 Seja \(\Omega\) um conjunto não vazio. Uma \(\sigma\)-álgebra em \(\Omega\)
 é uma coleção \(\mathcal F\) de subconjuntos de \(\Omega\) tal que
@@ -214,6 +217,7 @@ a normalização. Preservar essa regra é uma escolha estrutural da teoria
 que adotaremos, a aditividade enumerável.
 
 \begin{definition}[Espaço de probabilidade]
+\phantomsection
 \label{def:espaco-probabilidade}
 Seja \(\mathcal F\) uma \(\sigma\)-álgebra em \(\Omega\). Uma medida de
 probabilidade é uma função \(\Prob:\mathcal F\to[0;1]\) com
@@ -254,6 +258,7 @@ Antes de fazer inferências, precisamos garantir que operações diferentes
 sobre as mesmas perguntas não produzam respostas incompatíveis.
 
 \begin{proposition}[Complementos, monotonicidade e sobreposição]
+\phantomsection
 \label{prop:regras}
 Em qualquer espaço de probabilidade, o evento vazio tem probabilidade zero
 e a probabilidade é finitamente aditiva em eventos disjuntos. Para eventos
@@ -325,6 +330,7 @@ acompanham esse aumento. A resposta virá dos axiomas, sem uma hipótese
 adicional sobre a forma das regiões.
 
 \begin{proposition}[Continuidade da probabilidade]
+\phantomsection
 \label{prop:continuidade}
 Para eventos crescentes \(A_j\), escrevendo
 \(A=\bigcup_{j=1}^{\infty}A_j\), temos
@@ -421,6 +427,7 @@ pesos iniciais não fossem iguais, contar os resultados restantes não
 bastaria: teríamos de preservar seus pesos relativos.
 
 \begin{definition}[Probabilidade condicional a um evento]
+\phantomsection
 \label{def:condicional}
 Em um espaço de probabilidade, sejam \(A,B\in\mathcal F\), com
 \(\Prob(B)>0\). Definimos
@@ -438,6 +445,7 @@ seja isenta de perturbação, nem equivale a intervir no mecanismo que produz
 o sistema.
 
 \begin{proposition}[Uma nova probabilidade]
+\phantomsection
 \label{prop:condicionada}
 Fixado \(B\in\mathcal F\) com \(\Prob(B)>0\), a função
 \(\Prob_B(A)=\Prob(A\mid B)\), para \(A\in\mathcal F\), é uma medida de
@@ -510,6 +518,7 @@ Em algumas preparações, saber que \(B\) ocorreu não muda a previsão de
 igualdade equivale a uma relação simétrica que não exige divisão.
 
 \begin{definition}[Independência de eventos]
+\phantomsection
 \label{def:independencia}
 Dois eventos \(A\) e \(B\) são independentes, relativamente à medida
 \(\Prob\), quando
@@ -604,9 +613,12 @@ afirmações sobre medidas diferentes e precisam ser verificadas separadamente.
 
 Podemos conhecer a previsão de uma observação para cada um de vários
 protocolos de preparação, mas não saber qual protocolo foi empregado.
-Precisamos combinar as previsões de acordo com os pesos atribuídos aos
-protocolos. Depois da observação, queremos refazer esses pesos. Uma
-partição do espaço expressa exatamente essa situação.
+Desenhe mentalmente as alternativas \(B\cap H_i\). Elas são pedaços do
+mesmo evento \(B\), separados pelo protocolo \(H_i\). Antes de observar
+\(B\), somamos o peso de todos os pedaços. Depois da observação,
+tomamos \(B\) como o espaço de referência e perguntamos qual fração
+desse peso pertence a cada pedaço. A mesma decomposição responde às
+duas perguntas.
 
 Uma família finita ou enumerável \((H_i)_{i\in I}\) é uma \emph{partição}
 de \(\Omega\) quando seus conjuntos são não vazios, dois a dois disjuntos
@@ -614,6 +626,7 @@ e têm união \(\Omega\). Vamos supor que todos sejam mensuráveis. Cada
 resultado pertence a uma e somente uma das alternativas \(H_i\).
 
 \begin{proposition}[Probabilidade total e teorema de Bayes]
+\phantomsection
 \label{prop:bayes}
 Seja \((H_i)_{i\in I}\) uma partição mensurável finita ou enumerável.
 Escreva \(I_+=\{i\in I:\Prob(H_i)>0\}\). Para todo evento \(B\),
@@ -634,7 +647,8 @@ Se \(\Prob(B)>0\) e \(j\in I_+\), então
 \begin{proof}
 Os conjuntos \(B\cap H_i\) são disjuntos e têm união \(B\). A
 aditividade dá \(\Prob(B)=\sum_{i\in I}\Prob(B\cap H_i)\).
-Quando \(\Prob(H_i)=0\), a monotonicidade implica
+Quando \(\Prob(H_i)=0\), a
+\hyperref[prop:regras]{monotonicidade} implica
 \(\Prob(B\cap H_i)=0\). Podemos excluir esses termos. Nos demais,
 a regra da multiplicação fornece
 \(\Prob(B\cap H_i)=\Prob(B\mid H_i)\Prob(H_i)\), o que demonstra
@@ -660,9 +674,10 @@ fixado, esses valores não precisam somar um sobre as hipóteses. As
 probabilidades anteriores \(\Prob(H_j)\) fornecem os pesos que faltam;
 o denominador normaliza os produtos para a observação recebida.
 
-Consideremos dois protocolos da introdução: \(H_{\mathrm I}\), em que os
-lados das quatro partículas são escolhidos independentemente, e
-\(H_{\mathrm C}\), em que todas recebem o mesmo lado. Em cada protocolo,
+Consideremos os \href{introducao.pdf#lab-ocupacao}{dois protocolos
+da caixa}. No protocolo \(H_{\mathrm I}\), os
+lados das quatro partículas são escolhidos independentemente. No protocolo
+\(H_{\mathrm C}\), todas recebem o mesmo lado. Em cada protocolo,
 esquerda e direita têm chances iguais. Suponhamos, adicionalmente, uma
 escolha inicial entre os protocolos com probabilidades
 \(\dfrac12\) e \(\dfrac12\). Um resultado dessa experiência ampliada é
@@ -837,23 +852,18 @@ A bancada faz contas exatas em um modelo finito; não estima parâmetros
 a partir de dados experimentais.}
 
 Uma contagem extrema favorece a preparação compartilhada quando ambas têm
-peso anterior positivo. Contudo, o tamanho da atualização depende desse
-peso. Se a hipótese foi excluída pelo peso anterior zero, uma observação de
-probabilidade positiva não a recupera por condicionamento. Se a observação
-tem peso zero no modelo inteiro, é o próprio procedimento de atualização
-por essa razão que deixa de fornecer uma resposta. Esses casos separam
-uma mudança legítima de informação de uma revisão das hipóteses do modelo.
+peso anterior positivo. Quanto a posterior se move depende desse peso.
+Hipóteses de peso zero continuam excluídas após qualquer observação
+de probabilidade positiva. Mudar a lista de alternativas ou atribuir
+peso a uma hipótese antes excluída exige revisar a preparação proposta.
 
-O formalismo permite agora duas operações bem determinadas: somar pesos
-quando deixamos de distinguir alternativas e restringir e renormalizar
-quando recebemos uma informação. Axiomas e demonstrações garantem a
-coerência dessas operações; a adequação dos pesos a uma preparação continua
-sendo uma questão de modelagem. Para uma leitura complementar sobre
-condicionamento e independência, ver Bertsekas e Tsitsiklis
+Somamos pesos para agrupar alternativas. Ao receber uma informação,
+restringimos o espaço e renormalizamos os pesos. Uma leitura complementar
+sobre condicionamento e independência é dada por Bertsekas e Tsitsiklis
 \citep{bertsekas-tsitsiklis-summary}.
 
-O passo seguinte será tratar sistematicamente as grandezas que medimos como
-funções sobre um espaço de probabilidade. Aqui já fizemos isso em tabelas
-finitas de contagens. Precisaremos estender a ideia, explicar quais funções
-preservam a mensurabilidade e construir médias e flutuações. Essa será a
-pergunta do próximo capítulo.
+Aqui já tratamos as contagens como funções em tabelas finitas. Para
+estender a ideia, a
+\href{flutuacoes.pdf#def:variavel}{definição de variável aleatória}
+explicita quais leituras produzem eventos mensuráveis. A partir delas
+poderemos construir médias e flutuações.

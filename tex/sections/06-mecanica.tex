@@ -160,7 +160,10 @@ estacionárias da ação
 \]
 entre curvas com os mesmos extremos. A condição de
 primeira variação nula também pode ocorrer em um
-ponto de sela da ação. Para uma variação suave
+ponto de sela da ação. Como no estudo das
+\href{variacional.pdf#sec:otimizacao-restrita}{direções admissíveis},
+a restrição determina quais variações podemos usar.
+Para uma variação suave
 \(\eta\) que se anula nos extremos, derivar
 \(\mathcal S[q+\epsilon\eta]\) em \(\epsilon=0\)
 dá a integral de \(L_q\cdot\eta+L_v\cdot\dot\eta\),
@@ -366,8 +369,9 @@ energias não especifica onde os estados estão.
 Em vez de saber \(z_0\) exatamente, suponha que uma
 preparação forneça uma medida de probabilidade
 \(\mu_0\) sobre o espaço de fases, com os conjuntos
-borelianos como eventos. Os capítulos sobre
-probabilidade já nos dão a linguagem para descrevê-la.
+borelianos como eventos. É um
+\href{probabilidade.pdf#def:espaco-probabilidade}{espaço de probabilidade}
+em que os resultados são estados iniciais.
 Em coordenadas numa região de \(\R^{2d}\), se a
 medida tem densidade \(\rho_0\) com respeito ao
 volume \(dz=dq\,dp\), então
@@ -434,8 +438,8 @@ medir apenas a posição deixa o momento em aberto.
 
 Para a preparação gaussiana do exemplo,
 \(\E[Q^2]=1+\frac14\) e \(\E[P^2]=\frac1{16}\),
-pela identidade que relaciona variância, média e
-segundo momento. Como \(H/E_a=Q^2+P^2\), segue que
+pela \href{flutuacoes.pdf#prop:variancia}{identidade do segundo momento}.
+Como \(H/E_a=Q^2+P^2\), segue que
 \[
 \frac{\E_{\mu_0}[H]}{E_a}=\frac{21}{16}.
 \]
@@ -460,18 +464,20 @@ e \(Z_t=\Phi_t(Z_0)\), sua lei é
 \end{aligned}
 \]
 Aqui \(\Phi_t^{-1}(B)\) é a preimagem de \(B\).
-Escrevemos \(\mu_t=(\Phi_t)_*\mu_0\) e dizemos
-que o fluxo transporta a lei inicial.
+É a construção da
+\href{flutuacoes.pdf#def:lei}{medida imagem},
+agora de um espaço de fases em si mesmo. Escrevemos
+\(\mu_t=(\Phi_t)_*\mu_0\) e dizemos que o fluxo
+transporta a lei inicial.
 Se \(A\) é integrável na lei final, então
 \[
 \E_{\mu_t}[A]=\E_{\mu_0}[A\circ\Phi_t].
 \]
-A igualdade vale primeiro para indicadores pela regra
-da preimagem, depois para combinações lineares. A
-aproximação por funções simples e a convergência
-monótona estendem o resultado às partes positiva
-e negativa de um observável integrável.
-Podemos, assim, calcular a leitura média acompanhando
+A \href{flutuacoes.pdf#prop:transferencia}{prova da transferência para a lei}
+começa nos indicadores dos eventos e passa a funções
+simples. A convergência monótona estende a identidade
+às partes positiva e negativa de um observável integrável.
+Assim, podemos calcular a leitura média acompanhando
 os estados iniciais até o instante desejado.
 
 Se \(\mu_0\) tem densidade e \(\Phi_t\) é um
@@ -507,19 +513,33 @@ na fase \(\tau\), a linearidade da esperança dá
 \E[P_\tau]&=-\sin\tau .
 \end{aligned}
 \]
-Como \(Q_\tau=cQ_0+sP_0\) e \(Q_0,P_0\)
-têm covariância zero, a variância da posição adimensional é
+Para seguir a forma da nuvem, precisamos também dos
+segundos momentos. A
+\href{flutuacoes.pdf#prop:matriz-covariancia}{transformação da covariância}
+sob uma aplicação linear dá
 \[
-\Var(Q_\tau)=\tfrac14\cos^2\tau+\tfrac1{16}\sin^2\tau .
+\begin{aligned}
+\Sigma_\tau&=R_\tau\Sigma_0 R_\tau^\top,\\
+\Sigma_0&=\operatorname{diag}(\tfrac14,\tfrac1{16}).
+\end{aligned}
+\]
+A matriz inicial é diagonal porque \(Q_0,P_0\) são
+independentes. A primeira entrada diagonal e a entrada
+fora da diagonal da matriz transportada dão
+\[
+\begin{aligned}
+\Var(Q_\tau)&=\tfrac14 c^2+\tfrac1{16}s^2,\\
+\operatorname{Cov}(Q_\tau,P_\tau)&=-\tfrac3{16}cs .
+\end{aligned}
 \]
 Para a mesma preparação, temos
 \[
 \begin{array}{c|cc}
-\tau & \E[Q_\tau] & \Var(Q_\tau)\\
+\tau & \Var(Q_\tau) & \operatorname{Cov}(Q_\tau,P_\tau)\\
 \hline
-0 & 1 & \tfrac14\\
-\pi/2 & 0 & \tfrac1{16}\\
-\pi & -1 & \tfrac14
+0 & \tfrac14 & 0\\
+\pi/4 & \tfrac5{32} & -\tfrac3{32}\\
+\pi/2 & \tfrac1{16} & 0
 \end{array}
 \]
 A variância inicial menor era a de \(P_0\). Após
@@ -528,6 +548,16 @@ herda essa variância. Cada trajetória manteve a
 sua energia, e também a distribuição de energias se
 manteve, pois \(H\circ\Phi_t=H\). A distribuição
 de posições mudou.
+
+Em \(\tau=\pi/4\), a covariância é \(-3/32\).
+A elipse se inclina para baixo da esquerda para a
+direita. O produto entre os desvios de posição e
+momento, tomado em média, registra essa inclinação.
+Assim, a dinâmica cria correlação entre as duas
+coordenadas de uma preparação inicialmente independente.
+Na \href{mecanica.html#lab-fases}{bancada interativa}, podemos
+acompanhar a inclinação e o sinal da covariância durante toda
+a rotação.
 
 Podemos voltar à leitura usada na caixa e perguntar
 qual é a probabilidade de a partícula estar à direita.
@@ -551,9 +581,10 @@ acompanha o contorno que no início satisfaz
 \(4(Q-1)^2+16P^2=4\); sua marca central é a média
 do par \((Q,P)\). A gaussiana se estende além desse
 contorno. Compare a largura horizontal da elipse
-no início e depois de um quarto de período, e confira
-a variação de \(\Var(Q)\) ao lado da energia constante
-do estado marcado.}
+no início e depois de um quarto de período. Em um
+oitavo de período, observe a inclinação da elipse
+e o sinal da covariância. O ponto marcado mantém
+a mesma energia durante toda a volta.}
 
 Para prever a lei em outro instante, usamos a lei inicial
 e a imagem de seus estados pelo fluxo. O oscilador tornou

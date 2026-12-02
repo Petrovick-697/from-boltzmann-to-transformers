@@ -16,16 +16,15 @@ desvios quadráticos em relação à média, e a covariância explicará como
 esses desvios se combinam. Depois perguntaremos o que muda quando uma
 parte do resultado já é conhecida.
 
-Usaremos o espaço de probabilidade \((\Omega,\mathcal F,\Prob)\) e a
-continuidade da probabilidade construídos no capítulo 2. Pressuporemos
-cálculo diferencial e integral de uma variável, séries geométricas e
-álgebra linear finita. A integração em relação a uma medida será
-construída aqui. A existência da esperança condicional para uma
-sigma-álgebra arbitrária dependerá de um resultado externo, identificado
-no ponto de uso. Na normalização gaussiana, usaremos também a mudança
-para coordenadas polares do cálculo de várias variáveis. Nenhuma das
-comparações de preparações pressupõe uma dinâmica molecular ou uma
-identificação entre médias temporais e médias de preparação.
+Usaremos a
+\href{probabilidade.pdf#def:espaco-probabilidade}{definição de espaço de probabilidade}
+e a
+\href{probabilidade.pdf#prop:continuidade}{continuidade da probabilidade}.
+Pressuporemos cálculo de uma variável, séries geométricas e álgebra
+linear finita. Construiremos a integral em relação a uma medida.
+Na normalização da gaussiana, usaremos coordenadas polares.
+A existência da esperança condicional geral usará o teorema
+de Radon--Nikodym, identificado no ponto de uso.
 
 \subsection{Do resultado completo à leitura de um observável}
 \label{sec:observaveis}
@@ -58,6 +57,7 @@ precisa pertencer aos eventos admitidos pelo modelo. É essa exigência,
 e não uma hipótese de continuidade, que conduz à mensurabilidade.
 
 \begin{definition}[Variável aleatória real]
+\phantomsection
 \label{def:variavel}
 Uma função \(X:\Omega\to\R\) é uma variável aleatória se é mensurável
 de \((\Omega,\mathcal F)\) em \((\R,\mathcal B(\R))\), onde
@@ -76,6 +76,7 @@ A contagem é uma leitura disponível nesse registro; a identidade da
 primeira partícula não é.
 
 \begin{proposition}[Critério pelas semirretas]
+\phantomsection
 \label{prop:semirretas}
 Uma função real \(X\) é mensurável se, e somente se,
 \(\{X\leq t\}\in\mathcal F\) para todo \(t\in\R\). Basta verificar
@@ -119,6 +120,7 @@ desde que somemos corretamente todos os pesos que levam à mesma leitura.
 Essa reunião de pesos define uma nova medida, agora no espaço de valores.
 
 \begin{definition}[Lei de uma variável aleatória]
+\phantomsection
 \label{def:lei}
 A lei de \(X\) é a medida \(\mu_X\) nos borelianos da reta dada por
 \[
@@ -135,6 +137,21 @@ aditividade de \(\mu_X\). Variáveis diferentes, até em espaços
 amostrais diferentes, podem ter a mesma lei. A lei de uma variável
 isolada não especifica sua dependência com outra variável.
 
+\phantomsection
+\label{def:independencia-variaveis}
+Para formular a independência das leituras, usamos os eventos que
+elas permitem observar. Para borelianos \(B_i\), ponha \(A_i=\{X_i\in B_i\}\).
+Dizemos que \(X_1,\ldots,X_d\) são independentes quando, para todas essas
+escolhas, vale
+\[
+\Prob\!\left(\bigcap_{i=1}^d A_i\right)=\prod_{i=1}^d\Prob(A_i).
+\]
+Escolher \(B_i=\R\) nos índices omitidos dá o mesmo critério
+para qualquer subfamília. Para uma sequência, exigimos a condição
+em toda subfamília finita. Essa é a extensão da
+\href{probabilidade.pdf#sec:independencia}{independência de eventos}
+a observáveis com valores contínuos.
+
 Quando \(X\) toma valores em um conjunto enumerável
 \(\{x_1,x_2,\ldots\}\), escrevemos
 \[
@@ -149,8 +166,9 @@ distribuição acumulada
 F_X(t)=\Prob(X\leq t).
 \]
 Ela é não decrescente. Se \(t_k\downarrow t\), os eventos
-\(\{X\leq t_k\}\) decrescem para \(\{X\leq t\}\); a continuidade
-da probabilidade prova que \(F_X\) é contínua à direita. Como \(X\)
+\(\{X\leq t_k\}\) decrescem para \(\{X\leq t\}\). A
+\href{probabilidade.pdf#prop:continuidade}{continuidade por cima}
+prova que \(F_X\) é contínua à direita. Como \(X\)
 é real e finita, os eventos \(\{X\leq k\}\) crescem para \(\Omega\),
 e \(\{X\leq-k\}\) decrescem para o vazio. Logo os limites de
 \(F_X\) nos extremos da reta são um e zero. Pela continuidade por baixo,
@@ -181,7 +199,8 @@ um espaço de medida \((S,\mathcal A,m)\): \(m\) tem valores em
 abrange tanto uma probabilidade como a medida de comprimento \(\lambda\)
 em \(\mathcal B(\R)\), com \(\lambda([a,b])=b-a\) para \(a\leq b\).
 Assumimos sua existência \citep[seção 2D, resultados 2.68 e 2.69]{axler-integracao}.
-O capítulo 2 já usou sua restrição a \([0,1]\).
+Sua restrição a \([0,1]\) deu a
+\href{probabilidade.pdf#sec:continuo}{lei uniforme da primeira posição}.
 
 Uma função simples não negativa tem a forma
 \[
@@ -201,6 +220,7 @@ A mesma partição comum mostra a aditividade, a homogeneidade não
 negativa e a monotonicidade da integral de funções simples.
 
 \begin{definition}[Integral não negativa e esperança]
+\phantomsection
 \label{def:integral}
 Para uma função mensurável \(f:S\to[0,\infty]\), definimos
 \[
@@ -438,6 +458,7 @@ somas em contribuições individuais e cruzadas. Essa é uma escolha
 matemática útil; não é a única medida possível de dispersão.
 
 \begin{definition}[Momentos, variância e desvio padrão]
+\phantomsection
 \label{def:variancia}
 Para um inteiro \(r\geq1\), o momento de ordem \(r\) é \(\E X^r\)
 quando \(\E|X|^r<\infty\). Com \(\mu=\E X\), o momento central
@@ -461,6 +482,7 @@ nessa condição porque
 \(|x-\mu|^r\leq2^r(|x|^r+|\mu|^r)\).
 
 \begin{proposition}[Identidades da variância]
+\phantomsection
 \label{prop:variancia}
 Para \(X\in L^2\), \(\mu=\E X\) e \(a,b,c\in\R\),
 \[
@@ -520,6 +542,7 @@ sinal, eles se reforçam; se ocorrem com sinais opostos, podem se
 compensar. O produto dos desvios conserva essa informação.
 
 \begin{definition}[Covariância e correlação]
+\phantomsection
 \label{def:covariancia}
 Para \(X,Y\in L^2\), escreva \(U=X-\E X\) e \(V=Y-\E Y\).
 Definimos
@@ -545,6 +568,7 @@ correlação é adimensional, mas eliminar unidades não elimina suas
 limitações: ela resume uma associação linear.
 
 \begin{proposition}[Desigualdade de Cauchy--Schwarz]
+\phantomsection
 \label{prop:cauchy}
 Para \(U,V\in L^2\),
 \[
@@ -628,12 +652,13 @@ B=2\sum_{i<j}a_i a_j
 \begin{proof}
 A soma centrada é \(\sum_i a_i(X_i-\E X_i)\). Ao elevar ao
 quadrado, os produtos com índices diferentes aparecem duas vezes.
-Cada produto é integrável pela desigualdade usada acima. A
+Cada produto é integrável por
+\hyperref[prop:cauchy]{Cauchy--Schwarz}. A
 linearidade da esperança pode, portanto, ser aplicada a essa soma
 finita, produzindo a fórmula.
 \end{proof}
 
-Para duas variáveis, o termo adicional é
+Para a soma de duas variáveis com coeficientes unitários, o termo adicional é
 \(2\operatorname{Cov}(X,Y)\). Se as variáveis são duas a duas não
 correlacionadas, os termos cruzados desaparecem. A independência é
 uma condição suficiente para isso, mas é mais forte que o necessário.
@@ -670,6 +695,7 @@ Sua diagonal contém as variâncias; os termos fora da diagonal
 registram como pares de desvios se combinam.
 
 \begin{proposition}[Positividade e transformação da covariância]
+\phantomsection
 \label{prop:matriz-covariancia}
 A matriz \(\Sigma\) é simétrica e semidefinida positiva. Para
 todo \(u\in\R^d\),
@@ -712,6 +738,11 @@ as coordenadas têm unidades diferentes, os coeficientes de
 somar uma energia a uma posição sem conversão não define uma
 leitura física.
 
+No \href{mecanica.pdf#lab-fases}{oscilador em espaço de fases},
+a aplicação \(A\) é uma rotação no plano da posição e do momento.
+A matriz transportada explica a inclinação da distribuição e
+permite calcular os termos cruzados em cada instante.
+
 \subsection{A mesma média pode ocultar flutuações coletivas}
 \label{sec:preparacoes-flutuacoes}
 
@@ -719,10 +750,11 @@ Voltemos à caixa e admitamos todos os subconjuntos de
 \(\Omega_N\) como eventos. Sob a preparação \(I\), as
 \(N\) escolhas são independentes, com pesos \(\frac12\) para cada
 lado. Sob \(C\), uma única escolha com esses mesmos pesos coloca
-todas as partículas no mesmo lado. Como no capítulo 2, misturamos
-as preparações: escolhemos \(C\) com probabilidade \(a\) e
+todas as partículas no mesmo lado. Para
+\href{probabilidade.pdf#prop:bayes}{combinar previsões sob os dois protocolos},
+escolhemos \(C\) com probabilidade \(a\) e
 \(I\) com probabilidade \(1-a\), \(0\leq a\leq1\).
-Para registrar a preparação, como no capítulo 2, usamos os
+Para registrar a preparação, usamos os
 pares \((h,\omega)\in\{I,C\}\times\Omega_N\), com todos os
 subconjuntos como eventos. O peso de um par é o peso da
 preparação \(h\) multiplicado pelo peso da sequência
@@ -751,7 +783,8 @@ O vetor das ocupações tem, portanto,
 +\frac a4\mathbf1\mathbf1^{\mathsf T},
 \]
 onde \(I_N\) é a identidade e \(\mathbf1\) é o vetor com todas
-as entradas iguais a um. Aplicando a variância de uma soma,
+as entradas iguais a um. Aplicando a
+\hyperref[prop:variancia-soma]{variância de uma soma}, temos
 \[
 \begin{gathered}
 \Var(n)=\frac N4+\frac{aN(N-1)}4\\
@@ -809,8 +842,10 @@ da dispersão resta quando fazemos uma medida parcial.
 Uma média sem condicionamento usa toda a distribuição de preparação.
 Depois de conhecer uma leitura, alguns resultados deixam de ser
 compatíveis com a informação disponível. Para um evento \(H\) com
-\(\Prob(H)>0\), a probabilidade condicional do capítulo 2 dá, para
-\(X\in L^1\),
+\(\Prob(H)>0\), a
+\href{probabilidade.pdf#def:condicional}{medida condicionada a \(H\)}
+atribui a \(A\) a massa \(\Prob(A\cap H)/\Prob(H)\). Integrar
+\(X\in L^1\) com essa medida dá
 \[
 \E[X\mid H]
 =\frac{\E[X\mathbf1_H]}{\Prob(H)}.
@@ -843,6 +878,7 @@ com convergência absoluta, mostra que
 quando a informação não consiste em uma partição enumerável.
 
 \begin{definition}[Esperança condicional a uma sigma-álgebra]
+\phantomsection
 \label{def:esperanca-condicional}
 Se \(X\in L^1\) e \(\mathcal G\subseteq\mathcal F\) é uma
 sigma-álgebra, uma versão de \(\E[X\mid\mathcal G]\) é uma
@@ -884,6 +920,7 @@ definição. Isso prova existência, deixando à vista o único
 teorema adicional usado nesse passo.
 
 \begin{proposition}[Unicidade e regras de condicionamento]
+\phantomsection
 \label{prop:condicionamento}
 A esperança condicional é única a menos de igualdade q.c.
 Ela é linear, preserva a não negatividade e fixa as variáveis
@@ -944,6 +981,7 @@ pode inferir um valor único em cada resultado de probabilidade
 zero por essa definição.
 
 \begin{proposition}[Decomposição da variância total]
+\phantomsection
 \label{prop:variancia-total}
 Se \(X\in L^2\), \(Z=\E[X\mid\mathcal G]\) e
 \(W=\E[X^2\mid\mathcal G]\), então \(Z\in L^2\) e, q.c.,
@@ -1095,6 +1133,7 @@ O ganho vem acompanhado de uma exigência: essa exponencial
 precisa ser integrável onde pretendemos diferenciá-la.
 
 \begin{definition}[Função geradora de momentos]
+\phantomsection
 \label{def:gerador}
 Para uma variável real \(X\), definimos, com valores possivelmente
 infinitos,
@@ -1259,6 +1298,7 @@ O cálculo bidimensional acima ocorre somente em regiões
 limitadas, com o integrando contínuo, antes dessa passagem.
 
 \begin{definition}[Lei normal ou gaussiana]
+\phantomsection
 \label{def:gaussiana}
 Para \(\mu\in\R\) e \(\sigma>0\), a notação
 \(X\sim\mathcal N(\mu,\sigma^2)\) significa que \(X\) tem
@@ -1293,41 +1333,31 @@ K_X(t)=\mu t+\frac{\sigma^2t^2}{2}.
 \]
 O gerador é finito para os dois sinais de \(t\); a condição
 exponencial da \hyperref[prop:gerador]{proposição sobre derivadas}
-está satisfeita. Portanto
-\[
-\begin{gathered}
-\E X=\mu,\quad \Var(X)=\sigma^2,\\
-\kappa_j=0\quad(j\geq3).
-\end{gathered}
-\]
-Os parâmetros receberam agora sua interpretação. Cumulantes
-de ordem superior nulos não significam momentos superiores
-nulos. Para \(Z\sim\mathcal N(0,1)\), a derivada de quarta
+está satisfeita. O termo linear dá \(\E X=\mu\) e o quadrático
+dá \(\Var(X)=\sigma^2\). Como \(K_X\) é quadrática,
+\(\kappa_j=0\) para \(j\geq3\). Os momentos de ordem superior
+ainda podem ser positivos.
+
+\phantomsection
+\label{eq:quarto-momento-normal}
+Para \(Z\sim\mathcal N(0,1)\), a derivada de quarta
 ordem de \(e^{\frac{t^2}2}\) em zero é três, pois o coeficiente de
 \(t^4\) é \(\frac18\). Logo \(\E Z^4=\frac{4!}{8}=3\) e
 \(\E[(X-\mu)^4]=3\sigma^4\).
 
-Podemos agora testar o limite da linguagem de geradores.
-Se \(Z\sim\mathcal N(0,1)\) e \(Y=e^Z\), todos os
-momentos inteiros existem:
+Os momentos inteiros podem existir mesmo quando o gerador
+diverge. Para \(Z\sim\mathcal N(0,1)\) e \(Y=e^Z\), temos
+\(\E Y^j=\E e^{jZ}=e^{\frac{j^2}2}\) para cada inteiro
+\(j\geq1\). Para \(t>0\), a transferência para a lei de \(Z\) dá
 \[
-\E Y^j=\E e^{jZ}=e^{\frac{j^2}2}.
-\]
-Entretanto, para \(t>0\), a transferência para a lei de \(Z\)
-dá
-\[
-\begin{gathered}
 \E e^{tY}
 =\frac{1}{\sqrt{2\pi}}
-\int_{\R}\exp(te^z-\frac{z^2}2)\,dz,\\
-\E e^{tY}=\infty.
-\end{gathered}
+\int_{\R}\exp(te^z-\frac{z^2}2)\,dz.
 \]
-De fato, \(te^z-\frac{z^2}2\to\infty\); a partir de um ponto,
-o integrando é pelo menos um em uma semirreta de comprimento
-infinito. Ter todos os momentos não garante um gerador finito
-em torno de zero. Não poderíamos justificar suas derivadas
-formais pela simples escrita de uma série.
+Como \(te^z-\frac{z^2}2\to\infty\) quando \(z\to+\infty\),
+o integrando é pelo menos um em uma semirreta. A integral
+diverge, e a escrita formal de uma série de momentos
+não produz um gerador finito perto de zero.
 
 Para \(\sigma=0\), a notação \(\mathcal N(\mu,0)\) designa a
 lei concentrada em \(\mu\), com variância zero. A fórmula

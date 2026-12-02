@@ -46,6 +46,16 @@ python -m http.server 8771 --bind 127.0.0.1 --directory dist
 
 Para ler localmente, abra [127.0.0.1:8771](http://127.0.0.1:8771/). O comando `check` reproduz a saída web e confere o manifesto SHA-256. Os PDFs podem variar em bytes entre sistemas de compilação. Os [registros históricos](docs/historico/VERIFICACAO.md) descrevem as verificações feitas durante a autoria, antes da publicação neste repositório.
 
+Para apontar de um capítulo a outro, use `\href{arquivo.pdf#rotulo}{texto}`
+na fonte e o `\label` semântico no destino. A edição web converte o nome
+do arquivo pelo registro de unidades. Para navegar entre PDFs, mantenha-os
+na mesma pasta e use um leitor que aceite links relativos entre documentos.
+O comando `python scripts/check-pdf-links.py`, com `pypdf` instalado,
+confere os destinos nos PDFs compilados. O [grafo](docs/dependencias.json)
+registra dependências e retomadas usando o par página e âncora.
+A [revisão transversal](docs/revisoes/2026-12-02.md) registra as
+alterações científicas e as conferências da edição.
+
 ## Atualizações
 
 Edite o capítulo e suas referências em uma branch. Rode a compilação e os testes antes de propor a mudança. Ao integrar uma revisão à `main`, o GitHub Actions compila uma edição limpa, executa os testes e entrega ao GitHub Pages somente `dist/`. O manifesto identifica os arquivos daquela compilação.

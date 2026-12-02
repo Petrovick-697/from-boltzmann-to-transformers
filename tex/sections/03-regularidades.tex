@@ -19,8 +19,8 @@ resultados está na lei conjunta da preparação.
 Na lei fraca dos grandes números, fixamos uma tolerância e
 perguntamos se a probabilidade de ultrapassá-la tende a zero.
 No teorema central do limite, ampliamos a escala do erro para
-conhecer a lei que o descreve. Usaremos esperança,
-variância, covariância e os teoremas de convergência do capítulo 3.
+conhecer a lei que o descreve. A escala da soma virá da
+\href{flutuacoes.pdf#prop:variancia-soma}{variância de combinações lineares}.
 Na prova do limite central, a exponencial complexa será tratada
 pelas suas partes real e imaginária. Os resultados de análise
 usados sem prova serão identificados onde entrarem.
@@ -45,8 +45,8 @@ a dependência entre seus termos.
 Se todos os \(X_i\) têm média \(\mu\), então
 \(\E S_N=N\mu\) e \(\E\bar X_N=\mu\), por linearidade. Para
 segundos momentos finitos, escreva
-\(\gamma_{ij}=\operatorname{Cov}(X_i,X_j)\). A fórmula de variância
-do capítulo 3 dá
+\(\gamma_{ij}=\operatorname{Cov}(X_i,X_j)\). Expandir o
+quadrado da soma centrada dá
 \[
 \begin{gathered}
 \Var(S_N)=\sum_{i=1}^N\sum_{j=1}^N\gamma_{ij},\\
@@ -154,6 +154,7 @@ continue diferente a cada \(N\). Fixamos uma resolução
 da faixa muda quando incluímos mais constituintes.
 
 \begin{definition}[Convergência em probabilidade]
+\phantomsection
 \label{def:conv-prob}
 Dizemos que \(Y_N\) converge em probabilidade para \(Y\),
 escrevendo \(Y_N\xrightarrow{\Prob}Y\), se para todo
@@ -253,6 +254,7 @@ Nesse caso, a pergunta é se, para quase toda sequência, existe um
 instante depois do qual a média permanece dentro de cada tolerância.
 
 \begin{definition}[Convergência quase certa]
+\phantomsection
 \label{def:conv-qc}
 Dizemos que \(Y_N\xrightarrow{\mathrm{q.c.}}Y\) se
 o evento
@@ -323,6 +325,7 @@ se distribui nessa escala. Variância um, por si só, permite
 muitas formas diferentes.
 
 \begin{definition}[Convergência em distribuição na reta]
+\phantomsection
 \label{def:conv-distribuicao}
 Dizemos que \(Y_N\) converge em distribuição para uma
 variável \(Y\), e escrevemos \(Y_N\xrightarrow{\mathrm{d}}Y\),
@@ -347,14 +350,17 @@ Seja \(G\) uma normal padrão. Vamos denotar sua densidade por
 \Phi(x)=\int_{-\infty}^{x}\varphi(u)\,du .
 \end{gathered}
 \]
-A normalização da densidade foi demonstrada no capítulo 3.
+A \href{flutuacoes.pdf#sec:gaussiana}{integral gaussiana} normaliza a
+densidade.
 Como \(\Phi\) é contínua, a convergência para ela pode ser
 testada em todo ponto real.
 
 \begin{proposition}[Teorema central do limite]
 \phantomsection
 \label{prop:limite-central}
-Se \(X_1,X_2,\ldots\) são independentes e identicamente
+Se \(X_1,X_2,\ldots\) são
+\href{flutuacoes.pdf#def:independencia-variaveis}{independentes}
+e identicamente
 distribuídas, com média \(\mu\) e \(0<\sigma^2<\infty\), então
 \[
 Z_N=\frac{S_N-N\mu}{\sigma\sqrt N}
@@ -381,9 +387,9 @@ Para uma variável real \(Y\), a função característica é
 \]
 onde \(i\) no expoente é a unidade imaginária. Seu módulo
 é no máximo um. A esperança existe para todo \(t\) porque
-\(|e^{itY}|=1\). A função geradora real do capítulo 3 pode
-ser infinita mesmo perto de zero, por isso não a usamos
-como hipótese desta prova.
+\(|e^{itY}|=1\). Essa escolha evita exigir momentos
+exponenciais, que podem divergir mesmo quando
+\href{flutuacoes.pdf#sec:gaussiana}{todos os momentos inteiros existem}.
 
 Escreva \(\psi=\psi_{Y_1}\). A independência permite
 fatorar a esperança do produto. A regra para funções limitadas
@@ -777,7 +783,8 @@ sorteie o protocolo uma vez. Sob \(I\), use os primeiros
 Sob \(C\), use um mesmo lado para todos os termos
 da sequência. Cada \(X_i\) tem média \(\frac12\) e
 variância \(\frac14\). Para \(h\geq1\),
-\(\gamma(h)=\frac a4\), como calculamos no capítulo 3.
+\(\gamma(h)=\frac a4\), pelo
+\href{flutuacoes.pdf#sec:preparacoes-flutuacoes}{cálculo da covariância da mistura}.
 Logo,
 \[
 \Var(R_N)=\frac{1-a}{4N}+\frac a4 .
@@ -882,8 +889,9 @@ x\longmapsto\frac12\Phi(x)+\frac12\Phi\!\left(\frac x2\right).
 Essa mistura tem variância \(\frac52\) e quarto momento
 \(\frac12(3+3\cdot 2^4)=\frac{51}{2}\).
 Uma normal centrada de variância \(\frac52\) teria quarto
-momento \(3(\frac52)^2=\frac{75}{4}\), conforme o
-cálculo gaussiano do capítulo 3. Assim, a forma limite
+momento \(3(\frac52)^2=\frac{75}{4}\), pela
+\href{flutuacoes.pdf#eq:quarto-momento-normal}{fórmula do quarto momento normal}.
+Assim, a forma limite
 distingue leis que a matriz de covariância sozinha não
 distingue.
 
@@ -916,9 +924,9 @@ finita. A normalização da soma de uma mesma lei
 elementar, usada no limite central, não descreve
 esse regime.
 
-Uma média estável e um limite gaussiano são previsões
-distintas. Para a caixa, pudemos separar as duas
-porque conhecíamos os pesos das sequências de lados.
-Quando diferentes configurações produzem uma mesma
-leitura macroscópica, uma nova pergunta se torna
-natural: como contar as configurações que a produzem?
+Uma média estável e um limite gaussiano respondem a perguntas
+diferentes. A caixa independente também permite comparar a massa
+de uma faixa inteira à
+\href{entropia.pdf#sec:stirling}{probabilidade da contagem exatamente central}.
+Para calcular o peso dessa leitura exata, precisamos contar quantas
+sequências levam a ela.

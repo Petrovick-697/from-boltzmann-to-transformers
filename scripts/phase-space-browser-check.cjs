@@ -43,6 +43,7 @@ async function explore(bench, total) {
         state: pair(marker),
         point: annotation('point'),
         variance: annotation('variance'),
+        covariance: annotation('covariance'),
         energy: annotation('energy'),
       };
     });
@@ -65,6 +66,8 @@ function checkStates(states) {
   assert.deepEqual(quarter.state, [0, 3 / 2]);
   assert.equal(first.variance, '\\operatorname{Var}(Q)\\approx 0{,}25');
   assert.equal(quarter.variance, '\\operatorname{Var}(Q)\\approx 0{,}0625');
+  assert.match(states[steps / 8].covariance, /^\\operatorname\{Cov\}\(Q,P\)\\approx -/);
+  assert.equal(quarter.covariance, '\\operatorname{Cov}(Q,P)\\approx 0');
   assert.deepEqual(states.at(-1).state, first.state);
 }
 
@@ -114,6 +117,16 @@ async function main() {
           await page.evaluate(() => document.documentElement.style.removeProperty('--body'));
         }
         assert.deepEqual(errors, []);
+        if (width === 375) {
+          const link = page.locator('a[href="flutuacoes.html#prop:matriz-covariancia"]');
+          const [destination] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+          try {
+            await destination.waitForURL('**/flutuacoes.html#prop:matriz-covariancia');
+            assert.equal(await destination.locator('[id="prop:matriz-covariancia"]').count(), 1);
+          } finally {
+            await destination.close();
+          }
+        }
         await page.locator('.unit-nav a[href="' + chapter.previous + '"]').click();
         await page.waitForURL('**/' + chapter.previous);
         await page.locator('a.next-unit[href="' + chapter.html + '"]').click();

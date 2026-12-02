@@ -2,7 +2,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const { prepare } = require('../assets/fluctuations.cjs');
 
@@ -114,13 +113,8 @@ test('flutuações: entradas inválidas são recusadas e resultados são imutáv
     result.before.mean, result.conditioned, result.conditioned[0]]) assert.ok(Object.isFrozen(value));
 });
 
-test('flutuações: as exposições anteriores permanecem preservadas', () => {
-  const folder = path.join(root, 'tex/sections');
-  const original = {
-    '00-introducao.tex': '83bcf91480a041a96e9a1c20290fff7aa3c32407d8fa04c17f289f8b38bfcfa6',
-    '01-probabilidade.tex': '783baa9684a7783fd9c1967e144d2b83b21bdac3b1ae58f25874d60129a0b69c',
-  };
-  for (const [file, hash] of Object.entries(original)) {
-    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(folder, file))).digest('hex'), hash);
-  }
+test('flutuações: os pré-requisitos levam às definições e proposições correspondentes', () => {
+  const page = fs.readFileSync(path.join(root, 'dist/flutuacoes.html'), 'utf8');
+  assert.match(page, /href="probabilidade\.html#def:espaco-probabilidade"/);
+  assert.match(page, /href="probabilidade\.html#prop:continuidade"/);
 });

@@ -30,6 +30,7 @@
       mean: Object.freeze([initial.meanQ * c, initial.meanQ * -s]),
       state: Object.freeze([initial.stateQ * c, initial.stateQ * -s]),
       varianceQ: (initial.sigmaQ * c) ** 2 + (initial.sigmaP * s) ** 2,
+      covarianceQP: (initial.sigmaP ** 2 - initial.sigmaQ ** 2) * c * s,
     });
   }
 

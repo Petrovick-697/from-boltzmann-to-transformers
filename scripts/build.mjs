@@ -62,8 +62,8 @@ export function webFiles() {
   }
   // Renderizar nós Math do AST, sem extrair LaTeX ou HTML por regex.
   // A web fica legível com JavaScript desativado e conserva MathML acessível.
-  function renderMath(node) {
-    if (Array.isArray(node)) return node.map(renderMath);
+  function renderWeb(node) {
+    if (Array.isArray(node)) return node.map(renderWeb);
     if (!node || typeof node !== 'object') return node;
     if (node.t === 'Math') {
       const [kind, source] = node.c;
@@ -71,7 +71,19 @@ export function webFiles() {
       const rendered = katex.renderToString(source, { displayMode, throwOnError: true, strict: 'error', trust: false });
       return { t: 'RawInline', c: ['html', `<span class="math ${displayMode ? 'display' : 'inline'}">${rendered}</span>`] };
     }
-    return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, renderMath(value)]));
+    if (node.t === 'Link') {
+      // O \href usa o destino nomeado no PDF. A edição web usa a mesma âncora.
+      const [attributes, , target] = node.c;
+      const match = /^([^/#]+\.pdf)#(.+)$/.exec(target[0]);
+      if (match) {
+        const destination = documents.find(document => document.pdf === match[1]);
+        if (!destination) throw new Error('PDF de referência ausente no registro: ' + match[1]);
+        target[0] = destination.html + '#' + match[2];
+        attributes[1].push('xref');
+        attributes[2].push(['target', '_blank'], ['rel', 'noopener noreferrer']);
+      }
+    }
+    return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, renderWeb(value)]));
   }
   const files = { '.nojekyll': Buffer.alloc(0) };
   for (const document of documents) {
@@ -105,7 +117,7 @@ export function webFiles() {
     const html = run(pandoc, [
       '--from=json', '--to=html5', '--standalone', '--toc', '--toc-depth=2',
       '--template=../templates/page.html', '--fail-if-warnings',
-    ], cwd, {}, JSON.stringify(renderMath(ast)));
+    ], cwd, {}, JSON.stringify(renderWeb(ast)));
     files[document.html] = Buffer.from(`<!-- GERADO de tex/${document.source}; não editar. -->\n` + html);
   }
   for (const file of ['course.css', 'latex.js']) {

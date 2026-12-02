@@ -1,8 +1,9 @@
 \section{Combinatória, multiplicidade e entropia}
 \label{sec:combinatoria}
 
-O capítulo anterior mostrou que a fração de partículas à esquerda
-se estabiliza sob a preparação independente. Suponha agora que
+A \href{regularidades.pdf#prop:concentracao}{cota para a caixa independente}
+mostrou que a fração de partículas à esquerda se estabiliza.
+Suponha agora que
 alguém tenha registrado apenas essa fração. Quantas configurações
 o registro deixa em aberto? Em uma caixa com quatro partículas,
 a leitura \emph{duas à esquerda} admite mais sequências do que
@@ -43,6 +44,7 @@ as contagens e descarta a identidade dos ocupantes. Chamaremos
 cada vetor admissível de macroestado deste registro.
 
 \begin{definition}[Multiplicidade de um macroestado]
+\phantomsection
 \label{def:multiplicidade}
 Seja \(\mathbf n\) um vetor de contagens admissível e
 \(A_{\mathbf n}\) o conjunto de sequências que o produzem.
@@ -254,10 +256,11 @@ Portanto \(g_n(x)\leq e^{-\frac{x}{4}}\) para \(x\geq1\)
 e \(g_n(x)\leq1\) para \(0\leq x\leq1\).
 Juntas, essas cotas dão uma função dominante integrável.
 
-Pela convergência dominada para a medida de Lebesgue
+Pela \href{flutuacoes.pdf#prop:dominada}{convergência dominada}
+para a medida de Lebesgue
 \citep[teorema 3.31]{axler-integracao}, a integral de \(g_n\)
-tende à integral gaussiana \(\sqrt{2\pi}\), calculada no
-capítulo 3. Substituir esse limite na expressão de \(n!\)
+tende à \href{flutuacoes.pdf#sec:gaussiana}{integral gaussiana}
+\(\sqrt{2\pi}\). Substituir esse limite na expressão de \(n!\)
 dá a equivalência.
 \end{proof}
 
@@ -268,7 +271,7 @@ gaussiana fornece a constante. A forma geral para a função
 gama está na seção 5.11 do \emph{Digital Library of
 Mathematical Functions} \citep{nist-stirling}.
 
-Um exemplo conecta a aproximação ao capítulo 4. Para \(N\)
+Stirling permite investigar a massa de uma só contagem. Para \(N\)
 par que tende a infinito, dividir a aproximação para \(N!\)
 pelo quadrado da aproximação para \((\frac N2)!\) dá
 \[
@@ -276,10 +279,13 @@ pelo quadrado da aproximação para \((\frac N2)!\) dá
 \]
 Logo a contagem central da caixa independente e equiprovável
 tem probabilidade assintótica \(\sqrt{\frac{2}{\pi N}}\).
-O valor pontual mais provável perde massa no limite. Isso é
-compatível com a concentração da fração \(\frac KN\):
-uma faixa em torno de \(\frac12\) reúne muitas contagens,
-enquanto o evento \(K=\frac N2\) contém só uma delas.
+O valor pontual mais provável perde massa no limite. Já a
+\href{regularidades.pdf#prop:concentracao}{cota de concentração}
+mantém fixa a largura da faixa na escala da fração \(\frac KN\).
+Uma tolerância \(\varepsilon>0\) nessa escala admite
+desvios de até \(N\varepsilon\) na contagem \(K\).
+À medida que \(N\) cresce, a faixa aceita cada vez mais
+contagens, mesmo quando a massa de uma delas tende a zero.
 
 \subsection{O logaritmo da multiplicidade}
 \label{sec:entropia-combinatoria}
@@ -292,6 +298,7 @@ O logaritmo transforma esse produto em soma e deixa visível
 a escala por partícula.
 
 \begin{definition}[Entropia de Boltzmann no modelo de contagem]
+\phantomsection
 \label{def:entropia-boltzmann}
 Para a ocupação admissível \(\mathbf n\), definimos
 \[

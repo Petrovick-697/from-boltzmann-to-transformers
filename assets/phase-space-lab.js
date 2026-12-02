@@ -34,7 +34,7 @@
 
   function update() {
     const step = Number(slider.value);
-    const { mean, state, varianceQ } = model.frame(step);
+    const { mean, state, varianceQ, covarianceQP } = model.frame(step);
     // No SVG, o eixo vertical aponta para baixo. A rotação positiva segue o relógio.
     place(liveContour, mean);
     liveContour.setAttribute('transform', 'rotate(' + 360 * step / steps + ' ' + mean[0] + ' ' + -mean[1] + ')');
@@ -45,6 +45,7 @@
     math(at('[data-phase-point]'), '(Q,P)\\approx' + texPair(state));
     math(at('[data-phase-center]'), '(\\mathbb{E}[Q],\\mathbb{E}[P])\\approx' + texPair(mean));
     math(at('[data-phase-variance]'), '\\operatorname{Var}(Q)\\approx ' + texNumber(varianceQ));
+    math(at('[data-phase-covariance]'), '\\operatorname{Cov}(Q,P)\\approx ' + texNumber(covarianceQP));
   }
 
   slider.addEventListener('input', update);

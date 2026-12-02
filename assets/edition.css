@@ -157,8 +157,10 @@
 .plot-legend .phase-legend-state,.plot-legend .phase-legend-mean { width:8px; height:8px; border-radius:50% }
 .phase-legend-state { background:var(--ink) }
 .phase-legend-mean { background:var(--paper); border:1.5px solid var(--accent) }
+.phase-covariance { grid-column:1 / -1 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
+  .chapter .citation { white-space:normal }
   .chapter .katex-display > .katex { font-size:clamp(1em, 5.45vw, 1.21em) }
   .chapter h2 { margin-top:36px }
   .occupancy-caption,.occupancy-controls,.occupancy-results { padding:16px }

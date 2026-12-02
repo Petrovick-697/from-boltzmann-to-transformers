@@ -16,8 +16,9 @@ O que mais podemos dizer se também fixarmos um critério
 para escolher a lei?
 
 Nosso primeiro critério será a distância a uma lei de referência.
-A entropia do capítulo anterior fornece outro, que mede uma
-propriedade diferente. Nos dois casos, o problema variacional
+A \href{entropia.pdf#def:entropia-finita}{entropia de uma lei discreta}
+fornece um critério que dispensa uma lei de referência.
+Nos dois casos, o problema variacional
 consiste em comparar valores de uma função enquanto variamos
 seu argumento apenas entre os pontos admissíveis. Antes de extremos e
 multiplicadores, precisamos saber como medir uma variação e
@@ -45,7 +46,7 @@ x,x\rangle}\) e a distância entre \(x\) e \(y\) como
 \(\|x-y\|\). Se \(\langle x,y\rangle=0\), dizemos que
 os vetores são ortogonais.
 
-A desigualdade de Cauchy--Schwarz do capítulo 3 tem aqui
+A \href{flutuacoes.pdf#prop:cauchy}{desigualdade de Cauchy--Schwarz} tem aqui
 uma leitura geométrica. Para \(y\ne0\), escolha
 \(t=\langle x,y\rangle/\|y\|^2\), de modo que o
 resíduo \(x-ty\) seja ortogonal a \(y\). Desenvolvendo
@@ -92,7 +93,7 @@ Dizemos que \(A\) é \emph{positiva semidefinida} quando
 \(Q_A(v)\geq0\) para todo \(v\), e \emph{positiva definida}
 quando \(Q_A(v)>0\) para todo \(v\ne0\).
 
-A matriz de covariância do capítulo 3 é um exemplo
+A \href{flutuacoes.pdf#prop:matriz-covariancia}{matriz de covariância} é um exemplo
 de matriz positiva semidefinida. Para um vetor aleatório
 \(X\) de segundo momento finito, com matriz \(\Sigma\),
 \[
@@ -124,9 +125,10 @@ f(z)\leq(1-t)f(x)+tf(y).
 Ela é \emph{estritamente convexa} quando a desigualdade
 é estrita para \(x\ne y\) e \(0<t<1\).
 Uma função é côncava quando seu negativo é convexo.
-Assim, a entropia \(H\) do capítulo 5 é estritamente
-côncava no conjunto das leis, e minimizar \(-H\)
-equivale a maximizar \(H\).
+Pela
+\href{entropia.pdf#prop:entropia-concavidade}{concavidade estrita da entropia},
+\(-H\) é estritamente convexa no conjunto das leis.
+Minimizar \(-H\) equivale a maximizar \(H\).
 
 Para aproximar uma lei de referência \(r\), tomemos
 \(F(x)=\frac12\|x-r\|^2\). Expandindo o produto interno
@@ -463,8 +465,9 @@ se reduz a um ponto.
 
 Escolha \(r=\frac13(1,1,1)\), a lei uniforme das
 \emph{três leituras}. Ela é uma referência geométrica.
-O capítulo anterior mostrou que uma preparação com
-quatro configurações microscópicas equiprováveis
+A \href{entropia.pdf#sec:lei-entropia}{contagem agrupada por leitura}
+mostrou que uma preparação com quatro configurações
+microscópicas equiprováveis
 induz massas \(\frac14,\frac12,\frac14\) para essas
 leituras. Para \(G_u(t)=\frac12\|p(t)-r\|^2\), o cálculo
 da derivada em \(t\) dá

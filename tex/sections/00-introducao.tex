@@ -29,7 +29,8 @@ partículas de um gás diluído. Durante um intervalo \(\tau>0\), cada colisão
 transfere à parede uma quantidade de movimento na direção perpendicular à sua
 superfície. Chamemos de \(\Delta p_{\perp,j}\) a componente dessa transferência
 na direção da força que o gás exerce sobre a parede. Se houver \(M_\tau\)
-colisões na região observada, a pressão média registrada nesse intervalo será
+colisões na região observada, o modelo de impactos instantâneos dá a
+seguinte pressão média normal durante o intervalo
 \[
  P_\tau=\frac{1}{A\tau}
  \sum_{j=1}^{M_\tau}\Delta p_{\perp,j}.
@@ -63,13 +64,13 @@ três dimensões. Num instante, registramos a posição \(\mathbf q_i\) e o
 momento \(\mathbf p_i\) da partícula de índice \(i\). Uma descrição
 microscópica pode ser reunida em um único objeto,
 \[
- \Gamma=(\mathbf q_1,\ldots,\mathbf q_N;
+ z=(\mathbf q_1,\ldots,\mathbf q_N;
           \mathbf p_1,\ldots,\mathbf p_N)\in\R^{6N}.
 \]
-O símbolo \(\Gamma\) designa uma configuração completa nesse modelo, um
-\emph{microestado}. As posições permitidas pelas paredes e outras restrições
-selecionam apenas uma parte desse espaço. Mais tarde construiremos sua
-estrutura com cuidado. Aqui basta perceber o tamanho da informação reunida:
+O ponto \(z\) designa uma configuração completa nesse modelo, um
+\emph{microestado}. As paredes e outras restrições selecionam o
+\href{mecanica.pdf#sec:espaco-fases}{espaço de fases \(\Gamma\)}
+em que \(z\) pode variar. Aqui basta perceber o tamanho da informação reunida:
 há três coordenadas de posição e três de momento por partícula.
 
 Se tomarmos \(N\) da ordem de \(10^{23}\), como ilustração de uma amostra
@@ -100,11 +101,13 @@ separar problemas conceituais sem esconder suas hipóteses.
 Suponhamos que as equações de movimento admitam uma evolução única para
 cada condição inicial considerada. Podemos então escrever
 \[
- \Gamma_t=\Phi_t(\Gamma_0),
+ z_t=\Phi_t(z_0),
 \]
-onde \(\Gamma_0\) é o microestado inicial e \(\Phi_t\) é a regra que o leva ao
-microestado no instante \(t\). Essa é uma afirmação sobre a dinâmica. Ela
-não afirma que conhecemos \(\Gamma_0\) com precisão ilimitada, nem que
+onde \(z_0\) é o microestado inicial e \(\Phi_t\) é a regra que o leva ao
+microestado no instante \(t\). O oscilador fornecerá um
+\href{mecanica.pdf#sec:fluxo-hamiltoniano}{exemplo explícito desse fluxo}.
+A unicidade é uma afirmação sobre a dinâmica. Ela
+não afirma que conhecemos \(z_0\) com precisão ilimitada, nem que
 conseguimos calcular \(\Phi_t\) para o sistema de interesse.
 
 Também convém separar informação incompleta e sensibilidade às condições
@@ -175,8 +178,11 @@ Nem sequer a contagem mais provável é garantida: a divisão exatamente ao
 meio ocorre em apenas \(\dfrac38\) das preparações. Se aceitarmos uma faixa
 mais larga, de uma a três partículas à esquerda, a probabilidade será
 \[
+ \begin{aligned}
  \Prob(1\leq n\leq3)
- =\frac{4+6+4}{16}=\frac{14}{16}=\frac78.
+ &=\frac{4+6+4}{16}\\
+ &=\frac{14}{16}=\frac78.
+ \end{aligned}
 \]
 Assim, a precisão pedida à previsão faz parte do resultado. Prever uma faixa
 de leituras e prever um valor exato são tarefas diferentes.
@@ -205,7 +211,8 @@ Na preparação independente, muitas sequências distintas contribuem para
 leituras intermediárias. A contagem permite investigar a concentração da
 fração \(\dfrac nN\) em torno de \(\dfrac12\). Uma demonstração geral da
 escala das flutuações exigirá ferramentas que ainda vamos construir. O
-gráfico fornece exemplos e comparações, sem substituir essa demonstração.
+gráfico ajuda a formular a pergunta que será demonstrada para a caixa pela
+\href{regularidades.pdf#prop:concentracao}{cota de concentração}.
 
 Na segunda preparação, cada partícula ainda tem probabilidade \(\dfrac12\)
 de estar em cada lado. Entretanto, seus lados estão perfeitamente
@@ -261,7 +268,8 @@ ou computacionais diferentes. Por enquanto, temos uma tarefa anterior e
 bem definida: transformar possibilidades, eventos e pesos em uma linguagem
 que permita formular previsões e demonstrar seus limites.
 
-A próxima etapa será construir essa linguagem de probabilidade. O problema
-que a exige já está diante de nós: dadas as restrições que conhecemos, como
+A \href{probabilidade.pdf#sec:pesos-finitos}{construção de uma lei a partir
+de pesos} começa no caso finito desta caixa. O problema que a exige já
+está diante de nós. Dadas as restrições que conhecemos, como
 especificar uma distribuição, obter a distribuição de uma medida e decidir
 se suas previsões representam o sistema observado?

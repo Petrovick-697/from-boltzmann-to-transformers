@@ -37,11 +37,18 @@ test('mecânica: média e variância coincidem com o transporte de uma lei de me
   ]));
   for (let index = 0; index <= steps; index++) {
     const tau = 2 * Math.PI * index / steps;
-    const qValues = support.map(([q, p]) => q * Math.cos(tau) + p * Math.sin(tau));
+    const c = Math.cos(tau);
+    const s = Math.sin(tau);
+    const transported = support.map(([q, p]) => [q * c + p * s, p * c - q * s]);
+    const qValues = transported.map(([q]) => q);
     const mean = qValues.reduce((sum, q) => sum + q, 0) / qValues.length;
     const variance = qValues.reduce((sum, q) => sum + (q - mean) ** 2, 0) / qValues.length;
+    const pMean = transported.reduce((sum, [, p]) => sum + p, 0) / transported.length;
+    const covariance = transported.reduce((sum, [q, p]) =>
+      sum + (q - mean) * (p - pMean), 0) / transported.length;
     close(frame(index).mean[0], mean);
     close(frame(index).varianceQ, variance);
+    close(frame(index).covarianceQP, covariance);
   }
 });
 
