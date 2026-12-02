@@ -2,7 +2,7 @@
 
 Edição de Gabriel sobre mecânica estatística e fundamentos probabilísticos, em revisão para leitura e discussão com os orientadores. [Abrir a edição online](https://petrovick-697.github.io/from-boltzmann-to-transformers/)
 
-Este trabalho nasceu no contexto do [Explicações Visuais](https://vxplain.io/), de Renato Vicente, e aproveita recursos tipográficos do protótipo de Cálculo. A edição tem repositório próprio e reúne os textos, as provas e as bancadas da série. Os créditos e os termos aplicáveis aos recursos reaproveitados estão em [Atribuições](THIRD_PARTY_NOTICES.md).
+Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxplain.io/), de Renato Vicente, e aproveita recursos tipográficos do protótipo de Cálculo. A edição tem repositório próprio e reúne os textos, as provas e as bancadas da série. Os créditos e os termos aplicáveis aos recursos reaproveitados estão em [Atribuições](THIRD_PARTY_NOTICES.md).
 
 | Unidade | Fonte científica | Leitura online |
 | --- | --- | --- |

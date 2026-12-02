@@ -118,6 +118,7 @@
 .regularities-bench [data-regularities-epsilon] { display:inline-block }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
+  .chapter .katex-display > .katex { font-size:clamp(1em, 5.45vw, 1.21em) }
   .chapter h2 { margin-top:36px }
   .occupancy-caption,.occupancy-controls,.occupancy-results { padding:16px }
   .occupancy-plot { padding:16px 28px }

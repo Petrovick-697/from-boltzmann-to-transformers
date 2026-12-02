@@ -221,7 +221,7 @@ async function run() {
     const summary = { results, noJavaScript: true };
     fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify(summary, null, 2) + '\n');
     console.log(JSON.stringify(results.map(({ width, states, mathml, wideMath }) =>
-      ({ width, states, mathml, wideMath: wideMath.length }))));
+      ({ width, states, mathml, wideMath }))));
     assert.ok(results.every(result => result.wideMath.length === 0), 'Fórmulas largas: consultar tmp/flutuacoes/browser/results.json');
   } finally {
     await browser.close();
