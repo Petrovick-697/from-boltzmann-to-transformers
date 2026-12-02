@@ -196,7 +196,7 @@ async function run() {
           assert.equal(await bench.locator('[data-prior-input]').getAttribute('aria-valuetext'), '87,5%');
         }
         assert.deepEqual(errors, []);
-        const back = page.locator('.unit-nav a');
+        const back = page.locator('.unit-nav a[href="probabilidade.html"]');
         await back.click();
         assert.match(page.url(), /\/probabilidade\.html$/);
         await page.locator('.unit-nav a[href="flutuacoes.html"]').click();
