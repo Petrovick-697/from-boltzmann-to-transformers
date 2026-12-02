@@ -42,5 +42,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 6 · Estruturas variacionais', entry: 'sec:variacional',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'combinatoria.html', previousLabel: 'Combinatória, multiplicidade e entropia',
+    next: 'mecanica.html', nextLabel: 'Da mecânica microscópica à descrição estatística',
+  }),
+  Object.freeze({
+    id: 'mecanica', source: 'mecanica.tex', html: 'mecanica.html', pdf: 'mecanica.pdf',
+    scripts: Object.freeze(['phase-space.js', 'phase-space-lab.js']),
+    label: 'Capítulo 7 · Mecânica microscópica', entry: 'sec:mecanica',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'variacional.html', previousLabel: 'Estruturas matemáticas para problemas variacionais',
   }),
 ]);

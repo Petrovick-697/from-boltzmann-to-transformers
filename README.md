@@ -12,6 +12,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 4 · Por que as regularidades estatísticas emergem? | [LaTeX](tex/sections/03-regularidades.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/regularidades.html) |
 | 5 · Combinatória, multiplicidade e entropia | [LaTeX](tex/sections/04-combinatoria.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/combinatoria.html) |
 | 6 · Estruturas matemáticas para problemas variacionais | [LaTeX](tex/sections/05-variacional.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/variacional.html) |
+| 7 · Da mecânica microscópica à descrição estatística | [LaTeX](tex/sections/06-mecanica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/mecanica.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

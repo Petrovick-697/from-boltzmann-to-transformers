@@ -1,0 +1,35 @@
+<div data-phase-interactive hidden>
+<div class="fluctuations-controls phase-controls">
+<label for="phase-time">Fração do período <span data-phase-time aria-hidden="true"></span></label>
+<button type="button" data-phase-quarter>Quarto de período</button>
+<input id="phase-time" type="range" min="0" value="0">
+</div>
+<figure class="fluctuations-plot phase-plot">
+<div class="phase-chart">
+<svg viewBox="-2.25 -2.25 4.5 4.5" role="img" aria-label="Plano de fases do oscilador com uma trajetória circular e o contorno da densidade gaussiana">
+<path data-phase-axes d="M-2.1 0H2.1 M0-2.1V2.1"></path>
+<circle data-phase-orbit cx="0" cy="0"></circle>
+<ellipse data-phase-contour></ellipse>
+<ellipse data-phase-initial></ellipse>
+<circle data-phase-mean cx="0" cy="0" r="0.055"></circle>
+<circle data-phase-state cx="0" cy="0" r="0.085"></circle>
+</svg>
+<span data-phase-axis="q" aria-hidden="true"></span>
+<span data-phase-axis="p" aria-hidden="true"></span>
+</div>
+<figcaption class="plot-legend">
+<span><i class="legend-mean" aria-hidden="true"></i> Contorno inicial</span>
+<span><i class="phase-legend-density" aria-hidden="true"></i> Contorno transportado</span>
+<span><i class="phase-legend-state" aria-hidden="true"></i> Estado marcado</span>
+<span><i class="phase-legend-mean" aria-hidden="true"></i> Média da distribuição</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Estado marcado</dt><dd data-phase-point></dd></div>
+<div><dt>Centro da distribuição</dt><dd data-phase-center></dd></div>
+<div><dt>Energia do estado marcado</dt><dd data-phase-energy></dd></div>
+<div><dt>Variância da posição</dt><dd data-phase-variance></dd></div>
+</dl>
+</div>
+</div>

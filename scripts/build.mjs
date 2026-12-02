@@ -122,6 +122,7 @@ export function webFiles() {
     ['regularities.cjs', 'regularities.js'], ['regularities-lab.js', 'regularities-lab.js'],
     ['entropy.cjs', 'entropy.js'], ['entropy-lab.js', 'entropy-lab.js'],
     ['variational.cjs', 'variational.js'], ['variational-lab.js', 'variational-lab.js'],
+    ['phase-space.cjs', 'phase-space.js'], ['phase-space-lab.js', 'phase-space-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

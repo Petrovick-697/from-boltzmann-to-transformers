@@ -1,0 +1,564 @@
+\section{Da mecânica microscópica à descrição estatística}
+\label{sec:mecanica}
+
+Na caixa dos capítulos anteriores, bastava distinguir em
+que lado estava cada partícula. Esse registro permitia contar
+configurações, mas não continha dados suficientes para saber
+para onde uma partícula iria no instante seguinte. Agora
+queremos descrever também a evolução do sistema. Que informação
+precisamos guardar de cada realização para prever seu movimento?
+E, se a preparação só nos der uma lei para essa informação,
+o que a mecânica pode prever sobre a lei em um instante posterior?
+
+Uma massa presa a uma mola permite responder às duas perguntas
+no mesmo modelo. Vamos seguir uma trajetória, identificar o que
+determina sua evolução e só então transportar uma distribuição
+de estados por essa dinâmica.
+
+\subsection{O estado de um sistema mecânico}
+\label{sec:estado-mecanico}
+
+Considere uma partícula de massa \(m>0\) que desliza
+sem atrito ao longo de uma reta, presa a uma mola ideal.
+A coordenada \(q\) mede o deslocamento a partir do ponto
+em que a força se anula. A força da mola é \(-kq\),
+com \(k>0\), e a equação de Newton é
+\[
+m\ddot q=-kq.
+\]
+Imagine duas realizações em que \(q=0\) no instante da
+medida. Em uma, a partícula atravessa a origem para a
+direita. Na outra, atravessa para a esquerda. A força
+naquele instante é zero nas duas realizações, mas as
+velocidades são diferentes. Para um pequeno intervalo
+de tempo \(h\), temos
+\(q(t+h)=q(t)+h\dot q(t)+o(h)\).
+Assim, as posições imediatamente posteriores dependem
+de \(\dot q(t)\).
+
+Fixada a lei de movimento, a posição e a velocidade
+iniciais determinam uma solução única para esse oscilador.
+Para ver como entram os dois dados, ponha
+\(\omega=\sqrt{k/m}\). A solução que inicia em
+\((q_0,v_0)\) no tempo zero é
+\[
+q(t)=q_0\cos(\omega t)+\frac{v_0}{\omega}\sin(\omega t).
+\]
+A equação e os valores iniciais são verificados por
+derivação. Para a unicidade, a diferença entre duas
+soluções seria outra solução com os dois dados nulos.
+Como a derivada de \(\dot q^2+\omega^2q^2\) é zero ao
+longo de qualquer solução, a diferença teria
+\(q=\dot q=0\) em todos os instantes. O primeiro dado
+fixa o termo em cosseno, e o segundo fixa o termo
+em seno \citep[seções 21-2 a 21-4]{feynman-oscilador}.
+
+O \emph{estado mecânico} reúne as informações que,
+fixados o modelo e o instante de partida, determinam
+a trajetória. A lei de movimento pode determinar
+uma solução para cada estado inicial mesmo quando a
+preparação não informa qual estado foi realizado.
+
+\subsection{Coordenadas e momentos generalizados}
+\label{sec:coordenadas-generalizadas}
+
+Num pêndulo rígido de comprimento \(\ell\), as duas
+coordenadas cartesianas da massa obedecem à restrição
+de distância fixa ao suporte. Localmente, um ângulo
+\(\theta\) basta para especificar a posição. Seu valor
+e a velocidade angular \(\dot\theta\) determinam a
+velocidade cartesiana. O ângulo é uma \emph{coordenada
+generalizada}. Se a massa for \(m\), a energia
+cinética é \(\frac12m\ell^2\dot\theta^2\).
+
+Consideremos sistemas com \(d\) graus de liberdade e
+vínculos holonômicos fixos, isto é, vínculos que
+restringem as configurações independentemente das
+velocidades e do tempo. Em uma região regular, usamos
+coordenadas independentes \(q=(q_1,\ldots,q_d)\).
+As posições cartesianas são funções de \(q\), e a
+regra da cadeia fornece as velocidades a partir de
+\(v=\dot q\). Para massas positivas, a energia cinética
+é então uma forma quadrática em \(v\)
+\[
+T(q,v)=\tfrac12 v^\top M(q)v.
+\]
+A matriz \(M(q)\) é simétrica e positiva definida
+nessa região. De fato, \(T\) é a soma dos quadrados
+das velocidades cartesianas, ponderados pelas massas
+e pelo fator \(1/2\). Em coordenadas regulares,
+uma variação \(v\ne0\) produz pelo menos uma
+velocidade cartesiana não nula.
+
+Para forças descritas por um potencial \(V(q,t)\)
+e vínculos ideais, usamos a lagrangiana mecânica
+\(L=T-V\). Definimos o \emph{momento generalizado}
+conjugado a \(q_i\) por
+\[
+p_i=\frac{\partial L}{\partial v_i}.
+\]
+Para a forma cinética acima, \(p=M(q)v\). A
+positividade de \(M(q)\) garante a inversão
+\(v=M(q)^{-1}p\) em cada configuração. Na mola,
+\(p=m\dot q\). No pêndulo, encontramos
+\(p_\theta=m\ell^2\dot\theta\), o momento angular
+em torno do suporte no plano do movimento. O produto
+\(p_i v_i\) tem unidade de energia, mesmo quando
+\(q_i\) é um ângulo.
+
+Ao trocar de coordenadas, também precisamos trocar
+as componentes do momento. Seja \(q=q(\tilde q)\)
+uma mudança de coordenadas independente do tempo.
+A regra da cadeia dá \(v=Dq\,\tilde v\), com \(Dq\)
+a matriz derivada em relação a \(\tilde q\). A mesma
+lagrangiana, expressa em \((\tilde q,\tilde v)\), tem
+derivada em \(\tilde v\) dada por
+\[
+\tilde p=(Dq)^\top p .
+\]
+De fato, variar \(\tilde v\) por \(w\) varia \(v\)
+por \(Dq\,w\). A variação de primeira ordem de \(L\)
+é \(p\cdot Dq\,w=\tilde p\cdot w\). Em particular,
+\(\tilde p\cdot\tilde v=p\cdot v\). Essa é a lei
+de transformação de um covetor. Ela permite usar
+diferentes coordenadas para o mesmo estado mecânico.
+
+\subsection{O espaço de fases}
+\label{sec:espaco-fases}
+
+Para cada configuração \(q\), precisamos especificar
+também \(p\). O \emph{espaço de fases} \(\Gamma\)
+organiza esses pares. Trabalhando em uma carta de
+coordenadas regulares, podemos representar um estado
+como \(z=(q,p)\) com \(2d\) coordenadas. Para a
+lagrangiana acima, \(M(q)\) é invertível e \(p\)
+pode tomar qualquer valor em \(\R^d\) para cada
+\(q\) da carta. No oscilador da reta, \(\Gamma=\R^2\).
+No pêndulo, o ângulo é
+periódico, então o espaço inteiro requer a identificação
+de \(\theta\) e \(\theta+2\pi\) para o mesmo momento.
+As contas em coordenadas locais continuam válidas.
+
+Uma trajetória em \(\Gamma\) é uma curva \(t\mapsto
+(q(t),p(t))\). Projetando-a sobre as coordenadas \(q\),
+vemos apenas o movimento no espaço das configurações.
+Essa projeção pode passar pela mesma posição em dois
+instantes com momentos diferentes. Na mola, as
+passagens por \(q=0\) em sentidos opostos aparecem
+no eixo do momento, de lados opostos da origem.
+Queremos uma equação que indique a direção de
+movimento em cada ponto desse plano.
+
+\subsection{Da ação ao hamiltoniano}
+\label{sec:formulacao-hamiltoniana}
+
+A formulação variacional da mecânica para os sistemas
+que estamos considerando seleciona as trajetórias
+estacionárias da ação
+\[
+\mathcal S[q]=\int_{t_0}^{t_1}L(q(t),\dot q(t),t)\,dt
+\]
+entre curvas com os mesmos extremos. A condição de
+primeira variação nula também pode ocorrer em um
+ponto de sela da ação. Para uma variação suave
+\(\eta\) que se anula nos extremos, derivar
+\(\mathcal S[q+\epsilon\eta]\) em \(\epsilon=0\)
+dá a integral de \(L_q\cdot\eta+L_v\cdot\dot\eta\),
+com as derivadas de \(L\) avaliadas na trajetória.
+A regularidade \(C^2\) de \(L\) e da curva de base,
+em um intervalo compacto, permite derivar sob a
+integral. Integrar o
+segundo termo por partes dá
+\[
+\int_{t_0}^{t_1}\left(L_q-\frac{dL_v}{dt}\right)
+\cdot\eta\,dt=0 .
+\]
+Se uma componente do fator entre parênteses fosse
+não nula em um instante, uma variação nessa direção,
+com suporte em um intervalo em que a componente tem
+sinal fixo, tornaria a integral não nula.
+Logo
+\[
+\frac{d}{dt}\frac{\partial L}{\partial v_i}
+=\frac{\partial L}{\partial q_i}.
+\]
+São as equações de Euler--Lagrange. Com \(p_i=L_{v_i}\),
+elas já fornecem uma equação para \(\dot p_i\).
+Queremos reescrever também a evolução de \(q_i\)
+usando apenas o estado \((q,p)\).
+
+Se \(p=L_v(q,v,t)\) admite inversa diferenciável
+no domínio considerado, usamos \(v=v(q,p,t)\)
+no lado direito da definição
+\[
+H(q,p,t)=p\cdot v-L(q,v,t).
+\]
+Essa é a transformação de Legendre nas velocidades
+\citep[seção 4.1]{tong-hamilton}. Uma Hessiana
+\(L_{vv}\) invertível dá uma inversa local pelo
+teorema da função inversa. No caso \(L=T-V\) acima,
+a inversa em \(v\) existe em toda a carta e
+\(H=\frac12p^\top M(q)^{-1}p+V(q,t)\).
+Como \(p=M(q)v\), esse valor é \(T+V\) expresso
+nas novas variáveis.
+
+O termo \(p\cdot v\) aparece para cancelar a
+diferenciação indireta de \(v(q,p,t)\). De fato,
+\[
+\begin{aligned}
+dH={}&v\cdot dp-L_q\cdot dq-L_t\,dt\\
+&+(p-L_v)\cdot dv .
+\end{aligned}
+\]
+O último termo desaparece pela própria definição de
+\(p\). Lendo os coeficientes restantes, encontramos
+\(\partial_p H=v\), \(\partial_q H=-L_q\) e
+\(\partial_t H=-L_t\), com cada derivada parcial
+tomada nas variáveis da função a que pertence.
+
+\subsection{As equações de Hamilton}
+\label{sec:equacoes-hamilton}
+
+Como \(v=\dot q\) e as equações de Euler--Lagrange
+dão \(\dot p=L_q\), as identidades anteriores se
+tornam
+\[
+\begin{aligned}
+\dot q_i&=\frac{\partial H}{\partial p_i},\\
+\dot p_i&=-\frac{\partial H}{\partial q_i}.
+\end{aligned}
+\]
+As duas derivadas são avaliadas em \((q(t),p(t),t)\).
+Na outra direção, se \((q,p)\) satisfaz essas equações
+em uma região onde a transformação é invertível,
+a primeira garante que \(\dot q=v(q,p,t)\).
+Repondo \(p=L_v\) na segunda, obtemos novamente
+Euler--Lagrange.
+
+Na ordem \(z=(q,p)\), podemos escrever
+\[
+\dot z=J\nabla_z H,\qquad
+J=\begin{pmatrix}0&I_d\\-I_d&0\end{pmatrix}.
+\]
+Aqui \(I_d\) é a matriz identidade de ordem \(d\).
+A matriz \(J\) troca os dois blocos do gradiente e
+inverte o sinal no segundo. Em particular,
+\(J^\top=-J\). O lado direito associa uma velocidade no
+espaço de fases a cada estado e, se houver dependência
+explícita em \(t\), a cada instante.
+
+Na mola, \(k=m\omega^2\), e as equações ficam
+\[
+\begin{aligned}
+H(q,p)&=\frac{p^2}{2m}+\frac{m\omega^2q^2}{2},\\
+\dot q&=\frac{p}{m},\qquad
+\dot p=-m\omega^2q.
+\end{aligned}
+\]
+Eliminar \(p\) recupera a equação de Newton. No
+plano de fases, o sinal de \(p\) determina o
+sentido da mudança de \(q\), e o sinal de \(q\)
+determina o sentido da mudança de \(p\).
+
+\subsection{O fluxo hamiltoniano}
+\label{sec:fluxo-hamiltoniano}
+
+Suponha que \(H\) não tenha dependência explícita
+do tempo e seja de classe \(C^2\) em uma região
+aberta do espaço de fases em coordenadas canônicas.
+Então \(J\nabla H\) é de classe \(C^1\) e é
+localmente lipschitziano. O teorema de existência e
+unicidade de equações diferenciais ordinárias dá uma
+solução local para cada estado inicial. Para um
+tempo \(t\), escreva
+\[
+\Phi_t(z_0)=z(t)\quad\text{com}\quad z(0)=z_0 .
+\]
+A aplicação vale para os estados iniciais cujas soluções
+existem até \(t\). A família dessas aplicações é o
+\emph{fluxo hamiltoniano}.
+
+Como a equação é autônoma, deslocar a origem do tempo
+preserva a equação. Assim, a curva \(u\mapsto z(s+u)\)
+resolve o mesmo problema com estado inicial \(z(s)\).
+A unicidade implica, onde as aplicações estão definidas,
+\[
+\Phi_{t+s}=\Phi_t\circ\Phi_s,\qquad \Phi_0=\mathrm{id}.
+\]
+Em particular, \(\Phi_{-t}\) inverte \(\Phi_t\) entre
+seu domínio e sua imagem. A dependência diferenciável
+em relação ao estado inicial, para campos de classe
+\(C^1\), torna essas aplicações difeomorfismos entre
+os domínios abertos correspondentes
+\citep[capítulos 2 e 6]{teschl-edo}.
+Quando uma solução existe para todos os tempos,
+podemos aplicar a regra sem interromper a trajetória.
+A existência local por si só não garante isso.
+
+Para o oscilador, escolhemos uma escala de comprimento
+\(a>0\) e introduzimos variáveis adimensionais
+\[
+Q=\frac{q}{a},\qquad P=\frac{p}{m\omega a},
+\qquad \tau=\omega t.
+\]
+Em relação a \(\tau\), as equações são
+\(dQ/d\tau=P\) e \(dP/d\tau=-Q\).
+Para \(c=\cos\tau\) e \(s=\sin\tau\), a solução é
+\[
+\begin{pmatrix}Q(\tau)\\P(\tau)\end{pmatrix}
+=
+\begin{pmatrix}c&s\\-s&c\end{pmatrix}
+\begin{pmatrix}Q(0)\\P(0)\end{pmatrix}.
+\]
+As condições iniciais vêm de \(c=1\) e \(s=0\) na
+origem. Derivar a primeira linha dá a segunda, e
+derivar a segunda dá o negativo da primeira.
+Denotemos essa matriz por \(R_\tau\). No plano com
+\(Q\) para a direita e \(P\) para cima, ela gira
+no sentido horário. Por exemplo, leva \((1,0)\) a
+\((0,-1)\) após um quarto de período. A solução
+existe para todo \(\tau\), e \(R_{-\tau}\) desfaz
+a rotação.
+
+\subsection{Conservação da energia em sistemas autônomos}
+\label{sec:energia-hamiltoniana}
+
+Ao seguir uma trajetória, a variação de
+\(H(q(t),p(t),t)\) combina a variação do estado
+com a dependência explícita do tempo. Pela regra da cadeia,
+\[
+\frac{dH}{dt}
+=H_t+H_q\cdot\dot q+H_p\cdot\dot p .
+\]
+As equações de Hamilton tornam os dois últimos
+termos \(H_q\cdot H_p\) e \(-H_p\cdot H_q\).
+Eles se cancelam e, portanto,
+\[
+\frac{dH}{dt}=\frac{\partial H}{\partial t}.
+\]
+Se \(H\) é autônomo, cada trajetória permanece
+no conjunto de nível \(H(z)=H(z_0)\).
+Para a classe \(L=T-V\) desenvolvida aqui, \(H\)
+é a energia mecânica. Um potencial controlado
+externamente e dependente do tempo pode dar
+\(\partial H/\partial t\ne0\).
+
+Na mola, definamos a escala de energia
+\(E_a=\frac12 m\omega^2a^2\), com unidade de energia.
+Então
+\[
+H=E_a(Q^2+P^2).
+\]
+O conjunto de energia positiva fixa é um círculo
+em \(Q,P\), correspondente a uma elipse em \(q,p\)
+quando usamos escalas próprias para as duas unidades.
+O estado de energia zero é o ponto de equilíbrio.
+A rotação conserva \(Q^2+P^2\), o que confirma a
+conservação pela solução explícita. Uma preparação
+que distribui os estados iniciais por vários
+níveis de energia, porém, tem uma \emph{lei} de
+energias. Conhecer um único nível ou a média dessas
+energias não especifica onde os estados estão.
+
+\subsection{Densidades de probabilidade no espaço de fases}
+\label{sec:densidade-fases}
+
+Em vez de saber \(z_0\) exatamente, suponha que uma
+preparação forneça uma medida de probabilidade
+\(\mu_0\) sobre o espaço de fases, com os conjuntos
+borelianos como eventos. Os capítulos sobre
+probabilidade já nos dão a linguagem para descrevê-la.
+Em coordenadas numa região de \(\R^{2d}\), se a
+medida tem densidade \(\rho_0\) com respeito ao
+volume \(dz=dq\,dp\), então
+\[
+\begin{gathered}
+\mu_0(B)=\int_B\rho_0(z)\,dz,\\
+\rho_0\geq0,\qquad \int_\Gamma\rho_0(z)\,dz=1.
+\end{gathered}
+\]
+A probabilidade pertence à região \(B\). O valor da
+densidade tem unidade de inverso do volume de fases
+e quantifica massa por unidade desse volume.
+Ao mudar as escalas de \(q\) e \(p\), muda também a
+densidade numérica que representa a mesma lei.
+
+A existência de uma densidade é uma hipótese sobre
+a preparação. Um estado inicial conhecido exatamente
+dá uma medida pontual. Ela atribui massa um a um
+único ponto, que tem volume zero. No oscilador,
+uma preparação de energia conhecida exatamente
+também pode distribuir probabilidade sobre uma
+curva de área zero. Ambas são leis de probabilidade
+mesmo sem densidade em relação ao volume do plano.
+
+Para construir um exemplo com densidade, usemos
+as coordenadas adimensionais \((Q,P)\) e uma
+preparação gaussiana com coordenadas independentes.
+Escolhemos as médias \(1,0\) e os desvios padrão
+\(\frac12,\frac14\), respectivamente. A densidade
+com respeito a \(dQ\,dP\) é o produto das duas
+gaussianas unidimensionais,
+\[
+\rho_0(Q,P)=\frac4\pi e^{-2(Q-1)^2-8P^2}.
+\]
+Seu máximo está em \((1,0)\). Os níveis de densidade
+são elipses, pois o expoente depende de uma soma
+ponderada de quadrados em torno desse centro.
+A lei da preparação atribui pesos aos estados
+iniciais. A equação de Hamilton dirá para onde
+cada um deles se move.
+
+\subsection{Observáveis físicos como funções no espaço de fases}
+\label{sec:observaveis-fases}
+
+De uma realização, podemos registrar uma posição,
+um momento, uma energia ou simplesmente se a
+partícula está à direita da origem. Em cada caso,
+uma função \(A:\Gamma\to\R\) atribui uma leitura ao
+estado mecânico. Essa função mensurável é um
+\emph{observável}. A leitura binária da caixa
+é o caso de uma função indicadora.
+Se \(Z\) tem lei \(\mu\) no espaço de fases,
+\(A(Z)\) é uma variável aleatória. Sua média,
+quando \(\int |A|\,d\mu<\infty\), é
+\[
+\E_\mu[A]=\int_\Gamma A(z)\,d\mu(z).
+\]
+A densidade, quando existe, permite substituir
+\(d\mu(z)\) por \(\rho(z)\,dz\).
+Já a distribuição da leitura é determinada pelas
+probabilidades dos conjuntos em que \(A(z)\)
+assume os valores observados. No oscilador,
+medir apenas a posição deixa o momento em aberto.
+
+Para a preparação gaussiana do exemplo,
+\(\E[Q^2]=1+\frac14\) e \(\E[P^2]=\frac1{16}\),
+pela identidade que relaciona variância, média e
+segundo momento. Como \(H/E_a=Q^2+P^2\), segue que
+\[
+\frac{\E_{\mu_0}[H]}{E_a}=\frac{21}{16}.
+\]
+Essa é uma média sobre as realizações da
+preparação. Ao usar a mesma função \(A\) em
+outro instante, o que muda é a distribuição
+dos estados aos quais ela é aplicada.
+
+\subsection{Evolução temporal de uma distribuição}
+\label{sec:transporte-fases}
+
+Fixe um tempo \(t\) para o qual o fluxo esteja
+definido sobre os estados iniciais com
+probabilidade um. Para saber se o estado final
+pertence a \(B\), podemos perguntar quais estados
+iniciais chegam a \(B\). Se \(Z_0\) tem lei \(\mu_0\)
+e \(Z_t=\Phi_t(Z_0)\), sua lei é
+\[
+\begin{aligned}
+\mu_t(B)&=\Prob(Z_t\in B)\\
+        &=\mu_0\bigl(\Phi_t^{-1}(B)\bigr).
+\end{aligned}
+\]
+Aqui \(\Phi_t^{-1}(B)\) é a preimagem de \(B\).
+Escrevemos \(\mu_t=(\Phi_t)_*\mu_0\) e dizemos
+que o fluxo transporta a lei inicial.
+Se \(A\) é integrável na lei final, então
+\[
+\E_{\mu_t}[A]=\E_{\mu_0}[A\circ\Phi_t].
+\]
+A igualdade vale primeiro para indicadores pela regra
+da preimagem, depois para combinações lineares. A
+aproximação por funções simples e a convergência
+monótona estendem o resultado às partes positiva
+e negativa de um observável integrável.
+Podemos, assim, calcular a leitura média acompanhando
+os estados iniciais até o instante desejado.
+
+Se \(\mu_0\) tem densidade e \(\Phi_t\) é um
+difeomorfismo entre o domínio aberto do fluxo e
+sua imagem, a regra de transporte dá a densidade
+na imagem por mudança de variáveis
+\[
+\begin{aligned}
+\rho_t(z)
+ &=\rho_0\bigl(\Phi_{-t}(z)\bigr)
+      \left|\det D\Phi_{-t}(z)\right| .
+\end{aligned}
+\]
+De fato, \(\mu_t(B)\) é a integral de \(\rho_0\)
+na preimagem de \(B\). Ao mudar a variável inicial
+para \(z=\Phi_t(z_0)\), aparece o determinante da
+derivada da aplicação inversa.
+Fora da imagem, a densidade é zero. O mesmo pedaço
+de probabilidade que inicialmente ocupava uma região
+passa a ocupar a imagem dessa região. O fator
+jacobiano distingue essa massa da densidade medida
+por unidade de volume.
+
+No oscilador, \(R_\tau\) tem determinante
+\(c^2+s^2=1\), de modo que a densidade final em
+\(Q,P\) é a densidade inicial composta com
+\(R_{-\tau}\). Seu contorno gira com os estados.
+Se \(Q_\tau,P_\tau\) são as coordenadas aleatórias
+na fase \(\tau\), a linearidade da esperança dá
+\[
+\begin{aligned}
+\E[Q_\tau]&=\cos\tau,\\
+\E[P_\tau]&=-\sin\tau .
+\end{aligned}
+\]
+Como \(Q_\tau=cQ_0+sP_0\) e \(Q_0,P_0\)
+têm covariância zero, a variância da posição adimensional é
+\[
+\Var(Q_\tau)=\tfrac14\cos^2\tau+\tfrac1{16}\sin^2\tau .
+\]
+Para a mesma preparação, temos
+\[
+\begin{array}{c|cc}
+\tau & \E[Q_\tau] & \Var(Q_\tau)\\
+\hline
+0 & 1 & \tfrac14\\
+\pi/2 & 0 & \tfrac1{16}\\
+\pi & -1 & \tfrac14
+\end{array}
+\]
+A variância inicial menor era a de \(P_0\). Após
+um quarto de período, \(Q_{\pi/2}=P_0\) e portanto
+herda essa variância. Cada trajetória manteve a
+sua energia, e também a distribuição de energias se
+manteve, pois \(H\circ\Phi_t=H\). A distribuição
+de posições mudou.
+
+Podemos voltar à leitura usada na caixa e perguntar
+qual é a probabilidade de a partícula estar à direita.
+Seja \(F\) a função de distribuição da normal padrão.
+No início, \(2(Q_0-1)\) tem essa lei, então
+\(\Prob(Q_0>0)=F(2)\), pela simetria da normal.
+Um quarto de período depois, \(Q_{\pi/2}=P_0\) está
+centrada em zero, e a probabilidade é \(\frac12\).
+Após meio período, \(Q_\pi=-Q_0\), e a probabilidade
+é \(F(-2)\). Assim, uma leitura binária pode mudar
+substancialmente mesmo quando a lei da energia
+permanece a mesma. Os dois observáveis consultam
+aspectos diferentes da mesma distribuição de estados.
+
+\hypertarget{lab-fases}{\textbf{Bancada web: uma trajetória e uma distribuição.}
+Avance o tempo como fração de um período
+\(T=2\pi/\omega\). O ponto destacado parte de
+\((Q,P)=(\frac32,0)\) e percorre o círculo de
+energia \(H/E_a=\frac94\). A elipse colorida
+acompanha o contorno que no início satisfaz
+\(4(Q-1)^2+16P^2=4\); sua marca central é a média
+do par \((Q,P)\). A gaussiana se estende além desse
+contorno. Compare a largura horizontal da elipse
+no início e depois de um quarto de período, e confira
+a variação de \(\Var(Q)\) ao lado da energia constante
+do estado marcado.}
+
+Para prever a lei em outro instante, usamos a lei inicial
+e a imagem de seus estados pelo fluxo. O oscilador tornou
+essa operação visível porque o fluxo é uma rotação. Resta
+uma pergunta para a mecânica estatística de sistemas mais
+gerais. O que acontece com o volume de uma região durante
+um fluxo hamiltoniano, e em que condições uma distribuição
+permanece a mesma enquanto os estados se movem?
