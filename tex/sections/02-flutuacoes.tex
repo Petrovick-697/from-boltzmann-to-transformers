@@ -489,7 +489,7 @@ Para \(X\in L^2\), \(\mu=\E X\) e \(a,b,c\in\R\),
 \begin{gathered}
 \Var(X)=\E X^2-\mu^2,\\
 \Var(aX+b)=a^2\Var(X),\\
-\E(X-c)^2=\Var(X)+(\mu-c)^2.
+\E(X-c)^2=\sigma_X^2+(\mu-c)^2.
 \end{gathered}
 \]
 Além disso, \(\Var(X)=0\) se, e somente se, \(X=\mu\) q.c.
@@ -706,9 +706,10 @@ u^{\mathsf T}\Sigma u
 Se \(A\) é uma matriz real \(m\times d\), \(b\in\R^m\) e
 \(\mathbf Y=A\mathbf X+b\), então
 \[
-\E\mathbf Y=A\boldsymbol\mu+b,
-\qquad
-\Sigma_{\mathbf Y}=A\Sigma A^{\mathsf T}.
+\begin{aligned}
+\E\mathbf Y&=A\boldsymbol\mu+b,\\
+\Sigma_{\mathbf Y}&=A\Sigma A^{\mathsf T}.
+\end{aligned}
 \]
 \end{proposition}
 \begin{proof}

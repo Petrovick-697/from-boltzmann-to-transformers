@@ -11,6 +11,7 @@ async function main() {
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 960 } });
     await page.route(/^https?:/, route => route.abort());
+    const problems = [];
     for (const unit of documents) {
       await page.goto(pathToFileURL(path.join(dist, unit.html)).href);
       await page.evaluate(() => document.fonts.ready);
@@ -18,11 +19,15 @@ async function main() {
         overflow: document.documentElement.scrollWidth > innerWidth,
         wideMath: [...document.querySelectorAll('.chapter .math.display .katex-display')]
           .filter(node => node.scrollWidth > node.clientWidth + 1)
-          .map(node => node.querySelector('annotation')?.textContent),
+          .map(node => ({
+            width: node.scrollWidth,
+            available: node.clientWidth,
+            latex: node.querySelector('annotation')?.textContent,
+          })),
       }));
-      assert.equal(audit.overflow, false, 'Rolagem horizontal em ' + unit.html + ' a 320 px.');
-      assert.deepEqual(audit.wideMath, [], 'Equação mais larga que a coluna em ' + unit.html + '.');
+      if (audit.overflow || audit.wideMath.length) problems.push({ page: unit.html, ...audit });
     }
+    assert.deepEqual(problems, [], 'Rolagem horizontal ou equações largas a 320 px.');
     console.log('Edição completa a 320 px: ' + documents.length + ' páginas sem rolagem horizontal.');
   } finally {
     await browser.close();
