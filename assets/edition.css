@@ -116,7 +116,7 @@
 .plot-legend .regularities-legend-law { height:0; border-top:2px solid var(--accent) }
 .regularities-table th:first-child { width:22% }
 .regularities-bench [data-regularities-epsilon] { display:inline-block }
-.chapter:has(> [id="sec:combinatoria"]) .citation { white-space:normal }
+.chapter:has(> [id="sec:combinatoria"], > [id="sec:mecanica"]) .citation { white-space:normal }
 .entropy-controls button { min-height:36px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); cursor:pointer }
 .entropy-controls label .katex { white-space:nowrap }
 .entropy-chart { grid-template-columns:52px minmax(0,1fr) }

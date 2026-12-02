@@ -106,6 +106,13 @@ async function main() {
         assert.equal(await slider.inputValue(), String(steps / 4));
         assert.equal(await slider.getAttribute('aria-valuetext'), steps / 4 + ' de ' + steps + ' partes do período');
         await bench.screenshot({ path: path.join(output, 'bancada-' + width + '.png') });
+        if (width === 320) {
+          // Uma métrica de fonte alternativa não deve forçar a citação para fora da página.
+          await page.evaluate(() => document.documentElement.style.setProperty('--body', 'Arial, sans-serif'));
+          const fallback = await page.evaluate(audit);
+          assert.equal(fallback.horizontalOverflow, false, 'Rolagem horizontal com a fonte alternativa.');
+          await page.evaluate(() => document.documentElement.style.removeProperty('--body'));
+        }
         assert.deepEqual(errors, []);
         await page.locator('.unit-nav a[href="' + chapter.previous + '"]').click();
         await page.waitForURL('**/' + chapter.previous);
