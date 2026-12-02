@@ -1,0 +1,583 @@
+\section{Estruturas matemáticas para problemas variacionais}
+\label{sec:variacional}
+
+Voltemos à caixa, agora com duas partículas. Em cada realização
+registramos a contagem \(K\) de partículas à esquerda. Um
+instrumento fornece a média \(u=\E[K]\), mas não as frequências
+dos três resultados \(0,1,2\). Escrevamos \(p_i=\Prob(K=i)\).
+Sabemos, então, que
+\[
+p_0+p_1+p_2=1,\qquad p_1+2p_2=u.
+\]
+Com \(u=1\), tanto a leitura constante \(K=1\) quanto o
+sorteio equiprovável entre \(K=0\) e \(K=2\) satisfazem
+as duas equações. Elas descrevem preparações diferentes.
+O que mais podemos dizer se também fixarmos um critério
+para escolher a lei?
+
+Nosso primeiro critério será a distância a uma lei de referência.
+A entropia do capítulo anterior fornece outro, que mede uma
+propriedade diferente. Nos dois casos, o problema variacional
+consiste em comparar valores de uma função enquanto variamos
+seu argumento apenas entre os pontos admissíveis. Antes de extremos e
+multiplicadores, precisamos saber como medir uma variação e
+como a função se comporta ao longo dela.
+
+\subsection{Vetores, produtos internos e normas}
+\label{sec:vetores-variacional}
+
+Ao passar de \(p\) para \(p+v\), o vetor \(v\) descreve a
+variação dos pesos. Para preservar as duas equações iniciais,
+devemos ter \(v_0+v_1+v_2=0\) e \(v_1+2v_2=0\).
+Assim, as mudanças possíveis nas igualdades são múltiplos de
+\((1,-2,1)\). A não negatividade dos pesos ainda pode limitar
+o tamanho e o sinal do múltiplo.
+
+Em \(\R^d\), o produto interno euclidiano de dois vetores
+reais é
+\[
+\langle x,y\rangle=\sum_{i=1}^d x_i y_i .
+\]
+Ele é simétrico, linear em cada argumento e satisfaz
+\(\langle x,x\rangle>0\) para \(x\ne0\).
+Definimos a norma euclidiana \(\|x\|=\sqrt{\langle
+x,x\rangle}\) e a distância entre \(x\) e \(y\) como
+\(\|x-y\|\). Se \(\langle x,y\rangle=0\), dizemos que
+os vetores são ortogonais.
+
+A desigualdade de Cauchy--Schwarz do capítulo 3 tem aqui
+uma leitura geométrica. Para \(y\ne0\), escolha
+\(t=\langle x,y\rangle/\|y\|^2\), de modo que o
+resíduo \(x-ty\) seja ortogonal a \(y\). Desenvolvendo
+seu quadrado, temos
+\[
+0\leq\|x-ty\|^2
+=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}.
+\]
+Logo \(|\langle x,y\rangle|\leq\|x\|\,\|y\|\), com
+igualdade quando os vetores são linearmente dependentes.
+Para \(y=0\), a igualdade vale diretamente. Expandir
+\(\|x+y\|^2\) e aplicar a mesma desigualdade ao termo
+cruzado dá \(\|x+y\|\leq\|x\|+\|y\|\). A distância,
+portanto, obedece à desigualdade triangular.
+
+Medir uma distância quadrática é uma escolha do problema.
+Ela terá a vantagem de que a variação do quadrado da norma
+pode ser calculada exatamente. Para outros critérios,
+essa mesma conta aparecerá como uma aproximação local.
+
+\subsection{Formas quadráticas e matrizes simétricas}
+\label{sec:formas-quadraticas}
+
+O quadrado da norma é soma dos quadrados das coordenadas.
+Para incluir pesos diferentes e termos cruzados, escrevemos
+\(Q_A(v)=v^\top A v\), com \(A\) uma matriz real quadrada
+e \(v^\top\) o vetor linha transposto de \(v\).
+Essa é uma forma quadrática. Como o produto é um escalar,
+transpô-lo mostra que \(v^\top A v=v^\top A^\top v\).
+Logo \(Q_A\) é representada pela parte simétrica
+\(\frac12(A+A^\top)\). Trabalharemos com \(A=A^\top\).
+
+Para um ponto \(x\) e uma direção \(v\), a expansão é
+\[
+\begin{aligned}
+Q_A(x+tv)&=Q_A(x)\\
+&\quad+2t\,v^\top A x+t^2 Q_A(v).
+\end{aligned}
+\]
+A simetria une os dois termos lineares em \(t\). O
+coeficiente quadrático mede o efeito de mover em uma
+direção fixa, independentemente do ponto de partida.
+Dizemos que \(A\) é \emph{positiva semidefinida} quando
+\(Q_A(v)\geq0\) para todo \(v\), e \emph{positiva definida}
+quando \(Q_A(v)>0\) para todo \(v\ne0\).
+
+A matriz de covariância do capítulo 3 é um exemplo
+de matriz positiva semidefinida. Para um vetor aleatório
+\(X\) de segundo momento finito, com matriz \(\Sigma\),
+\[
+v^\top\Sigma v=\Var(v^\top X).
+\]
+Se \(\sum_i X_i=1\) em toda realização, o lado direito
+é zero para o vetor não nulo de todas as entradas iguais
+a um. A direção degenerada revela uma restrição sobre as
+flutuações. Em um problema de minimização, interessa
+saber em quais direções o objetivo apresenta curvatura
+e se essas direções são admissíveis.
+
+\subsection{Convexidade ao longo de segmentos}
+\label{sec:convexidade-variacional}
+
+Misturar duas leis com a mesma média mantém a média.
+Em termos geométricos, a mistura percorre o segmento
+entre elas dentro do conjunto admissível. Essa é a
+propriedade relevante para comparar candidatos.
+Um conjunto \(C\subseteq\R^d\) é \emph{convexo} quando
+para \(x,y\in C\) e \(0\leq t\leq1\) temos
+\((1-t)x+ty\in C\).
+
+Para \(z=(1-t)x+ty\) nesses segmentos, uma função
+\(f:C\to\R\) é \emph{convexa} se
+\[
+f(z)\leq(1-t)f(x)+tf(y).
+\]
+Ela é \emph{estritamente convexa} quando a desigualdade
+é estrita para \(x\ne y\) e \(0<t<1\).
+Uma função é côncava quando seu negativo é convexo.
+Assim, a entropia \(H\) do capítulo 5 é estritamente
+côncava no conjunto das leis, e minimizar \(-H\)
+equivale a maximizar \(H\).
+
+Para aproximar uma lei de referência \(r\), tomemos
+\(F(x)=\frac12\|x-r\|^2\). Expandindo o produto interno
+para \(z=(1-t)x+ty\), temos a identidade
+\[
+\begin{aligned}
+&(1-t)F(x)+tF(y)-F(z)\\
+&\qquad=\frac{t(1-t)}{2}\|x-y\|^2.
+\end{aligned}
+\]
+Ela mostra, em qualquer segmento não degenerado, que
+o valor no interior fica estritamente abaixo da corda.
+Assim \(F\) é estritamente convexa. A função \(Q_A\)
+obedece à mesma identidade com \(Q_A(x-y)\) no lugar
+de \(\frac12\|x-y\|^2\), por bilinearidade. Isso liga
+o sinal da forma quadrática à convexidade.
+
+É possível reconhecer a mesma propriedade para uma
+função que não seja quadrática? Se podemos diferenciá-la,
+basta investigar o que suas derivadas dizem sobre cada
+segmento.
+
+\subsection{Gradiente, Hessiana e convexidade}
+\label{sec:derivadas-variacional}
+
+Em um conjunto aberto de \(\R^d\), a derivada de
+uma função diferenciável \(f\) em \(x\) é uma aplicação
+linear nas variações \(v\). O vetor \(\nabla f(x)\),
+de entradas \(\partial_i f(x)\), representa essa aplicação
+pelo produto interno
+\[
+\left.\frac{d}{dt} f(x+tv)\right|_{t=0}
+=\langle\nabla f(x),v\rangle .
+\]
+Se \(f\) tem duas derivadas contínuas, sua matriz
+Hessiana \(\nabla^2 f(x)\) tem entradas
+\(\partial_i\partial_j f(x)\). A igualdade das derivadas
+mistas torna a matriz simétrica. Derivando duas vezes
+ao longo da reta, obtemos
+\[
+\left.\frac{d^2}{dt^2} f(x+tv)\right|_{t=0}
+=v^\top\nabla^2 f(x)v .
+\]
+Pela fórmula de Taylor ao longo da reta, essa forma
+quadrática multiplica \(t^2/2\) na expansão de \(f(x+tv)\),
+com erro \(o(t^2)\) quando \(t\to0\) e \(v\) é fixo.
+
+\begin{proposition}[Critérios de primeira e segunda ordem]
+\phantomsection
+\label{prop:criterios-variacionais}
+Seja \(C\) aberto e convexo, e \(f:C\to\R\) diferenciável.
+Então \(f\) é convexa se, e somente se, para todo \(x,y\in C\)
+\[
+f(y)\geq f(x)+\langle\nabla f(x),y-x\rangle .
+\]
+Se \(f\) tem duas derivadas contínuas, a convexidade
+equivale a \(\nabla^2 f(x)\) ser positiva semidefinida
+em todo \(x\in C\). A positividade definida em todo
+ponto é suficiente para convexidade estrita.
+\end{proposition}
+
+\begin{proof}
+Na desigualdade da corda, subtraia \(f(x)\), divida por
+\(t>0\) e faça \(t\downarrow0\). A derivada direcional
+dá a desigualdade do enunciado. Reciprocamente, escreva
+\(z=(1-t)x+ty\) e use a desigualdade com base em \(z\)
+e destinos \(x\) e \(y\). Multiplique por \(1-t\) e
+\(t\) e some. O termo linear se anula porque
+\((1-t)(x-z)+t(y-z)=0\). Resta a desigualdade da corda.
+
+Com duas derivadas, se \(f\) é convexa, sua restrição a
+qualquer reta em \(C\) é convexa. Na desigualdade de
+primeira ordem, tome \(y=x+tv\) e subtraia o termo
+linear. Ao dividir por \(t^2/2\) e passar ao limite, a
+expansão de Taylor dá \(v^\top\nabla^2 f(x)v\geq0\).
+
+Se a Hessiana é positiva semidefinida, a função
+\(g(t)=f(x+t(y-x))\) tem \(g''\geq0\) no segmento.
+Portanto \(g'\) é não decrescente pela fórmula
+fundamental do cálculo. Integrando de \(0\) a \(1\),
+temos \(g(1)-g(0)\geq g'(0)\), que é o critério de
+primeira ordem. Se a Hessiana é positiva definida e
+\(x\ne y\), então \(g''>0\). Para \(0<t<1\), o
+coeficiente angular entre \(0\) e \(t\) é menor que
+o entre \(t\) e \(1\), pois são médias de \(g'\)
+em intervalos sucessivos. Reordenar essa desigualdade
+dá \(g(t)<(1-t)g(0)+tg(1)\).
+\end{proof}
+
+A recíproca da última afirmação falha. Em \(f(x)=x^4\),
+a derivada \(4x^3\) é estritamente crescente, o que dá
+a mesma desigualdade estrita entre as inclinações. No
+entanto, \(f''(0)=0\). A convexidade estrita descreve
+segmentos inteiros, de modo que a curvatura pode se
+anular em um ponto.
+
+Para \(-H(p)=\sum_i p_i\ln p_i\), a expressão se
+estende ao ortante aberto de pesos positivos. A Hessiana
+nessa extensão é diagonal, com entradas \(1/p_i\), e a
+forma correspondente é \(\sum_i v_i^2/p_i\).
+O cálculo explica a curvatura no interior. A continuidade
+da entropia na fronteira vem da convenção \(0\ln0=0\).
+Quando uma coordenada se anula, usaremos os argumentos
+de convexidade que dispensam suas derivadas.
+
+\subsection{Desigualdade de Jensen}
+\label{sec:jensen-variacional}
+
+A desigualdade da corda compara uma mistura de dois
+valores. A esperança pode misturar muitos valores de
+uma só vez. Queremos então relacionar aplicar \(f\)
+depois de calcular a média com aplicar \(f\) em cada
+realização e só depois fazer a média.
+
+\begin{proposition}[Jensen para uma lei finita]
+\phantomsection
+\label{prop:jensen-variacional}
+Se \(x_1,\ldots,x_n\) pertencem a um conjunto convexo
+e \(f\) é convexa nesse conjunto, para pesos
+\(\theta_i\geq0\) com soma um, vale
+\[
+f\left(\sum_i\theta_i x_i\right)
+\leq\sum_i\theta_i f(x_i).
+\]
+Para \(f\) estritamente convexa, há igualdade exatamente
+quando todos os \(x_i\) de peso positivo coincidem.
+\end{proposition}
+
+\begin{proof}
+Elimine pesos nulos. Com um peso, há igualdade.
+Para mais de um, agrupe todos menos o último e
+normalize os pesos do grupo por \(1-\theta_n\),
+sua soma. Aplicar a desigualdade da corda à média do
+grupo e a \(x_n\) reduz o problema à desigualdade no
+grupo. A indução conclui a primeira parte.
+Se houver dois pontos distintos com pesos positivos,
+podemos agrupá-los primeiro. Substituí-los por sua média
+ponderada mantém a média total e diminui estritamente
+a soma ponderada de \(f\). A desigualdade já demonstrada
+para essa lista agrupada dá a desigualdade estrita para
+a lista original. Se todos os pontos efetivos coincidem,
+as duas expressões são iguais.
+\end{proof}
+
+Para uma variável \(X\) com lei finita, a conclusão é
+\(f(\E[X])\leq\E[f(X)]\). Por exemplo, \(-\ln x\)
+é estritamente convexa em \(x>0\), pois sua segunda
+derivada é \(1/x^2\). Para uma quantidade positiva
+com flutuações, temos \(-\ln\E[X]\leq\E[-\ln X]\),
+com igualdade apenas quando \(X\) é constante com
+probabilidade um. Inserir a média dentro do logaritmo
+produz, assim, uma desigualdade com sentido determinado.
+Os capítulos 2 e 3 de \citet{boyd-vandenberghe-convex}
+desenvolvem esses critérios e a versão de Jensen para
+distribuições mais gerais.
+
+\subsection{O que muda quando há restrições?}
+\label{sec:otimizacao-restrita}
+
+Na caixa, o objetivo \(F(p)=\frac12\|p-r\|^2\) diminui
+à medida que \(p\) se aproxima de \(r\). Mas \(r\) pode
+violar a média prescrita. No ponto mais próximo que
+respeita a média, o gradiente de \(F\) pode ser não nulo.
+O que precisamos verificar é se há como diminuir \(F\)
+\emph{por um deslocamento admissível}.
+
+Seja \(C\) um conjunto convexo de pontos admissíveis e
+suponha que \(f\) seja diferenciável e convexa em um
+aberto convexo que contém \(C\). Um ponto \(x_\star\in C\)
+minimiza \(f\) em \(C\) se, e somente se,
+\[
+\langle\nabla f(x_\star),y-x_\star\rangle\geq0
+\quad \text{para todo } y\in C.
+\]
+De fato, se \(x_\star\) minimiza, a restrição de \(f\)
+ao segmento de \(x_\star\) a \(y\) tem derivada à
+direita não negativa na origem. Isso dá a condição.
+Para a recíproca, a desigualdade de primeira ordem
+da \hyperref[prop:criterios-variacionais]{proposição de convexidade}
+minora \(f(y)\) por \(f(x_\star)\) mais esse produto
+interno, que é não negativo. Assim \(f(y)\geq f(x_\star)\).
+
+Se \(C\) é o conjunto de soluções de \(Ax=b\), a diferença
+entre dois pontos admissíveis pertence a
+\(\ker A=\{v:Av=0\}\). A partir de \(x_\star\), podemos
+percorrer a reta \(x_\star+tv\) nos dois sentidos para
+cada \(v\in\ker A\). Portanto o produto interno do
+gradiente com \(v\) deve se anular. Para a distância
+quadrática, \(\nabla F(x)=x-r\), e essa condição
+diz que o resíduo \(x_\star-r\) é ortogonal ao conjunto
+das variações que preservam \(Ax=b\). Na fronteira
+definida por desigualdades, um dos sentidos pode
+deixar de ser admissível. Nesse caso, a derivada
+em uma direção admissível precisa apenas ser não negativa.
+
+\subsection{Multiplicadores de Lagrange}
+\label{sec:lagrange-variacional}
+
+O gradiente pode ser comparado diretamente com as
+direções admissíveis. Quando há poucas equações e muitos
+pesos, é mais econômico descrever as direções normais
+pelas próprias linhas de \(A\).
+
+\begin{proposition}[Condição de Lagrange para restrições afins]
+\phantomsection
+\label{prop:lagrange-afim}
+Se \(f\) é diferenciável em uma vizinhança de um mínimo
+local \(x_\star\) sob \(Ax=b\), então existe \(\lambda\)
+tal que
+\[
+\begin{aligned}
+Ax_\star&=b,\\
+\nabla f(x_\star)+A^\top\lambda&=0.
+\end{aligned}
+\]
+Se \(f\) é convexa e diferenciável em \(\R^d\), qualquer
+ponto que satisfaz essas duas equações é um mínimo global
+sob \(Ax=b\).
+\end{proposition}
+
+\begin{proof}
+Para \(v\in\ker A\), a função \(t\mapsto f(x_\star+tv)\)
+tem um mínimo local em \(t=0\), com \(t\) podendo variar
+nos dois sentidos. Sua derivada dá
+\(\langle\nabla f(x_\star),v\rangle=0\). A imagem de
+\(A^\top\) está contida em \((\ker A)^\perp\), pois
+\(\langle A^\top\lambda,v\rangle=\langle\lambda,Av\rangle\).
+Pela igualdade dos postos de \(A\) e \(A^\top\), e pela
+fórmula da dimensão do núcleo, esses dois espaços têm
+a mesma dimensão, igual ao posto de \(A\). Logo são
+iguais e \(-\nabla f(x_\star)\) pertence à imagem de
+\(A^\top\). Se \(f\) é convexa, use a condição de
+primeira ordem. Para qualquer \(y\) com \(Ay=b\),
+temos \(\langle\nabla f(x_\star),y-x_\star\rangle=0\),
+o que basta para que \(x_\star\) minimize \(f\).
+\end{proof}
+
+A função
+\[
+\mathcal L(x,\lambda)=f(x)+\langle\lambda,Ax-b\rangle
+\]
+é a \emph{lagrangiana}. Derivar em \(x\) dá a equação
+para o gradiente. Derivar em \(\lambda\) recupera a
+restrição. Quando as linhas de \(A\) são independentes,
+\(A^\top\lambda\) determina \(\lambda\) unicamente.
+Uma equação redundante pode deixar indeterminado o
+multiplicador sem alterar o ponto ótimo.
+
+Para igualdades não lineares \(c(x)=0\), com \(c\)
+continuamente diferenciável, usa-se \(Dc(x_\star)\)
+no papel de \(A\), desde que tenha posto igual ao
+número de equações. De fato, o teorema da função implícita
+permite resolver localmente as igualdades em um bloco de
+coordenadas \(w\), usando as demais \(z\) como parâmetros.
+Escreva \(w=\varphi(z)\) para a solução local. Derivar
+\(c(z,\varphi(z))=0\) mostra que os vetores
+\((v_z,D\varphi\,v_z)\) pertencem ao núcleo de \(Dc(x_\star)\).
+Eles o esgotam, pois a derivada de \(c\) em \(w\) é invertível
+e, portanto, \(v_z\) determina \(v_w\) unicamente no núcleo.
+Logo todo vetor do núcleo é a velocidade de uma das curvas
+admissíveis parametrizadas por \(z\). Derivar \(f\) nessas
+curvas dá a ortogonalidade, uma condição necessária. Por exemplo,
+sob \(x^2=0\) o ponto \(x=0\) é o único admissível para
+\(f(x)=x\), mas a derivada da restrição é zero e nenhuma
+escolha de multiplicador cancela \(f'(0)=1\).
+
+\subsection{Existência e unicidade de extremos}
+\label{sec:existencia-variacional}
+
+As equações de Lagrange descrevem um extremo sob certas
+hipóteses. Resta saber se o melhor valor é atingido e
+quantos pontos podem atingi-lo. Se \(f\) é contínua e
+\(C\) é compacto e não vazio, o teorema do valor extremo
+garante um ponto de mínimo. Em dimensão finita, basta
+que \(C\) seja fechado e limitado.
+
+Também podemos trabalhar com conjuntos não limitados.
+Se \(C\) é fechado, não vazio e \(f\) é contínua e
+\emph{coerciva} em \(C\), isto é, \(f(x)\to+\infty\)
+quando \(x\in C\) e \(\|x\|\to\infty\), fixe qualquer
+\(x_0\in C\). O conjunto de pontos de \(C\) com
+\(f(x)\leq f(x_0)\) é fechado, não vazio e limitado
+pela coercividade. O mínimo nesse conjunto é global
+em \(C\) porque os pontos que ficaram fora têm valor
+maior. É o que ocorre com \(\frac12\|x-r\|^2\)
+em um subespaço afim não vazio. A função \(e^x\), em
+\(\R\), ilustra a dificuldade sem essa hipótese.
+Ela é contínua e estritamente convexa e tem ínfimo
+zero sem atingi-lo.
+
+Se \(f\) é convexa em \(C\) convexo, todo mínimo local
+em \(C\) é global. Se houvesse \(y\in C\) com valor menor,
+os pontos \((1-t)x_\star+ty\) para \(t>0\) arbitrariamente
+pequeno também teriam valor menor, pela desigualdade da
+corda. Se \(f\) é estritamente convexa, o ponto médio de
+dois mínimos distintos teria valor estritamente inferior
+ao mínimo. Logo, se o mínimo existe, é único. Para máximos,
+aplicamos os mesmos argumentos ao negativo da função.
+
+\subsection{O simplex e o efeito da fronteira}
+\label{sec:simplex-variacional}
+
+O conjunto de leis sobre \(d\) resultados é o
+\emph{simplex de probabilidade}. Para \(p\in\R^d\),
+escrevemos \(p\geq0\) quando cada coordenada é não
+negativa. O simplex é
+\[
+\Delta_d=\left\{p\geq0:\ \sum_i p_i=1\right\}.
+\]
+É convexo, fechado e limitado. Seus vértices são as leis
+concentradas em um único resultado.
+Se \(d\geq2\), o interior relativo ao hiperplano de soma
+um consiste nas leis com todos os pesos positivos. De
+fato, uma lei estritamente positiva admite pequenas
+perturbações naquele hiperplano. Se algum peso é zero,
+diminuí-lo por um valor arbitrariamente pequeno, compensando
+em outra coordenada, sai do simplex. Fixar alguns pesos em
+zero escolhe uma face, isto é, restringe a lei a um subconjunto
+dos resultados.
+
+Voltemos a \(K\in\{0,1,2\}\) e fixemos \(u\in[0,2]\).
+Geometricamente, as duas equações iniciais definem uma
+reta. A lei ainda deve pertencer ao triângulo \(\Delta_3\).
+Com \(t=p_2\), a interseção é o segmento
+\[
+\begin{gathered}
+p(t)=(1-u+t,\ u-2t,\ t),\\
+\max(0,u-1)\leq t\leq u/2 .
+\end{gathered}
+\]
+O limite inferior vem de \(p_0,p_2\geq0\), e o superior
+vem de \(p_1\geq0\). Em \(u=0\) e \(u=2\), o segmento
+se reduz a um ponto.
+
+Escolha \(r=\frac13(1,1,1)\), a lei uniforme das
+\emph{três leituras}. Ela é uma referência geométrica.
+O capítulo anterior mostrou que uma preparação com
+quatro configurações microscópicas equiprováveis
+induz massas \(\frac14,\frac12,\frac14\) para essas
+leituras. Para \(G_u(t)=\frac12\|p(t)-r\|^2\), o cálculo
+da derivada em \(t\) dá
+\[
+\begin{aligned}
+G_u'(t)&=\langle p(t)-r,(1,-2,1)\rangle\\
+       &=1-3u+6t .
+\end{aligned}
+\]
+Assim a distância quadrática tem curvatura \(6\) ao
+longo da reta, e o mínimo sem a condição de sinal ocorre
+em \(t_0=u/2-1/6\). No segmento, o mínimo é \(t_0\)
+quando pertence ao intervalo. Se \(t_0\) ficar abaixo
+dele, \(G_u'\) é positiva em seu interior e o mínimo é
+o extremo inferior. Aqui \(t_0<u/2\) sempre, de modo
+que o extremo superior não precisa ser considerado
+separadamente.
+
+O candidato \(t_0\) é maior que zero para \(u>1/3\)
+e maior que \(u-1\) para \(u<5/3\). Logo, para
+\(1/3<u<5/3\), a solução tem os três pesos positivos.
+Abaixo de \(1/3\), temos \(t_\star=0\).
+Acima de \(5/3\), temos \(t_\star=u-1\) e \(p_0=0\).
+Nos dois limiares o mínimo da reta coincide com um
+ponto da fronteira. Para \(u=\frac14\), por exemplo,
+\(t_0=-\frac1{24}\), que violaria \(p_2\geq0\).
+O ponto admissível mais próximo é
+\((\frac34,\frac14,0)\).
+
+\hypertarget{lab-variacional}{\textbf{Bancada web: o corte do simplex.}
+Cada vértice do triângulo representa uma lei concentrada
+em uma das três leituras. Mude a média \(u\) para deslocar
+o segmento admissível. A marca de referência é a lei
+uniforme, e a outra marca é a lei de menor distância a
+ela sobre o segmento. Comece em \(u=1\) e diminua a média
+até \(u=\frac14\). Observe que a marca do mínimo passa
+a acompanhar a borda onde \(p_2=0\). Entre \(1/3\) e
+\(5/3\), a projeção sobre a reta já pertence ao interior
+do triângulo.}
+
+Podemos escolher a entropia em vez da distância. Para
+uma média admissível, a interseção de \(\Delta_d\) com
+a equação de média permanece compacta e convexa. Como
+\(-H\) é contínua e estritamente convexa, seu mínimo
+existe e é único. Essa conclusão vale inclusive quando
+a restrição força pesos nulos e não podemos derivar o
+objetivo em todas as coordenadas. Existência e unicidade
+resolvem uma parte do problema. Para calcular a lei,
+ainda precisamos explorar a forma do objetivo.
+
+\subsection{Da lagrangiana ao problema dual}
+\label{sec:dualidade-variacional}
+
+A lagrangiana também permite testar um candidato a
+mínimo por meio de uma cota. Suponha que o problema
+seja minimizar \(f(x)\) sob \(x\in C\) e \(Ax=b\).
+Chamemos \(v_\star\) o ínfimo sobre os pontos admissíveis
+e suponhamos que esse conjunto seja não vazio. Para
+cada multiplicador, ponha
+\[
+g(\lambda)=\inf_{x\in C}\mathcal L(x,\lambda).
+\]
+Ao calcular \(g\), mantemos \(x\in C\), mas retiramos
+a exigência de \(Ax=b\). Se a lagrangiana não for
+limitada inferiormente em \(C\), o ínfimo é \(-\infty\).
+Qualquer \(x\) admissível
+satisfaz \(\mathcal L(x,\lambda)=f(x)\). Portanto
+\[
+g(\lambda)\leq f(x),\qquad
+\sup_\lambda g(\lambda)\leq v_\star .
+\]
+Cada multiplicador dá uma cota inferior para o valor
+ótimo. Buscar a melhor cota é o \emph{problema dual}.
+Como \(\mathcal L(x,\lambda)\) é afim em \(\lambda\)
+para cada \(x\), o ínfimo em \(x\) é côncavo. De fato,
+em uma mistura de dois multiplicadores podemos minorar
+cada termo da mistura pelo ínfimo correspondente antes
+de tomar o ínfimo comum.
+
+Se um \(x_\star\) admissível também minimiza
+\(\mathcal L(\cdot,\lambda_\star)\) em \(C\), então
+\(g(\lambda_\star)=f(x_\star)\). As cotas coincidem
+e \(x_\star\) minimiza o problema original. Essa
+igualdade certifica o mínimo. Quando o problema é
+convexo, as equações de Lagrange sem restrições
+adicionais de fronteira podem fornecer precisamente
+essa situação. Em geral, a cota inferior pode ficar
+abaixo do ínfimo admissível. Condições para igualdade
+entre os valores primal e dual dependem do problema
+\citep[capítulo 5]{boyd-vandenberghe-convex}.
+
+Por exemplo, tome \(F(x)=\frac12\|x-r\|^2\), \(C=\R^d\)
+e uma única igualdade \(\langle a,x\rangle=b\), com
+\(a\ne0\). Minimizar a lagrangiana em \(x\) dá
+\(x_\lambda=r-\lambda a\). Com
+\(\gamma=\langle a,r\rangle-b\), temos
+\[
+g(\lambda)=\lambda\gamma-\tfrac12\lambda^2\|a\|^2.
+\]
+Seu máximo ocorre em \(\lambda_\star=\gamma/\|a\|^2\).
+Nesse ponto, \(\langle a,x_{\lambda_\star}\rangle
+=\langle a,r\rangle-\gamma=b\). Logo o minimizador
+usado no cálculo de \(g\) é admissível, e a cota
+coincide com o valor mínimo \(\gamma^2/(2\|a\|^2)\).
+Se variarmos \(b\) com \(a\) e \(r\) fixos, a derivada
+desse valor em \(b\) é \(-\lambda_\star\). Neste exemplo,
+o multiplicador mede como o melhor valor muda quando
+alteramos a igualdade.
+
+Na caixa, conhecíamos de antemão os resultados possíveis
+e o que cada leitura registrava. Em um sistema mecânico,
+precisaremos construir esse conjunto a partir das
+coordenadas e dos momentos das partículas. Só então
+poderemos perguntar quais restrições nas distribuições
+vêm da preparação e quais são mantidas pela própria
+evolução microscópica.

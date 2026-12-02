@@ -1,0 +1,31 @@
+<div data-variational-interactive hidden>
+<div class="fluctuations-controls variational-controls">
+<label for="variational-mean">Média prescrita <span data-variational-mean aria-hidden="true"></span></label>
+<button type="button" data-variational-center>Voltar ao centro</button>
+<input id="variational-mean" type="range" min="0" max="2" step="0.05" value="1">
+</div>
+<figure class="fluctuations-plot variational-plot">
+<div class="variational-chart">
+<svg viewBox="0 0 360 324" role="img" aria-label="Triângulo das leis de probabilidade, com segmento de média fixa e ponto de menor distância à lei uniforme">
+<polygon data-variational-simplex></polygon>
+<line data-variational-slice></line>
+<circle r="9" data-variational-reference></circle>
+<circle r="5" data-variational-minimum></circle>
+</svg>
+<span data-variational-vertex="0" aria-hidden="true"></span>
+<span data-variational-vertex="1" aria-hidden="true"></span>
+<span data-variational-vertex="2" aria-hidden="true"></span>
+</div>
+<figcaption class="plot-legend">
+<span><i class="variational-slice-key" aria-hidden="true"></i> Segmento admissível</span>
+<span><i class="variational-reference-key" aria-hidden="true"></i> Lei de referência</span>
+<span><i class="variational-minimum-key" aria-hidden="true"></i> Mínimo</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Lei de menor distância</dt><dd data-variational-law></dd></div>
+<div><dt>Distância até a referência</dt><dd data-variational-distance></dd></div>
+</dl>
+</div>
+</div>

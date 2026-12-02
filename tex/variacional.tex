@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{2 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma média prescrita deixa várias leis de probabilidade em aberto.
+Para escolher entre elas por um critério variacional, precisamos
+saber quais variações são admissíveis, quando um mínimo existe
+e como verificar se ele é global. Desenvolvemos essas ferramentas
+a partir de produtos internos, convexidade e multiplicadores de
+Lagrange. Um exemplo no simplex mostra como uma solução chega à
+fronteira e como o problema dual permite certificar um ótimo.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{5}
+\input{sections/05-variacional}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

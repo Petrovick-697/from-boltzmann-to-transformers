@@ -34,5 +34,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 5 · Combinatória e entropia', entry: 'sec:combinatoria',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'regularidades.html', previousLabel: 'Por que as regularidades estatísticas emergem?',
+    next: 'variacional.html', nextLabel: 'Estruturas matemáticas para problemas variacionais',
+  }),
+  Object.freeze({
+    id: 'variacional', source: 'variacional.tex', html: 'variacional.html', pdf: 'variacional.pdf',
+    scripts: Object.freeze(['variational.js', 'variational-lab.js']),
+    label: 'Capítulo 6 · Estruturas variacionais', entry: 'sec:variacional',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'combinatoria.html', previousLabel: 'Combinatória, multiplicidade e entropia',
   }),
 ]);
