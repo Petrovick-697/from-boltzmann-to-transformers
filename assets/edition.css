@@ -205,6 +205,13 @@
 [data-monte-carlo-curve] { fill:none; stroke:var(--accent); stroke-width:2.2 }
 [data-monte-carlo-point] { fill:var(--accent) }
 .plot-legend .monte-carlo-curve-key { height:0; border-top:2px solid var(--accent) }
+.information-controls label > span { display:block; white-space:nowrap }
+[data-information-baseline],[data-information-curve],[data-information-gap],[data-information-point] { vector-effect:non-scaling-stroke }
+[data-information-baseline] { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4 }
+[data-information-curve] { fill:none; stroke:var(--accent); stroke-width:2.2 }
+[data-information-gap] { stroke:var(--ink); stroke-width:1.3 }
+[data-information-point] { fill:var(--accent); stroke:var(--paper); stroke-width:1 }
+.plot-legend .information-curve-key { height:0; border-top:2px solid var(--accent) }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -234,7 +241,7 @@
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
 }
 @media print {
-  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive] { display:none !important }
+  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive],[data-information-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
   .wrap { padding:0; width:100% }
   .chapter { max-width:none; margin-top:24px }

@@ -143,6 +143,7 @@ export function webFiles() {
     ['ising.cjs', 'ising.js'], ['ising-lab.js', 'ising-lab.js'],
     ['ising-monte-carlo.cjs', 'ising-monte-carlo.js'],
     ['ising-monte-carlo-lab.js', 'ising-monte-carlo-lab.js'],
+    ['information.cjs', 'information.js'], ['information-lab.js', 'information-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
@@ -157,8 +158,9 @@ function compilePdf(document) {
   const xml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
   const config = path.join(output, 'fonts.conf');
   fs.writeFileSync(config, `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>${xml(output)}</dir><cachedir>${xml(cache)}</cachedir></fontconfig>`);
+  // Depois da bibliografia, uma mudança de página no sumário pode exigir mais uma passagem.
   run(tool('tectonic', '0.15.0'), [
-    '--reruns', '2', '--keep-logs', '--outdir', output, document.source,
+    '--reruns', '3', '--keep-logs', '--outdir', output, document.source,
   ], path.join(sourceRoot, 'tex'), { FONTCONFIG_FILE: config });
   const basename = path.basename(document.source, '.tex');
   const log = fs.readFileSync(path.join(output, basename + '.log'), 'utf8');

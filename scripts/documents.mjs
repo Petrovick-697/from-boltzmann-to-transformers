@@ -107,5 +107,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 14 · Dinâmica estocástica', entry: 'sec:monte-carlo',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'ising.html', previousLabel: 'Interações, fenômenos coletivos e o modelo de Ising',
+    next: 'informacao.html', nextLabel: 'A teoria matemática da informação',
+  }),
+  Object.freeze({
+    id: 'informacao', source: 'informacao.tex', html: 'informacao.html', pdf: 'informacao.pdf',
+    scripts: Object.freeze(['information.js', 'information-lab.js']),
+    label: 'Capítulo 15 · Teoria da informação', entry: 'sec:informacao',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'monte-carlo.html', previousLabel: 'Dinâmica estocástica e simulação de sistemas estatísticos',
   }),
 ]);

@@ -1,0 +1,42 @@
+<div data-information-interactive hidden>
+<div class="fluctuations-controls information-controls">
+<label for="information-actual">Taxa real de troca <span data-information-actual aria-hidden="true"></span></label>
+<input type="range" id="information-actual" min="0" max="0.5" step="0.01" value="0.2">
+<label for="information-forecast">Taxa prevista de troca <span data-information-forecast aria-hidden="true"></span></label>
+<input type="range" id="information-forecast" min="0.01" max="0.99" step="0.01" value="0.5">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 210" role="img" aria-label="Entropia cruzada em função da taxa prevista, com a entropia real como referência horizontal e a divergência KL como diferença vertical">
+<path class="microcanonical-axes" d="M44 16H398 M44 46H398 M44 106H398 M44 16V166H398"></path>
+<g class="microcanonical-labels">
+<text x="373" y="13">nats</text>
+<text x="22" y="22">5</text>
+<text x="22" y="52">4</text>
+<text x="22" y="112">2</text>
+<text x="22" y="171">0</text>
+<text x="44" y="187">0</text>
+<text x="221" y="187">½</text>
+<text x="398" y="187">1</text>
+<text x="409" y="202">q</text>
+</g>
+<line x1="44" x2="398" data-information-baseline></line>
+<path data-information-curve></path>
+<line data-information-gap></line>
+<circle r="4" data-information-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="information-curve-key" aria-hidden="true"></i> Entropia cruzada</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Entropia condicional real</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Entropia condicional real</dt><dd data-information-entropy></dd></div>
+<div><dt>Informação mútua</dt><dd data-information-mutual></dd></div>
+<div><dt>Entropia cruzada</dt><dd data-information-cross></dd></div>
+<div><dt>Diferença de custo (KL)</dt><dd data-information-divergence></dd></div>
+</dl>
+</div>
+</div>

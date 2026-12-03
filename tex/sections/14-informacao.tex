@@ -1,0 +1,863 @@
+\section{A teoria matemática da informação}
+\label{sec:informacao}
+
+Um sensor anuncia se um estado binário está ligado ou desligado.
+Podemos conhecer o mecanismo do sensor e prever suas leituras.
+Também podemos partir das leituras para investigar o estado
+que as originou. Essa segunda pergunta introduz a inferência.
+Antes de ajustar um modelo, precisamos medir o que uma
+observação permite aprender e o que custa prevê-la mal.
+
+\subsection{Informação, incerteza e observação}
+\label{sec:informacao-observacao}
+
+Imagine uma fonte \(X\) que produz \(0\) ou \(1\) com
+probabilidades iguais. O sensor devolve \(Y=X\) com
+probabilidade \(1-\varepsilon\) e troca o símbolo com
+probabilidade \(\varepsilon\), igual nos dois sentidos.
+Por simetria, a distribuição de \(Y\) é uniforme para
+todo \(\varepsilon\). Quem olha apenas para o histograma
+das saídas vê a mesma distribuição em um sensor perfeito
+e em um sensor que, com \(\varepsilon=1/2\), devolve um
+símbolo independente da fonte.
+
+A \href{probabilidade.pdf#prop:bayes}{atualização de Bayes}
+revela a diferença. Para \(y\in\{0,1\}\),
+\[
+\Prob(X=y\mid Y=y)=1-\varepsilon .
+\]
+O numerador é \((1-\varepsilon)/2\) e a probabilidade
+de observar \(Y=y\) é \(1/2\). A informação que \(Y\)
+traz sobre \(X\) depende de sua lei conjunta.
+Na calibração, observar os pares \((X,Y)\)
+permite estimar a taxa de troca. A lei de
+\(Y\) sozinha é a mesma para todas as taxas.
+Precisaremos de uma medida para a raridade de
+uma observação e outra para o efeito médio de
+observá-la sobre uma pergunta específica.
+
+\subsection{A medida de informação associada a um evento}
+\label{sec:surpresa}
+
+Compare dois acontecimentos possíveis. Um é esperado
+quase sempre, o outro ocorre raramente. Queremos que
+a surpresa \(s(p)\) associada a um acontecimento de
+probabilidade \(p\) seja maior quanto menor for \(p\).
+Se observamos em conjunto dois eventos
+\href{probabilidade.pdf#def:independencia}{independentes}
+de probabilidades \(p\) e \(q\), o peso do par é \(pq\).
+Pedir que suas surpresas se somem dá
+\(s(pq)=s(p)+s(q)\), para \(0<p,q\le1\).
+
+Para determinar a forma de \(s\), escreva
+\(g(t)=s(e^{-t})\), \(t\ge0\).
+Então \(g(t+u)=g(t)+g(u)\), e \(g\) é não decrescente.
+A aditividade dá \(g(0)=0\) e
+\(g(m/n)=(m/n)g(1)\) para inteiros \(m\ge0,n\ge1\).
+Aproximar \(t\) por racionais dos dois lados e usar
+a monotonicidade dá \(g(t)=t\,g(1)\) para todo \(t\).
+Assim a escolha da unidade é a única liberdade.
+Tomaremos \(g(1)=1\) e logaritmos naturais.
+\[
+s(p)=-\ln p .
+\]
+A unidade é o nat. Em base dois, obtêm-se
+bits ao dividir os valores em nats por \(\ln2\).
+Um evento certo tem surpresa zero e o limite
+quando \(p\downarrow0\) é \(+\infty\).
+Um valor de probabilidade zero não entra nas
+médias tomadas sob sua própria lei.
+
+Para uma observação discreta \(X=x\), a surpresa
+é \(-\ln p_X(x)\). Sua média é uma propriedade
+da lei antes da observação. O passo seguinte é
+ver se essa média também pode ser caracterizada
+diretamente por propriedades do experimento.
+
+\subsection{Motivação e caracterização axiomática da entropia de Shannon}
+\label{sec:axiomas-shannon}
+
+Na \href{entropia.pdf#def:entropia-finita}{construção por multiplicidade},
+a expressão \(-\sum_i p_i\ln p_i\) apareceu ao comparar
+padrões de frequências. Podemos chegar à mesma expressão
+por uma exigência de consistência. Se primeiro se revela
+uma classe e depois se distingue o resultado dentro da
+classe revelada, a incerteza resolvida em média deve
+ser a mesma de uma revelação direta.
+
+\begin{proposition}[Caracterização de Shannon]
+\phantomsection
+\label{prop:caracterizacao-shannon}
+Para cada \(n\ge1\), seja \(H\) uma função contínua
+e simétrica no simplex de \(n\) resultados.
+Suponha que seu valor nas leis uniformes seja
+não decrescente com \(n\), e que refinar um resultado
+de peso \(p_i\) por uma lei \(q\) some \(p_i H(q)\)
+ao valor original. Se \(H(1/2,1/2)=\ln2\), então
+\[
+H(p)=-\sum_{i:p_i>0}p_i\ln p_i.
+\]
+\end{proposition}
+
+\begin{proof}
+Denote por \(L(n)\) o valor da lei uniforme
+em \(n\) possibilidades. Refinar cada uma das
+\(n\) possibilidades em \(m\) possibilidades
+equiprováveis dá a uniforme em \(nm\).
+Pela hipótese de refinamento,
+\[
+L(nm)=L(n)+L(m).
+\]
+Em particular \(L(1)=0\).
+Para \(n\ge2\) e \(k\ge1\), escolha
+\(r=\lfloor k\log_2 n\rfloor\), de modo que
+\(2^r\le n^k<2^{r+1}\). A monotonicidade da
+lei uniforme dá
+\(r\ln2\le kL(n)\le(r+1)\ln2\).
+Dividir por \(k\) e fazer \(k\to\infty\) fixa
+\(L(n)=\ln n\).
+
+Se \(p_i=m_i/M>0\), com inteiros \(m_i\) e
+\(M=\sum_i m_i\), refine a classe \(i\) em
+\(m_i\) resultados com igual probabilidade
+condicional. Cada resultado final pesa \(1/M\).
+Portanto
+\[
+\ln M=H(p)+\sum_i p_i\ln m_i.
+\]
+Como \(\ln m_i=\ln M+\ln p_i\), segue a
+fórmula para pesos racionais positivos.
+A continuidade a estende ao simplex fechado,
+pois \(t\ln t\to0\) quando \(t\downarrow0\).
+Na verificação recíproca, a continuidade e
+a simetria vêm da soma, e a fórmula na uniforme
+é \(L(n)=\ln n\). Para o refinamento,
+expandir \(\ln(p_i q_j)=\ln p_i+\ln q_j\)
+nos termos positivos recupera \(p_i H(q)\).
+\end{proof}
+
+Esse argumento segue a caracterização da
+entropia no trabalho de Shannon \citep[seção 6]{shannon1948}.
+Na prova, a simetria elimina a dependência dos rótulos
+e o refinamento transfere a contagem uniforme para
+pesos desiguais. O valor coincide com a
+\hyperref[sec:surpresa]{surpresa média}.
+Em um alfabeto de \(n\) símbolos,
+\(0\le H(p)\le\ln n\). O limite inferior é
+atingido por uma lei concentrada, pois cada
+termo da soma é não negativo. O superior e
+seu caso de igualdade são os da
+\href{entropia.pdf#prop:entropia-maxima}{maximização na lei uniforme}.
+
+Na \href{principios-variacionais.pdf#sec:entropia-gibbs}{entropia de Gibbs discreta},
+a lei é uma distribuição sobre microestados
+e \(S_{\mathrm{Gibbs}}[p]=k_{\mathrm B}H(p)\).
+O fator \(k_{\mathrm B}\) converte nats na
+unidade física de energia por temperatura.
+A entropia de Boltzmann
+\(S_{\mathrm B}(m)=k_{\mathrm B}\ln W(m)\)
+atribui um valor a um macroestado \(m\)
+pela multiplicidade \(W(m)\).
+Se a preparação é uniforme dentro desse
+macroestado, \(H(p)=\ln W(m)\) e as duas
+entropias físicas coincidem. Para pesos
+condicionais desiguais, a
+\href{principios-variacionais.pdf#sec:gibbs-boltzmann-entropias}{decomposição por macroestados}
+mostra como a entropia da lei depende
+da distribuição dentro de cada classe e
+da incerteza sobre a classe observada.
+A identificação da entropia com a
+grandeza termodinâmica requer ainda
+uma preparação de equilíbrio e a
+especificação da medida ou da convenção
+\href{microcanonico.pdf#def:entropias-microcanonicas}{microcanônica}.
+
+\subsection{Entropia conjunta e condicional}
+\label{sec:entropia-conjunta-condicional}
+
+Para \(X,Y\) com alfabetos finitos, denotamos
+por \(p(x,y)\) a lei conjunta e por \(p_X,p_Y\)
+as marginais. A entropia conjunta
+\(H(X,Y)\) é a entropia da lei de \((X,Y)\).
+Depois de observar \(Y=y\) com \(p_Y(y)>0\),
+a incerteza que resta sobre \(X\) é
+\(H(p_{X\mid Y=y})\). A entropia condicional
+é a média dessas incertezas.
+
+\begin{definition}[Entropia condicional]
+\phantomsection
+\label{def:entropia-condicional}
+Escreva \(H_y=H(p_{X\mid Y=y})\) nas observações
+de peso positivo. Então
+\[
+H(X\mid Y)=\sum_{y:p_Y(y)>0}p_Y(y)\,H_y.
+\]
+Observações de peso zero são excluídas da soma,
+como na \href{probabilidade.pdf#def:condicional}{definição de condicionamento}.
+\end{definition}
+
+A incerteza após uma observação específica pode
+exceder a anterior. Por exemplo, suponha
+\(\Prob(X=1)=1/10\),
+\(\Prob(Y=1\mid X=1)=9/10\) e
+\(\Prob(Y=1\mid X=0)=1/10\).
+Ao observar \(Y=1\), a posterior para \(X\)
+fica uniforme e sua entropia aumenta.
+O efeito de observar \(Y\) em média depende
+também de \(Y=0\). A distinção entre um caso
+e a média será crucial para a informação mútua.
+
+\subsection{Regra da cadeia para a entropia}
+\label{sec:regra-cadeia-entropia}
+
+Calcular a surpresa de \((x,y)\) diretamente
+ou revelar primeiro \(y\) deve dar o mesmo total.
+Para \(p(x,y)>0\), a fatoração
+\(p(x,y)=p_Y(y)p(x\mid y)\) permite
+somar as duas surpresas.
+
+\begin{proposition}[Regra da cadeia]
+\phantomsection
+\label{prop:regra-cadeia-entropia}
+Para variáveis finitas,
+\[
+H(X,Y)=H(Y)+H(X{\mid}Y).
+\]
+\end{proposition}
+
+\begin{proof}
+Multiplique
+\(-\ln p(x,y)=-\ln p_Y(y)-\ln p(x\mid y)\)
+por \(p(x,y)\) e some sobre pares de peso positivo.
+No primeiro termo, a soma em \(x\) deixa o peso
+marginal \(p_Y(y)\). No segundo, agrupar pelo
+valor de \(y\) deixa \(H(p_{X\mid Y=y})\)
+ponderado pelo mesmo peso.
+\end{proof}
+
+A fatoração também vale com \(X\) revelado primeiro.
+Iterando a identidade em uma sequência de variáveis,
+\[
+H(X_{1:n})=
+\sum_{i=1}^{n}H(X_i\mid X_{<i}),
+\]
+onde \(X_{1:n}=(X_1,\ldots,X_n)\),
+\(X_{<i}=(X_1,\ldots,X_{i-1})\)
+e o primeiro termo é \(H(X_1)\).
+A \href{entropia.pdf#prop:entropia-agrupamento}{regra de agrupamento}
+é recuperada se \(Y\) for a classe
+determinada por \(X\). Nesse caso \(H(Y\mid X)=0\)
+e \(H(X,Y)=H(X)\). Para variáveis independentes,
+cada posterior é igual à respectiva marginal e
+a regra se reduz à aditividade.
+
+\subsection{Informação mútua}
+\label{sec:informacao-mutua}
+
+Para saber o que aprendemos sobre \(X\),
+compare a surpresa \(-\ln p_X(x)\) com
+a nova surpresa \(-\ln p(x\mid y)\).
+Sua redução média define a informação mútua.
+
+\begin{definition}[Informação mútua]
+\phantomsection
+\label{def:informacao-mutua}
+\[
+I(X;Y)=H(X)-H(X\mid Y).
+\]
+\end{definition}
+
+Pela \hyperref[prop:regra-cadeia-entropia]{regra da cadeia}, temos
+\(I(X;Y)=H(X)+H(Y)-H(X,Y)\) e, portanto,
+\(I(X;Y)=I(Y;X)\). A definição é a esperança de
+\(\ln[p(X\mid Y)/p_X(X)]\).
+Para cada par de peso positivo, a razão é
+\(p(x,y)/(p_X(x)p_Y(y))\).
+Portanto, escrevendo \(D\) para a
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergência relativa},
+\[
+I(X;Y)=D(p_{XY}\Vert p_Xp_Y).
+\]
+O produto das marginais é positivo
+em todo par de peso conjunto positivo.
+A \href{principios-variacionais.pdf#prop:desigualdade-gibbs}{desigualdade de Gibbs}
+dá \(I(X;Y)\ge0\), com igualdade se, e somente se,
+a lei conjunta é o produto das marginais.
+Assim, condicionar reduz a entropia \emph{em média}.
+O ganho também pode ser escrito
+\(\E_Y D(p_{X\mid Y}\Vert p_X)\),
+ao agrupar os termos pelo valor observado.
+O ganho de surpresa de um par específico pode ser
+negativo se \(p(x\mid y)<p_X(x)\).
+
+No sensor binário, defina
+\(h_{\mathrm b}(u)=-u\ln u-(1-u)\ln(1-u)\)
+com os valores por continuidade nos extremos.
+A posterior tem probabilidades
+\(\varepsilon\) e \(1-\varepsilon\) para
+cada leitura. Logo
+\(H(X\mid Y)=h_{\mathrm b}(\varepsilon)\) e
+\(I(X;Y)=\ln2-h_{\mathrm b}(\varepsilon)\).
+O histograma de \(Y\) continua uniforme em
+ambos os extremos \(0\) e \(1/2\). A
+informação mútua passa de \(\ln2\) a zero.
+
+\subsection{Entropia cruzada}
+\label{sec:entropia-cruzada}
+
+Até aqui, a surpresa foi avaliada com a
+lei que gera os dados. Agora imagine que
+a lei verdadeira é \(p\), mas um previsor
+anuncia probabilidades \(q_i\).
+Penalizamos a observação \(i\) por \(-\ln q_i\),
+de modo que erros cometidos com grande confiança
+têm custo alto. O desempenho médio continua
+a ser avaliado sob \(p\).
+
+\begin{definition}[Entropia cruzada]
+\phantomsection
+\label{def:entropia-cruzada}
+\[
+H(p,q)=-\sum_{i:p_i>0}p_i\ln q_i .
+\]
+Se \(p_i>0\) e \(q_i=0\) para algum \(i\),
+define-se \(H(p,q)=+\infty\).
+\end{definition}
+
+Na soma, adicionar e subtrair a surpresa
+da lei verdadeira dá
+\[
+H(p,q)=H(p)+D(p\Vert q).
+\]
+Para alfabetos finitos, \(H(p)\) é finita, de
+modo que a igualdade inclui o caso \(+\infty\).
+A entropia intrínseca é o custo médio já
+presente quando \(q=p\). A divergência é o
+excesso de perda logarítmica pela escolha
+de \(q\). Pela
+\href{principios-variacionais.pdf#prop:desigualdade-gibbs}{desigualdade de Gibbs},
+o mínimo sobre todo o simplex é único
+e ocorre em \(q=p\), inclusive quando
+alguns pesos verdadeiros são nulos.
+Se restringirmos as previsões a uma família,
+o problema passa a ser aproximar \(p\)
+pela divergência nessa família.
+
+A identidade também tem uma leitura geométrica.
+Para \(\phi(p)=\sum_i p_i\ln p_i=-H(p)\)
+e \(q\) interior ao simplex, seja
+\(\ell_q(p)=\phi(q)+\nabla\phi(q)\cdot(p-q)\)
+o plano tangente de \(\phi\) em \(q\).
+Como \(\partial_i\phi(q)=1+\ln q_i\) e
+\(\sum_i(p_i-q_i)=0\), obtemos
+\[
+D(p\Vert q)=\phi(p)-\ell_q(p).
+\]
+É a diferença vertical entre o potencial convexo
+e o plano tangente em \(q\), ambos avaliados
+em \(p\). Esse é um exemplo de divergência de Bregman.
+A \href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{dualidade com log-sum-exp}
+identifica \(\phi\), estendida por \(+\infty\)
+fora do simplex, como o potencial conjugado
+do normalizador em coordenadas de escores.
+
+Use agora \(q\in[0,1]\) para a probabilidade
+que o previsor atribui a uma troca no sensor.
+Ele prevê \(X\) após a leitura \(Y\) usando a
+lei condicional do canal simétrico com essa
+taxa de troca. Nas duas leituras \(y\), a
+entropia cruzada da posterior verdadeira
+com a previsão tem o mesmo valor.
+Para \(0<q<1\) ele é
+\[
+\begin{aligned}
+C_\varepsilon(q)&=-\varepsilon\ln q\\
+&\quad-(1-\varepsilon)\ln(1-q).
+\end{aligned}
+\]
+A derivada em \(q\) é
+\((q-\varepsilon)/(q(1-q))\), o que localiza
+o mínimo em \(q=\varepsilon\) para
+\(0<\varepsilon<1\). No limite \(\varepsilon=0\),
+o mínimo ocorre em \(q=0\) e vale zero.
+
+\hypertarget{lab-informacao}{\textbf{Bancada web.}
+Varie a taxa real de troca \(\varepsilon\) de \(0\) a \(1/2\)
+e a taxa prevista \(q\) de \(0{,}01\) a \(0{,}99\).
+O gráfico traça \(C_\varepsilon(q)\) e o nível
+\(h_{\mathrm b}(\varepsilon)\), em nats.
+No \(q\) selecionado, a diferença vertical entre
+eles é a divergência KL entre as duas leis
+binárias de troca. Este gráfico fixa a lei real
+e varia a previsão. A interpretação pelo plano
+tangente avalia em vez disso \(\phi\) na lei real
+e usa o plano da previsão.}
+
+Para conferir a bancada em papel, mantenha
+\(\varepsilon=1/5\). As três previsões abaixo
+correspondem a avaliar a mesma posterior.
+\[
+\begin{array}{c|rr}
+q & C_{1/5}(q) & D\\
+\hline
+1/10 & 0{,}54481 & 0{,}04440\\
+1/5  & 0{,}50040 & 0\\
+1/2  & 0{,}69315 & 0{,}19274
+\end{array}
+\]
+Por exemplo, a previsão uniforme sempre cobra
+\(\ln2\), e \(h_{\mathrm b}(1/5)\approx0{,}50040\).
+Aqui seu excesso de custo coincide com a
+\hyperref[def:informacao-mutua]{informação mútua}
+que se perde ao ignorar \(Y\). O intervalo
+da bancada evita os logaritmos de zero na
+previsão. Os casos de fronteira são dados
+pela definição de entropia cruzada.
+
+\subsection{Divergência de Kullback--Leibler e suas propriedades}
+\label{sec:propriedades-kl}
+
+A divergência \(D(p\Vert q)\) é a média sob \(p\)
+do logaritmo da razão \(p_i/q_i\)
+\citep{kullback-leibler}. A
+\href{principios-variacionais.pdf#prop:desigualdade-gibbs}{prova anterior da não negatividade}
+usa a desigualdade do logaritmo. Vamos recuperar
+o resultado por outro caminho, de modo a
+obter também a desigualdade que controla a
+perda ao agregar resultados.
+
+\begin{proposition}[Desigualdade da soma logarítmica]
+\phantomsection
+\label{prop:soma-logaritmica}
+Se \(a_i,b_i\ge0\) têm somas \(A,B\),
+com \(B>0\), então
+\[
+\sum_i a_i\ln\frac{a_i}{b_i}
+\ \ge\ A\ln\frac AB .
+\]
+Valem as convenções de peso zero e de razão
+infinita da divergência relativa.
+\end{proposition}
+
+\begin{proof}
+Se \(a_i>0\) com \(b_i=0\), o lado esquerdo
+é infinito. Nos outros casos, desconsidere
+os pares nulos. Para \(b_i>0\) use
+os pesos \(b_i/B\), os argumentos \(a_i/b_i\)
+e a função convexa \(t\ln t\), estendida
+continuamente por zero em \(t=0\).
+A \href{variacional.pdf#prop:jensen-variacional}{desigualdade de Jensen}
+afirma que a média dos valores da função
+é pelo menos seu valor na média dos
+argumentos, \(A/B\). Multiplicar por \(B\)
+dá o resultado. A convexidade estrita
+mostra que, no caso finito, a igualdade
+exige que \(a_i/b_i\) seja constante para
+todo \(i\) com \(b_i>0\).
+\end{proof}
+
+Para \(a_i=p_i\), \(b_i=q_i\), temos \(A=B=1\).
+O lado direito é zero e a constante do
+caso de igualdade é um. Isso demonstra
+\(D(p\Vert q)\ge0\), com igualdade
+exatamente em \(p=q\). Se aplicarmos a
+mesma desigualdade em cada \(i\) aos
+dois termos de uma mistura, o resultado
+também mostra convexidade conjunta.
+Para \(0\le t\le1\), sejam
+\(p_t=tp+(1-t)p'\) e \(q_t=tq+(1-t)q'\).
+Então
+\[
+\begin{aligned}
+D(p_t\Vert q_t)&\le tD(p\Vert q)\\
+&\quad+(1-t)D(p'\Vert q').
+\end{aligned}
+\]
+De fato, no índice \(i\), as duas parcelas da
+soma logarítmica têm numeradores \(tp_i\) e
+\((1-t)p_i'\), e denominadores \(tq_i\) e
+\((1-t)q_i'\). Somar as desigualdades em \(i\)
+prova a convexidade. Para \(t=0,1\), a
+afirmação é tomada como a igualdade no extremo.
+
+A divergência depende da ordem dos argumentos.
+Em leis de Bernoulli, escreva \(D_{\mathrm b}(u\Vert v)\)
+para a divergência das leis com parâmetros \(u,v\).
+Com \(u=0{,}1\) e \(v=0{,}5\), obtemos
+\(D_{\mathrm b}(u\Vert v)\approx0{,}368\)
+e \(D_{\mathrm b}(v\Vert u)\approx0{,}511\).
+Acrescentar \(w=0{,}9\) dá
+\[
+\begin{aligned}
+D_{\mathrm b}(u\Vert w)&\approx1{,}758,\\
+D_{\mathrm b}(u\Vert v)+D_{\mathrm b}(v\Vert w)&\approx0{,}879 .
+\end{aligned}
+\]
+Assim, além da assimetria, pode falhar
+a desigualdade triangular. A divergência
+quantifica um custo relativo orientado
+e pode ser infinita.
+
+Para duas leis conjuntas \(P_{XY},Q_{XY}\),
+suponha \(P_{XY}\ll Q_{XY}\), isto é, todo
+par de peso positivo em \(P\) tem peso
+positivo em \(Q\). O logaritmo da razão
+entre as duas fatorações conjuntas dá
+a regra da cadeia para a divergência.
+\begin{proposition}[Regra da cadeia da divergência]
+\phantomsection
+\label{prop:regra-cadeia-kl}
+Para \(P_Y(y)>0\), seja \(R(y)\) a divergência
+de \(P_{X\mid Y=y}\) em relação a \(Q_{X\mid Y=y}\).
+\[
+\begin{aligned}
+D(P_{XY}\Vert Q_{XY}) &=
+  D(P_Y\Vert Q_Y)\\
+ &\quad+\E_{P_Y}[R(Y)].
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Nos pares de peso positivo em \(P\),
+o logaritmo da razão entre as juntas
+é a soma dos logaritmos da razão
+entre marginais de \(Y\) e da razão
+entre condicionais de \(X\).
+Somar ponderando por \(P(x,y)\) dá
+os dois termos. A hipótese de suporte
+garante que a condicional de \(Q\)
+existe para todo \(y\) com \(P_Y(y)>0\).
+\end{proof}
+
+Para leis produto, a última parcela
+independe de \(Y\). A divergência então
+se soma entre componentes independentes.
+Para leis gerais, a parcela condicional
+mede precisamente o que se perde ao
+conservar apenas \(Y\).
+
+\subsection{Desigualdade de processamento de dados}
+\label{sec:processamento-dados}
+
+Um procedimento de observação pode
+agrupar valores de \(X\) ou introduzir
+ruído. Escreva \(K(y\mid x)\) para um
+canal, com \(\sum_y K(y\mid x)=1\) para
+cada \(x\). Ele será aplicado da mesma
+forma sob as duas leis candidatas \(P,Q\).
+Denote por \(PK\) e \(QK\) as leis
+das saídas, por exemplo
+\((PK)(y)=\sum_x P(x)K(y\mid x)\).
+
+\begin{proposition}[Processamento de dados]
+\phantomsection
+\label{prop:processamento-dados}
+Para leis finitas e um canal comum \(K\),
+\[
+D(PK\Vert QK)\le D(P\Vert Q).
+\]
+\end{proposition}
+
+\begin{proof}
+Quando \(D(P\Vert Q)=+\infty\), a
+desigualdade é automática. Caso contrário,
+formamos as conjuntas \(P(x)K(y\mid x)\)
+e \(Q(x)K(y\mid x)\).
+A razão dos pesos nos pares de peso
+positivo sob \(P\) é \(P(x)/Q(x)\).
+Somar em \(y\) mostra que a divergência
+das conjuntas é \(D(P\Vert Q)\).
+Pela \hyperref[prop:regra-cadeia-kl]{regra da cadeia da divergência},
+o mesmo total é \(D(PK\Vert QK)\) mais a
+média, sob \(PK\), das divergências entre
+as duas posteriores de \(X\) condicionadas
+à saída. Essa média é não negativa.
+\end{proof}
+
+Quando a divergência de entrada é finita,
+a igualdade exige que as duas posteriores
+coincidam nas saídas de peso positivo sob \(PK\).
+Um agrupamento determinístico, por exemplo,
+preserva a divergência se dentro de cada
+classe alcançada por \(P\) a razão \(P(x)/Q(x)\)
+for constante nos pontos de peso positivo em \(Q\).
+Nesse caso, o rótulo da classe preserva
+a evidência que distingue as duas leis.
+
+Para informação mútua, suponha uma
+\href{monte-carlo.pdf#def:cadeia-markov}{cadeia de Markov}
+\(X\to Y\to Z\), no sentido de que
+a lei de \(Z\) condicionada a \((X,Y)\)
+depende apenas de \(Y\).
+Aplique o processamento ao par de leis
+\(p_{XY}\) e \(p_Xp_Y\), usando o canal
+que conserva \(X\) e transforma \(Y\) em \(Z\).
+As juntas de saída são \(p_{XZ}\) e
+\(p_Xp_Z\). Portanto
+\[
+I(X;Z)\le I(X;Y).
+\]
+A hipótese de Markov exclui que a
+segunda etapa tenha acesso adicional a \(X\).
+No sensor, se a saída \(Y\) sofre outra
+troca independente de probabilidade \(\delta\),
+a chance total de troca é
+\(\varepsilon(1-\delta)+(1-\varepsilon)\delta\).
+Para \(0\le\varepsilon,\delta\le1/2\),
+ela fica entre \(\varepsilon\) e \(1/2\).
+A expressão \(\ln2-h_{\mathrm b}\) diminui
+nesse intervalo porque
+\(h_{\mathrm b}'(u)=\ln[(1-u)/u]\ge0\)
+no interior. Isso permite ver a desigualdade
+diretamente num exemplo verificável
+\citep[capítulo 2]{cover-thomas}.
+
+\subsection{Entropia diferencial e suas particularidades}
+\label{sec:entropia-diferencial}
+
+Para uma variável com densidade \(f\) em relação
+à medida de Lebesgue, podemos formar
+\[
+h(X)=-\int f(x)\ln f(x)\,dx
+\]
+quando \(f\ln f\) é integrável, com a convenção
+\(0\ln0=0\). Uma densidade é peso por unidade
+de coordenada. Por isso esse valor depende
+da escala de referência. Se \(X\) é uniforme
+em \([0,L]\), então \(h(X)=\ln L\)
+na unidade adotada para a coordenada.
+O valor é negativo para \(0<L<1\).
+
+Se \(T\) é uma mudança de coordenadas
+invertível de classe \(C^1\), com
+\(J_T(x)=|\det DT(x)|>0\),
+a densidade da imagem obedece
+\(f_{T(X)}(T(x))=f_X(x)/J_T(x)\).
+Quando as integrais são finitas,
+\[
+h(T(X))=h(X)+\E\ln J_T(X).
+\]
+Em uma dimensão, \(T(x)=a x\), \(a\ne0\),
+desloca a entropia por \(\ln|a|\).
+Essa dependência de referência reaparece na
+\href{principios-variacionais.pdf#sec:entropia-gibbs}{entropia de Gibbs contínua}.
+Para duas densidades transformadas pela
+mesma mudança de coordenadas, os
+jacobianos se cancelam na razão.
+O elemento \(f(x)\,dx\) é a própria lei,
+portanto \(D(f\Vert g)\) é invariante.
+Se a primeira lei dá massa positiva
+a um conjunto nulo para a segunda, a
+divergência é infinita em ambas as
+coordenadas \citep[capítulo 8]{cover-thomas}.
+
+Uma forma de recuperar a interpretação discreta
+é quantizar \(X\). Suponha \(f\) contínua em
+um intervalo compacto, fora do qual ela é nula.
+Divida o intervalo em células de largura
+\(\Delta\). Se \(p_j\) é a massa da célula,
+a densidade média ali é \(f_j=p_j/\Delta\).
+Para a variável \(X_\Delta\) que registra
+a célula, temos
+\[
+H(X_\Delta)+\ln\Delta=-\sum_j\Delta f_j\ln f_j .
+\]
+Quando \(\Delta\) tende a zero, a função
+em degraus de valores \(f_j\) converge
+uniformemente a \(f\) no intervalo.
+Como \(t\ln t\) é contínua também em zero,
+o lado direito converge a \(h(X)\).
+Assim a entropia da quantização inclui
+um termo \(-\ln\Delta\) que cresce quando
+a resolução aumenta. Isso explica por
+que \(h(X)\) pode ser negativa mesmo
+com \(H(X_\Delta)\ge0\) em toda malha.
+
+\subsection{Informação de Fisher}
+\label{sec:informacao-fisher}
+
+Duas leis separadas por uma diferença pequena
+de parâmetro podem produzir observações muito
+parecidas. Para medir localmente essa distinção,
+considere uma família \(p_\theta\) de densidades
+em relação a uma medida fixa \(\mu\), com
+\(\theta\) num aberto de \(\R^d\).
+Fixe uma vizinhança aberta do parâmetro.
+Suponha suporte comum, \(p_\theta>0\)
+quase em toda parte nesse suporte e
+dependência de classe \(C^2\) em \(\theta\)
+para quase todo ponto do suporte.
+Suponha ainda que as primeiras e segundas
+derivadas de \(p_\theta\) sejam dominadas
+localmente por funções \(\mu\)-integráveis
+e que o escore tenha segundo momento finito.
+Essas condições são suficientes para as
+identidades a seguir.
+
+\begin{definition}[Escore e informação de Fisher]
+\phantomsection
+\label{def:informacao-fisher}
+O escore é \(s_\theta(x)=\nabla_\theta\ln p_\theta(x)\).
+A matriz de informação de Fisher é
+\[
+\mathcal I(\theta)=\E_\theta[s_\theta s_\theta^{\mathsf T}] .
+\]
+\end{definition}
+
+O escore dá a taxa de mudança do logaritmo
+do peso de uma observação ao alterar o
+parâmetro. Seu tamanho depende da direção.
+A informação de Fisher mede o segundo
+momento dessa variação
+\citep{fisher-estimation}.
+
+\begin{proposition}[Identidades de Fisher sob regularidade]
+\phantomsection
+\label{prop:identidades-fisher}
+Sob as hipóteses acima,
+\[
+\begin{gathered}
+\E_\theta[s_\theta]=0,\\
+\mathcal I(\theta)=
+-\E_\theta[\nabla_\theta^2\ln p_\theta].
+\end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+A \href{flutuacoes.pdf#prop:dominada}{convergência dominada},
+aplicada aos quocientes de diferenças,
+permite diferenciar a normalização.
+Da primeira derivada resulta
+\(\int \nabla_\theta p_\theta\,d\mu=0\).
+Como \(\nabla_\theta p_\theta=p_\theta s_\theta\),
+obtemos a média nula. Diferenciar
+novamente dá \(\int\nabla_\theta^2p_\theta\,d\mu=0\).
+A derivada de \(p_\theta s_\theta\) é
+\[
+\nabla_\theta^2 p_\theta
+=p_\theta\nabla_\theta^2\ln p_\theta+
+ p_\theta s_\theta s_\theta^{\mathsf T}.
+\]
+Integrar e usar o segundo momento finito
+do escore dá a segunda identidade.
+\end{proof}
+
+Nesse caso \(\mathcal I\) é a
+\href{flutuacoes.pdf#prop:matriz-covariancia}{matriz de covariância}
+do escore. A forma quadrática em \(v\)
+é \(\E_\theta[(v^{\mathsf T}s_\theta)^2]\ge0\).
+Para \(n\) observações
+\href{flutuacoes.pdf#def:independencia-variaveis}{independentes}
+e identicamente distribuídas, o escore
+do conjunto é a soma dos escores.
+Os produtos entre escores de observações
+distintas têm média zero por independência
+e centragem, dando \(n\mathcal I(\theta)\).
+
+Em uma \href{principios-variacionais.pdf#sec:familias-exponenciais-variacionais}{família exponencial}
+com parâmetro natural \(\theta\),
+o escore é a estatística \(T(X)\) menos
+sua média. Logo a informação de Fisher
+é \(\operatorname{Cov}_\theta(T)\), e
+coincide com a
+\href{particao.pdf#sec:hessiana-covariancia}{Hessiana do log-normalizador}.
+Essa correspondência depende das coordenadas
+naturais e da regularidade da família.
+
+Um suporte que muda com o parâmetro exige
+outro argumento. Para \(X\) uniforme em
+\((0,\theta)\), \(\theta>0\), a derivada
+de \(\ln p_\theta(x)\) no interior é
+\(-1/\theta\). Sua média difere de zero.
+Ao diferenciar a normalização, o movimento
+da fronteira fornece uma contribuição
+que a derivada no interior não capta.
+Nesse exemplo, \(D(P_\theta\Vert P_{\theta+u})
+=\ln(1+u/\theta)\) para \(u>0\) e
+é infinita para \(-\theta<u<0\).
+O excesso de custo sequer tem
+expansão quadrática bilateral.
+
+\subsection{Introdução à geometria da informação}
+\label{sec:geometria-informacao}
+
+Para conectar Fisher à divergência,
+fixe \(\theta\) regular e compare
+\(P_\theta\) com \(P_{\theta+u}\).
+Além das hipóteses anteriores, suponha que
+\(\nabla^2_{\eta}\ln p_\eta(x)\) seja
+localmente dominada por uma função
+integrável sob \(P_\theta\).
+Isso permite integrar a expansão
+de Taylor em \(\eta=\theta+u\).
+Mais precisamente, o resto de segunda ordem
+dividido por \(\|u\|^2\) tende a zero quase
+certamente pela continuidade das Hessianas
+e é dominado pela hipótese adicional.
+
+\begin{proposition}[Expansão local da divergência]
+\phantomsection
+\label{prop:kl-local-fisher}
+\[
+\begin{aligned}
+D(P_\theta\Vert P_{\theta+u})
+ &=\tfrac12 u^{\mathsf T}\mathcal I(\theta)u\\
+ &\quad+o(\|u\|^2).
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Escreva a divergência como
+\(\E_\theta[\ln p_\theta-\ln p_{\theta+u}]\).
+Sua expansão tem termo linear
+\(-\E_\theta[s_\theta]^{\mathsf T}u=0\)
+e termo quadrático dado por menos
+a esperança da Hessiana de \(\ln p_\theta\).
+A \hyperref[prop:identidades-fisher]{identidade de Fisher}
+identifica esse coeficiente com
+\(\mathcal I(\theta)\).
+\end{proof}
+
+Se \(\theta=g(\eta)\) é uma reparametrização
+suave com jacobiano invertível, a regra
+da cadeia dá \(s_\eta=Dg^{\mathsf T}s_\theta\).
+Assim
+\[
+\mathcal I_\eta=Dg^{\mathsf T}\mathcal I_\theta Dg .
+\]
+O escore e a matriz mudam com as
+coordenadas, enquanto o elemento quadrático
+\(d\theta^{\mathsf T}\mathcal I_\theta d\theta\)
+permanece o mesmo. Com uma matriz suave
+e positiva definida, isso dá a métrica
+riemanniana de Fisher--Rao
+\citep{rao-informacao}.
+A positividade definida exige que
+nenhuma direção não nula \(v\) satisfaça
+\(v^{\mathsf T}s_\theta=0\) quase certamente.
+Parametrizações redundantes podem deixar
+direções de comprimento local nulo.
+
+Na família de Bernoulli de parâmetro
+\(p\in(0,1)\), o escore toma os valores
+\(1/p\) e \(-1/(1-p)\) com probabilidades
+\(p\) e \(1-p\). Isso dá
+\(\mathcal I(p)=1/[p(1-p)]\).
+A coordenada \(a(p)=2\arcsin\sqrt p\)
+satisfaz \(da=dp/\sqrt{p(1-p)}\).
+Logo, nessa família unidimensional,
+o elemento de comprimento é \(|da|\)
+e a distância de Fisher--Rao entre
+dois parâmetros é \(|a(p)-a(q)|\).
+Essa distância é simétrica. A
+divergência orientada aproxima metade
+de seu quadrado apenas em escala local.
+
+A entropia cruzada deu um modo de avaliar
+uma lei proposta sob uma distribuição de dados.
+A geometria local indica em quais direções
+do modelo pequenas mudanças alteram mais
+as probabilidades. Para passar à aprendizagem
+estatística, falta construir a função que
+compara parâmetros com observações efetivas
+e entender o que sua minimização pode garantir.

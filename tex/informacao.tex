@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Abrimos a Parte III, Informação, inferência e aprendizagem, com um
+problema de observação. Caracterizamos a entropia de Shannon e
+demonstramos como a informação se reparte entre variáveis, como
+se perde sob processamento e como a divergência relativa mede o
+custo de prever com outro modelo. Para modelos regulares, a
+informação de Fisher descreve esse custo em escala local.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{14}
+\input{sections/14-informacao}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}
