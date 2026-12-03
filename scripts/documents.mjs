@@ -123,5 +123,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 16 · Aprendizagem estatística', entry: 'sec:aprendizagem',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'informacao.html', previousLabel: 'A teoria matemática da informação',
+    next: 'redes-neurais.html', nextLabel: 'Redes neurais como objetos matemáticos',
+  }),
+  Object.freeze({
+    id: 'redes-neurais', source: 'redes-neurais.tex', html: 'redes-neurais.html', pdf: 'redes-neurais.pdf',
+    scripts: Object.freeze(['neural.js', 'neural-lab.js']),
+    label: 'Capítulo 17 · Redes neurais', entry: 'sec:redes-neurais',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'aprendizagem.html', previousLabel: 'O problema matemático da aprendizagem',
   }),
 ]);

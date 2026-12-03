@@ -103,7 +103,20 @@
     { "from": "aprendizagem.html#sec:regularizacao-aprendizagem", "to": "variacional.html#sec:otimizacao-restrita", "kind": "aprofundamento" },
     { "from": "aprendizagem.html#lab-aprendizagem", "to": "aprendizagem.html#sec:bayes-map", "kind": "aplicação" },
     { "from": "aprendizagem.html#sec:otimizacao-aprendizagem", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "lógica" },
-    { "from": "aprendizagem.html#sec:identificabilidade", "to": "informacao.html#sec:geometria-informacao", "kind": "aplicação" }
+    { "from": "aprendizagem.html#sec:identificabilidade", "to": "informacao.html#sec:geometria-informacao", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:representacao-redes", "to": "aprendizagem.html#sec:risco-empirico", "kind": "motivação" },
+    { "from": "redes-neurais.html#sec:representacao-redes", "to": "aprendizagem.html#sec:perda-risco", "kind": "aplicação" },
+    { "from": "redes-neurais.html#lab-xor", "to": "redes-neurais.html#sec:xor", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:composicao-afim", "to": "redes-neurais.html#sec:xor", "kind": "motivação" },
+    { "from": "redes-neurais.html#sec:limites-aproximacao", "to": "aprendizagem.html#sec:generalizacao-aprendizagem", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:diferenciacao-automatica", "to": "redes-neurais.html#sec:grafo-computacional", "kind": "lógica" },
+    { "from": "redes-neurais.html#lab-diferenciacao", "to": "redes-neurais.html#sec:diferenciacao-automatica", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:backpropagation", "to": "redes-neurais.html#sec:rede-multicamada", "kind": "lógica" },
+    { "from": "redes-neurais.html#sec:backpropagation", "to": "redes-neurais.html#sec:diferenciacao-automatica", "kind": "lógica" },
+    { "from": "redes-neurais.html#sec:backpropagation", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:descida-gradiente-redes", "to": "aprendizagem.html#sec:otimizacao-aprendizagem", "kind": "lógica" },
+    { "from": "redes-neurais.html#sec:descida-estocastica-redes", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
+    { "from": "redes-neurais.html#sec:gradientes-profundos", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica" }
   ],
   "pending": []
 }

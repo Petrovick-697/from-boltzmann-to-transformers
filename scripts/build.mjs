@@ -145,6 +145,7 @@ export function webFiles() {
     ['ising-monte-carlo-lab.js', 'ising-monte-carlo-lab.js'],
     ['information.cjs', 'information.js'], ['information-lab.js', 'information-lab.js'],
     ['learning.cjs', 'learning.js'], ['learning-lab.js', 'learning-lab.js'],
+    ['neural.cjs', 'neural.js'], ['neural-lab.js', 'neural-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

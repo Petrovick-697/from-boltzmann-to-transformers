@@ -1,0 +1,41 @@
+<div data-xor-interactive hidden>
+<div class="fluctuations-controls neural-controls">
+<label for="xor-angle">Ângulo da normal <span data-xor-angle aria-hidden="true"></span></label>
+<input type="range" id="xor-angle" min="-180" max="180" step="5" value="45">
+<label for="xor-threshold">Limiar da predição <span data-xor-threshold aria-hidden="true"></span></label>
+<input type="range" id="xor-threshold" min="-1.5" max="1.5" step="0.05" value="0.5">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart xor-chart">
+<svg viewBox="0 0 370 240" role="img" aria-label="Quatro entradas do XOR, com os segmentos de cada classe e a fronteira do classificador escolhido">
+<defs><clipPath id="xor-plot-window"><rect x="54" y="21" width="258" height="198"></rect></clipPath></defs>
+<path class="microcanonical-axes" d="M54 185H312 M125 21V219 M245 60V185 M125 65H245"></path>
+<path class="xor-segments" d="M125 185L245 65 M125 65L245 185"></path>
+<line data-xor-boundary clip-path="url(#xor-plot-window)"></line>
+<g class="microcanonical-labels">
+<text x="108" y="208">0</text>
+<text x="245" y="208">1</text>
+<text x="107" y="70">1</text>
+<text x="323" y="191">x₁</text>
+<text x="125" y="16">x₂</text>
+</g>
+<rect class="xor-negative" x="118" y="178" width="14" height="14"></rect>
+<circle class="xor-positive" cx="245" cy="185" r="7"></circle>
+<circle class="xor-positive" cx="125" cy="65" r="7"></circle>
+<rect class="xor-negative" x="238" y="58" width="14" height="14"></rect>
+<circle data-xor-mistake cx="125" cy="185" r="13"></circle>
+<circle data-xor-mistake cx="245" cy="185" r="13"></circle>
+<circle data-xor-mistake cx="125" cy="65" r="13"></circle>
+<circle data-xor-mistake cx="245" cy="65" r="13"></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="xor-positive-key" aria-hidden="true"></i> XOR positivo</span>
+<span><i class="xor-negative-key" aria-hidden="true"></i> XOR negativo</span>
+<span><i class="xor-mistake-key" aria-hidden="true"></i> Predição incorreta</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl><div><dt>Acertos entre os quatro exemplos</dt><dd data-xor-correct></dd></div></dl>
+</div>
+</div>

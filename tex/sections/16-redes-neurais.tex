@@ -1,0 +1,880 @@
+\section{Redes neurais como objetos matemáticos}
+\label{sec:redes-neurais}
+
+O XOR devolve \(1\) quando dois bits diferem.
+Uma única reta consegue implementar essa regra?
+Antes de calcular os gradientes que ajustam uma rede,
+vamos descobrir quais funções suas camadas representam.
+
+\subsection{O problema da representação e aproximação de funções}
+\label{sec:representacao-redes}
+
+No \href{aprendizagem.pdf#sec:risco-empirico}{problema do risco empírico},
+escolhíamos uma regra em uma classe \(\mathcal F\).
+Agora vamos construir essa classe. Uma representação
+paramétrica associa a cada vetor de parâmetros
+\(\theta\) uma função \(f_\theta\). Para regressão,
+\(f_\theta(x)\) pode ser uma previsão em \(\R^m\).
+Para classificação binária, pode ser um escore
+real cuja transformação logística dá
+a probabilidade \(p_\theta(Y=1\mid X=x)\).
+O escore é parte da representação.
+A \href{aprendizagem.pdf#sec:perda-risco}{perda}
+especifica como a previsão será avaliada.
+
+A primeira pergunta é quais funções cabem na
+família. A segunda é com que erro podemos
+aproximar uma função-alvo. Em um compacto \(K\),
+uma escolha é medir o erro uniforme
+\[
+\|f_\theta-f\|_{\infty,K}
+=\sup_{x\in K}|f_\theta(x)-f(x)|.
+\]
+Já um erro quadrático médio usa uma lei sobre as
+entradas e permite que regiões raras tenham
+menor influência. Essas duas noções precisam
+ser especificadas antes de afirmar que uma
+arquitetura aproxima bem determinada função.
+O caso binário permite examinar primeiro uma
+questão geométrica com apenas quatro entradas.
+
+\subsection{A construção do neurônio artificial}
+\label{sec:neuronio-artificial}
+
+Para combinar as coordenadas da entrada \(x\in\R^d\),
+podemos escolher um vetor \(w\in\R^d\) e
+projetar \(x\) na direção de \(w\).
+Um termo \(b\in\R\) desloca o limiar
+da projeção. Uma unidade escalar então calcula
+\[
+z=w^{\mathsf T}x+b,\qquad a=\phi(z).
+\]
+O escore afim \(z\) é a pré-ativação.
+A função \(\phi\) transforma esse escore na
+ativação \(a\). Um limiar pode transformar
+o escore em uma decisão discreta. Uma
+função logística permite ler o resultado
+como uma probabilidade. Uma ativação
+intermediária pode construir uma nova
+coordenada que será usada na próxima camada.
+
+Para \(w\ne0\), a fronteira \(z=0\) é um
+hiperplano ortogonal a \(w\).
+Em duas dimensões, alterar \(w\) muda a
+orientação da reta e alterar \(b\) a
+desloca. Essa descrição fornece um
+teste direto para a capacidade de uma
+única unidade com limiar.
+
+\subsection{O perceptron e a separabilidade linear}
+\label{sec:perceptron}
+
+Para rótulos em \(\{-1,+1\}\), considere a
+decisão \(+1\) se \(w^{\mathsf T}x+b\ge0\)
+e \(-1\) caso contrário. Uma amostra é
+\emph{estritamente separável} se há uma
+escolha dos parâmetros que satisfaz
+\(y_i(w^{\mathsf T}x_i+b)>0\) para
+todos os exemplos. A regra do perceptron
+ajusta o hiperplano quando um exemplo
+chega ao lado errado ou à própria fronteira
+\citep{rosenblatt-perceptron}.
+
+Incorpore o viés ao vetor de parâmetros,
+escrevendo \(z_i=(x_i,1)\) e \(v=(w,b)\).
+Comece com \(v_0=0\). Sempre que
+\(y_i v^{\mathsf T}z_i\le0\), faça
+\(v\leftarrow v+y_i z_i\).
+Para entender por que essa correção pode
+funcionar, suponha \(\|z_i\|\le B\)
+e que exista um vetor unitário \(u\)
+com \(y_i u^{\mathsf T}z_i\ge\gamma>0\)
+para todos os exemplos.
+
+\begin{proposition}[Limite de atualizações do perceptron]
+\phantomsection
+\label{prop:limite-perceptron}
+Sob essas hipóteses, o número de atualizações
+é no máximo \(B^2/\gamma^2\).
+Se percorremos repetidamente uma amostra
+finita, obtemos após um número finito
+de atualizações um separador estrito.
+\end{proposition}
+\begin{proof}
+A cada correção, o produto interno com
+\(u\) cresce por \(y_i u^{\mathsf T}z_i\ge\gamma\).
+Após \(m\) correções, \(u^{\mathsf T}v_m\ge m\gamma\).
+Por outro lado, a variação de \(\|v\|^2\)
+é \(\|z_i\|^2+2y_i v^{\mathsf T}z_i\),
+que é no máximo \(B^2\) pelo critério da
+atualização. Portanto \(\|v_m\|^2\le m B^2\).
+A desigualdade de Cauchy--Schwarz dá
+\(m\gamma\le\sqrt m B\), de onde vem a cota.
+Se um erro persistisse após a última
+correção, a visita seguinte ao exemplo
+produziria outra atualização.
+\end{proof}
+
+Ter poucos exemplos ou conhecer a regra
+de atualização ainda deixa uma questão
+anterior ao treinamento. É preciso que
+a separação pedida exista.
+
+\subsection{O problema do XOR}
+\label{sec:xor}
+
+Para \(x=(x_1,x_2)\in\{0,1\}^2\),
+a regra XOR vale \(1\) nos pontos
+\((1,0)\) e \((0,1)\) e vale \(0\)
+nos pontos \((0,0)\) e \((1,1)\).
+Os segmentos que ligam os dois pontos
+de cada classe se cruzam em
+\((1/2,1/2)\). Um escore afim leva
+o ponto médio de cada segmento à
+média dos escores de suas extremidades.
+
+Suponha que um limiar único devolva \(1\)
+quando o escore \(s\) é não negativo.
+No segmento dos positivos, seus
+extremos teriam \(s\ge0\); logo o ponto
+médio também teria \(s\ge0\).
+No segmento dos negativos, os extremos
+teriam \(s<0\); logo seu ponto médio
+teria \(s<0\). Como os pontos médios
+coincidem, isso é impossível, mesmo
+com o tratamento de empate escolhido.
+Por outro lado, o limiar
+\(x_1+x_2\ge1/2\) acerta três pontos.
+Assim o máximo de acertos por um
+separador afim nesses quatro pontos é três.
+
+\hypertarget{lab-xor}{\textbf{Bancada web.}
+Gire o vetor normal da reta pelo ângulo \(\varphi\)
+e mova o limiar \(t\). A predição é \(1\) no lado
+em que \(x_1\cos\varphi+x_2\sin\varphi\ge t\).
+Os círculos são os dois positivos do XOR
+e os quadrados são os dois negativos.
+Verifique o máximo de três acertos. A prova
+usa a interseção dos segmentos, que permanece
+no centro do quadrado quando a reta se move.}
+
+A construção pode ser modificada sem mudar
+os rótulos. Seja \(s=x_1+x_2\) e
+\(\rho(t)=\max(0,t)\).
+Calcule duas ativações ocultas
+\(h_1=\rho(s)\) e \(h_2=\rho(s-1)\).
+A saída afim \(h_1-2h_2\) vale
+\[
+\begin{array}{c|cc|c}
+s & h_1 & h_2 & h_1-2h_2\\
+\hline
+0 & 0 & 0 & 0\\
+1 & 1 & 0 & 1\\
+2 & 2 & 1 & 0
+\end{array}
+\]
+No plano das ativações, os dois positivos
+agora ocupam o mesmo ponto. Esse ponto
+está fora do segmento que liga os dois
+negativos. O escore \(h_1-2h_2-1/2\)
+os separa estritamente. O ganho veio da
+mudança de coordenadas representada pelas
+ativações, seguida de uma decisão afim.
+
+\subsection{A necessidade da não linearidade}
+\label{sec:composicao-afim}
+
+Poderíamos tentar obter o mesmo efeito
+empilhando transformações afins.
+Se \(g_1(x)=A_1x+b_1\) e
+\(g_2(u)=A_2u+b_2\), então
+\[
+(g_2\circ g_1)(x)=A_2A_1x+A_2b_1+b_2.
+\]
+O resultado é novamente afim. Aplicar a
+mesma conta por indução mostra que
+qualquer composição finita dessas
+transformações tem a forma \(Ax+b\).
+A escolha de larguras pode impor uma
+restrição de posto a \(A\). Ainda
+assim, para classificação, um limiar
+escalar no final produz uma única
+fronteira afim no espaço de entrada.
+
+No XOR, os pontos de cada classe
+continuam a ter a mesma média após
+qualquer transformação afim. A dobragem
+produzida por \(\rho(s-1)\) no espaço
+das ativações quebra essa restrição.
+Uma ativação não linear permite que
+regiões distintas da entrada sejam
+tratadas de maneira distinta pela
+mesma transformação.
+
+\subsection{Funções de ativação}
+\label{sec:ativacoes}
+
+Três exemplos distinguem maneiras de
+introduzir essa não linearidade.
+A logística
+\(\sigma(t)=1/(1+e^{-t})\)
+tem imagem \((0,1)\) e derivada
+\(\sigma(t)[1-\sigma(t)]\).
+Ela satura perto de zero e um.
+A função \(\tanh t\) é centrada em
+zero e tem derivada \(1-\tanh^2 t\).
+Suas duas saturações também tornam
+a derivada pequena em módulo quando
+\(|t|\) é grande. A unidade linear
+retificada, ou ReLU, é
+\(\rho(t)=\max(0,t)\).
+Sua derivada vale zero no ramo
+negativo e um no positivo.
+
+A ReLU é contínua, com uma quina em
+zero. Nas regiões em que todos os
+sinais das pré-ativações estão
+fixados, uma rede de ReLUs com saída
+afim age como uma função afim.
+As fronteiras entre essas regiões
+permitem uma composição global
+linear por partes. Em um nó com
+pré-ativação zero, \(\rho\) não tem
+derivada ordinária. Um programa
+pode adotar um valor convencional
+para a atualização naquele ponto.
+As demonstrações de diferenciação
+abaixo usam os pontos em que as
+operações são diferenciáveis.
+
+\subsection{Composição de transformações e redes multicamadas}
+\label{sec:rede-multicamada}
+
+Suponha que \(a^0=x\) e que a camada
+\(\ell\) tenha largura \(n_\ell\),
+com \(x\in\R^{n_0}\).
+Cada camada constrói as \(n_\ell\)
+pré-ativações de uma vez, empilhando
+as projeções em uma matriz.
+\[
+\begin{gathered}
+z^\ell=W^\ell a^{\ell-1}+b^\ell,\\
+a^\ell=\phi_\ell(z^\ell).
+\end{gathered}
+\]
+Aqui \(W^\ell\) tem dimensões
+\(n_\ell\times n_{\ell-1}\),
+\(b^\ell,z^\ell,a^\ell\in\R^{n_\ell}\)
+e \(\phi_\ell\) é aplicada por
+coordenada. Usaremos \(L\) para o
+número de camadas e
+\(f_\theta(x)=a^L\) para a saída.
+Uma camada intermediária pode
+preparar coordenadas como \(h_1,h_2\)
+do XOR. A camada final pode
+ser afim ou usar outra ativação
+adequada ao tipo de previsão.
+
+A profundidade conta passos de
+composição e a largura conta
+coordenadas intermediárias.
+As duas escolhas afetam as funções
+representáveis e os produtos de
+derivadas que aparecem no ajuste.
+
+\subsection{Teoremas de aproximação universal}
+\label{sec:aproximacao-universal}
+
+O sucesso no XOR ainda diz respeito
+a quatro pontos fixos. Para entender
+o que ocorre em um intervalo,
+suponha \(f\) contínua em \([a,b]\).
+Escolha uma partição
+\(a=t_0<\cdots<t_m=b\)
+e interpole os valores de \(f\)
+por segmentos de inclinações
+\(s_0,\ldots,s_{m-1}\).
+O interpolante pode ser escrito como
+\[
+\begin{aligned}
+g(t)&=f(a)+s_0\rho(t-a)\\
+&\quad+\sum_{j=1}^{m-1}(s_j-s_{j-1})\rho(t-t_j).
+\end{aligned}
+\]
+Antes da primeira quebra, a
+inclinação é \(s_0\). Ao cruzar
+\(t_j\), entra exatamente a
+diferença \(s_j-s_{j-1}\).
+A continuidade nesses pontos e
+o valor inicial garantem o
+interpolante desejado. Essa
+expressão é realizada por uma
+rede com uma camada oculta de
+ReLUs e saída afim.
+
+Pela continuidade uniforme de \(f\),
+podemos escolher a malha de modo que
+qualquer ponto e os dois extremos
+do seu subintervalo tenham valores
+de \(f\) que diferem por menos de
+\(\epsilon>0\).
+O interpolante no subintervalo
+é combinação convexa dos dois
+valores nos extremos. Portanto
+\(\|g-f\|_{\infty,[a,b]}<\epsilon\),
+escolhendo a malha com folga
+em relação à tolerância.
+Isso demonstra a aproximação
+universal unidimensional para
+essa classe de redes.
+
+Para entradas em dimensão maior,
+uma formulação clássica usa
+ativações sigmoidais e regiões
+definidas por hiperplanos.
+
+\begin{proposition}[Teorema de aproximação de Cybenko]
+\phantomsection
+\label{prop:aproximacao-cybenko}
+Se \(\phi:\R\to\R\) é contínua e sigmoidal,
+com limites zero e um em \(-\infty\)
+e \(+\infty\), então para toda
+\(f\in C([0,1]^d)\) e todo
+\(\epsilon>0\) existe uma soma finita
+\[
+g(x)=\sum_{j=1}^{m}\alpha_j\phi(w_j^{\mathsf T}x+b_j)
+\]
+tal que \(\|f-g\|_{\infty,[0,1]^d}<\epsilon\).
+\end{proposition}
+
+Usamos aqui o teorema de
+\citet[teorema 2]{cybenko-aproximacao}.
+A estratégia de prova é mostrar
+que uma medida assinada finita
+que anule todas as ativações desse
+tipo só pode ser a medida nula.
+Aumentar a inclinação da sigmoide
+permite testar semiespaços. Esses
+testes determinam a medida e,
+por um argumento de separação
+funcional, dão a densidade da
+classe das somas no espaço de
+funções contínuas.
+
+\subsection{Limitações dos teoremas de aproximação universal}
+\label{sec:limites-aproximacao}
+
+O teorema fixa uma função contínua
+e uma tolerância e garante a existência
+de alguma largura e alguns parâmetros.
+A largura necessária para uma
+tolerância dada depende da função e
+da dimensão. Uma rede com largura
+fixada constitui uma classe menor.
+Além disso, o limite uniforme de
+funções contínuas é contínuo.
+Assim um salto no interior do domínio
+não pode ser aproximado uniformemente
+com erro arbitrariamente pequeno por
+redes contínuas.
+
+Mesmo quando há parâmetros que dão
+um erro pequeno de representação,
+a amostra disponível pode deixar
+parâmetros muito diferentes com o
+mesmo erro de treino. O
+\href{aprendizagem.pdf#sec:generalizacao-aprendizagem}{problema de generalização}
+depende de como os dados foram
+amostrados e de como a classe foi
+controlada. Encontrar parâmetros
+é ainda um problema de otimização.
+A aproximação é uma propriedade da
+classe. Para construir um método de
+ajuste, precisamos calcular como o
+erro muda em cada direção dos pesos.
+
+\subsection{Grafos computacionais}
+\label{sec:grafo-computacional}
+
+Antes de diferenciar uma rede, descreva
+o cálculo como uma sequência de operações.
+Um grafo computacional tem nós para
+entradas, parâmetros e valores intermediários.
+Uma aresta \(u\to v\) indica que o valor
+de \(u\) entra no cálculo de \(v\).
+Em um grafo acíclico, podemos ordenar
+os nós de modo que cada um venha depois
+de seus predecessores. A avaliação nessa
+ordem é a passagem direta da rede.
+
+Considere o cálculo escalar
+\[
+u=xy,\quad v=x+u,\quad J=v^2/2.
+\]
+A entrada \(x\) aparece em dois ramos.
+Um altera \(v\) diretamente, o outro
+passa pelo produto \(u\).
+Para diferenciar \(J\), é preciso
+considerar as duas contribuições.
+Esse problema reaparece quando uma
+ativação alimenta vários neurônios
+ou quando um parâmetro é compartilhado.
+
+\subsection{Diferenciação automática direta e reversa}
+\label{sec:diferenciacao-automatica}
+
+Uma perturbação das entradas define
+uma derivada direcional. Para nós
+escalares, escreva \(\dot v\) para a
+derivada do valor de \(v\) nessa direção.
+Se \(v=g(u_1,\ldots,u_m)\), a regra
+da cadeia local dá
+\[
+\dot v=\sum_{i=1}^m
+\partial_i g\,\dot u_i .
+\]
+As derivadas locais são avaliadas
+nos valores calculados durante a
+passagem direta. Propagar as
+tangentes junto com esses valores
+produz o \emph{modo direto}.
+Para \(F:\R^n\to\R^m\), ele calcula
+o produto \(DF(x)\dot x\) sem
+montar toda a Jacobiana.
+
+Se a saída de interesse é uma perda
+escalar \(J\), podemos partir dela
+e varrer o grafo na ordem inversa.
+Denote por \(\overline u\) o
+\emph{adjunto} do nó \(u\), isto é,
+a derivada de \(J\) em relação a
+uma perturbação do valor de \(u\)
+que é propagada a todos os seus
+descendentes.
+Escreva \(u\to v\) para uma
+ocorrência de \(u\) como entrada
+de \(v\). Então
+\[
+\overline u=\sum_{u\to v}
+\overline v\,
+\frac{\partial v}{\partial u}.
+\]
+A soma inclui todas as ocorrências,
+inclusive duas entradas iguais
+de uma operação. Para obtê-la,
+inicie com \(dJ\) e substitua
+cada diferencial \(dv\) pelos
+diferenciais dos seus predecessores.
+Os termos de \(du\) se acumulam
+de todos os caminhos que saem de
+\(u\). O \emph{modo reverso} avalia
+esses coeficientes começando com
+\(\overline J=1\) e adjuntos
+inicialmente nulos nos outros nós.
+Para saída vetorial, uma semente
+\(\overline y\) produz
+\(DF(x)^{\mathsf T}\overline y\).
+
+No grafo de \(u,v,J\), o modo direto
+dá \(\dot u=y\dot x+x\dot y\),
+\(\dot v=\dot x+\dot u\) e
+\(\dot J=v\dot v\).
+No reverso, \(\overline v=v\),
+\(\overline u=\overline v\),
+\(\overline y=x\overline u\) e a
+entrada compartilhada acumula
+\(\overline x=\overline v+y\overline u\).
+Em \(x=2,y=3\), com a semente direta
+\((\dot x,\dot y)=(1,0)\), obtemos
+\[
+\begin{array}{c|rrr}
+\text{nó} & \text{valor} & \text{tangente} & \text{adjunto}\\
+\hline
+x & 2 & 1 & 32\\
+y & 3 & 0 & 16\\
+u & 6 & 3 & 8\\
+v & 8 & 4 & 8\\
+J & 32 & 32 & 1
+\end{array}
+\]
+A igualdade \(\dot J=\overline x=32\)
+é esperada porque a semente direta
+selecionou a direção de \(x\).
+O modo reverso também fornece
+\(\overline y=16\) com a mesma
+semente de saída.
+
+\hypertarget{lab-diferenciacao}{\textbf{Bancada web.}
+Varie \(x\) e \(y\) no grafo
+\(u=xy\), \(v=x+u\), \(J=v^2/2\).
+Escolha se a tangente começa em \(x\) ou em \(y\).
+Compare a tangente de \(J\) com o adjunto
+da entrada escolhida. Em \(x=2,y=-2\)
+os dois ramos que chegam a \(x\) no modo
+reverso contribuem \(-2\) e \(4\).}
+
+O cálculo automático usa derivadas
+locais e a regra da cadeia nos
+valores visitados pelo programa.
+A diferenciação simbólica fornece
+uma expressão para a função derivada.
+Uma diferença finita avalia a função
+em entradas próximas e aproxima
+a derivada por um quociente.
+Ela é útil para uma verificação
+numérica, cuja precisão depende
+do deslocamento e do arredondamento.
+Na diferenciação automática de
+um grafo suave, a regra da cadeia
+dá a derivada analítica do cálculo,
+avaliada com a precisão aritmética
+disponível.
+
+\subsection{Derivação completa do algoritmo de backpropagation}
+\label{sec:backpropagation}
+
+A retropropagação em uma rede
+multicamada aplica o modo reverso
+à \hyperref[sec:rede-multicamada]{composição de camadas}.
+Vamos fixar uma entrada \(x\)
+e uma perda diferenciável
+\(J=\mathcal L(a^L,y)\).
+Os vetores são colunas, e definimos
+\(g^\ell=\nabla_{a^\ell}J\) e
+\(\delta^\ell=\nabla_{z^\ell}J\).
+Começamos pela derivada da perda
+em relação à saída \(g^L\).
+
+Em uma camada \(\ell\), diferenciar
+a ativação por coordenada dá
+\(da^\ell=\phi_\ell'(z^\ell)\odot dz^\ell\),
+onde \(\odot\) é o produto
+componente a componente.
+Então \((g^\ell)^{\mathsf T}da^\ell\)
+é \((\delta^\ell)^{\mathsf T}dz^\ell\),
+com
+\[
+\delta^\ell=g^\ell\odot\phi_\ell'(z^\ell).
+\]
+Como \(z^\ell=W^\ell a^{\ell-1}+b^\ell\),
+a sua diferencial total é
+\[
+\begin{aligned}
+dz^\ell&=W^\ell\,da^{\ell-1}\\
+ &\quad+(dW^\ell)a^{\ell-1}+db^\ell.
+\end{aligned}
+\]
+Substitua isso em
+\((\delta^\ell)^{\mathsf T}dz^\ell\).
+O termo em \(da^{\ell-1}\) fornece
+\(g^{\ell-1}\). O termo em \(db^\ell\)
+tem coeficiente \(\delta^\ell\).
+No termo de \(dW^\ell\),
+o coeficiente de \(dW^\ell_{ij}\)
+é \(\delta_i^\ell a_j^{\ell-1}\).
+Assim todas as derivadas da
+camada são
+\[
+\begin{aligned}
+g^{\ell-1}&=(W^\ell)^{\mathsf T}\delta^\ell,\\
+\nabla_{b^\ell}J&=\delta^\ell,\\
+\nabla_{W^\ell}J&=\delta^\ell(a^{\ell-1})^{\mathsf T}.
+\end{aligned}
+\]
+O produto externo tem as mesmas
+dimensões que \(W^\ell\).
+Para \(\ell<L\), substituir a
+expressão de \(g^\ell\) vinda da
+camada seguinte produz a recorrência
+\[
+\delta^\ell=
+\phi_\ell'(z^\ell)\odot
+\bigl[(W^{\ell+1})^{\mathsf T}\delta^{\ell+1}\bigr].
+\]
+Na passagem direta computamos os
+\(z^\ell,a^\ell\). Na reversa,
+começamos em \(g^L\), calculamos
+\(\delta^\ell\) e os dois gradientes
+dos parâmetros de cada camada, e
+usamos a mesma \(\delta^\ell\) para
+obter \(g^{\ell-1}\).
+Isso evita repetir um percurso da
+entrada à saída para cada peso
+\citep{rumelhart-retropropagacao}.
+Para uma perda média em várias
+observações, diferenciamos cada
+termo e fazemos a média dos
+gradientes. Quando um parâmetro
+é compartilhado, somamos suas
+contribuições no grafo.
+
+Como verificação com duas camadas
+escalares, use \(x=2\), \(W^1=1\),
+\(b^1=-1\), ReLU na camada oculta
+e uma saída afim com
+\(W^2=2,b^2=0\).
+Temos \(z^1=a^1=1\) e \(a^2=2\).
+Para \(y=1\) e
+\(J=(a^2-y)^2/2\),
+\(\delta^2=1\) e \(\delta^1=2\).
+Os gradientes dos pesos são
+\(\nabla_{W^2}J=1\) e
+\(\nabla_{W^1}J=4\).
+Para o primeiro peso, uma
+perturbação \(u\) pequena
+mantém a ReLU no ramo ativo
+e muda \(J\) para
+\((1+4u)^2/2\).
+A derivada em \(u=0\) confirma
+o valor \(4\).
+
+Em classificação binária, uma
+saída logística \(p=\sigma(z^L)\)
+e a \href{aprendizagem.pdf#sec:perda-risco}{perda logarítmica}
+levam, para \(y\in\{0,1\}\), a
+\[
+J=\ln(1+e^{z^L})-y z^L .
+\]
+O primeiro termo é a
+\href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{log-sum-exp}
+de dois escores, sendo um deles zero.
+Derivar em \(z^L\) dá
+\(\delta^L=\sigma(z^L)-y\).
+A etapa inicial da retropropagação
+nessa perda já incorpora a
+ativação da saída.
+
+\subsection{Descida do gradiente}
+\label{sec:descida-gradiente-redes}
+
+Com o gradiente calculado, escrevemos
+\(\theta\) para a coleção de pesos
+e vieses e \(F(\theta)\) para a
+função objetivo de treino.
+A direção \(-\nabla F(\theta)\)
+minimiza o termo linear
+\(\nabla F(\theta)^{\mathsf T}u\)
+entre deslocamentos \(u\) de norma
+fixada na métrica euclidiana.
+Isso vem da desigualdade de
+Cauchy--Schwarz, com igualdade
+quando \(u\) aponta na direção
+oposta ao gradiente.
+Um passo de descida é
+\[
+\theta^+=\theta-\eta\nabla F(\theta),
+\qquad \eta>0.
+\]
+A direção descreve o comportamento
+local. O tamanho do passo controla
+até onde a aproximação linear
+continua informativa.
+
+Pela \href{aprendizagem.pdf#sec:otimizacao-aprendizagem}{estimativa de descida},
+se o gradiente é \(M\)-Lipschitz
+ao longo do segmento do passo,
+\(0<\eta<2/M\) dá diminuição
+estrita de \(F\) quando o
+gradiente é não nulo.
+Uma rede pode produzir um objetivo
+não convexo, mesmo que a perda
+seja convexa na saída da rede.
+Por exemplo, uma saída escalar
+\(ab\) treinada com alvo \(1\)
+e perda \(F(a,b)=(ab-1)^2/2\)
+tem gradiente zero em \((0,0)\).
+A perda ali vale \(1/2\), e
+em \((1,1)\) vale zero.
+O ajuste e sua análise global
+dependem, portanto, da composição
+e do critério adotados.
+
+\subsection{Descida estocástica do gradiente}
+\label{sec:descida-estocastica-redes}
+
+Para uma perda empírica média
+\(F(\theta)=N^{-1}\sum_i F_i(\theta)\),
+calcular cada passo com toda a
+amostra exige as \(N\) passagens
+correspondentes. Em uma iteração,
+sorteie \(B\) índices
+\(I_1,\ldots,I_B\) uniformemente,
+com reposição e independentemente
+do histórico até \(\theta\).
+O gradiente do minilote é
+\[
+G_B(\theta)=\frac1B\sum_{j=1}^B
+ \nabla F_{I_j}(\theta).
+\]
+A descida estocástica usa
+\(\theta^+=\theta-\eta G_B(\theta)\).
+Condicionalmente a \(\theta\)
+e à amostra fixa, temos
+\[
+\E[G_B(\theta)\mid\theta]=\nabla F(\theta).
+\]
+A igualdade segue da média uniforme
+dos possíveis índices.
+Se \(\Sigma(\theta)\) é a covariância
+de um único gradiente sorteado,
+então a
+\href{flutuacoes.pdf#prop:matriz-covariancia}{covariância}
+do minilote é \(\Sigma(\theta)/B\)
+pela independência dos sorteios.
+Esse cálculo usa a distribuição
+empírica da amostra. A diferença
+para o gradiente de risco populacional
+faz parte da análise estatística
+do ajuste.
+
+Os passos custam menos avaliações
+quando \(B<N\). Para o mesmo \(\eta\),
+eles também têm flutuações em torno
+do passo de gradiente completo.
+Sob suavidade do objetivo ao longo
+dos passos possíveis, a cota de
+descida pode ser aplicada a
+\(-\eta G_B\) antes da média.
+O termo linear esperado é
+\(-\eta\|\nabla F(\theta)\|^2\).
+Já a cota do termo quadrático
+inclui \(\E[\|G_B\|^2\mid\theta]\),
+que depende tanto da norma
+do gradiente completo quanto
+da variabilidade do minilote.
+Isso explica por que passo,
+tamanho do minilote e ruído
+precisam ser considerados juntos.
+
+\subsection{Instabilidade dos gradientes em redes profundas}
+\label{sec:gradientes-profundos}
+
+Para cada camada, a derivada
+de \(a^\ell\) em relação a
+\(a^{\ell-1}\) é
+\(J_\ell=D_\ell W^\ell\),
+onde \(D_\ell\) é a diagonal
+das derivadas da ativação.
+Entre camadas \(k<L\), a Jacobiana
+da composição é
+\(J_L\cdots J_{k+1}\).
+Isso significa que uma perturbação
+de \(a^k\) atravessa o produto,
+e que a retropropagação atravessa
+suas transpostas na ordem inversa.
+Pela norma de operador euclidiana,
+\[
+\|g^k\|\le\|g^L\|
+\prod_{\ell=k+1}^{L}\|J_\ell\|.
+\]
+Se todos os fatores são limitados
+superiormente por \(c<1\),
+as sensibilidades vindas da
+saída decaem ao menos com a cota
+geométrica \(c^{L-k}\).
+Um produto de cotas maior
+que um permite amplificação,
+mas sua ocorrência depende
+das direções efetivamente alinhadas.
+
+Em um exemplo escalar, suponha
+que cada camada tenha derivada
+local \(\lambda\). A derivada
+da composição é exatamente
+\(\lambda^L\).
+Uma única escala \(|\lambda|\)
+abaixo ou acima de um então
+produz o decaimento ou o
+crescimento exponencial com
+a profundidade. Em várias
+dimensões, os valores singulares
+dos fatores e as direções que
+eles selecionam entram no problema.
+Nas camadas sigmoidais, a saturação
+pode tornar \(D_\ell\) pequena.
+Nas camadas ReLU, um ramo inativo
+zera algumas direções da derivada.
+A escolha de escalas iniciais
+procura evitar perdas ou ganhos
+sistemáticos antes do ajuste
+\citep{glorot-inicializacao}.
+
+\subsection{Inicialização e condicionamento}
+\label{sec:inicializacao-redes}
+
+Considere uma camada ReLU com
+\(n\) entradas, viés zero e pesos
+independentes da entrada, centrados,
+simétricos e independentes entre si,
+com variância comum \(s^2\).
+Para um neurônio, condicione ao
+vetor de entrada \(a\).
+A pré-ativação \(z=\sum_i w_i a_i\)
+tem segundo momento \(s^2\|a\|^2\)
+porque os termos cruzados se
+anulam pela independência e
+centragem. Sua lei condicional
+é simétrica. Logo
+\[
+\E[\rho(z)^2\mid a]=\tfrac12s^2\|a\|^2.
+\]
+A igualdade segue porque
+\(z^2\) tem a mesma contribuição
+nos dois sinais, com contribuição
+nula em \(z=0\).
+Escolher \(s^2=2/n\) faz o
+segundo momento esperado de
+cada saída igualar a média dos
+quadrados da entrada.
+Essa é a escala da inicialização
+para retificadores
+\citep[seção 2.2]{he-retificadores}.
+O cálculo controla um momento
+no início da propagação. O
+condicionamento do produto inteiro
+de Jacobianas envolve também
+suas direções singulares.
+
+Para entender o efeito do
+condicionamento na otimização,
+considere a função quadrática
+\(F(\theta)=e^{\mathsf T}He/2\),
+com \(e=\theta-\theta_\ast\) e
+\(H\) simétrica positiva definida.
+Se \(\lambda_j\) é um autovalor,
+o passo de gradiente multiplica
+a componente de \(e\) na
+direção correspondente por
+\(1-\eta\lambda_j\).
+Para estabilidade em todas as
+direções é suficiente e, para
+contração de toda entrada, necessário
+que \(0<\eta<2/\lambda_{\max}\).
+Se \(\lambda_{\min}\) é muito
+menor que \(\lambda_{\max}\),
+esse intervalo de passos limita
+o progresso nas direções de baixa
+curvatura.
+A razão \(\lambda_{\max}/\lambda_{\min}\)
+mede esse desequilíbrio.
+Na rede, uma análise quadrática
+desse tipo é local, quando uma
+Hessiana adequada existe.
+Inicialização e escalas de entrada
+podem ajudar a equilibrar o cálculo,
+e a geometria pode mudar durante
+o treinamento.
+
+A rede multicamada organiza
+uma composição que transforma
+entradas em previsões.
+Outra construção possível é
+ligar unidades que se atualizam
+mutuamente e perguntar para
+quais configurações a dinâmica
+as conduz.
+Nesse caso, a escolha das
+interações, como no
+\href{ising.pdf#sec:hamiltoniano-ising}{modelo de Ising},
+volta a decidir quais estados
+são favorecidos.

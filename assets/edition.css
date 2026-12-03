@@ -221,6 +221,27 @@
 [data-learning-posterior-mode] { fill:none; stroke:var(--ink); stroke-width:1.4 }
 .plot-legend .learning-likelihood-key { height:0; border-top:2px solid var(--accent) }
 .plot-legend .learning-population-key { height:0; border-top:2px dotted var(--muted) }
+.neural-controls label > span { display:block; white-space:nowrap }
+.neural-controls label:has(> span) { grid-column:1 / -1 }
+.xor-chart { max-width:420px }
+.xor-segments,[data-xor-boundary],[data-xor-mistake] { fill:none; vector-effect:non-scaling-stroke }
+.xor-segments { stroke:var(--muted); stroke-width:1; stroke-dasharray:2 4 }
+[data-xor-boundary] { stroke:var(--ink); stroke-width:1.7 }
+.xor-positive { fill:var(--accent-soft); stroke:var(--accent) }
+.xor-positive-key { background:var(--accent-soft); border:1.5px solid var(--accent) }
+.xor-negative { fill:var(--paper); stroke:var(--ink) }
+.xor-negative-key { background:var(--paper); border:1.5px solid var(--ink) }
+.xor-positive,.xor-negative { stroke-width:1.6; vector-effect:non-scaling-stroke }
+[data-xor-mistake],.xor-mistake-key { stroke:var(--ink); stroke-width:1; stroke-dasharray:3 3; border:1.5px dashed var(--ink) }
+.plot-legend .xor-positive-key,.plot-legend .xor-mistake-key { width:10px; height:10px; border-radius:50% }
+.plot-legend .xor-negative-key { width:10px; height:10px }
+.ad-figure .microcanonical-chart { max-width:400px; margin-bottom:16px }
+.ad-edges { fill:none; stroke:var(--muted); stroke-width:1.5 }
+#ad-arrow path { fill:var(--muted) }
+.ad-nodes { fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5 }
+.ad-table { width:100%; border-collapse:collapse; font-size:14px }
+.ad-table th,.ad-table td { padding:8px 4px; text-align:center; border-bottom:1px solid var(--line) }
+.ad-table thead th { color:var(--muted); font-weight:600 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -246,11 +267,11 @@
   .fluctuations-results dd,.measurement-observation { font-size:16px }
   .fluctuations-plot { padding:20px 24px }
   .plot-legend { font-size:14px }
-  .monte-carlo-controls,.monte-carlo-visual { grid-template-columns:minmax(0,1fr) }
+  .monte-carlo-controls,.monte-carlo-visual,.neural-controls { grid-template-columns:minmax(0,1fr) }
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
 }
 @media print {
-  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive],[data-information-interactive],[data-learning-interactive] { display:none !important }
+  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive],[data-information-interactive],[data-learning-interactive],[data-xor-interactive],[data-ad-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
   .wrap { padding:0; width:100% }
   .chapter { max-width:none; margin-top:24px }

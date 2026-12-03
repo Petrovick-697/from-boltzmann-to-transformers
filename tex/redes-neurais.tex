@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma rede neural representa uma função pela composição de
+transformações simples. O XOR mostra geometricamente o que
+uma camada afim permite e por que introduzir não linearidades.
+A regra da cadeia, aplicada aos caminhos de um grafo, leva
+ao algoritmo de retropropagação. A análise dos produtos de
+Jacobianas explica o papel da profundidade, da inicialização
+e do condicionamento no ajuste dos parâmetros.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{16}
+\input{sections/16-redes-neurais}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

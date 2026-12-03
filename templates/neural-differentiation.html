@@ -1,0 +1,61 @@
+<div data-ad-interactive hidden>
+<div class="fluctuations-controls neural-controls">
+<label for="ad-input-x">Primeira entrada <span data-ad-input-x aria-hidden="true"></span></label>
+<input type="range" id="ad-input-x" min="-3" max="3" step="1" value="2">
+<label for="ad-input-y">Segunda entrada <span data-ad-input-y aria-hidden="true"></span></label>
+<input type="range" id="ad-input-y" min="-3" max="3" step="1" value="3">
+<label for="ad-seed">Semente da tangente</label>
+<select id="ad-seed">
+<option value="x">Primeira entrada</option>
+<option value="y">Segunda entrada</option>
+</select>
+</div>
+<figure class="fluctuations-plot ad-figure">
+<div class="microcanonical-chart">
+<svg class="ad-graph" viewBox="0 0 410 153" role="img" aria-label="As entradas x e y alimentam u. A entrada x e o resultado u alimentam v. O nó v alimenta a saída J.">
+<defs>
+<marker id="ad-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7Z"></path>
+</marker>
+</defs>
+<g class="ad-edges" marker-end="url(#ad-arrow)">
+<path d="M66 55L130 85"></path>
+<path d="M66 124L130 95"></path>
+<path d="M63 43Q167 3 238 75"></path>
+<path d="M169 91H236"></path>
+<path d="M277 91H339"></path>
+</g>
+<g class="ad-nodes">
+<circle cx="48" cy="48" r="19"></circle>
+<circle cx="48" cy="131" r="19"></circle>
+<circle cx="150" cy="91" r="19"></circle>
+<circle cx="257" cy="91" r="19"></circle>
+<circle cx="361" cy="91" r="19"></circle>
+</g>
+<g class="microcanonical-labels">
+<text x="48" y="54">x</text>
+<text x="48" y="137">y</text>
+<text x="150" y="97">u</text>
+<text x="257" y="97">v</text>
+<text x="361" y="97">J</text>
+</g>
+</svg>
+</div>
+<table class="ad-table">
+<thead><tr><th scope="col">Nó</th><th scope="col">Valor</th><th scope="col">Tangente</th><th scope="col">Adjunto</th></tr></thead>
+<tbody>
+<tr data-ad-node="x"><th scope="row">x</th><td data-ad-value></td><td data-ad-tangent></td><td data-ad-adjoint></td></tr>
+<tr data-ad-node="y"><th scope="row">y</th><td data-ad-value></td><td data-ad-tangent></td><td data-ad-adjoint></td></tr>
+<tr data-ad-node="u"><th scope="row">u</th><td data-ad-value></td><td data-ad-tangent></td><td data-ad-adjoint></td></tr>
+<tr data-ad-node="v"><th scope="row">v</th><td data-ad-value></td><td data-ad-tangent></td><td data-ad-adjoint></td></tr>
+<tr data-ad-node="J"><th scope="row">J</th><td data-ad-value></td><td data-ad-tangent></td><td data-ad-adjoint></td></tr>
+</tbody>
+</table>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Derivada na direção escolhida</dt><dd data-ad-directional></dd></div>
+<div><dt>Contribuições para o adjunto da primeira entrada</dt><dd data-ad-branches></dd></div>
+</dl>
+</div>
+</div>
