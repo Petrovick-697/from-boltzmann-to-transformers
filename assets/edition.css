@@ -62,6 +62,19 @@
 .bayes-controls label:first-child { grid-column:1 / -1 }
 .bayes-controls input { grid-column:1 / -1; min-height:44px }
 .bayes-controls select { font:inherit; min-height:44px; padding:6px 12px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:6px }
+.bayes-plot { margin:0; padding:24px 22px 18px }
+.bayes-chart { display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px }
+.bayes-chart svg { display:block; width:100%; height:clamp(110px,20vw,180px); overflow:visible }
+.bayes-axis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); justify-items:center; margin:10px 0 0 34px; font-size:15px }
+.bayes-axis>span { min-width:24px; text-align:center; border-radius:4px }
+.bayes-axis [data-selected=true] { outline:1px solid var(--ink); font-weight:700 }
+.bayes-plot .chart-grid { fill:none }
+.bayes-segment-independent { fill:var(--muted) }
+.bayes-segment-shared { fill:url(#bayes-shared-pattern) }
+.bayes-shared-base { fill:var(--accent) }
+.bayes-shared-stripe { stroke:var(--paper); stroke-width:2; stroke-opacity:.7 }
+.bayes-swatch-independent { background:var(--muted) }
+.bayes-swatch-shared { background:repeating-linear-gradient(45deg,var(--accent) 0 4px,var(--paper) 4px 5px) }
 .bayes-observation { padding:18px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; background:var(--accent-soft); font-size:17px }
 .bayes-cards { display:grid; gap:16px; padding:22px }
 .bayes-card { border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0 }
@@ -77,10 +90,10 @@
 .fluctuations-controls input { min-height:44px; accent-color:var(--accent) }
 .fluctuations-plot { margin:0; padding:24px 28px }
 .fluctuations-chart { display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px }
-.fluctuations-chart .probability-axis { position:relative }
-.fluctuations-chart .probability-axis>span { position:absolute; top:50%; transform:translateY(-50%) }
-.fluctuations-chart .probability-axis>span:first-child { top:0 }
-.fluctuations-chart .probability-axis>span:last-child { top:100% }
+:is(.bayes-chart,.fluctuations-chart) .probability-axis { position:relative }
+:is(.bayes-chart,.fluctuations-chart) .probability-axis>span { position:absolute; top:50%; transform:translateY(-50%) }
+:is(.bayes-chart,.fluctuations-chart) .probability-axis>span:first-child { top:0 }
+:is(.bayes-chart,.fluctuations-chart) .probability-axis>span:last-child { top:100% }
 .fluctuations-chart svg { display:block; width:100%; height:auto; overflow:visible }
 .chart-grid { stroke:var(--line); stroke-width:1 }
 .chart-bar { fill:var(--accent); fill-opacity:.7 }

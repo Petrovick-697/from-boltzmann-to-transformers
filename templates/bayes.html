@@ -5,6 +5,25 @@
 <label for="bayes-count">Contagem observada à esquerda</label>
 <select id="bayes-count"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
 </div>
+<figure class="bayes-plot">
+<div class="bayes-chart">
+<div class="probability-axis" aria-hidden="true"><span data-bayes-probability-tick></span><span data-bayes-probability-tick></span><span data-bayes-probability-tick></span></div>
+<svg viewBox="0 0 400 128" preserveAspectRatio="none" role="img" aria-labelledby="bayes-plot-title" aria-describedby="bayes-plot-desc">
+<title id="bayes-plot-title">Probabilidade da contagem</title>
+<desc id="bayes-plot-desc"></desc>
+<defs><pattern id="bayes-shared-pattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="8" height="8" class="bayes-shared-base"></rect><path d="M 0 0 V 8" class="bayes-shared-stripe"></path>
+</pattern></defs>
+<path class="chart-grid" d="M 0 0 H 400 M 0 64 H 400 M 0 128 H 400" vector-effect="non-scaling-stroke"></path>
+<g data-bayes-columns></g>
+</svg>
+</div>
+<div class="bayes-axis" aria-hidden="true"><span data-bayes-count-tick></span><span data-bayes-count-tick></span><span data-bayes-count-tick></span><span data-bayes-count-tick></span><span data-bayes-count-tick></span></div>
+<figcaption class="plot-legend">
+<span><i class="bayes-swatch-independent" aria-hidden="true"></i> Independente</span>
+<span><i class="bayes-swatch-shared" aria-hidden="true"></i> Compartilhada</span>
+</figcaption>
+</figure>
 <div class="bayes-observation" role="status" aria-live="polite" aria-atomic="true"><span data-bayes-observation></span><span data-bayes-status></span></div>
 <div class="bayes-cards">
 <section class="bayes-card" aria-labelledby="bayes-independent-title" data-hypothesis="I">

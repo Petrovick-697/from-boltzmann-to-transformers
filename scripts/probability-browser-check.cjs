@@ -12,7 +12,7 @@ fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   const results = [];
   try {
-    for (const width of [1440, 375]) {
+    for (const width of [1440, 375, 320]) {
       const context = await browser.newContext({ viewport: { width, height: 960 } });
       const page = await context.newPage();
       const errors = [];
@@ -39,6 +39,14 @@ fs.mkdirSync(output, { recursive: true });
           await page.locator('#bayes-count').selectOption(String(n));
           const isNull = prior === 8 && n > 0 && n < 4;
           assert.equal(await page.locator('#lab-bayes').getAttribute('data-observation-null'), String(isNull));
+          const selectedCount = await page.locator('.bayes-axis [data-selected="true"] annotation').textContent();
+          assert.equal(selectedCount, String(n));
+          if (isNull) {
+            const heights = await page.locator('[data-bayes-columns] rect').evaluateAll(segments => (
+              segments.map(segment => Number(segment.getAttribute('height')))
+            ));
+            assert.deepEqual(heights.slice(2 * n, 2 * n + 2), [0, 0]);
+          }
           for (const id of ['I', 'C']) {
             const value = await page.locator(`[data-hypothesis="${id}"] [data-value="posterior"] annotation`).textContent();
             if (isNull) assert.equal(value, '\\text{indefinida}');
@@ -47,6 +55,11 @@ fs.mkdirSync(output, { recursive: true });
           if (prior === 4 && n === 4) {
             assert.equal(await page.locator('[data-bayes-observation] annotation').textContent(), 'p_a(4)=\\dfrac{9}{32}');
             assert.equal(await page.locator('[data-hypothesis="C"] [data-value="posterior"] annotation').textContent(), '\\dfrac{8}{9}');
+            const endpoints = await page.locator('[data-bayes-columns] rect').evaluateAll(segments => (
+              segments.slice(-2).map(segment => ['y', 'height'].map(name => Number(segment.getAttribute(name))))
+            ));
+            assert.deepEqual(endpoints, [[124, 4], [92, 32]]);
+            assert.match(await page.locator('#bayes-plot-desc').textContent(), /Contagem 4, total 9\/32, independente 1\/32 e compartilhada 1\/4\./);
           }
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Rolagem horizontal em ${width}px, a=${prior}/8, k=${n}`);
           states += 1;

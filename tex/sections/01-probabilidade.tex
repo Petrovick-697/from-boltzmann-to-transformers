@@ -3,11 +3,12 @@
 
 Na \href{introducao.pdf#sec:contagem}{caixa de quatro partículas},
 dezesseis sequências de lados produziram somente cinco contagens.
-Foi possível calcular a probabilidade de uma
-contagem porque sabíamos quais sequências a produziam e quais pesos lhes
-havíamos atribuído. Essas duas informações desempenham papéis diferentes.
-O conjunto de possibilidades define as perguntas que podemos formular;
-a distribuição determina as respostas probabilísticas que o modelo oferece.
+Para calcular a probabilidade de uma contagem, identificamos as sequências
+que a produzem e somamos os pesos delas. Já uma pergunta sobre o lado da
+primeira partícula tem resposta diferente para duas sequências de mesma
+contagem. Um aparelho que registra apenas a contagem deixa essa pergunta
+em aberto. Na construção de um modelo, vamos especificar os resultados
+possíveis, as perguntas admitidas e o peso que cada pergunta recebe.
 
 Agora queremos tornar esse procedimento preciso. Como combinar perguntas
 sem contar uma possibilidade duas vezes? O que muda quando o resultado é
@@ -101,7 +102,7 @@ somar perguntas sobrepostas será preservada no formalismo geral.
 \label{prop:pesos-finitos}
 Os pesos acima definem uma função não negativa e normalizada em todos os
 subconjuntos de \(\Omega\), aditiva em uniões disjuntas. Reciprocamente,
-qualquer função com essas propriedades em um espaço finito tem essa forma,
+qualquer função com essas propriedades em \(2^\Omega\) tem essa forma,
 com \(w_\omega=\Prob(\{\omega\})\).
 \end{proposition}
 \begin{proof}
@@ -150,8 +151,17 @@ observações sem um limite fixado de etapas, operações finitas podem deixar
 de bastar. Se \(A_j\) significa ``a condição foi satisfeita na etapa de
 índice \(j\)'', a ocorrência em pelo menos uma etapa é a união
 \(\bigcup_{j=1}^{\infty}A_j\). A ocorrência em todas as etapas é a
-interseção \(\bigcap_{j=1}^{\infty}A_j\). Admitir essas perguntas requer
-fechamento sob operações enumeráveis, e não apenas sob operações finitas.
+interseção \(\bigcap_{j=1}^{\infty}A_j\). Para admitir essas perguntas
+precisamos de fechamento sob operações enumeráveis.
+
+Para ver a diferença, considere a coleção dos subconjuntos dos inteiros
+positivos que são finitos ou têm complemento finito. Tomar o complemento
+troca as duas classes. A união de dois conjuntos finitos é finita, e
+uma união que inclui um conjunto de complemento finito também tem
+complemento finito. A coleção é, portanto, fechada sob complementos e
+uniões finitas. Ela contém cada conjunto \(\{2j\}\), para \(j\geq1\).
+A união de todos esses conjuntos é o conjunto dos pares. Como há
+infinitos pares e infinitos ímpares, essa união escapa à coleção.
 
 \begin{definition}[\(\sigma\)-álgebra e espaço mensurável]
 \phantomsection
@@ -358,9 +368,26 @@ da probabilidade.
 \end{proof}
 
 A palavra continuidade se refere aqui a sequências monótonas de eventos.
-Não estamos supondo continuidade de uma densidade nem ausência de pontos
-com probabilidade positiva. A decomposição em incrementos disjuntos é o
-mecanismo que liga a passagem ao limite à aditividade enumerável.
+A decomposição em incrementos disjuntos liga a passagem ao limite à
+aditividade enumerável. Ela sugere a recíproca. Suponha que uma função de
+pesos em uma \(\sigma\)-álgebra seja não negativa, normalizada e
+finitamente aditiva e que acompanhe o limite de toda sequência crescente.
+Para eventos disjuntos \(D_j\), tome \(A_m=\bigcup_{j=1}^{m}D_j\).
+Os pesos de \(A_m\) são as somas parciais dos pesos de \(D_j\). Como
+\(A_m\) cresce para a união de todos os \(D_j\), o peso dessa união é a
+soma da série. Nesse domínio, exigir continuidade para sequências
+crescentes, além da aditividade finita, recupera a aditividade enumerável.
+
+O que acontece se conservarmos apenas a aditividade finita? Volte à
+coleção de conjuntos finitos ou de complemento finito. Atribua peso zero
+a cada conjunto finito e peso um a cada conjunto de complemento finito.
+Numa lista disjunta pode haver no máximo um conjunto de complemento
+finito. Se houver um, a união tem peso um. Se todos forem finitos e a
+lista for finita, a união tem peso zero. A regra é finitamente aditiva.
+Porém os conjuntos \(\{1,\ldots,m\}\) têm peso zero em cada etapa e
+crescem para o conjunto inteiro, de peso um. Aqui todos os conjuntos
+da sequência e sua união pertencem ao domínio. O que falhou foi a
+continuidade dos pesos.
 
 \subsection{Um modelo contínuo e o significado de probabilidade zero}
 \label{sec:continuo}
@@ -379,9 +406,12 @@ enumeravelmente aditiva, não negativa, com
  \qquad 0\leq a\leq b\leq1.
 \]
 Sua construção não será demonstrada neste capítulo. Ela é desenvolvida por
-Axler na seção 2D, em particular no resultado 2.68 e na definição 2.69
-\citep{axler-measure}. Aqui usamos esse resultado somente para garantir que
-o exemplo contínuo existe. Como \(\lambda([0;1])=1\), tomar
+Axler na seção 2D. O resultado 2.68 e a definição 2.69 estabelecem a
+medida de Lebesgue nos borelianos da reta. Restringimos essa medida aos
+borelianos de \([0;1]\). O resultado 2.14 dá o comprimento dos intervalos
+fechados com extremos distintos \citep{axler-measure}. Um ponto tem
+comprimento zero por estar contido em intervalos de comprimento
+arbitrariamente pequeno. Como \(\lambda([0;1])=1\), tomar
 \(\Prob=\lambda\) fornece um espaço de probabilidade no intervalo.
 
 Para todo \(x\in[0;1]\), o intervalo \([x;x]=\{x\}\) tem comprimento zero.
@@ -502,12 +532,37 @@ zero, a interseção final também é nula por monotonicidade, mas não podemos
 escrever condicionais indefinidas e tratá-las como fatores numéricos.
 
 Se \(\Prob(B)=0\), todo \(A\cap B\) também tem peso zero. A razão da
-\hyperref[def:condicional]{definição de probabilidade condicional} torna-se
-indefinida; não fornece zero, um ou qualquer outro valor. No exemplo
-contínuo, condicionar à posição ser exatamente um ponto exige uma construção
-mais geral do que essa razão. Há teorias que permitem fazer isso sob
-hipóteses adicionais, mas elas não serão desenvolvidas aqui. A existência
-dessas teorias não autoriza dividir por zero na fórmula atual.
+\hyperref[def:condicional]{definição de probabilidade condicional}
+fica indefinida. Podemos tentar substituir \(B\) por eventos de
+probabilidade positiva que se estreitam até \(B\). O exemplo uniforme
+mostra o que ainda falta especificar nesse procedimento.
+
+\phantomsection
+\label{sec:condicionamento-evento-nulo}
+\textbf{Três janelas para o mesmo ponto.}
+Considere \(A=[0;1/2[\). Queremos estimar o peso de \(A\) quando a
+leitura localiza a posição perto de \(1/2\). Escreva \(r_m=1/m\), com
+\(m\geq2\). Um instrumento pode registrar uma posição na janela à
+esquerda \(B_m^-=[1/2-r_m;1/2]\), à direita
+\(B_m^+=[1/2;1/2+r_m]\), ou na janela simétrica
+\(B_m^0=[1/2-r_m;1/2+r_m]\). As três sequências de janelas
+são decrescentes e têm a mesma interseção \(\{1/2\}\).
+
+A primeira janela tem comprimento \(r_m\), todo à esquerda salvo por
+um ponto nulo. A segunda também tem comprimento \(r_m\), todo à
+direita. Na terceira, \(A\) ocupa \(r_m\) dos \(2r_m\) de comprimento.
+Por isso, em cada etapa,
+\[
+ \begin{aligned}
+ \Prob(A\mid B_m^-)&=1,\\
+ \Prob(A\mid B_m^+)&=0,\\
+ \Prob(A\mid B_m^0)&=\frac12.
+ \end{aligned}
+\]
+Pela \hyperref[prop:continuidade]{continuidade da probabilidade},
+tanto o peso da janela quanto o da interseção com \(A\) tendem a zero.
+O limite da razão depende de como a janela é escolhida. Condicionar
+a valores exatos de uma leitura contínua requer uma construção adicional.
 
 \subsection{Independência e informação compartilhada}
 \label{sec:independencia}
@@ -564,32 +619,32 @@ Para uma família infinita, exigimos essa propriedade de todas as subfamílias
 finitas. A definição não depende de atribuir um significado a um produto
 infinito de probabilidades.
 
-Para ver por que os pares não bastam, observe somente as duas primeiras
-partículas da preparação independente. Os quatro registros
-\(\mathrm{EE},\mathrm{ED},\mathrm{DE},\mathrm{DD}\) têm peso
-\(\dfrac14\). Sejam \(A\) o evento de a primeira estar à esquerda,
-\(C\) o de a segunda estar à esquerda e \(D\) o de ambas estarem no mesmo
-lado. Cada evento tem probabilidade \(\dfrac12\). As interseções
-\(A\cap C\), \(A\cap D\) e \(C\cap D\) são todas o conjunto
-\(\{\mathrm{EE}\}\), de peso \(\dfrac14\). Logo os três pares são
-independentes. Entretanto,
+Retomemos a \href{introducao.pdf#sec:paridade-ocupacao}{preparação de
+paridade} para quatro partículas. Seja \(A_i\) o evento de a partícula
+\(i\) estar à esquerda. Fixar os lados de quaisquer \(k<4\) partículas
+tem probabilidade \(2^{-k}\). Em particular, para toda subfamília
+própria de \(k\) eventos \(A_i\), a probabilidade da interseção coincide
+com o produto de seus \(k\) fatores \(1/2\). Agora inclua os quatro.
+O evento de todas estarem à esquerda é uma das oito sequências de
+contagem par, e obtemos
 \[
  \begin{aligned}
- \Prob(A\cap C\cap D)&=\frac14,\\
- \Prob(A)\Prob(C)\Prob(D)&=\frac18.
+ \Prob(A_1\cap A_2\cap A_3\cap A_4)&=\frac18,\\
+ \prod_{i=1}^{4}\Prob(A_i)&=\frac1{16}.
  \end{aligned}
 \]
-Portanto a família não é mutuamente independente. A terceira pergunta é determinada conjuntamente pelas duas primeiras,
-embora nenhuma delas, sozinha, altere sua probabilidade.
+Conhecer os lados de três partículas determina o quarto. A definição
+exige também a igualdade para a família inteira justamente para detectar
+uma restrição desse tipo.
 
-Há ainda um efeito diretamente ligado às medidas coletivas da introdução.
-Voltemos às quatro partículas independentes. Antes de conhecer a contagem,
-os eventos \(A\) e \(C\), relativos às duas primeiras partículas, têm
-interseção de peso \(\dfrac14\) e são independentes. Se condicionarmos ao
-evento \(B_2\), de haver duas partículas à esquerda, restam as seis
-sequências enumeradas na introdução. Em três delas a primeira está à
-esquerda; em três a segunda está à esquerda; em apenas uma ambas estão.
-Portanto
+A preparação de paridade se obtém condicionando a lei independente a
+uma contagem par. Se o instrumento informa a contagem exata, o cálculo
+muda. Retomemos a lei independente e escrevamos \(A=A_1\) e \(C=A_2\)
+para os eventos relativos às duas primeiras partículas. Antes de conhecer
+a contagem, os eventos são independentes e sua interseção tem peso
+\(\dfrac14\). Se condicionarmos a \(B_2\), de haver duas partículas à
+esquerda, restam seis sequências. Em três delas a primeira está à esquerda.
+Em três, a segunda está à esquerda. Em apenas uma, ambas estão. Portanto
 \[
  \begin{gathered}
  \Prob(A\mid B_2)=\Prob(C\mid B_2)=\frac12,\\
@@ -597,11 +652,10 @@ Portanto
  \end{gathered}
 \]
 Os eventos deixam de ser independentes sob a nova medida
-\(\Prob_{B_2}\). Fixar a contagem impõe uma restrição compartilhada:
-se soubermos que a primeira partícula está à esquerda, o total fixado
-exige que apenas uma das três restantes também esteja à esquerda.
-Essa dependência da descrição
-condicionada não exige introduzir uma força entre as partículas.
+\(\Prob_{B_2}\). Fixado o total, saber que a primeira partícula está à
+esquerda deixa apenas uma vaga à esquerda para as três restantes.
+O peso de \(C\) sob essa informação é \((1/6)/(1/2)=1/3\).
+A dependência surge da informação recém-incorporada ao modelo.
 
 Em geral, para \(\Prob(B)>0\), chamamos \(A\) e \(C\) de
 \emph{condicionalmente independentes dado \(B\)} quando são independentes
@@ -661,11 +715,11 @@ no denominador. A hipótese \(\Prob(B)>0\) garante que essa divisão está
 definida.
 \end{proof}
 
-Se \(\Prob(H_j)=0\), a posterior \(\Prob(H_j\mid B)\), com
-\(\Prob(B)>0\), vale zero por monotonicidade. Isso não exige escrever
-\(\Prob(B\mid H_j)\), que não está definida pela razão de probabilidades.
-A restrição a \(I_+\) impede que um termo indefinido seja disfarçado pelo
-produto com zero.
+Se \(\Prob(B)>0\) e \(\Prob(H_j)=0\), a posterior vale zero porque
+\(\Prob(H_j\cap B)=0\). A restrição da soma a \(I_+\) evita multiplicar
+uma condicional indefinida por zero. Se \(\Prob(B)=0\), é o denominador
+da atualização inteira que se anula. A razão condicional fica indefinida
+para todas as hipóteses.
 
 O teorema torna explícita a diferença entre prever dados sob uma hipótese
 e atualizar a hipótese com dados. \(\Prob(B\mid H_j)\) recebe o nome de
@@ -675,37 +729,41 @@ probabilidades anteriores \(\Prob(H_j)\) fornecem os pesos que faltam;
 o denominador normaliza os produtos para a observação recebida.
 
 Escolhamos dois dos \href{introducao.pdf#lab-ocupacao}{protocolos
-da caixa}. No protocolo \(H_{\mathrm I}\), os
-lados das quatro partículas são escolhidos independentemente. No protocolo
-\(H_{\mathrm C}\), todas recebem o mesmo lado. Em cada protocolo,
-esquerda e direita têm chances iguais. Suponhamos, adicionalmente, uma
+da caixa}. No protocolo \(\mathrm I\), os lados das quatro partículas
+são escolhidos independentemente. No protocolo \(\mathrm C\), todas
+recebem o mesmo lado. Cada partícula tem chance \(1/2\) de estar à
+esquerda em ambos os protocolos. Suponhamos, adicionalmente, uma
 escolha inicial entre os protocolos com probabilidades
 \(\dfrac12\) e \(\dfrac12\). Um resultado dessa experiência ampliada é
 o par \((h,\omega)\), em \(\{\mathrm I,\mathrm C\}\times\Omega_0\):
 registramos qual protocolo foi escolhido e qual sequência ele produziu.
 Os eventos \(H_{\mathrm I}\) e \(H_{\mathrm C}\) especificam o valor da
-primeira coordenada; a contagem é lida na segunda. Cada par recebe o peso do protocolo multiplicado pelo
-peso da sequência na lei desse protocolo. A soma desses pesos é um,
-pois cada lei interna é normalizada.
+primeira coordenada \(h\). Cada par recebe o peso do protocolo
+multiplicado pelo peso da sequência na lei desse protocolo. Somando
+primeiro sobre as sequências, recuperamos os pesos dos dois protocolos,
+cuja soma é um.
 
-Ao observar todas as partículas à esquerda, temos o evento \(B_4\).
-As previsões são
+Ao observar somente a contagem \(k\), ainda admitimos ambos os
+protocolos. O evento neste espaço é
+\(B_k^\ast=\{\mathrm I,\mathrm C\}\times B_k\), onde \(B_k\) era o
+conjunto de sequências de contagem \(k\). Para a contagem quatro, as
+verossimilhanças são
 \[
  \begin{aligned}
- \Prob(B_4\mid H_{\mathrm I})&=\frac1{16},\\
- \Prob(B_4\mid H_{\mathrm C})&=\frac12.
+ \Prob(B_4^\ast\mid H_{\mathrm I})&=\frac1{16},\\
+ \Prob(B_4^\ast\mid H_{\mathrm C})&=\frac12.
  \end{aligned}
 \]
-Uma observação extrema é mais compatível com a preparação compartilhada,
-mas essa comparação ainda não é uma probabilidade da hipótese. Pelo
-teorema da probabilidade total e depois por Bayes,
+A contagem extrema recebe oito vezes mais peso sob a preparação
+compartilhada. Para obter a probabilidade dessa hipótese após a
+observação, aplicamos o teorema da probabilidade total e a regra de Bayes.
 \[
  \begin{aligned}
- \Prob(B_4)
+ \Prob(B_4^\ast)
  &=\frac1{16}\frac12+\frac12\frac12=\frac9{32},\\
- \Prob(H_{\mathrm C}\cap B_4)
+ \Prob(H_{\mathrm C}\cap B_4^\ast)
  &=\frac12\frac12=\frac14,\\
- \Prob(H_{\mathrm C}\mid B_4)
+ \Prob(H_{\mathrm C}\mid B_4^\ast)
  &=\frac14\,\frac{32}{9}=\frac89.
  \end{aligned}
 \]
@@ -807,9 +865,10 @@ colunas dá, para as contagens de zero a quatro, a distribuição marginal
 \]
 Na coluna da contagem quatro, a entrada do protocolo compartilhado é
 \(\dfrac8{32}\) e a soma da coluna é \(\dfrac9{32}\).
-Dividi-las recupera a posterior \(\dfrac89\). A tabela reúne, em uma
-única estrutura, a contagem, a mistura das preparações e o condicionamento
-que antes fizemos em etapas.
+Dividi-las recupera a posterior \(\dfrac89\). Essa mesma mistura de
+preparações permitirá estudar a
+\href{flutuacoes.pdf#sec:preparacoes-flutuacoes}{variância da contagem}
+quando o número de partículas cresce.
 
 \subsection{Investigar como uma informação muda os pesos}
 \label{sec:investigacao-bayes}
@@ -844,23 +903,38 @@ de peso anterior zero, essa razão condicional não está definida; \(q_h\)
 continua sendo a lei de preparação que fornecemos para construir o modelo.
 Essa distinção evita introduzir uma divisão por zero nos extremos do controle.
 
-\hypertarget{lab-bayes}{\textbf{Distinguir preparações por uma observação coletiva.}
-As quatro partículas têm probabilidade \(\dfrac12\) de estar em cada lado,
-nos dois protocolos. Escolha o peso anterior \(a\) do protocolo compartilhado
-e a contagem observada \(k\). Compare o peso anterior, a verossimilhança
-\(q_h(k)\), o peso conjunto \(p_a(h,k)\) e a probabilidade posterior.
-O controle percorre pesos anteriores em passos de \(\dfrac18\).
-O caso \(a=\dfrac12\), \(k=4\), reproduz o cálculo de \(\dfrac89\).
-Se \(a=1\) e a contagem é intermediária, o modelo dá peso zero à observação:
-a posterior fica indefinida, e não recebe artificialmente o valor zero.
-A bancada faz contas exatas em um modelo finito; não estima parâmetros
-a partir de dados experimentais.}
+Para a contagem \(k=0\) ou \(k=4\), as verossimilhanças são \(1/16\)
+e \(1/2\). Substituindo-as, obtemos
+\[
+ \begin{gathered}
+ p_a(k)=\frac{1+7a}{16},\\
+ \Prob_a(H_{\mathrm C}\mid n=k)=\frac{8a}{1+7a}.
+ \end{gathered}
+\]
+Para \(0<a<1\), essa posterior é maior que \(a\). Para que ela
+ultrapasse \(1/2\) e o protocolo compartilhado passe a ser o mais
+provável, precisamos de \(16a>1+7a\), isto é, \(a>1/9\). A mesma
+observação favorece o protocolo compartilhado mesmo quando seu peso
+anterior é baixo demais para torná-lo o mais provável.
 
-Uma contagem extrema favorece a preparação compartilhada quando ambas têm
-peso anterior positivo. Quanto a posterior se move depende desse peso.
-Hipóteses de peso zero continuam excluídas após qualquer observação
-de probabilidade positiva. Mudar a lista de alternativas ou atribuir
-peso a uma hipótese antes excluída exige revisar a preparação proposta.
+\hypertarget{lab-bayes}{\textbf{Distinguir preparações por uma observação coletiva.}
+Escolha o peso anterior \(a\) do protocolo compartilhado e a contagem
+observada \(k\). Cada barra soma os dois pesos conjuntos \(p_a(h,k)\).
+O contorno marca a contagem observada. Se a barra tiver altura positiva,
+a fração que cabe a cada segmento é a posterior do protocolo.}
+
+Com \(a=1/2\) e \(k=4\), divida o segmento compartilhado \(1/4\)
+pela altura total \(9/32\). Reduza \(a\) para \(1/8\), o primeiro
+passo positivo do controle, e compare a nova posterior \(8/15\)
+com o limiar \(1/2\). Depois escolha \(k=2\) e aumente \(a\) até \(1\).
+Enquanto \(a<1\), a posterior do protocolo compartilhado é zero.
+Em \(a=1\), a própria barra zera: a observação tem peso zero no modelo
+e a posterior fica indefinida.
+
+O gráfico mostra pesos de um modelo especificado. A observação
+redistribui o peso entre as hipóteses com massa anterior positiva.
+Para dar peso a uma hipótese antes excluída, precisamos alterar
+o modelo de preparação.
 
 Somamos pesos para agrupar alternativas. Ao receber uma informação,
 restringimos o espaço e renormalizamos os pesos. Uma leitura complementar
