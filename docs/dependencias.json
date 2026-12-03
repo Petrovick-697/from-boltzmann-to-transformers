@@ -138,7 +138,23 @@
     { "from": "aprendizagem.html#sec:otimizacao-aprendizagem", "to": "principios-variacionais.html#sec:construcao-jaynes", "kind": "generalização" },
     { "from": "redes-neurais.html#sec:descida-estocastica-redes", "to": "aprendizagem.html#sec:otimizacao-aprendizagem", "kind": "lógica" },
     { "from": "hopfield.html#sec:gibbs-hopfield", "to": "monte-carlo.html#sec:amostragem-gibbs", "kind": "lógica" },
-    { "from": "hopfield.html#sec:gibbs-hopfield", "to": "hopfield.html#prop:monotonicidade-hopfield", "kind": "lógica" }
+    { "from": "hopfield.html#sec:gibbs-hopfield", "to": "hopfield.html#prop:monotonicidade-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:hopfield-estatistica", "to": "hopfield.html#sec:recuperacao-hopfield", "kind": "motivação" },
+    { "from": "hopfield-estatistica.html#sec:sobreposicoes-hopfield-estatistica", "to": "hopfield.html#eq:energia-sobreposicoes-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:interferencia-hopfield", "to": "hopfield.html#eq:hebb-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#eq:erro-local-hopfield", "to": "hopfield.html#eq:atualizacao-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#lab-sinal-ruido-hopfield", "to": "hopfield-estatistica.html#eq:erro-local-hopfield", "kind": "aplicação" },
+    { "from": "hopfield-estatistica.html#sec:bacias-hopfield-estatistica", "to": "hopfield.html#sec:armazenamento-hopfield", "kind": "generalização" },
+    { "from": "hopfield-estatistica.html#sec:misturas-espurias-hopfield", "to": "hopfield.html#sec:convergencia-hopfield", "kind": "aplicação" },
+    { "from": "hopfield-estatistica.html#sec:capacidade-hopfield", "to": "hopfield-estatistica.html#prop:ruido-primeiro-passo-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:limite-hopfield-estatistica", "to": "regularidades.html#prop:limite-central", "kind": "aplicação" },
+    { "from": "hopfield-estatistica.html#sec:temperatura-hopfield-estatistica", "to": "monte-carlo.html#sec:amostragem-gibbs", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:gibbs-hopfield-estatistica", "to": "monte-carlo.html#sec:balanco-detalhado", "kind": "aplicação" },
+    { "from": "hopfield-estatistica.html#sec:gibbs-hopfield-estatistica", "to": "ising.html#sec:quebra-simetria-ising", "kind": "analogia" },
+    { "from": "hopfield-estatistica.html#eq:campo-medio-p-fixo-hopfield", "to": "combinatoria.html#sec:entropia-combinatoria", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:fases-hopfield-estatistica", "to": "hopfield-estatistica.html#eq:ags-hopfield", "kind": "lógica" },
+    { "from": "hopfield-estatistica.html#sec:frustracao-hopfield-estatistica", "to": "ising.html#sec:frustracao-ising", "kind": "aplicação" },
+    { "from": "hopfield-estatistica.html#sec:limites-hopfield-quadratica", "to": "hopfield-estatistica.html#sec:misturas-espurias-hopfield", "kind": "aplicação" }
   ],
   "pending": []
 }

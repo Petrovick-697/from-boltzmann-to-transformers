@@ -1,0 +1,763 @@
+\section{A mecânica estatística das redes de Hopfield}
+\label{sec:hopfield-estatistica}
+
+Com uma única memória, os vizinhos corretos podiam
+\href{hopfield.pdf#sec:recuperacao-hopfield}{reparar uma pista}.
+O que acontece quando o mesmo par de neurônios recebe
+instruções conflitantes de várias memórias? Para responder,
+vamos medir primeiro a perturbação no campo de um sítio.
+
+\subsection{Parâmetros de ordem e sobreposição entre padrões}
+\label{sec:sobreposicoes-hopfield-estatistica}
+
+Sejam \(N\ge2\) unidades binárias \(s_i\in\{-1,+1\}\)
+e \(P\ge1\) padrões \(\xi^\mu\in\{-1,+1\}^N\).
+Usamos pesos hebbianos \(W_{ij}=N^{-1}\sum_\mu \xi_i^\mu\xi_j^\mu\)
+para \(i\ne j\), \(W_{ii}=0\), e viés nulo.
+Os pesos, campos e energias abaixo são expressos em uma
+unidade fixa \(J_0>0\) de energia. Escolheremos \(\nu\) como
+índice da memória desejada.
+
+Em uma configuração \(s\), defina a sobreposição com
+o padrão \(\mu\) e a sobreposição entre padrões por
+\[
+\begin{aligned}
+m_\mu(s)&=\tfrac1N(\xi^\mu)^{\mathsf T}s,\\
+c_{\mu\nu}&=\tfrac1N(\xi^\mu)^{\mathsf T}\xi^\nu.
+\end{aligned}
+\]
+Se \(d_{\mathrm H}\) é a distância de Hamming, a
+\href{hopfield.pdf#eq:hamming-hopfield}{contagem de acordos e desacordos}
+dá \(m_\nu(s)=1-2d_{\mathrm H}(s,\xi^\nu)/N\).
+Assim, \(m_\nu=1\) identifica a memória exata,
+\(m_\nu=-1\) sua inversão e \(m_\nu=0\) indica
+igual número de acordos e desacordos.
+O vetor \(m(s)\) revela se um estado se parece com
+uma memória, com várias, ou com nenhuma das
+memórias examinadas.
+
+A \href{hopfield.pdf#eq:energia-sobreposicoes-hopfield}{energia em função das sobreposições}
+é \(E(s)=P/2-(N/2)\sum_\mu m_\mu(s)^2\).
+Uma sobreposição de ordem um produz uma contribuição à
+energia de ordem \(N\). Chamaremos de macroscópica uma
+sobreposição que permanece de módulo positivo no limite
+considerado. Ela funciona como parâmetro de ordem porque
+distingue a lembrança de um padrão da flutuação de um
+produto interno típico. Para prever a atualização de um
+sítio, porém, precisamos dos sinais das contribuições locais.
+
+\subsection{Interferência entre memórias armazenadas}
+\label{sec:interferencia-hopfield}
+
+Escreva \(r_i=\xi_i^\nu s_i\) e \(h_i(s)=\sum_{j\ne i}W_{ij}s_j\).
+Multiplicar \(h_i\) por \(\xi_i^\nu\) orienta o campo na
+direção da memória. Um valor positivo favorece o sinal
+correto, e um valor negativo favorece a sua inversão.
+Para separar as contribuições, retire do produto interno
+o sítio que vamos atualizar:
+\[
+m_\mu^{(i)}(s)=\tfrac1N\sum_{j\ne i}\xi_j^\mu s_j.
+\]
+Substituir a \href{hopfield.pdf#eq:hebb-hopfield}{regra hebbiana}
+no campo e trocar as duas somas finitas dá
+\begin{align*}
+h_i(s)&=\sum_\mu \xi_i^\mu m_\mu^{(i)}(s),\\
+\xi_i^\nu h_i(s)&=m_\nu(s)-r_i/N+\eta_i(s),\\
+\eta_i(s)&=\sum_{\mu\ne\nu}
+ \xi_i^\nu\xi_i^\mu m_\mu^{(i)}(s).
+\end{align*}
+O primeiro termo na segunda linha é a contribuição
+alinhada da memória de interesse, com a correção que
+exclui o próprio sítio. O último é a \emph{interferência}.
+Em particular, na memória intacta o sinal é
+\((N-1)/N\). Se retirássemos a correção da diagonal,
+atribuiríamos a cada sítio parte da tarefa de confirmar
+o próprio valor.
+
+No estado \(s=\xi^\nu\), a quantidade
+\(m_\mu^{(i)}(\xi^\nu)\) é
+\(c_{\mu\nu}-\xi_i^\mu\xi_i^\nu/N\).
+Logo a interferência depende do sinal local dos padrões
+e de sua semelhança global. Padrões correlacionados
+podem reforçar sistematicamente alguns campos e
+enfraquecer outros. Para perguntar como a
+interferência cresce mesmo sem correlação entre
+padrões gerados, vamos especificar uma lei para eles.
+
+\subsection{Análise do sinal e do ruído}
+\label{sec:sinal-ruido-hopfield}
+
+Fixe a memória \(\xi^\nu\) e uma pista \(s\) escolhida
+sem consultar os padrões concorrentes. Suponha que
+as entradas de todos os concorrentes sejam sinais
+equiprováveis independentes, tanto entre sítios
+quanto entre padrões. As probabilidades desta seção
+são tomadas sobre esse sorteio, condicionado à
+memória e à pista fixadas.
+
+\begin{proposition}[Lei da interferência na primeira consulta]
+\phantomsection
+\label{prop:ruido-primeiro-passo-hopfield}
+Para um sítio fixo \(i\), ponha \(L=(P-1)(N-1)\).
+Então \(N\eta_i(s)\) tem a lei de uma soma \(S_L\)
+de \(L\) sinais independentes equiprováveis.
+Em particular,
+\[
+\E[\eta_i]=0,\quad \Var(\eta_i)=L/N^2.
+\]
+Para \(P=1\), a soma é vazia e a interferência é zero.
+\end{proposition}
+
+\begin{proof}
+Para cada \(\mu\ne\nu\), condicione ao valor
+de \(\xi_i^\nu\xi_i^\mu\).
+Multiplicar os \(N-1\) sinais independentes
+\(\xi_j^\mu\), \(j\ne i\), por esse mesmo valor e
+pelos sinais fixos \(s_j\) preserva a lei produto
+uniforme. A lei condicional é a mesma para os dois
+valores do multiplicador. Retirar o condicionamento
+preserva essa lei. Os grupos de sinais de padrões
+distintos são independentes. Isso dá a contagem \(L\)
+e a lei de \(N\eta_i\). Cada parcela tem média zero
+e variância um, e as variâncias somam.
+\end{proof}
+
+Se \(k=d_{\mathrm H}(s,\xi^\nu)\), escreva \(a=N-2k\).
+O campo orientado multiplicado por \(N\) é
+\(a-r_i+S_L\). Com a
+\href{hopfield.pdf#eq:atualizacao-hopfield}{regra de empate}
+que mantém o sinal, um sítio inicialmente correto
+fica incorreto se \(S_L\le -a\).
+Um sítio inicialmente incorreto continua incorreto
+se \(S_L\le -a-1\). As duas caudas diferem porque,
+no empate, o estado inicial é conservado.
+Para um sítio sorteado uniformemente, a probabilidade
+de erro após sua primeira consulta é, portanto,
+
+\phantomsection
+\label{eq:erro-local-hopfield}
+\[
+\begin{aligned}
+p_{\mathrm{erro}}
+&=\tfrac{N-k}{N}\Prob(S_L\le -a)\\
+&\quad+\tfrac{k}{N}\Prob(S_L\le -a-1).
+\end{aligned}
+\]
+Como \(S_L=2B_L-L\) em lei,
+com \(B_L\sim\operatorname{Bin}(L,1/2)\), a
+\href{probabilidade.pdf#prop:pesos-finitos}{contagem de pesos finitos}
+permite calcular cada cauda exatamente.
+O mesmo valor é a fração esperada de erros se fazemos
+uma atualização simultânea a partir da pista fixa.
+A linearidade da esperança basta para essa última
+interpretação, mesmo com erros correlacionados.
+
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+\(k\) & \(k/N\) & \(p_{\mathrm{erro}}\) aproximada\\
+\hline
+\(0\) & \(0\) & \(1{,}06\,\%\)\\
+\(1\) & \(1/9\) & \(3{,}84\,\%\)\\
+\(2\) & \(2/9\) & \(10{,}51\,\%\)\\
+\(4\) & \(4/9\) & \(40{,}18\,\%\)\\
+\hline
+\end{tabular}
+\end{center}
+No exemplo da tabela, \(N=9\), \(P=3\) e \(L=16\).
+Para \(k=0\), a cauda termina em \(B_{16}=3\).
+Sua massa é \((1+16+120+560)/2^{16}\).
+Até uma pista intacta pode ganhar um erro em um sítio
+quando a interferência vence o sinal.
+
+\hypertarget{lab-sinal-ruido-hopfield}{\textbf{Bancada web.}
+Escolha \(N\), \(P\) e o número \(k\) de sinais corrompidos,
+até metade da pista.
+O gráfico mostra a probabilidade exata de erro após a
+primeira consulta de um sítio uniforme, em função da
+fração corrompida. A curva liga valores inteiros de
+\(k\). A linha tracejada mostra a fração
+de erros na pista. Compare as duas quando a pista é
+intacta e depois de introduzir alguns erros.
+As probabilidades são calculadas sobre sorteios
+independentes das outras memórias, sem iterar a rede.}
+
+\subsection{Bacias de atração}
+\label{sec:bacias-hopfield-estatistica}
+
+Uma redução da fração esperada de erros no primeiro
+passo sugere que a pista tem sinal útil. A
+\href{hopfield.pdf#sec:armazenamento-hopfield}{bacia de atração}
+é uma propriedade de toda a trajetória para uma matriz
+fixa e uma ordem de atualização especificada.
+Podemos obter um critério suficiente sem usar uma
+aproximação para o ruído dos passos seguintes.
+
+Seja \(\gamma=\min_i \xi_i^\nu h_i(\xi^\nu)>0\)
+a menor margem na memória intacta, e
+\(w_\star=\max_{i\ne j}|W_{ij}|\).
+Trocar \(k\) coordenadas modifica o campo de qualquer
+sítio em módulo por no máximo \(2k w_\star\),
+pois cada entrada trocada muda em módulo por dois.
+Logo, se \(2k w_\star<\gamma\), todos os campos
+orientados ainda são estritamente positivos.
+Uma consulta mantém uma entrada correta ou corrige
+uma incorreta. Após uma correção a distância só
+decresce, de modo que a mesma desigualdade continua
+valendo. Uma varredura em que cada sítio é consultado
+recupera a memória.
+
+A estimativa usa a pior contribuição de peso e dá
+uma bola garantida dentro da bacia. Pistas mais
+distantes podem convergir ao mesmo padrão porque
+as mudanças dos campos podem se cancelar. Se a
+norma das perturbações nos campos já permite
+uma inversão adversa, identificar o destino exige
+informação sobre os outros pontos fixos.
+
+\subsection{Estados espúrios e mínimos locais}
+\label{sec:misturas-espurias-hopfield}
+
+A descida assíncrona alcança um
+\href{hopfield.pdf#sec:convergencia-hopfield}{mínimo contra inversões individuais}.
+Esse conjunto de mínimos inclui configurações que
+representam combinações de memórias. Podemos construir
+uma de forma explícita.
+
+Tome \(P=3\) e \(N\) múltiplo de oito. Construa os
+padrões de modo que as oito triplas de sinais
+\((\xi_i^1,\xi_i^2,\xi_i^3)\) ocorram com a mesma
+frequência. Em cada sítio, seja \(s_i\) a maioria
+dos três sinais. A sobreposição com o primeiro
+padrão vale \(1/2\). Nas posições em que os
+outros dois sinais são opostos, a maioria coincide
+com o primeiro. Nas posições em que são iguais,
+o primeiro concorda em metade dos casos e discorda
+na outra metade. Pela simetria na enumeração,
+as outras duas sobreposições também são \(1/2\).
+
+Substituindo essas sobreposições no campo, obtemos
+\[
+h_i=\tfrac12(\xi_i^1+\xi_i^2+\xi_i^3)-3s_i/N .
+\]
+Como a maioria tem o sinal da soma,
+\(s_i h_i\ge1/2-3/N>0\) para \(N\ge8\).
+A mistura é estritamente estável em toda consulta.
+Ela tem energia \(3/2-3N/8\),
+enquanto uma memória intacta tem energia
+\(3/2-N/2\), pois os três padrões são
+mutuamente ortogonais. A mistura é um mínimo
+local acima da energia dessas memórias e sua
+sobreposição \(1/2\) com cada uma corresponde
+a uma discrepância de um quarto dos sinais.
+
+\subsection{Capacidade de armazenamento}
+\label{sec:capacidade-hopfield}
+
+O que conta como memória armazenada depende do
+experimento. Três perguntas medem propriedades
+distintas.
+
+\textbf{Estabilidade exata.} Uma palavra intacta permanece no mesmo
+estado após a consulta de qualquer sítio? Pode-se exigir
+isso para uma memória escolhida, para a maioria delas
+ou para todas simultaneamente.
+
+\textbf{Recuperação a partir de uma pista.} Qual porção das pistas
+corrompidas chega à memória
+exata sob uma política de atualização especificada?
+
+\textbf{Recuperação aproximada.} Subsiste um estado com sobreposição
+macroscópica e uma fração pequena de erros, mesmo quando
+a palavra exata perdeu estabilidade?
+
+Para quantificar a primeira pergunta no modelo de
+padrões aleatórios, volte à pista intacta. Seu sinal
+é \((N-1)/N\), e uma inversão errada exige
+\(S_L<-a\), com \(a=N-1\). Para \(P>1\), a desigualdade
+de Markov aplicada a \(e^{-tS_L}\), \(t>0\), dá
+\[
+\Prob(S_L\le -a)\le e^{-ta}(\cosh t)^L .
+\]
+Como \(\tanh t\le t\) para \(t\ge0\), integrar
+a desigualdade dá \(\ln\cosh t\le t^2/2\).
+Escolher \(t=a/L\) minimiza a cota quadrática
+e limita a probabilidade de inversão por
+\[
+\exp\!\bigl[-(N-1)/(2(P-1))\bigr].
+\]
+A soma das probabilidades sobre \(N\) sítios
+limita a chance de que a memória escolhida seja
+instável em algum deles. Somar também sobre
+os \(P\) padrões limita a chance de alguma memória
+falhar. Nenhuma dessas cotas usa independência
+entre os campos de sítios diferentes.
+
+Se \(P\le cN/\ln N\) para \(N\) suficientemente
+grande, a cota para uma memória tende a zero
+quando \(c<1/2\). A cota para todas tende a zero
+quando \(c<1/4\). De fato, o fator exponencial
+decai como uma potência de \(N\) de expoente
+ao menos \(1/(2c)+o(1)\), enquanto o fator
+de união cresce no máximo como \(N\) ou
+como \(N^2\), respectivamente.
+São garantias suficientes de estabilidade pela
+união de eventos. Uma análise de recuperação
+exata e seus próprios critérios de capacidade
+é desenvolvida por \citet{mceliece-hopfield}.
+A escala de carga linear investigada adiante
+admite uma fração de erros na configuração
+recuperada.
+
+\subsection{Padrões aleatórios e hipóteses de independência}
+\label{sec:independencia-hopfield-estatistica}
+
+O sorteio independente simplificou a lei de
+um campo na primeira consulta. Os campos
+de dois sítios, todavia, reutilizam os mesmos
+padrões e a mesma ligação. Na pista intacta,
+escreva \(x_i^\mu=\xi_i^\nu\xi_i^\mu\). A
+parcela de \(\mu\) em \(N\eta_i\) é
+\(\sum_{j\ne i}x_i^\mu x_j^\mu\).
+Na covariância com a parcela do sítio \(\ell\ne i\),
+apenas o produto da ligação \(i,\ell\) consigo
+mesma deixa todos os sinais com potência par.
+Ele vale um. Os outros produtos têm média zero.
+Somar sobre os concorrentes dá
+\[
+\operatorname{Cov}(\eta_i,\eta_\ell)
+=\tfrac{P-1}{N^2}\qquad (i\ne\ell).
+\]
+Mesmo que essa covariância tenda a zero,
+um evento que exige estabilidade simultânea
+em todos os sítios requer controle conjunto.
+
+Há outra diferença depois da primeira consulta.
+A configuração produzida pela dinâmica já foi
+escolhida usando os pesos. Condicionar a essa
+configuração pode alterar a lei dos padrões
+concorrentes. A
+\hyperref[prop:ruido-primeiro-passo-hopfield]{lei binomial da interferência}
+segue de fixar a pista independentemente dos
+concorrentes. Usá-la de novo para uma
+trajetória inteira equivaleria a descartar
+a dependência criada pelas próprias consultas.
+
+\subsection{Limite termodinâmico da rede de Hopfield}
+\label{sec:limite-hopfield-estatistica}
+
+Há dois modos de ampliar a rede. Com \(P\)
+fixo, a variância da interferência na primeira
+consulta tende a zero. Com \(P=P_N\) e
+\(P_N/N\to\alpha>0\), ela tende a \(\alpha\).
+O fator \(1/N\) nos pesos mantém o sinal
+de uma memória alinhada da ordem da unidade.
+No segundo regime, o número de concorrentes
+compensa a fraqueza de cada termo e deixa uma
+perturbação da mesma ordem.
+
+Para uma sequência de pistas escolhidas como
+na \hyperref[prop:ruido-primeiro-passo-hopfield]{proposição da interferência},
+suponha \(m_\nu(s)\to m_0\). O
+\href{regularidades.pdf#prop:limite-central}{teorema central do limite}
+se aplica a \(S_L/\sqrt L\) quando \(L\to\infty\).
+Como \(\sqrt L/N\to\sqrt{\alpha}\), o campo
+orientado converge em lei a \(m_0+\sqrt\alpha\,G\),
+com \(G\) normal padrão. A distribuição limite é
+contínua no limiar zero, de modo que o deslocamento
+de \(1/N\) e a convenção de empate deixam de afetar
+a probabilidade limite de erro nessa consulta:
+\[
+p_{\mathrm{erro}}\longrightarrow
+\Phi(-m_0/\sqrt{\alpha}),
+\]
+onde \(\Phi\) é a função de distribuição de \(G\).
+Em particular, para \(m_0=1\) sobra uma probabilidade
+local positiva para toda carga \(\alpha>0\).
+O limite é de uma consulta com uma pista independente
+dos competidores. Para estudar um estado depois
+de muitas consultas, precisamos de uma descrição
+que incorpore a resposta da rede à interferência.
+
+\subsection{Introdução de temperatura e dinâmica estocástica}
+\label{sec:temperatura-hopfield-estatistica}
+
+Podemos fazer uma unidade responder ao campo com
+probabilidade, em vez de seguir seu sinal
+em toda consulta. Defina \(\beta=J_0/(k_{\mathrm B}T)\)
+para a temperatura física \(T>0\) e as energias
+em unidades de \(J_0\).
+Como a parte da energia que depende de \(s_i\)
+é \(-s_i h_i\), a
+\href{monte-carlo.pdf#sec:amostragem-gibbs}{atualização de Gibbs}
+sorteia o novo valor \(a\in\{-1,+1\}\) com
+probabilidade
+\[
+\Prob_\beta(s_i'=a\mid s_{-i})
+=\frac{e^{\beta a h_i}}{2\cosh(\beta h_i)} .
+\]
+Os dois pesos são positivos para temperatura
+finita e a média condicional do novo valor é
+\(\tanh(\beta h_i)\).
+Campos de grande magnitude comparados a \(1/\beta\)
+quase sempre determinam o sinal. Em campo zero,
+o sorteio permanece equiprovável.
+Esse caso separa a regra térmica no limite
+\(\beta\to\infty\) do
+\href{hopfield.pdf#sec:gibbs-hopfield}{desempate determinístico de Hopfield}.
+
+O ruído térmico muda entre consultas, mesmo que
+o mesmo campo local seja reapresentado. A interferência
+dos padrões decorre de uma matriz já escolhida
+e varia conforme a configuração consultada.
+Distinguir essas duas fontes de variabilidade permite
+analisar equilíbrios para uma matriz e só depois
+comparar matrizes sorteadas.
+
+\subsection{Distribuição de Gibbs sobre estados neuronais}
+\label{sec:gibbs-hopfield-estatistica}
+
+Fixe a coleção de padrões \(\xi\). Com a energia
+adimensionalizada, a
+\href{canonico.pdf#sec:derivacao-gibbs}{lei canônica}
+e seu normalizador são
+\[
+\begin{aligned}
+Z_\xi(\beta)&=\sum_s e^{-\beta E(s)},\\
+\pi_{\beta,\xi}(s)&=e^{-\beta E(s)}/Z_\xi(\beta).
+\end{aligned}
+\]
+Se escolhemos o sítio de modo uniforme a cada passo,
+a atualização da seção anterior preserva essa lei.
+Para dois estados que diferem em \(i\), o fluxo de
+probabilidade é \(1/N\) vezes a marginal dos vizinhos,
+multiplicada pelas duas probabilidades condicionais
+dos sinais de partida e chegada. Trocar a direção
+permuta apenas esses dois fatores. Isso verifica
+o \href{monte-carlo.pdf#sec:balanco-detalhado}{balanço detalhado}.
+Em temperatura positiva, uma sequência de consultas
+tem probabilidade positiva de levar a rede a qualquer
+estado, e há também probabilidade positiva de
+permanecer no estado atual. A
+\href{monte-carlo.pdf#prop:convergencia-markov}{convergência em espaço finito}
+então identifica \(\pi_{\beta,\xi}\) como lei
+estacionária única.
+
+O limite de equilíbrio perde a informação sobre a
+pista inicial em uma rede finita a temperatura
+positiva. Para falar em recuperação macroscópica,
+podemos selecionar um setor com um pequeno
+campo conjugado a um padrão e retirar esse
+campo após o limite de tamanho. Em campo zero,
+a inversão \(s\mapsto-s\) torna a média de cada
+sobreposição exatamente zero na rede finita.
+O diagnóstico é o mesmo problema de ordem de
+limites que apareceu na
+\href{ising.pdf#sec:quebra-simetria-ising}{magnetização de Ising}.
+
+Como os pesos estão fixos durante a evolução,
+o potencial log-partição por sítio então é
+\(\psi_N(\xi)=N^{-1}\ln Z_\xi\).
+Se queremos a média sobre realizações da rede,
+calculamos \(\E_\xi\psi_N(\xi)\).
+Fazer primeiro a média de \(Z_\xi\) produz outra
+quantidade, \(N^{-1}\ln\E_\xi Z_\xi\).
+Pela \href{variacional.pdf#prop:jensen-variacional}{desigualdade de Jensen},
+esta última é uma cota superior para
+\(\E_\xi\psi_N\). O procedimento físico de
+escolher os padrões e fixá-los antes de
+equilibrar é o de \emph{desordem congelada}.
+
+\subsection{Equações de campo médio}
+\label{sec:campo-medio-hopfield-estatistica}
+
+A lei condicional dá a identidade exata
+\(\langle s_i\rangle=\langle\tanh(\beta h_i(s))\rangle\).
+Aplicar \(\tanh\) ao campo médio,
+em vez de tirar a média de \(\tanh\) do campo,
+é um fechamento. Queremos saber quando uma
+equação fechada também pode ser deduzida da
+contagem dos estados.
+
+\textbf{Número fixo de padrões.}
+Para \(P\) fixo, separe os sítios de acordo com
+a tupla \(\tau=(\xi_i^1,\ldots,\xi_i^P)\).
+Seja \(\lambda_{\tau,N}\) a fração de sítios
+da classe \(\tau\), e \(u_\tau\) a média de
+\(s_i\) dentro da classe. O vetor de sobreposições é
+\[
+m=\sum_\tau\lambda_{\tau,N}\tau u_\tau .
+\]
+Para padrões independentes, a
+\href{regularidades.pdf#prop:lei-fraca}{lei dos grandes números}
+aplicada aos indicadores de classe dá
+\(\lambda_{\tau,N}\to\lambda_\tau=2^{-P}\)
+em probabilidade. A derivação a seguir também
+vale ao longo de realizações com essa convergência.
+
+Se a classe tem \(n_\tau=N\lambda_{\tau,N}\) sítios,
+há \(\binom{n_\tau}{n_\tau(1+u_\tau)/2}\)
+maneiras de obter a média \(u_\tau\).
+Defina \(H_2(t)=-t\ln t-(1-t)\ln(1-t)\), incluindo
+as extensões contínuas em zero e um.
+Pela \href{entropia.pdf#sec:entropia-combinatoria}{contagem de ocupações},
+o logaritmo da multiplicidade, dividido por
+\(N\), difere de
+\(\sum_\tau\lambda_{\tau,N}H_2((1+u_\tau)/2)\)
+por uma quantidade da ordem de
+\(2^P\ln(N+1)/N\), uniformemente
+sobre as médias. A evidência é a mesma
+cota para cada coeficiente binomial,
+somada sobre as \(2^P\) classes.
+
+O número de vetores admissíveis \(u\) é no
+máximo \((N+1)^{2^P}\). Assim, no logaritmo
+da soma de pesos dividido por \(N\), ficar
+com o maior termo custa no máximo
+\(2^P\ln(N+1)/N\).
+O termo \(P/2\) da energia também
+desaparece por sítio. Como cada classe
+ocupa uma fração limite positiva, suas
+médias admissíveis preenchem o intervalo
+\([-1,1]\) no limite. Pela continuidade,
+obtemos o limite de \(N^{-1}\ln Z_\xi\)
+maximizando, sobre \(u\in[-1,1]^{2^P}\),
+\[
+\tfrac\beta2\|m\|^2
++\sum_\tau \lambda_\tau H_2((1+u_\tau)/2),
+\]
+com \(m=\sum_\tau\lambda_\tau\tau u_\tau\).
+A estrutura reproduz o balanço entre
+energia e entropia da
+\href{principios-variacionais.pdf#sec:problema-equilibrio-variacional}{formulação variacional}.
+
+Para \(\beta\) finito, o ganho entrópico ao sair
+de \(u_\tau=\pm1\) domina a variação linear
+da energia. Todo máximo está, portanto,
+no interior. Derivar em \(u_\tau\) fornece
+\(\operatorname{artanh}u_\tau=\beta\,\tau\cdot m\).
+Eliminar as médias de classe dá
+
+\phantomsection
+\label{eq:campo-medio-p-fixo-hopfield}
+\[
+m=\sum_\tau\lambda_\tau\tau
+    \tanh(\beta\,\tau\cdot m).
+\]
+Se apenas \(m_\nu=m\) é não nula, as médias
+dos outros sinais da tupla se cancelam.
+Resta \(m=\tanh(\beta m)\), a mesma equação
+de um \href{ising.pdf#sec:campo-medio-ising}{ferromagneto de campo médio}.
+Há uma solução positiva para \(\beta>1\):
+em zero a inclinação do lado direito é
+\(\beta>1\), e para \(m>0\) a função
+\(\tanh(\beta m)\) é estritamente côncava
+e permanece abaixo de um. A solução
+negativa vem da inversão global.
+O argumento de contagem tem \(P\) fixo.
+Quando \(P\) cresce como \(N\), o número
+de classes cresce exponencialmente, e a
+cota pela maior classe perde a utilidade.
+
+\textbf{Carga extensiva.}
+No regime \(P/N\to\alpha>0\), Amit,
+Gutfreund e Sompolinsky analisaram o logaritmo
+da função de partição por um cálculo de
+réplicas \citep{amit-spin-glass,amit-carga-linear,amit-saturacao}.
+As equações seguintes são as de ponto de
+sela sob simetria de réplicas para o setor
+com um único padrão macroscópico.
+Usaremos aqui essas equações como entrada
+da aproximação e deduziremos seu limite
+de temperatura nula.
+
+Com \(m\) denotando a sobreposição de
+recuperação e \(q\) a média dos quadrados
+das magnetizações locais no setor selecionado,
+escrevemos o campo efetivo orientado como
+\(m+\sigma G\), \(G\) normal padrão.
+A variância efetiva é \(\sigma^2=\alpha R\),
+onde \(R\) mede a contribuição das
+sobreposições com padrões não condensados.
+As equações são
+
+\phantomsection
+\label{eq:ags-hopfield}
+\[
+\begin{aligned}
+ m&=\E_G\tanh(\beta(m+\sigma G)),\\
+ q&=\E_G\tanh^2(\beta(m+\sigma G)),\\
+ R&=\frac{q}{[1-\beta(1-q)]^2}.
+\end{aligned}
+\]
+No ramo de interesse, tomamos
+\(1-\beta(1-q)>0\).
+O fator no denominador mostra como a rede
+responde ao próprio ruído. O resultado
+\(\sigma^2=\alpha R\) incorpora a
+realimentação, enquanto a variância
+\(\alpha\) da primeira consulta pertence
+ao experimento com pista fixada.
+
+\subsection{Fases de recuperação, paramagnética e de vidro de spin}
+\label{sec:fases-hopfield-estatistica}
+
+Os parâmetros de ordem respondem a duas
+perguntas. \(m_\nu\) mede a semelhança com uma
+memória, e \(q=N^{-1}\sum_i u_i^2\) mede
+quanto os sítios mantêm preferências locais
+em um estado selecionado, com \(u_i=\langle s_i\rangle\)
+nesse estado. Se duas configurações são
+amostradas independentemente nessa mesma
+distribuição com a mesma matriz de pesos,
+a média de \(N^{-1}\sum_i s_i s_i'\) é
+\(q\), pois cada produto tem esperança \(u_i^2\).
+
+\textbf{Recuperação.} Uma sobreposição
+com a memória escolhida permanece macroscópica.
+
+\textbf{Paramagneto.} As sobreposições com as
+memórias e o parâmetro de ordem local se anulam.
+
+\textbf{Vidro de spin.} Os sítios mantêm preferências
+locais, embora nenhuma memória tenha sobreposição
+macroscópica. O parâmetro \(q\) distingue esse
+congelamento do paramagneto.
+
+Esses diagnósticos dizem respeito a estados
+selecionados no limite de tamanho. Uma mistura
+finita de estados relacionados por inversão
+pode esconder a ordem ao anular todas as médias
+\(u_i\). Um mínimo isolado da dinâmica de uma
+rede pequena também tem um estatuto diferente
+de uma fase. No cálculo de Amit, Gutfreund e
+Sompolinsky, pode haver soluções de recuperação
+metaestáveis com energia livre superior à de
+um vidro de spin \citep{amit-carga-linear,amit-saturacao}.
+
+\textbf{Origem do valor \(0{,}138\).}
+Tomemos \(\beta\to\infty\) em um ramo de
+recuperação das \hyperref[eq:ags-hopfield]{equações de ponto de sela},
+com \(m>0\), \(\sigma>0\) no limite.
+A função \(\tanh\) tende ao sinal e \(q\to1\).
+Se \(f_\beta\) é a densidade do campo
+gaussiano efetivo no ramo, substituir
+\(t=\beta h\) dá
+\[
+\beta(1-q)=
+\int_{\R}\operatorname{sech}^2(t) f_\beta(t/\beta)\,dt .
+\]
+Como a variância converge a um valor positivo,
+as densidades ficam uniformemente limitadas para
+\(\beta\) grande. A
+\href{flutuacoes.pdf#prop:dominada}{convergência dominada}
+dá o limite \(2f_\infty(0)\), pois
+\(\int_{\R}\operatorname{sech}^2 t\,dt=2\).
+Introduza \(y=m/(\sqrt 2\,\sigma)>0\).
+Com \(\operatorname{erf}(y)=(2/\sqrt\pi)
+\int_0^y e^{-t^2}\,dt\), resulta
+\[
+\begin{aligned}
+m&=\operatorname{erf}(y),\\
+\chi:=\lim_{\beta\to\infty}\beta(1-q)
+ &=\tfrac{\sqrt{2/\pi}}{\sigma}e^{-y^2}.
+\end{aligned}
+\]
+Como \(\sigma(1-\chi)=\sqrt\alpha\)
+no ramo adotado, eliminar \(\sigma\)
+fornece \(\alpha(y)=g(y)^2/(2y^2)\), onde
+\[
+g(y)=\operatorname{erf}(y)
+     -\tfrac{2y}{\sqrt\pi}e^{-y^2}.
+\]
+Para \(y>0\), temos \(g>0\) e
+\(g'=(4/\sqrt\pi)y^2e^{-y^2}\).
+O sinal de \(\alpha'(y)\) é o de \(yg'-g\).
+A função \(yg'-g\) parte de zero,
+cresce até \(y=1\) e depois decresce até
+o limite \(-1\), pois sua derivada é \(yg''\).
+Assim \(\alpha(y)\)
+tem um único máximo para \(y>0\).
+Resolver \(yg'=g\) dá \(y\simeq1{,}5112\),
+\(\alpha_{\mathrm c}\simeq0{,}1379\) e
+\(m\simeq0{,}9674\). A discrepância
+\((1-m)/2\simeq1{,}63\,\%\) é pequena
+e positiva.
+
+O máximo marca a perda das soluções de
+recuperação de um padrão no cálculo
+simétrico em réplicas para pesos hebbianos,
+padrões binários independentes e carga linear,
+com o limite de tamanho tomado antes de
+\(T\downarrow0\). A análise primária também
+discute a instabilidade da hipótese de
+simetria de réplicas em baixas temperaturas
+\citep{amit-carga-linear,amit-saturacao}.
+O número caracteriza esse critério e esse
+cálculo. A probabilidade de alcançar uma
+memória a partir de uma distribuição de
+pistas exige examinar suas bacias, e a
+estabilidade bit a bit é a questão distinta
+da \hyperref[sec:capacidade-hopfield]{cota de união}.
+
+\subsection{Frustração e desordem congelada}
+\label{sec:frustracao-hopfield-estatistica}
+
+Uma interação \(W_{ij}\ne0\) prefere que
+\(s_i s_j\) tenha o mesmo sinal que \(W_{ij}\).
+Em um circuito, o produto dos pares \(s_i s_j\)
+é sempre positivo, pois cada sinal aparece
+duas vezes. Se o produto dos acoplamentos é
+negativo, satisfazer todos esses pares
+é impossível. É o critério de
+\href{ising.pdf#sec:frustracao-ising}{frustração por circuito}.
+
+Com um padrão, o produto dos pesos em
+qualquer circuito é positivo, pois
+\(W_{ij}=\xi_i\xi_j/N\).
+Com três padrões sobre três sítios, tome
+\((+,+,-)\), \((+,-,+)\) e \((-,+,+)\).
+Cada par concorda em um padrão e
+discorda nos outros dois. Todos os
+pesos do triângulo valem \(-1/3\),
+e o produto negativo impõe pelo menos
+uma ligação insatisfeita.
+
+No ensemble de padrões independentes,
+\(\E_\xi W_{ij}=0\) e
+\(\Var_\xi W_{ij}=P/N^2\) para \(i\ne j\).
+Mesmo quando acoplamentos de pares
+distintos têm covariância zero,
+restam dependências de ordem superior.
+Por exemplo, para três sítios distintos,
+\(\E_\xi[W_{ij}W_{j\ell}W_{\ell i}]=P/N^3\).
+Na expansão dos três produtos,
+só sobrevive a contribuição em que
+os três pesos usam o mesmo padrão.
+Nela cada sinal aparece duas vezes.
+As ligações guardam, portanto, a
+estrutura de sua origem comum.
+Durante a dinâmica, a frustração
+permanece associada à matriz sorteada.
+
+\subsection{Limitações da memória associativa quadrática}
+\label{sec:limites-hopfield-quadratica}
+
+A energia hebbiana quadrática agrega
+as sobreposições pela soma dos quadrados.
+Isso torna possível reforçar uma memória
+com interações de pares. Também produz
+invariância sob inversão global e admite
+que várias sobreposições moderadas
+sustentem uma
+\hyperref[sec:misturas-espurias-hopfield]{mistura estável}.
+Além disso, duas coleções diferentes
+que produzam a mesma matriz de
+interações definem a mesma dinâmica,
+mesmo se os padrões a recuperar
+forem diferentes.
+
+Uma carga de armazenamento só ganha significado junto
+com o critério de recuperação. Prever se uma pista
+melhora na primeira consulta, se chega à memória
+e se há uma fase de recuperação são questões distintas.

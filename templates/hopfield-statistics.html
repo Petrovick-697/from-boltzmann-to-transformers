@@ -1,0 +1,41 @@
+<div data-hopfield-statistics hidden>
+<div class="fluctuations-controls neural-controls">
+<label for="hopfield-stat-neurons">Número de neurônios <span data-stat-neurons aria-hidden="true"></span></label>
+<input id="hopfield-stat-neurons" type="range" min="8" max="200" step="1" value="9">
+<label for="hopfield-stat-memories">Padrões armazenados <span data-stat-memories aria-hidden="true"></span></label>
+<input id="hopfield-stat-memories" type="range" min="1" max="60" step="1" value="3">
+<label for="hopfield-stat-flips">Sinais corrompidos na pista <span data-stat-flips aria-hidden="true"></span></label>
+<input id="hopfield-stat-flips" type="range" min="0" max="4" step="1" value="2">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 380 225" role="img" aria-label="Probabilidade de erro na primeira consulta e fração de erros na pista, ambas em porcentagem">
+<path class="microcanonical-axes" d="M54 34V166H338 M49 34H54 M49 100H54 M49 166H54 M196 166V171 M338 166V171"></path>
+<g class="microcanonical-labels">
+<text x="54" y="21">Erro (%)</text>
+<text x="41" y="39" text-anchor="end">50</text>
+<text x="41" y="105" text-anchor="end">25</text>
+<text x="41" y="171" text-anchor="end">0</text>
+<text x="54" y="191" text-anchor="middle">0</text>
+<text x="196" y="191" text-anchor="middle">25</text>
+<text x="338" y="191" text-anchor="middle">50</text>
+<text x="196" y="215" text-anchor="middle">Sinais corrompidos na pista (%)</text>
+</g>
+<path class="hopfield-curve hopfield-parallel" d="M54 166L338 34"></path>
+<polyline class="hopfield-curve hopfield-cyclic" data-stat-curve></polyline>
+<circle class="hopfield-cyclic-dot" r="4" data-stat-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend hopfield-key">
+<span><i class="hopfield-cyclic-key" aria-hidden="true"></i> Erro após uma consulta</span>
+<span><i class="hopfield-parallel-key" aria-hidden="true"></i> Erro da pista</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Sobreposição da pista</dt><dd data-stat-overlap></dd></div>
+<div><dt>Desvio-padrão da interferência</dt><dd data-stat-deviation></dd></div>
+<div><dt>Probabilidade de erro após uma consulta</dt><dd data-stat-error></dd></div>
+</dl>
+</div>
+</div>

@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Quando várias memórias compartilham as interações de uma rede,
+o campo local combina um sinal com a interferência das outras
+memórias. Sua lei exata na primeira atualização permite separar
+estabilidade bit a bit de recuperação aproximada. O ensemble
+de Gibbs e as equações de campo médio explicam como a carga
+e a temperatura alteram os estados de recuperação.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{18}
+\input{sections/18-hopfield-estatistica}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

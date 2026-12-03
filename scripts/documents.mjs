@@ -139,5 +139,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 18 · Redes de Hopfield', entry: 'sec:hopfield',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'redes-neurais.html', previousLabel: 'Redes neurais como objetos matemáticos',
+    next: 'hopfield-estatistica.html', nextLabel: 'A mecânica estatística das redes de Hopfield',
+  }),
+  Object.freeze({
+    id: 'hopfield-estatistica', source: 'hopfield-estatistica.tex',
+    html: 'hopfield-estatistica.html', pdf: 'hopfield-estatistica.pdf',
+    scripts: Object.freeze(['hopfield-statistics.js', 'hopfield-statistics-lab.js']),
+    label: 'Capítulo 19 · Mecânica estatística de Hopfield', entry: 'sec:hopfield-estatistica',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'hopfield.html', previousLabel: 'Das interações de Ising às redes de Hopfield',
   }),
 ]);

@@ -308,5 +308,5 @@
   .hero h1 { font-size:40px }
   .chapter h2 { break-after:avoid }
   .chapter p { orphans:3; widows:3 }
-  [data-hopfield-interactive] { display:none !important }
+  [data-hopfield-interactive],[data-hopfield-statistics] { display:none !important }
 }
