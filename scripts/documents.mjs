@@ -74,5 +74,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 10 · Ensemble canônico', entry: 'sec:canonico',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'microcanonico.html', previousLabel: 'O ensemble microcanônico',
+    next: 'particao.html', nextLabel: 'A função de partição como geradora de observáveis',
+  }),
+  Object.freeze({
+    id: 'particao', source: 'particao.tex', html: 'particao.html', pdf: 'particao.pdf',
+    scripts: Object.freeze(['partition.js', 'partition-lab.js']),
+    label: 'Capítulo 11 · Função de partição', entry: 'sec:particao',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'canonico.html', previousLabel: 'O ensemble canônico e a distribuição de Gibbs',
   }),
 ]);

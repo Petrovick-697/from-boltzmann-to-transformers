@@ -13,9 +13,10 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 5 · Combinatória, multiplicidade e entropia | [LaTeX](tex/sections/04-combinatoria.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/combinatoria.html) |
 | 6 · Estruturas matemáticas para problemas variacionais | [LaTeX](tex/sections/05-variacional.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/variacional.html) |
 | 7 · Da mecânica microscópica à descrição estatística | [LaTeX](tex/sections/06-mecanica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/mecanica.html) |
-| 8 · O teorema de Liouville e o problema do equilíbrio | [LaTeX](tex/sections/07-liouville.tex) | Prévia na edição compilada |
-| 9 · O ensemble microcanônico | [LaTeX](tex/sections/08-microcanonico.tex) | Prévia na edição compilada |
-| 10 · O ensemble canônico e a distribuição de Gibbs | [LaTeX](tex/sections/09-canonico.tex) | Prévia na edição compilada |
+| 8 · O teorema de Liouville e o problema do equilíbrio | [LaTeX](tex/sections/07-liouville.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/liouville.html) |
+| 9 · O ensemble microcanônico | [LaTeX](tex/sections/08-microcanonico.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/microcanonico.html) |
+| 10 · O ensemble canônico e a distribuição de Gibbs | [LaTeX](tex/sections/09-canonico.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/canonico.html) |
+| 11 · A função de partição como geradora de observáveis | [LaTeX](tex/sections/10-particao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/particao.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

@@ -38,7 +38,13 @@
     { "from": "canonico.html#sec:derivacao-gibbs", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
     { "from": "canonico.html#sec:funcao-particao", "to": "flutuacoes.html#prop:gerador", "kind": "aplicação" },
     { "from": "canonico.html#sec:grande-canonico", "to": "microcanonico.html#sec:relacoes-termodinamicas", "kind": "lógica" },
-    { "from": "variacional.html#sec:simplex-variacional", "to": "canonico.html#sec:funcao-particao", "kind": "aprofundamento" }
+    { "from": "variacional.html#sec:simplex-variacional", "to": "canonico.html#sec:funcao-particao", "kind": "aprofundamento" },
+    { "from": "particao.html#sec:conteudo-particao", "to": "canonico.html#sec:funcao-particao", "kind": "lógica" },
+    { "from": "particao.html#sec:energia-media-particao", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
+    { "from": "particao.html#sec:cumulantes-energia", "to": "flutuacoes.html#def:gerador", "kind": "lógica" },
+    { "from": "particao.html#sec:hessiana-covariancia", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
+    { "from": "particao.html#sec:suscetibilidades-equilibrio", "to": "particao.html#sec:hessiana-covariancia", "kind": "lógica" },
+    { "from": "particao.html#sec:maxwell-boltzmann-particao", "to": "flutuacoes.html#sec:gaussiana", "kind": "lógica" }
   ],
   "pending": []
 }

@@ -1,0 +1,832 @@
+\section{A função de partição como geradora de observáveis}
+\label{sec:particao}
+
+Na \href{canonico.pdf#sec:derivacao-gibbs}{derivação pelo reservatório},
+o peso \(e^{-\beta H}\) veio da variação do
+número de estados disponíveis ao ambiente.
+Somar esses pesos deu a constante de
+normalização \(Z\). Agora queremos prever
+o que muda entre duas preparações em
+equilíbrio quando variamos a temperatura
+ou aplicamos um campo. Em vez de refazer
+a média de cada observável do início,
+podemos perguntar como a própria soma
+dos pesos responde ao parâmetro que
+os modifica.
+
+\subsection{O conteúdo físico da função de partição}
+\label{sec:conteudo-particao}
+
+Seja \(H\) o Hamiltoniano do sistema e
+\(\lambda\) a medida de referência fixa,
+de contagem ou de volume de fases
+adimensional, conforme a convenção da
+\href{canonico.pdf#sec:funcao-particao}{lei canônica}.
+Denotamos por \(P_\beta\) a probabilidade
+canônica e por \(p_\beta\) sua densidade
+em relação a \(\lambda\). Escrevemos
+\[
+\begin{gathered}
+Z(\beta)=\int e^{-\beta H}\,d\lambda,\\
+A(\beta)=\ln Z(\beta),\\
+p_\beta=Z(\beta)^{-1}e^{-\beta H}.
+\end{gathered}
+\]
+Em todos os pontos considerados,
+\(0<Z(\beta)<\infty\). As derivadas
+com respeito à temperatura neste
+capítulo mantêm fixos \(H\), a medida
+de referência e, em particular, o
+volume \(V\) e o número de partículas
+\(N\), salvo declaração explícita.
+
+Por enquanto, tome \(T>0\) com
+\(\beta=1/(k_{\mathrm B}T)\) e energia
+interna \(U=\E_\beta H\) finita.
+A entropia da lei em relação à
+medida escolhida é
+\(S=-k_{\mathrm B}\int p_\beta\ln p_\beta\,d\lambda\).
+Como \(\ln p_\beta=-\beta H-A\),
+essa integral dá
+\[
+S=k_{\mathrm B}(\beta U+A).
+\]
+Segue que a \emph{energia livre de
+Helmholtz} do sistema em contato com
+o reservatório é
+\[
+F(T,V,N)=U-TS=-k_{\mathrm B}T A .
+\]
+O fator \(k_{\mathrm B}T\) converte
+o logaritmo adimensional em energia.
+Somar uma constante a \(H\) desloca
+\(U\) e \(F\) pela mesma constante.
+Se multiplicarmos a medida de referência
+por uma constante positiva, as
+probabilidades de eventos são iguais,
+mas muda a referência de \(S\) e de
+\(F\). Para comparar energias livres,
+fixaremos a convenção de contagem.
+
+Também podemos identificar a lei
+canônica por uma propriedade de \(F\).
+Para uma densidade normalizada \(q\)
+de energia média e entropia finitas,
+defina \(\mathcal F_T[q]=\int Hq\,d\lambda-TS[q]\),
+com \(S[q]=-k_{\mathrm B}\int q\ln q\,d\lambda\).
+Substituir \(\ln p_\beta\) dá
+\[
+\mathcal F_T[q]-F
+=k_{\mathrm B}T\int q\ln(q/p_\beta)\,d\lambda .
+\]
+Adotamos \(0\ln 0=0\). A integral é
+não negativa pela desigualdade
+\(-\ln x\ge 1-x\), aplicada a
+\(x=p_\beta/q\) onde \(q>0\).
+De fato, o limite inferior é
+\(1-\int_{\{q>0\}}p_\beta\,d\lambda\ge0\);
+a igualdade exige \(q=p_\beta\)
+quase em toda parte. Para \(T>0\),
+a lei de equilíbrio minimiza a
+energia livre funcional. O termo
+\(TS[q]\) explica de que maneira
+a dispersão dos pesos concorre
+com a energia média.
+
+\subsection{Energia interna média}
+\label{sec:energia-media-particao}
+
+Ao derivar cada peso em \(\beta\),
+surge um fator \(-H\). É preciso
+verificar quando podemos efetuar
+essa operação sob a integral.
+Suponhamos que \(Z\) seja finito
+em um intervalo aberto em torno
+de \(\beta_0\). Para \(r>0\) pequeno,
+\(Z(\beta_0\pm2r)\) é finito. Se
+\(|\beta-\beta_0|\le r\), para
+todo inteiro \(n\ge0\) temos
+\[
+\begin{aligned}
+|H|^n e^{-\beta H}
+&\le C_{n,r}\,e^{-\beta_0 H}e^{2r|H|}.
+\end{aligned}
+\]
+Aqui \(C_{n,r}=\sup_{u\ge0}u^n e^{-ru}<\infty\).
+O último fator junto com \(e^{-\beta_0H}\)
+é limitado pela soma das duas
+exponenciais nos extremos
+\(\beta_0-2r\) e \(\beta_0+2r\).
+A \href{flutuacoes.pdf#prop:dominada}{convergência dominada}
+aplicada aos quocientes diferenciais
+permite derivar sob a integral.
+No caso de um número finito de
+microestados com energias finitas,
+a derivação é termo a termo.
+
+Em particular,
+\[
+Z'(\beta)=-\int H e^{-\beta H}\,d\lambda .
+\]
+Dividir por \(Z(\beta)\) normaliza
+a integral. Assim,
+\[
+U(\beta)=-A'(\beta)
+=\partial_\beta(\beta F).
+\]
+Igualar \(U\) a \(\partial_\beta F\)
+daria unidades incorretas. É
+\(\beta F=-A\) que é adimensional
+e cuja derivada em \(\beta\) tem
+unidade de energia.
+
+\subsection{Flutuações da energia}
+\label{sec:flutuacoes-energia-particao}
+
+Derivar \(Z\) mais uma vez traz
+o segundo momento bruto,
+\[
+\frac{Z''(\beta)}{Z(\beta)}
+=\E_\beta H^2.
+\]
+O logaritmo produz outra operação.
+Derivar \(Z'/Z\) subtrai o quadrado
+do primeiro momento. Logo,
+\[
+\begin{aligned}
+A''(\beta)
+&=\frac{Z''(\beta)}{Z(\beta)}
+-\left(\frac{Z'(\beta)}{Z(\beta)}\right)^2\\
+&=\E_\beta H^2-(\E_\beta H)^2\\
+&=\Var_\beta(H).
+\end{aligned}
+\]
+A subtração é a mesma da
+\href{flutuacoes.pdf#prop:variancia}{identidade da variância}.
+Como \(U=-A'\), \(dU/d\beta=-\Var_\beta(H)\).
+A inclinação de \(U\) em relação
+a \(\beta\) mede o espalhamento
+das energias observadas
+\citep[seção 1.3.2]{tong-statphys-micro}.
+
+Para dois microestados de energias
+\(0,\varepsilon\), a probabilidade
+do nível excitado é
+\(p=(1+e^{\beta\varepsilon})^{-1}\).
+Como \(H=\varepsilon\) apenas no
+estado excitado,
+\[
+\begin{gathered}
+U=\varepsilon p,\\
+\Var_\beta(H)=\varepsilon^2p(1-p).
+\end{gathered}
+\]
+Derivar diretamente \(p\) dá
+\(-\varepsilon p(1-p)\), de modo
+que o exemplo permite conferir
+o sinal e as unidades da identidade.
+Ao reduzir \(\beta>0\) até zero,
+a energia média tende a
+\(\varepsilon/2\) e sua variância
+tende a \(\varepsilon^2/4\).
+
+\subsection{Capacidade térmica a volume constante}
+\label{sec:capacidade-termica-canonica}
+
+A capacidade térmica \(C_V\) é
+\((\partial U/\partial T)_{V,N}\).
+Usando \(d\beta/dT=-1/(k_{\mathrm B}T^2)\)
+e \(dU/d\beta=-\Var_\beta(H)\),
+\[
+C_V=\frac{\Var_\beta(H)}{k_{\mathrm B}T^2}
+    =k_{\mathrm B}\beta^2\Var_\beta(H).
+\]
+O numerador tem unidade
+\(\mathrm J^2\), e o denominador
+tem unidade \(\mathrm J\,\mathrm K\).
+O resultado tem unidade de
+energia por kelvin e é não
+negativo para a lei canônica
+com Hamiltoniano e medida fixos.
+A identidade \(\partial_\beta U
+=-\Var_\beta(H)\) diz respeito
+a essa curva de distribuições.
+Se o Hamiltoniano efetivo também
+varia com \(T\), a derivada total
+contém termos dessa variação.
+
+No exemplo de dois níveis, escreva
+\(x=\beta\varepsilon\). Então
+\[
+\frac{C_V}{k_{\mathrm B}}=
+\frac{x^2 e^{-x}}{(1+e^{-x})^2}.
+\]
+No limite de baixa temperatura,
+o estado excitado é suprimido
+exponencialmente. No limite de
+alta temperatura, a variância
+tende a uma constante, mas o
+fator \(1/T^2\) faz \(C_V\)
+tender a zero. A amplitude da
+flutuação e a derivada em \(T\)
+podem, portanto, ter comportamentos
+diferentes, mesmo ligadas pela
+mesma equação.
+
+Da energia livre também podemos
+recuperar essa resposta. Derivar
+\(F=-k_{\mathrm B}T A(\beta(T))\)
+e usar \(A'=-U\) dá
+\[
+\left(\frac{\partial F}{\partial T}\right)_{V,N}
+=-k_{\mathrm B}A-\frac{U}{T}=-S .
+\]
+Como \(U=F+TS\), segue
+\(C_V=-T(\partial^2 F/\partial T^2)_{V,N}\).
+No regime \(T>0\), a convexidade
+de \(A\) em \(\beta\) e a
+concavidade de \(F\) em \(T\)
+são consequências da mesma
+variância.
+
+\subsection{Derivadas do logaritmo da função de partição}
+\label{sec:derivadas-log-particao}
+
+As derivadas de \(Z\) recuperam
+momentos brutos de qualquer
+ordem no interior do domínio,
+pela mesma dominação usada
+para a primeira derivada,
+\[
+\frac{(-1)^n Z^{(n)}(\beta)}{Z(\beta)}
+=\E_\beta H^n .
+\]
+Para uma leitura \(B\) que não
+depende de \(\beta\), derivamos
+o quociente que a define. Para
+\(B\) limitada, ou sob uma
+dominação que também controle
+\(BH e^{-\beta H}\), o resultado é
+\[
+\begin{aligned}
+\partial_\beta\E_\beta B
+&=-\E_\beta(BH)+\E_\beta B\,\E_\beta H\\
+&=-\operatorname{Cov}_\beta(B,H).
+\end{aligned}
+\]
+O primeiro termo vem de derivar
+o peso de cada estado. O segundo
+vem de renormalizar os pesos.
+O sinal da covariância decide
+se a leitura média cresce ou
+cai quando \(\beta\) aumenta.
+Colocar \(B=H\) recupera o caso
+da energia interna.
+
+\subsection{Cumulantes da distribuição de energia}
+\label{sec:cumulantes-energia}
+
+Para organizar as derivadas
+de \(A\), considere o
+\href{flutuacoes.pdf#def:gerador}{gerador de momentos}
+da leitura \(H\) sob \(P_\beta\).
+Multiplicar os pesos por \(e^{tH}\)
+troca \(\beta\) por \(\beta-t\), o que dá
+\[
+\begin{gathered}
+M_\beta(t)=\frac{Z(\beta-t)}{Z(\beta)},\\
+K_\beta(t)=A(\beta-t)-A(\beta).
+\end{gathered}
+\]
+Aqui \(M_\beta(t)=\E_\beta e^{tH}\)
+e \(K_\beta=\ln M_\beta\).
+O parâmetro \(t\) tem, como \(\beta\),
+unidade de energia inversa. As
+expressões valem para \(t\) próximo
+de zero quando \(Z\) é finito
+em uma vizinhança de \(\beta\).
+Portanto o cumulante de ordem
+\(n\ge1\), definido por
+\(\kappa_n=K_\beta^{(n)}(0)\), satisfaz
+\[
+\kappa_n=(-1)^n A^{(n)}(\beta).
+\]
+As duas primeiras ordens recuperam
+\(U\) e \(\Var_\beta(H)\). Para as
+seguintes, centralize a energia
+com \(Y=H-U\). Isso retira apenas
+o termo linear de \(K_\beta\).
+Escreva \(m_j=\E_\beta Y^j\).
+Como \(m_1=0\),
+\[
+\begin{aligned}
+\E_\beta e^{tY}
+&=1+\tfrac12m_2t^2+\tfrac16m_3t^3\\
+&\quad+\tfrac1{24}m_4t^4+o(t^4).
+\end{aligned}
+\]
+O logaritmo preserva os termos
+de ordem dois e três. Na ordem
+quatro, \(\ln(1+y)=y-y^2/2+o(y^2)\)
+subtrai \(m_2^2 t^4/8\).
+Assim,
+\[
+\kappa_3=m_3,\qquad
+\kappa_4=m_4-3m_2^2.
+\]
+O quarto cumulante distingue
+o quarto momento da contribuição
+que já se explica pela variância.
+O logaritmo também organiza a
+composição de sistemas. Quando \(H=H_A+H_B\) com
+partes independentes, os geradores
+de momentos multiplicam e os de
+cumulantes somam, pela
+\href{canonico.pdf#sec:fatorizacao-particao}{fatorização da função de partição}.
+
+\subsection{Generalização para múltiplos parâmetros}
+\label{sec:parametros-log-particao}
+
+Variar \(\beta\) muda o peso de um estado
+conforme sua energia. Um campo magnético,
+por exemplo, muda esse peso conforme a
+componente do momento magnético a que
+está acoplado. Para tratar várias leituras
+ao mesmo tempo, seja
+\(X=(X_1,\ldots,X_d)\) um vetor de
+observáveis reais em um espaço com
+medida de referência fixa \(\lambda\).
+Considere
+\[
+\begin{aligned}
+Z(\theta)&=\int e^{\theta\cdot X}\,d\lambda,\\
+A(\theta)&=\ln Z(\theta),\\
+dP_\theta&=e^{\theta\cdot X-A(\theta)}\,d\lambda.
+\end{aligned}
+\]
+Chamamos \(\theta\) de parâmetro natural.
+Cada produto \(\theta_jX_j\) é
+adimensional. O sinal neste formalismo
+é positivo. A convenção em energia
+é recuperada tomando \(X=H\) e
+parâmetro natural \(-\beta\).
+
+Suponha que \(Z\) seja finito em um
+aberto em torno de \(\theta_0\)
+e que \(\lambda\) seja não nula.
+Para justificar derivadas de
+qualquer ordem, escolhemos unidades
+fixas e um cubo de raio \(2r>0\)
+em torno de \(\theta_0\) contido
+nesse aberto. Seja
+\(u=|X_1|+\cdots+|X_d|\).
+Para \(\theta\) no cubo de raio
+\(r\), um produto de \(n\) coordenadas
+de \(X\) vezes \(e^{\theta\cdot X}\)
+é limitado em módulo por
+\(C_{n,r}e^{\theta_0\cdot X+2ru}\),
+pela mesma cota escalar
+\(u^n e^{-ru}\le C_{n,r}\).
+Essa exponencial é o máximo das
+exponenciais avaliadas nos vértices
+do cubo maior. A soma delas é
+integrável e fornece um majorante.
+Assim cada derivada parcial atua
+sob a integral. Em particular,
+\[
+\begin{gathered}
+\partial_j Z(\theta)=\int X_j e^{\theta\cdot X}\,d\lambda,\\
+\partial_j A(\theta)=\E_\theta X_j .
+\end{gathered}
+\]
+O gradiente reúne as médias das
+leituras acopladas aos parâmetros.
+
+\subsection{Covariâncias como derivadas de segunda ordem do potencial log-partição}
+\label{sec:hessiana-covariancia}
+
+Denotemos \(m_i=\E_\theta X_i\).
+Para medir quanto a média \(m_i\)
+muda ao alterar \(\theta_j\),
+derivamos o quociente
+\(\partial_i Z/Z\). Pela dominação
+anterior,
+\[
+\begin{aligned}
+\partial_j m_i
+&=\frac{\partial_{ji}Z}{Z}
+-\frac{\partial_i Z\,\partial_j Z}{Z^2}\\
+&=\E_\theta(X_iX_j)-m_i m_j.
+\end{aligned}
+\]
+O termo conjunto vem de derivar
+o numerador, e o produto das médias
+vem de derivar o normalizador.
+Portanto,
+\[
+\nabla^2 A(\theta)=\operatorname{Cov}_\theta(X).
+\]
+O lado direito é a
+\href{flutuacoes.pdf#prop:matriz-covariancia}{matriz de covariância}
+de \(X\), com a variância de cada
+leitura na diagonal e as covariâncias
+fora dela \citep[proposição 3.1]{wainwright-jordan}.
+Se apenas um parâmetro muda, a
+coluna correspondente da Hessiana
+fornece as variações de primeira
+ordem de todas as médias.
+
+A mesma conta serve para um
+observável \(B\) fixo, que pode
+nem ser uma das coordenadas de
+\(X\). Quando a integral e sua
+derivada têm um majorante adequado,
+\[
+\partial_j \E_\theta B=\operatorname{Cov}_\theta(B,X_j).
+\]
+Para \(B\) limitada, as hipóteses
+sobre \(Z\) já fornecem esse
+majorante. Também vale
+\(\ln \E_\theta e^{t\cdot X}=A(\theta+t)-A(\theta)\)
+para \(t\) em uma vizinhança
+da origem. Logo as derivadas
+mistas de ordem superior de
+\(A\) dão os cumulantes conjuntos,
+pelo mesmo deslocamento de
+parâmetros usado para a energia.
+
+\subsection{Suscetibilidades e relações de flutuação-resposta em equilíbrio}
+\label{sec:suscetibilidades-equilibrio}
+
+A ligação com um experimento
+de equilíbrio aparece quando
+um campo controlável entra no
+Hamiltoniano. Tome \(\beta>0\)
+fixa e
+\[
+H_h=H_0-\sum_j h_j B_j ,
+\]
+com \(B_j\) observáveis fixos.
+No peso canônico, os parâmetros
+naturais são \(\theta_j=\beta h_j\)
+sobre a medida de referência
+\(e^{-\beta H_0}\,d\lambda\).
+O sinal decorre da forma escolhida
+para a energia de acoplamento.
+Pela regra da cadeia, a
+\emph{suscetibilidade estática}
+é
+\[
+\begin{aligned}
+\chi_{ij}
+&=\left(\frac{\partial\langle B_i\rangle_h}
+{\partial h_j}\right)_T\\
+&=\beta\,\operatorname{Cov}_h(B_i,B_j).
+\end{aligned}
+\]
+Assim uma resposta medida ao
+comparar equilíbrios vizinhos
+pode ser prevista pelas
+flutuações medidas em um só
+equilíbrio. As respostas cruzadas
+são simétricas para esses pares
+conjugados. A energia livre
+representa o mesmo resultado,
+pois a \(T\) fixa
+\[
+\begin{gathered}
+\partial_{h_i}F=-\langle B_i\rangle_h,\\
+\partial_{h_j}\partial_{h_i}F=-\chi_{ij}.
+\end{gathered}
+\]
+A Hessiana de \(F\) em relação
+a esses campos é semidefinida
+negativa. A conclusão é
+consistente com o fato de que
+a função de partição se torna
+convexa em seus parâmetros
+naturais após tomar o logaritmo.
+
+Mais geralmente, com medida fixa,
+uma dependência diferenciável
+de \(H_h\) e de \(B_h\) em um
+campo escalar dá, sob as mesmas
+condições de troca com a integral,
+\[
+\begin{aligned}
+\partial_h\langle B_h\rangle_h
+&=\langle\partial_h B_h\rangle_h\\
+&\quad-\beta\operatorname{Cov}_h(B_h,\partial_h H_h).
+\end{aligned}
+\]
+O primeiro termo é a alteração
+direta da leitura. O segundo é
+a alteração da distribuição.
+As fórmulas acima com covariância
+ordinária valem para observáveis
+clássicos ou para uma descrição
+discreta em uma base comum de
+autoestados. Respostas dependentes
+do tempo e operadores quânticos
+que não comutam exigem uma
+formulação própria
+\citep{kubo-resposta}.
+
+Considere dois spins clássicos
+\(s_1,s_2\in\{-1,1\}\), com energia
+\[
+H=-J s_1s_2-h_1s_1-h_2s_2.
+\]
+Fixe \(h_1=0\), \(K=\beta J\) e
+\(b=\beta h_2\). Somar os quatro
+pesos \(e^{K s_1s_2+bs_2}\)
+dá \(Z=4\cosh K\cosh b\).
+Condicionado a \(s_2\), o
+primeiro spin tem média
+\(s_2\tanh K\). Como
+\(m_2=\langle s_2\rangle=\tanh b\),
+\[
+\begin{gathered}
+m_1=\tanh K\,\tanh b,\\
+\langle s_1s_2\rangle=\tanh K,\\
+\operatorname{Cov}(s_1,s_2)=\tanh K\,(1-m_2^2).
+\end{gathered}
+\]
+Derivar a expressão de
+\(m_1\) em \(b\) dá exatamente
+a última linha. A resposta em
+relação a \(h_2\) tem ainda
+o fator \(\beta\).
+Em \(b=0\), ambos os spins têm
+média zero e a diagonal da
+matriz de covariância vale um.
+A entrada fora da diagonal
+mostra como dois sistemas com
+as mesmas marginais podem
+responder diferentemente,
+\[
+\begin{array}{c|ccc}
+K & -1 & 0 & 1\\
+\hline
+m_1 & 0 & 0 & 0\\
+\partial_b m_1 & -\tanh 1 & 0 & \tanh 1 .
+\end{array}
+\]
+
+\hypertarget{lab-particao}{\textbf{Bancada web.}
+Varie o acoplamento \(K=\beta J\) e o campo
+\(b=\beta h_2\), a temperatura fixa e com \(h_1=0\).
+A curva mostra \(m_1\) em função de \(b\).
+A tangente no ponto selecionado tem
+inclinação igual à covariância dos spins.
+Compare a inclinação em \(b=0\) para um
+acoplamento positivo, nulo e negativo.
+Depois, fixe um acoplamento não nulo
+e aumente o módulo do campo.}
+
+\subsection{Convexidade do potencial log-partição}
+\label{sec:convexidade-log-particao}
+
+O conjunto de parâmetros onde \(Z\)
+é finito é convexo. Para
+\(0<t<1\), a desigualdade de Hölder
+aplicada aos dois pesos dá
+\[
+Z((1-t)\theta+t\phi)
+\le Z(\theta)^{1-t}Z(\phi)^t .
+\]
+Tomar logaritmos dá a convexidade
+de \(A\) nesse domínio. No
+interior, a Hessiana explica
+essa mesma propriedade em cada
+direção \(v\),
+\[
+v^{\mathsf T}\nabla^2 A(\theta)v
+=\Var_\theta(v\cdot X)\ge0 .
+\]
+Se \(v\cdot X\) é constante,
+com valor \(c\), quase em toda
+parte para \(\lambda\), deslocar
+\(\theta\) por \(tv\) multiplica
+\(Z\) por \(e^{tc}\). Logo \(A\)
+é afim nessa direção e a
+distribuição é a mesma ao
+longo dela. Reciprocamente,
+se a variância é zero em
+algum ponto interior, a
+combinação é constante quase
+em toda parte para \(P_\theta\)
+e, pela positividade da densidade,
+para \(\lambda\). Portanto \(A\)
+é estritamente convexa no
+interior quando nenhuma direção
+não nula dá uma combinação
+constante. A singularidade da
+Hessiana identifica uma
+redundância nos parâmetros.
+
+Para reaproveitar a estrutura em
+uma soma finita, tome um estado
+por índice \(i\) e vetor de
+observáveis igual ao vetor
+canônico \(e_i\). Se \(u_i\)
+é o peso logarítmico antes
+da normalização, temos
+\[
+\begin{gathered}
+A(u)=\ln\sum_i e^{u_i},\\
+p_i=\frac{e^{u_i}}{\sum_j e^{u_j}},\\
+\nabla A(u)=p,\\
+\nabla^2 A(u)=\operatorname{diag}(p)-pp^{\mathsf T}.
+\end{gathered}
+\]
+O vetor \(p\) é a \emph{softmax}
+de \(u\), e a matriz é
+\(\operatorname{Cov}(e_i)\)
+sob essa lei. A direção que
+soma o mesmo valor a todos
+os \(u_i\) é redundante,
+pois a normalização cancela
+esse deslocamento. Aqui,
+\(A\) é a função
+\emph{log-sum-exp}.
+
+Na atenção por produto escalar
+escalado, uma consulta \(q\)
+atribui escores \(u_i=q\cdot k_i/\sqrt d\)
+a chaves \(k_i\) de dimensão \(d\),
+e os pesos normalizados
+fazem a média dos valores
+\(v_i\) \citep[seção 3.2.1]{vaswani-atencao}.
+Para chaves fixas, a regra
+da cadeia dá
+\(\nabla_q A(u(q))=\sum_i p_i k_i/\sqrt d\).
+A média que aparece como
+gradiente é a das chaves
+escaladas. A leitura de
+atenção usa os valores
+\(\sum_i p_i v_i\), que
+podem ser outros vetores.
+
+\subsection{A distribuição de Maxwell--Boltzmann}
+\label{sec:maxwell-boltzmann-particao}
+
+Retomemos um gás clássico em três
+dimensões. Suponha que os
+momentos percorram \(\R^{3N}\)
+e que o Hamiltoniano tenha a forma
+\[
+H(q,p)=\sum_{a=1}^N\frac{|p_a|^2}{2m}+\mathcal V(q).
+\]
+O potencial pode conter
+interações entre as partículas,
+desde que dependa só das posições
+e que \(Z\) seja finito a \(T>0\).
+Usamos a medida de fases produto
+em posições e momentos, a menos
+de uma constante. Integrar as
+posições e os outros momentos
+deixa, para um momento \(p_a\),
+três fatores gaussianos. A
+\href{flutuacoes.pdf#sec:gaussiana}{normalização da gaussiana}
+fixa cada um deles. Na variável
+\(v=p_a/m\), o jacobiano da
+mudança de variável é \(m^3\).
+A densidade do vetor velocidade
+em relação a \(d^3v\) é então
+\[
+f_{\boldsymbol v}(v)=
+\left(\frac{\beta m}{2\pi}\right)^{3/2}
+e^{-\beta m|v|^2/2}.
+\]
+Cada componente tem média zero
+e variância \(1/(\beta m)\).
+
+Um instrumento que mede apenas
+a rapidez \(r=|v|\) agrega
+todas as direções. A medida
+dos vetores com módulo entre
+\(r\) e \(r+dr\) contém o fator
+\(4\pi r^2\,dr\). Assim, a
+densidade da rapidez, para \(r\ge0\), é
+\[
+f_r(r)=4\pi r^2
+\left(\frac{\beta m}{2\pi}\right)^{3/2}
+e^{-\beta m r^2/2}.
+\]
+Essa é a distribuição de
+Maxwell--Boltzmann da rapidez
+\citep[seção 2.3]{tong-gases-micro}.
+O vetor tem densidade máxima
+na origem. A densidade da
+rapidez vale zero ali e tem
+máximo em \(r=\sqrt{2/(\beta m)}\).
+O fator geométrico de contagem
+explica a diferença. Somar
+as variâncias das três
+componentes dá
+\(\E|v|^2=3/(\beta m)\)
+e energia cinética média
+\(3k_{\mathrm B}T/2\) por
+partícula.
+
+\subsection{O teorema da equipartição da energia e suas condições de validade}
+\label{sec:equiparticao}
+
+A energia cinética quadrática
+de cada componente contribuiu
+com \(k_{\mathrm B}T/2\). Para
+ver a origem desse valor, seja
+\(x\) o vetor de coordenadas
+clássicas independentes do
+modelo em uma região \(D\).
+Usamos medida proporcional a
+\(dx\) nessas coordenadas,
+\(H\) diferenciável, \(T>0\) e
+um domínio em que se possa aplicar
+integração por partes.
+Suponha integráveis os termos
+abaixo e que o termo de fronteira
+de \(x_i e^{-\beta H}\) na
+direção \(j\) se anule. Em
+\(\R^d\), a última hipótese
+pode ser garantida por
+decaimento suficiente nas
+faces de caixas que crescem
+até cobrir o domínio.
+
+Derive \(x_i e^{-\beta H}\)
+em \(x_j\) e integre,
+\[
+\begin{aligned}
+0&=\int_D\partial_j(x_i e^{-\beta H})\,dx\\
+&=\int_D(\delta_{ij}-\beta x_i\partial_j H)
+e^{-\beta H}\,dx .
+\end{aligned}
+\]
+Dividir pela integral dos
+pesos dá a identidade geral
+\[
+\E_\beta[x_i\partial_j H]
+=k_{\mathrm B}T\,\delta_{ij}.
+\]
+Se \(x_i\) aparece em \(H\)
+apenas por um termo
+\(a x_i^2/2\), com \(a>0\),
+então \(x_i\partial_i H=a x_i^2\).
+Segue a \emph{equipartição}
+de \(k_{\mathrm B}T/2\)
+por termo quadrático nessa
+situação \citep[seção 2.2.1]{tong-gases-micro}.
+Um oscilador harmônico clássico
+tem um termo quadrático em
+posição e outro em momento,
+logo sua energia média é
+\(k_{\mathrm B}T\). Se a forma
+quadrática mistura coordenadas,
+uma diagonalização de uma
+forma positiva definida em
+\(\R^d\) dá as coordenadas
+quadráticas para essa contagem.
+
+A identidade geral também
+mostra como as condições de
+uso afetam a contagem.
+Para um termo isolado
+\(a x_i^4\) com \(a>0\) e
+fronteira nula, o fator é
+quatro na derivada e a
+energia média do termo é
+\(k_{\mathrm B}T/4\). Para
+uma coordenada de posição
+confinada por paredes duras
+com \(H\) constante em
+relação a ela no interior,
+o termo de fronteira é
+diferente de zero. O número
+de graus de liberdade a
+contar é o de coordenadas
+independentes que realmente
+satisfazem as hipóteses.
+
+Um espectro quantizado também
+muda a conclusão física.
+No oscilador harmônico
+quântico, as energias são
+\(E_n=\hbar\omega(n+\tfrac12)\).
+A soma geométrica dá
+\(Z=e^{-\beta\hbar\omega/2}/(1-e^{-\beta\hbar\omega})\).
+Derivar o logaritmo da soma dá
+\[
+U=\frac{\hbar\omega}{2}
+  +\frac{\hbar\omega}{e^{\beta\hbar\omega}-1}.
+\]
+Em baixa temperatura, \(U\)
+tende à energia de ponto
+zero. Quando \(\beta\hbar\omega\)
+tende a zero, \(U/(k_{\mathrm B}T)\)
+tende a um. A equipartição
+clássica é recuperada quando
+a escala térmica é grande
+diante do espaçamento entre
+os níveis.

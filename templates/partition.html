@@ -1,0 +1,36 @@
+<div data-partition-interactive hidden>
+<div class="fluctuations-controls partition-controls">
+<label for="partition-coupling">Acoplamento dos spins <span data-partition-coupling aria-hidden="true"></span></label>
+<input type="range" id="partition-coupling" min="-2" max="2" step="0.25" value="1">
+<label for="partition-field">Campo no segundo spin <span data-partition-field aria-hidden="true"></span></label>
+<input type="range" id="partition-field" min="-2" max="2" step="0.25" value="0">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 208" role="img" aria-label="Média do primeiro spin em função do campo no segundo spin, com tangente no campo selecionado">
+<path class="microcanonical-axes" d="M40 16H400 M40 16V168H400 M40 92H400 M220 16V168"></path>
+<g class="microcanonical-labels">
+<text x="22" y="22">1</text>
+<text x="22" y="98">0</text>
+<text x="22" y="174">−1</text>
+<text x="40" y="190">−2</text>
+<text x="220" y="190">0</text>
+<text x="400" y="190">2</text>
+</g>
+<path data-partition-curve></path>
+<line data-partition-tangent></line>
+<circle data-partition-point r="5"></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="partition-curve-key" aria-hidden="true"></i> Média do primeiro spin</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Tangente</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Média do primeiro spin</dt><dd data-partition-mean></dd></div>
+<div><dt>Covariância e inclinação da tangente</dt><dd data-partition-covariance></dd></div>
+</dl>
+</div>
+</div>
