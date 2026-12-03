@@ -30,7 +30,7 @@
   function render() {
     const preparation = bench.querySelector('input[name="preparation"]:checked').value;
     const result = window.Occupancy.distribution(Number(count.value), preparation);
-    const { N, rows, total, bandCount, weightedCount } = result;
+    const { N, rows, total, bandCount, weightedCount, varianceNumerator, varianceDenominator } = result;
     math(bench.querySelector('[data-particle-label]'), `N=${N}`);
     const bars = bench.querySelector('[data-bars]');
     bars.replaceChildren();
@@ -48,6 +48,7 @@
       tick.style.left = `${100 * (n + 0.5) / (N + 1)}%`;
     }
     math(bench.querySelector('[data-mean]'), `\\dfrac{\\langle n\\rangle}{N}=${fraction(weightedCount, total * BigInt(N))}`);
+    math(bench.querySelector('[data-variance]'), `\\operatorname{Var}\\!\\left(\\dfrac{n}{N}\\right)=${fraction(varianceNumerator, varianceDenominator)}`);
     const percentage = (100 * Number(bandCount) / Number(total)).toLocaleString('pt-BR', { maximumFractionDigits: 4 });
     math(bench.querySelector('[data-band-event]'), '\\mathbb{P}\\!\\left(\\dfrac14\\leq\\dfrac nN\\leq\\dfrac34\\right)');
     math(bench.querySelector('[data-band-value]'), `=${fraction(bandCount, total)}`);

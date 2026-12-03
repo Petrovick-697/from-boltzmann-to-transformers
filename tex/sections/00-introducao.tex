@@ -1,12 +1,10 @@
 \section{Introdução: a necessidade de uma descrição estatística}
 \label{sec:introducao}
 
-Um gás empurra a parede de um recipiente. Para descrever esse empurrão,
-podemos acompanhar as colisões de suas moléculas ou instalar um sensor de
-pressão. As duas descrições se referem ao mesmo sistema, mas não respondem
-à mesma pergunta. A primeira procura saber o que cada constituinte está
-fazendo. A segunda registra um efeito coletivo e deixa de distinguir uma
-quantidade enorme de movimentos que o produzem.
+Um gás empurra a parede de um recipiente. Acompanhar as colisões de suas
+moléculas revela o que cada constituinte está fazendo. Um sensor de pressão
+reúne o efeito dessas colisões em uma leitura que muitas sequências de
+movimentos podem produzir.
 
 Essa perda de detalhe parece, à primeira vista, um obstáculo. Se não sabemos
 onde estão as moléculas nem como se movem, por que confiar na previsão de uma
@@ -15,46 +13,72 @@ informação do que um experimento macroscópico consegue utilizar. Precisamos
 entender quais detalhes podem ser dispensados, por que podem ser dispensados
 e quanto erro essa escolha introduz.
 
-É nesse intervalo entre a dinâmica dos constituintes e a regularidade de suas
-medidas que começa a mecânica estatística. A teoria cinética dos gases oferece
-uma motivação física para esse problema; o capítulo de Feynman, Leighton e
-Sands é uma leitura de apoio, cuja exposição não seguiremos como roteiro
-\citep{feynman-kinetic}.
+É nesse intervalo entre a dinâmica dos constituintes e a regularidade das
+medidas que começa a mecânica estatística. Para saber o que podemos prever,
+precisamos especificar primeiro como o sensor reúne os efeitos microscópicos.
 
 \subsection{O que uma medida realmente reúne}
 \label{sec:medida}
 
 Consideremos uma parede plana e rígida, de área sensível \(A\), atingida pelas
-partículas de um gás diluído. Durante um intervalo \(\tau>0\), cada colisão
-transfere à parede uma quantidade de movimento na direção perpendicular à sua
-superfície. Chamemos de \(\Delta p_{\perp,j}\) a componente dessa transferência
-na direção da força que o gás exerce sobre a parede. Se houver \(M_\tau\)
-colisões na região observada, o modelo de impactos instantâneos dá a
-seguinte pressão média normal durante o intervalo
+partículas de um gás diluído. Fixe a normal orientada do gás para a parede.
+Chamemos de \(\Delta p_{\perp,j}\) a projeção, nessa direção, do impulso que
+a colisão \(j\) transmite à parede. O sensor ideal integra a componente
+normal da força na região sensível durante \([0,\tau)\), com \(\tau>0\).
+Para \(M_\tau\) impactos instantâneos na janela, a pressão normal média é
 \[
  P_\tau=\frac{1}{A\tau}
  \sum_{j=1}^{M_\tau}\Delta p_{\perp,j}.
 \]
-Estamos usando a relação entre impulso e força média: somamos os impulsos,
-dividimos pelo tempo de observação e, depois, pela área. As unidades conferem:
+Somar as projeções dá o impulso normal total. Dividir pelo tempo dá a
+força normal média, e dividir pela área dá a pressão
+\citep[seção 39--2]{feynman-kinetic}. As unidades conferem.
 \[
  [P_\tau]=\frac{\mathrm{kg}\,\mathrm{m}\,\mathrm{s}^{-1}}
  {\mathrm{m}^{2}\,\mathrm{s}}
  =\mathrm{kg}\,\mathrm{m}^{-1}\,\mathrm{s}^{-2}
  =\mathrm{Pa}.
 \]
-O sensor não informa qual partícula produziu cada parcela. Tampouco distingue
-duas sequências de colisões que transferem o mesmo impulso total. A leitura
-é, portanto, uma reunião de contribuições microscópicas durante um tempo
-finito, e não uma fotografia de todas as partículas.
+Duas sequências de colisões com o mesmo impulso total dão a mesma leitura.
+A área e a janela de medida fazem parte da definição de \(P_\tau\). Para
+entender como o efeito da janela pode diminuir, vale resolver um caso em
+que conseguimos contar os impactos de cada partícula.
 
-Essa expressão é um modelo de medida por impactos em uma parede; não é uma
-fórmula geral para o tensor de tensões de qualquer material. A geometria da
-parede, a resolução do instrumento e a duração da medida fazem parte do
-problema físico. Ainda não demonstramos que leituras sucessivas de
-\(P_\tau\) ficam próximas umas das outras. A própria estabilidade da pressão
-é algo que uma descrição estatística deverá explicar, sob condições
-especificadas.
+\phantomsection
+\label{sec:pressao-caixa-ideal}
+\textbf{Pressão na caixa ideal.}
+Tome uma caixa retangular com paredes fixas, reflexões especulares e
+partículas sem colisões entre si. Use uma face inteira, perpendicular ao
+eixo \(x\), com área \(A\) e distância \(L\) até a face oposta. A partícula
+de massa \(m_i\) e rapidez normal \(u_i=|v_{ix}|>0\) troca o sinal do
+momento normal a cada impacto. A face sensível recebe o impulso
+\(2m_i u_i\) na direção normal. Entre dois impactos sucessivos nessa face,
+a partícula percorre \(2L\) na direção normal.
+Assim, com \(\Delta t_i=2L/u_i\), a fase inicial da trajetória determina
+quando ocorre o primeiro impacto, e os demais se sucedem a cada
+\(\Delta t_i\).
+
+Para contar os impactos da partícula, divida a janela em períodos completos
+de comprimento \(\Delta t_i\) e um resto menor que um período. Cada período
+contém um impacto e o resto contém zero ou um. Logo a contagem
+\(M_i(\tau)\) difere de \(\tau/\Delta t_i\) em no máximo um impacto,
+qualquer que seja a fase inicial. As partículas com \(u_i=0\) dão
+contribuição zero. Substituindo as contagens na soma dos impulsos e usando
+\(V=AL\), obtemos
+\[
+\begin{aligned}
+P_\tau&=\frac{1}{V}\sum_i m_i u_i^2+R_\tau,\\
+|R_\tau|&\leq\frac{2}{A\tau}\sum_i m_i u_i.
+\end{aligned}
+\]
+A parcela que depende da fase inicial tem uma cota que cai como
+\(1/\tau\). O valor limite mede duas vezes a energia cinética da
+componente normal por unidade de volume. Se a preparação dá a mesma
+energia cinética média finita às três direções, a média do valor limite
+é dois terços da energia cinética total média por volume. Uma preparação
+anisotrópica pode dar pressões diferentes nas faces. O cálculo explica
+uma regularidade temporal para esta dinâmica sem colisões entre partículas.
+Comparar preparações continua a exigir informação sobre as velocidades.
 
 \subsection{O estado do sistema e o estado de nosso conhecimento}
 \label{sec:microestado}
@@ -106,9 +130,11 @@ cada condição inicial considerada. Podemos então escrever
 onde \(z_0\) é o microestado inicial e \(\Phi_t\) é a regra que o leva ao
 microestado no instante \(t\). O oscilador fornecerá um
 \href{mecanica.pdf#sec:fluxo-hamiltoniano}{exemplo explícito desse fluxo}.
-A unicidade é uma afirmação sobre a dinâmica. Ela
-não afirma que conhecemos \(z_0\) com precisão ilimitada, nem que
-conseguimos calcular \(\Phi_t\) para o sistema de interesse.
+A unicidade é uma afirmação sobre a dinâmica. Uma vez dado \(z_0\),
+a contagem no instante \(t\) usa apenas \(z_t\), enquanto \(P_\tau\)
+usa os impactos no trecho de trajetória a partir de \(z_0\).
+A possibilidade de definir as duas leituras a partir de \(z_0\)
+é uma questão distinta de conhecer esse ponto ou calcular a evolução.
 
 Também convém separar informação incompleta e sensibilidade às condições
 iniciais. A primeira existe sempre que a preparação não fixa um estado
@@ -138,9 +164,10 @@ microestados com posições e momentos distintos produzem cada sequência.
 
 Agora precisamos de uma hipótese de preparação. Neste modelo, cada lado é
 escolhido com probabilidade \(\dfrac12\), independentemente para cada
-partícula. Uma preparação com posições uniformes e independentes nas duas
-metades iguais realizaria essa hipótese. Não a deduzimos das leis de
-Newton, nem afirmamos que descreve qualquer gás real.
+partícula. Sortear cada posição de modo independente e uniforme no volume
+da caixa realiza essa hipótese, pois as duas metades têm o mesmo volume.
+Estamos especificando como o estado é preparado. As equações de movimento
+determinam o que acontece depois.
 
 Há duas escolhas para cada um dos quatro índices. Portanto existem
 \(2^4=16\) sequências, e a hipótese de independência atribui a cada uma o
@@ -190,46 +217,91 @@ de leituras e prever um valor exato são tarefas diferentes.
 \subsection{O que as correlações podem mudar}
 \label{sec:correlacoes}
 
-A edição interativa permite repetir a contagem com outros números de
-partículas. No gráfico, cada barra corresponde a uma contagem possível; a
-altura é a probabilidade dessa leitura. A faixa realçada reúne as contagens
-em que a fração à esquerda fica entre \(\dfrac14\) e \(\dfrac34\), incluindo
-os extremos. Para quatro partículas, ela reproduz o evento de probabilidade
-\(\dfrac78\) que acabamos de calcular.
-
-\hypertarget{lab-ocupacao}{\textbf{Investigar a hipótese de independência.}
-Varie o número \(N\) de partículas e compare duas preparações. Na primeira,
-os lados são escolhidos independentemente, com probabilidades iguais. Na
-segunda, uma única escolha coloca todas as partículas no mesmo lado,
-também com probabilidades iguais. O gráfico mostra distribuições exatas
-desses modelos finitos; não mostra trajetórias, equilibração nem resultados
-de uma simulação molecular. O eixo horizontal indica a contagem à esquerda;
-o vertical mantém a escala de probabilidade de zero a um nas duas
-preparações. As barras roxas identificam a faixa central.}
-
-Na preparação independente, muitas sequências distintas contribuem para
-leituras intermediárias. A contagem permite investigar a concentração da
-fração \(\dfrac nN\) em torno de \(\dfrac12\). Uma demonstração geral da
-escala das flutuações exigirá ferramentas que ainda vamos construir. O
-gráfico ajuda a formular a pergunta que será demonstrada para a caixa pela
-\href{regularidades.pdf#prop:concentracao}{cota de concentração}.
-
-Na segunda preparação, cada partícula ainda tem probabilidade \(\dfrac12\)
-de estar em cada lado. Entretanto, seus lados estão perfeitamente
-correlacionados: quando uma está à esquerda, todas estão. Agora,
+Que parte da previsão anterior depende da chance de cada partícula estar
+à esquerda, e que parte depende de como os lados foram escolhidos em
+conjunto? Na preparação independente \(\mathrm I\), cada lado é sorteado
+com uma moeda equilibrada. Em outra preparação, \(\mathrm C\), uma única
+moeda põe todas as partículas no mesmo lado. Cada partícula tem as mesmas
+chances individuais nas duas preparações. Na segunda, contudo, só
+ocorrem as contagens extremas.
 \[
- \Prob(n=0)=\Prob(n=N)=\frac12,
+ \Prob(n=0)=\Prob(n=N)=\frac12.
 \]
-e as demais contagens têm probabilidade zero. Nenhum aumento de \(N\)
-aproxima a fração observada de \(\dfrac12\): em toda realização ela vale
-zero ou um. A média entre preparações vale \(\dfrac12\) nas duas situações,
-mas não descreve, sozinha, o que uma realização costuma mostrar.
+A fração \(n/N\) é sempre zero ou um, embora sua média seja \(1/2\) para
+todo \(N\). Esse exemplo muda toda a distribuição coletiva preservando
+as probabilidades individuais.
 
-Esse contraexemplo não pretende modelar um gás em equilíbrio. Ele isola uma
-questão lógica: conhecer a probabilidade de cada constituinte, separadamente,
-não determina a distribuição do conjunto. O tamanho do sistema e a simetria
-entre os lados não bastam para garantir pequenas flutuações. Precisamos
-conhecer também as dependências entre seus constituintes.
+\phantomsection
+\label{sec:paridade-ocupacao}
+\textbf{Uma restrição invisível ao observar pares.}
+Na preparação \(\mathrm P\), sorteie os primeiros \(N-1\) lados
+independentemente. Ponha a última partícula no lado que deixa par a
+contagem \(n\). As \(2^{N-1}\) sequências admissíveis têm o mesmo peso.
+Para \(k<N\), fixe os lados de quaisquer \(k\) partículas. Entre as
+\(N-k\) restantes, podemos escolher \(N-k-1\) lados livremente, e a
+paridade determina o último. Há \(2^{N-k-1}\) completamentos possíveis,
+de modo que a atribuição fixada tem probabilidade \(2^{-k}\).
+Em particular, cada par, para \(N\geq3\), tem as quatro combinações
+equiprováveis. A restrição de paridade só aparece na lei conjunta de
+todas as partículas. A contagem distingue as preparações \(\mathrm I\)
+e \(\mathrm P\) porque reúne os lados das \(N\) partículas.
+
+Para quatro partículas, a preparação \(\mathrm P\) conserva apenas as
+colunas de contagem par da primeira contagem, com total oito. A tabela
+reúne as três leis para a mesma medida.
+\[
+\begin{array}{c|ccc}
+n & \mathrm I & \mathrm C & \mathrm P\\\hline
+0 & 1/16 & 1/2 & 1/8\\
+1 & 4/16 & 0 & 0\\
+2 & 6/16 & 0 & 6/8\\
+3 & 4/16 & 0 & 0\\
+4 & 1/16 & 1/2 & 1/8\\\hline
+1\leq n\leq3 & 7/8 & 0 & 3/4
+\end{array}
+\]
+A preparação de paridade pode ser lida de outra maneira. Na lei
+independente, inverter um lado troca sequências pares por ímpares em
+pares de mesmo peso. Condicionar a \(n\) par equivale a descartar as
+sequências ímpares e dobrar o peso das pares. Para todo evento \(B\)
+formulado em termos da contagem, segue que
+\[
+ \begin{aligned}
+ \Prob_{\mathrm P}(B)
+ &=2\,\Prob_{\mathrm I}(B\cap\{n\ \text{par}\})\\
+ &\leq 2\,\Prob_{\mathrm I}(B).
+ \end{aligned}
+\]
+Assim, a \href{regularidades.pdf#prop:concentracao}{cota de concentração
+da lei independente} pode ser transferida a este exemplo com um fator
+dois. A transferência usa a construção por condicionamento.
+
+Podemos medir também o desvio quadrático médio da fração, isto é,
+sua variância. Escreva \(X_i=1\) se a partícula \(i\) está à esquerda,
+e \(X_i=0\) caso contrário. Cada \(X_i-\tfrac12\) tem média zero e
+quadrado \(1/4\). Ao expandir o quadrado de
+\(\sum_i(X_i-\tfrac12)\), os produtos entre índices distintos
+têm média zero nas preparações \(\mathrm I\) e \(\mathrm P\),
+pois cada par é independente. Logo, para \(N\geq3\), ambas dão
+\(\Var(n/N)=1/(4N)\). Na preparação \(\mathrm C\), os
+dois valores possíveis da fração, zero e um, estão ambos a distância
+\(1/2\) da média, e a variância vale \(1/4\). Essa expansão é o caso
+mais simples da \href{flutuacoes.pdf#prop:variancia-soma}{regra da
+variância de uma soma}.
+
+\hypertarget{lab-ocupacao}{\textbf{Investigar o que os pares deixam de revelar.}
+Comece com quatro partículas. Alterne entre as preparações e compare
+a faixa central, de uma a três partículas à esquerda, e a variância
+de \(n/N\). Depois aumente \(N\) e observe quais barras continuam
+ausentes na preparação de contagem par. O gráfico mostra distribuições
+exatas dos três protocolos. O eixo vertical vai de zero a um, e as
+barras roxas indicam a faixa \(1/4\leq n/N\leq3/4\).}
+
+Na contagem par, a barra \(n=2\) para quatro partículas ganha \(3/8\)
+em relação à lei independente. As duas barras vizinhas desaparecem,
+retirando juntas \(1/2\). O saldo é uma perda de \(1/8\) na faixa inteira.
+A média e a variância coincidem. A forma do histograma revela
+a dependência que essas duas medidas deixam escapar.
 
 \subsection{De uma configuração a uma distribuição}
 \label{sec:distribuicao}
@@ -247,29 +319,39 @@ para a contagem é a soma ponderada
 \[
  \langle n\rangle=\sum_{i=1}^{16}p_i n_i.
 \]
-Essa média não é uma nova configuração da caixa. É uma propriedade da
-distribuição. O caso de preparação totalmente correlacionada mostrou por que precisamos
-perguntar também pela dispersão das leituras e pela probabilidade de
-desvios de determinado tamanho.
+Essa média é uma propriedade da lei das leituras. Para obter essa lei,
+somamos os pesos dos estados que produzem o mesmo valor de \(n\). A
+tabela da caixa mostra como mudam esses grupos quando mantemos a medida
+e mudamos a preparação. Mais adiante, essa operação receberá o nome de
+\href{flutuacoes.pdf#def:lei}{lei induzida pela leitura}.
 
-Há uma passagem adicional que não faremos silenciosamente. A distribuição
-de muitas preparações de um sistema não é automaticamente a distribuição
-das leituras ao longo de uma única trajetória. Compará-las requer conhecer
-a dinâmica, o tempo de observação e as condições em que o sistema explora
-seus estados. Da mesma forma, uma distribuição que não muda com o tempo
-não deve ser identificada com equilíbrio termodinâmico sem análise
-adicional.
+A dinâmica acrescenta uma etapa. Seja \(\mu_0\) a lei dos microestados
+iniciais. Para uma região \(B\) do espaço de fases cuja pré-imagem por
+\(\Phi_t\) é mensurável, o peso de \(B\) em \(t\) vem dos estados
+iniciais que chegam a \(B\):
+\[
+ \mu_t(B)=\mu_0\bigl(\{z:\Phi_t(z)\in B\}\bigr).
+\]
+Esse é o \href{mecanica.pdf#sec:transporte-fases}{transporte da lei}.
+Depois podemos agrupar os estados finais por sua leitura. Na caixa
+ideal, entre \(x=0\) e \(x=L\), ponha a divisória em \(L/2\) e uma
+partícula em \(3L/8\). Compare duas preparações com velocidades normais
+\(+v\) e \(-v\), com \(v>0\). Em \(t=L/(4v)\), as posições são
+\(5L/8\) e \(L/8\), antes de qualquer impacto. A contagem à esquerda
+era um nas duas preparações. Nesse instante ela vale zero na primeira
+e um na segunda. A contagem inicial deixa de fora a informação de
+movimento que faz diferença em \(t\).
 
-O caminho até os mecanismos de aprendizagem e atenção anunciados no título
-passará por estruturas matemáticas que merecem ser construídas em seu
-próprio contexto. Quando uma relação entre elas aparecer, precisaremos
-estabelecer exatamente o que coincide e o que depende de hipóteses físicas
-ou computacionais diferentes. Por enquanto, temos uma tarefa anterior e
-bem definida: transformar possibilidades, eventos e pesos em uma linguagem
-que permita formular previsões e demonstrar seus limites.
+A \href{liouville.pdf#sec:medias-temporais}{comparação entre médias
+temporais e médias de ensemble} examinará quando a leitura repetida
+ao longo de uma trajetória representa a média sobre preparações.
+A \href{liouville.pdf#def:lei-estacionaria}{estacionariedade}
+afirma que a lei de estados permanece a mesma sob o transporte.
+O equilíbrio termodinâmico exige ainda critérios sobre os observáveis
+relevantes e suas escalas de observação.
 
 A \href{probabilidade.pdf#sec:pesos-finitos}{construção de uma lei a partir
-de pesos} começa no caso finito desta caixa. O problema que a exige já
-está diante de nós. Dadas as restrições que conhecemos, como
-especificar uma distribuição, obter a distribuição de uma medida e decidir
-se suas previsões representam o sistema observado?
+de pesos} começa no caso finito desta caixa. Primeiro vamos formalizar
+as perguntas que uma preparação permite responder, como \(n=2\) ou
+\(1\leq n\leq3\). Ao reconstruir os pesos dessas perguntas, poderemos
+dizer quais previsões vêm da medida e quais vêm da preparação escolhida.

@@ -10,7 +10,7 @@
     if (!Number.isInteger(N) || N < 1 || N > 64) {
       throw new RangeError('N deve ser inteiro entre 1 e 64.');
     }
-    if (!['independent', 'together'].includes(preparation)) {
+    if (!['independent', 'together', 'even-parity'].includes(preparation)) {
       throw new RangeError('Preparação desconhecida.');
     }
 
@@ -26,6 +26,11 @@
         for (let n = k; n >= 1; n -= 1) counts[n] += counts[n - 1];
       }
       total = 1n << BigInt(N);
+      if (preparation === 'even-parity') {
+        // Inverter o lado de uma partícula emparelha sequências de paridades opostas.
+        for (let n = 1; n <= N; n += 2) counts[n] = 0n;
+        total /= 2n;
+      }
     }
 
     const rows = counts.map((count, n) => ({
@@ -35,7 +40,10 @@
     }));
     const bandCount = rows.reduce((sum, row) => sum + (row.central ? row.count : 0n), 0n);
     const weightedCount = rows.reduce((sum, row) => sum + BigInt(row.n) * row.count, 0n);
-    return { N, preparation, rows, total, bandCount, weightedCount };
+    const secondMomentCount = rows.reduce((sum, row) => sum + BigInt(row.n) ** 2n * row.count, 0n);
+    const varianceNumerator = secondMomentCount * total - weightedCount ** 2n;
+    const varianceDenominator = (total * BigInt(N)) ** 2n;
+    return { N, preparation, rows, total, bandCount, weightedCount, varianceNumerator, varianceDenominator };
   }
 
   function fraction(numerator, denominator) {

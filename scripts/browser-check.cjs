@@ -41,14 +41,23 @@ fs.mkdirSync(output, { recursive: true });
       let states = 0;
       for (const N of [4, 8, 16, 32, 64]) {
         await page.locator('#particle-count').selectOption(String(N));
-        for (const preparation of ['independent', 'together']) {
+        for (const preparation of ['independent', 'together', 'even-parity']) {
           await page.locator(`input[value="${preparation}"]`).check();
           assert.equal(await page.locator('[data-probabilities] tr').count(), N + 1);
           assert.equal(await page.locator('[data-bars] rect').count(), N + 1);
           assert.match(await page.locator('[data-mean] annotation').textContent(), /\\dfrac\{1\}\{2\}/);
+          const variance = await page.locator('[data-variance] annotation').textContent();
+          const denominator = preparation === 'together' ? 4 : 4 * N;
+          assert.equal(variance, `\\operatorname{Var}\\!\\left(\\dfrac{n}{N}\\right)=\\dfrac{1}{${denominator}}`);
           const band = await page.locator('[data-band-value] annotation').textContent();
           if (preparation === 'together') assert.equal(band, '=0');
           if (preparation === 'independent' && N === 4) assert.equal(band, '=\\dfrac{7}{8}');
+          if (preparation === 'even-parity' && N === 4) {
+            assert.equal(band, '=\\dfrac{3}{4}');
+            assert.deepEqual(await page.locator('[data-probabilities] td annotation').allTextContents(), [
+              '\\dfrac{1}{8}', '0', '\\dfrac{3}{4}', '0', '\\dfrac{1}{8}',
+            ]);
+          }
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
           assert.equal(overflow, false, `Rolagem horizontal em ${width}px, N=${N}, ${preparation}`);
           states += 1;
@@ -69,6 +78,10 @@ fs.mkdirSync(output, { recursive: true });
       await page.locator('input[value="independent"]').check();
       await page.locator('input[value="independent"]').focus();
       await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('input[value="together"]').isChecked(), true);
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.getByRole('radio', { name: 'Número par à esquerda' }).isChecked(), true);
+      await page.keyboard.press('ArrowLeft');
       assert.equal(await page.locator('input[value="together"]').isChecked(), true);
       await page.keyboard.press('ArrowLeft');
       assert.equal(await page.locator('input[value="independent"]').isChecked(), true);

@@ -5,6 +5,7 @@
 <fieldset><legend>Preparação</legend>
 <label><input type="radio" name="preparation" value="independent" checked> Independentes</label>
 <label><input type="radio" name="preparation" value="together"> Todas no mesmo lado</label>
+<label><input type="radio" name="preparation" value="even-parity"> Número par à esquerda</label>
 </fieldset>
 </div>
 <figure class="occupancy-plot">
@@ -19,6 +20,10 @@
 <div class="occupancy-axis" aria-hidden="true"><span data-tick="0"></span><span data-tick="1"></span><span data-tick="2"></span></div>
 <figcaption>Os valores exatos de todas as barras estão na tabela abaixo.</figcaption>
 </figure>
-<div class="occupancy-results" role="status" aria-live="polite" aria-atomic="true"><div data-mean></div><div class="occupancy-band"><span data-band-event></span><span data-band-value></span><span data-band-percent></span></div></div>
+<div class="occupancy-results" role="status" aria-live="polite" aria-atomic="true">
+<div data-mean></div>
+<div data-variance></div>
+<div class="occupancy-band"><span data-band-event></span><span data-band-value></span><span data-band-percent></span></div>
+</div>
 <details class="occupancy-table"><summary>Conferir os valores exatos</summary><div class="table-scroll"><table><thead><tr><th scope="col" aria-label="Contagem à esquerda"><span data-column-n></span></th><th scope="col">Probabilidade</th></tr></thead><tbody data-probabilities></tbody></table></div></details>
 </div>
