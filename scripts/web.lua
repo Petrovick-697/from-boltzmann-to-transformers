@@ -13,6 +13,7 @@ local presentation = {
   ['\\setcounter{section}{5}'] = true,
   ['\\setcounter{section}{6}'] = true,
   ['\\setcounter{section}{7}'] = true,
+  ['\\setcounter{section}{8}'] = true,
   ['\\phantomsection'] = true,
 }
 -- A auditoria raw_tex não expande \input. Este capítulo é auditado à parte
@@ -26,6 +27,7 @@ local audited_inputs = {
   ['\\input{sections/05-variacional}'] = true,
   ['\\input{sections/06-mecanica}'] = true,
   ['\\input{sections/07-liouville}'] = true,
+  ['\\input{sections/08-microcanonico}'] = true,
 }
 function Div(el)
   local labs = {
@@ -33,7 +35,7 @@ function Div(el)
     ['lab-flutuacoes'] = 'fluctuations', ['lab-medida'] = 'measurement',
     ['lab-regularidades'] = 'regularities', ['lab-entropia'] = 'entropy',
     ['lab-variacional'] = 'variational', ['lab-fases'] = 'phase-space',
-    ['lab-liouville'] = 'liouville'
+    ['lab-liouville'] = 'liouville', ['lab-microcanonico'] = 'microcanonical'
   }
   if labs[el.identifier] then
     local kind = labs[el.identifier]

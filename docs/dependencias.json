@@ -26,7 +26,13 @@
     { "from": "liouville.html#prop:teorema-liouville", "to": "mecanica.html#sec:fluxo-hamiltoniano", "kind": "lógica" },
     { "from": "liouville.html#sec:volume-fases", "to": "liouville.html#prop:teorema-liouville", "kind": "lógica" },
     { "from": "liouville.html#prop:media-ergodica", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "lógica" },
-    { "from": "liouville.html#sec:reversibilidade", "to": "combinatoria.html#def:entropia-finita", "kind": "aplicação" }
+    { "from": "liouville.html#sec:reversibilidade", "to": "combinatoria.html#def:entropia-finita", "kind": "aplicação" },
+    { "from": "microcanonico.html#sec:postulado-microcanonico", "to": "liouville.html#prop:teorema-liouville", "kind": "lógica" },
+    { "from": "microcanonico.html#sec:estados-acessiveis", "to": "liouville.html#sec:hipotese-ergodica", "kind": "aplicação" },
+    { "from": "microcanonico.html#sec:entropias-microcanonicas", "to": "combinatoria.html#def:entropia-boltzmann", "kind": "generalização" },
+    { "from": "microcanonico.html#sec:aditividade-extensividade", "to": "combinatoria.html#prop:stirling", "kind": "lógica" },
+    { "from": "microcanonico.html#sec:temperatura-microcanonica", "to": "microcanonico.html#sec:contato-termico", "kind": "lógica" },
+    { "from": "microcanonico.html#sec:temperatura-microcanonica", "to": "regularidades.html#prop:chebyshev", "kind": "lógica" }
   ],
   "pending": [
     {

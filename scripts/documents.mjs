@@ -58,5 +58,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 8 · Liouville e equilíbrio', entry: 'sec:liouville',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'mecanica.html', previousLabel: 'Da mecânica microscópica à descrição estatística',
+    next: 'microcanonico.html', nextLabel: 'O ensemble microcanônico',
+  }),
+  Object.freeze({
+    id: 'microcanonico', source: 'microcanonico.tex', html: 'microcanonico.html', pdf: 'microcanonico.pdf',
+    scripts: Object.freeze(['microcanonical.js', 'microcanonical-lab.js']),
+    label: 'Capítulo 9 · Ensemble microcanônico', entry: 'sec:microcanonico',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'liouville.html', previousLabel: 'O teorema de Liouville e o problema do equilíbrio',
   }),
 ]);

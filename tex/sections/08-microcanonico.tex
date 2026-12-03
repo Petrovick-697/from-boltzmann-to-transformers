@@ -1,0 +1,716 @@
+\section{O ensemble microcanônico}
+\label{sec:microcanonico}
+
+Dois recipientes rígidos e isolados podem guardar a mesma
+quantidade de energia em formas microscópicas muito
+diferentes. Se permitirmos que troquem energia através
+da parede comum, qual partilha devemos esperar?
+Conservar a energia total delimita as partilhas possíveis.
+Para compará-las, precisamos medir quantos estados cada
+uma permite ao sistema composto. A temperatura vai
+surgir da maneira como essa medida muda quando transferimos
+uma pequena quantidade de energia de um recipiente ao outro.
+
+\subsection{O sistema isolado}
+\label{sec:sistema-isolado}
+
+Consideremos um recipiente de volume \(V\), com \(N\)
+partículas de uma espécie e paredes fixas. O isolamento
+impõe fluxo nulo de matéria e energia através da
+fronteira. Com as paredes fixas, o volume é constante.
+No modelo hamiltoniano, a ausência de
+forças externas impostas ao longo do tempo permite usar
+um Hamiltoniano autônomo \(H_{V,N}\). Pela
+\href{mecanica.pdf#sec:energia-hamiltoniana}{conservação da energia},
+um estado com \(H_{V,N}(z)=E\) permanece nessa superfície.
+Trataremos \(V,N\) como parâmetros fixos até a discussão
+dos contatos que permitem variá-los.
+
+Isolamento especifica uma fronteira. Podemos retirar a
+barreira térmica entre dois recipientes e ainda manter
+isolado o conjunto que os contém. Cada energia inicial
+deixa então de ser conservada separadamente. Para calcular
+a partilha após o contato, usaremos um acoplamento fraco.
+Ele permite transferências, enquanto sua contribuição
+à energia total é desprezível na resolução em que contamos
+estados. As fórmulas de contagem serão exatas para o
+Hamiltoniano aditivo \(H_A+H_B\) usado como referência.
+Com acoplamento identicamente nulo, as duas energias
+seriam conservadas e nenhuma transferência ocorreria.
+
+\subsection{Restrições macroscópicas e estados acessíveis}
+\label{sec:estados-acessiveis}
+
+Uma leitura macroscópica impõe condições a \(z\).
+Escreva \(H=H_{V,N}\) a \(V,N\) fixos. Se a energia
+é conhecida dentro de uma faixa de largura \(\Delta>0\),
+a leitura seleciona a pré-imagem desse intervalo,
+\[
+B_\Delta(E)=H^{-1}([E,E+\Delta)).
+\]
+Se houver outras restrições, usamos a interseção com
+os conjuntos correspondentes. Por exemplo, se uma
+componente do momento total se conserva e foi medida
+na preparação, incluir estados de outros valores
+atribuiria peso a preparações incompatíveis. Condições
+exatas adicionais podem exigir uma medida condicional
+num subespaço de dimensão menor. A construção abaixo
+trata da restrição pela energia, após fixadas as
+demais condições do modelo.
+
+Usaremos \emph{estados acessíveis} para os estados
+compatíveis com essas condições. A palavra descreve
+o suporte considerado para o ensemble. Saber que um
+estado pertence a esse suporte ainda deixa em aberto
+se uma trajetória o visita, e em que tempo.
+Os dois osciladores do
+\href{liouville.pdf#sec:hipotese-ergodica}{contraexemplo à ergodicidade}
+conservam a energia de cada modo. Se a preparação
+também fixa essa partilha, usar a superfície de
+energia total inteira apagaria uma restrição
+persistente.
+
+\subsection{Superfícies de energia e regiões do espaço de fases}
+\label{sec:superficies-energia}
+
+Faixa e superfície têm dimensões diferentes. Escreva
+\(d\lambda_N=dz/c_N\) para o volume de fases em
+coordenadas canônicas, com uma constante de referência
+\(c_N>0\) de mesma unidade que \(dz\). Assim
+\(\lambda_N\) é adimensional. O valor de \(c_N\)
+se cancela quando normalizamos uma lei a \(N\)
+fixo, mas faz parte da convenção de contagem quando
+comparamos entropias ou números de partículas.
+
+Considere \(H=H_{V,N}\) de classe \(C^2\) e uma
+faixa fechada e compacta em torno de \(E\) sem pontos
+críticos de \(H\). Suponha que a superfície
+\(\Sigma_E=\{z:H(z)=E\}\) seja não vazia. Por ser
+regular, ela tem volume \(2n\)-dimensional nulo em
+um espaço de fases de dimensão \(2n\).
+Para obter a lei a energia exata, normalizamos
+primeiro o volume na faixa e fazemos \(\Delta\)
+tender a zero.
+
+A fórmula de coárea mostra o peso que aparece
+nesse limite. Para um observável contínuo \(F\),
+ponha
+\[
+J_F(e)=\frac{1}{c_N}\int_{\Sigma_e}
+\frac{F(z)}{\|\nabla H(z)\|}\,d\sigma_e(z),
+\]
+onde \(d\sigma_e\) é o elemento de área da
+superfície nas coordenadas escolhidas. Então
+\[
+\int_{B_\Delta(E)} F\,d\lambda_N
+=\int_E^{E+\Delta} J_F(e)\,de .
+\]
+O fator inverso do gradiente tem uma interpretação
+local. Na direção normal, uma mudança de energia
+\(de\) percorre, em primeira ordem, uma espessura
+\(de/\|\nabla H\|\). Onde a energia cresce mais
+depressa, a mesma largura em energia cobre
+menos volume em torno de cada elemento de área.
+A fórmula de coárea integra precisamente esse
+fator \citep{rugh-energia}.
+
+Quando dividimos a última integral pela mesma
+integral com \(F=1\), as médias sobre o intervalo
+convergem a \(J_F(E)\) e \(J_1(E)>0\). A continuidade
+vem da regularidade e da compacidade da faixa.
+O fluxo auxiliar de
+\(\nabla H/\|\nabla H\|^2\) identifica superfícies
+vizinhas, pois ao longo dele \(H\) é incrementado
+à taxa um. O integrando e o jacobiano de área
+nessa identificação variam continuamente.
+Concluímos que a lei limite \(\nu_E\) satisfaz
+\[
+\int F\,d\nu_E=\frac{J_F(E)}{J_1(E)} .
+\]
+A lei de superfície é uniforme para a medida
+ponderada \(d\sigma_E/\|\nabla H\|\).
+A área geométrica isoladamente dá a mesma lei
+quando a norma do gradiente é constante na
+superfície. Energias críticas, massas concentradas
+em um nível e faixas de volume infinito exigem
+tratamento próprio.
+
+\subsection{Postulado das probabilidades a priori iguais}
+\label{sec:postulado-microcanonico}
+
+Ao descrever uma preparação em equilíbrio, tomaremos
+a lei de referência restrita aos estados acessíveis
+e a normalizaremos. Em um conjunto finito, a
+referência é a medida de contagem. Cada microestado
+compatível recebe probabilidade \(1/W\), se há
+\(W>0\) deles. No caso contínuo, duas partes da
+região com a mesma medida de referência recebem
+a mesma probabilidade. Na faixa essa medida é
+\(\lambda_N\), e a energia exata leva à
+\hyperref[sec:superficies-energia]{medida ponderada de superfície}.
+Essa escolha é o \emph{postulado das probabilidades
+a priori iguais} \citep[seção 1.2]{tong-statphys-micro}.
+
+O \href{liouville.pdf#prop:teorema-liouville}{teorema de Liouville}
+mostra que a lei uniforme na faixa é estacionária.
+O fluxo preserva o volume e o valor de \(H\), de
+modo que leva a faixa sobre si mesma. A lei de
+superfície obtida por limite também é invariante,
+como se vê testando a igualdade das integrais com
+\(F\) e \(F\circ\Phi_t\) para cada \(t\) fixo.
+A invariância torna a escolha compatível com a
+dinâmica. A adequação da lei a uma preparação,
+ou a aproximação a partir de outra distribuição,
+requer informação adicional sobre o sistema.
+
+\subsection{Multiplicidade e densidade de estados}
+\label{sec:densidade-estados}
+
+No modelo discreto, a \emph{multiplicidade} de um
+valor de energia é o número de microestados
+distintos com aquele valor, incluindo a degenerescência.
+No caso contínuo, o análogo de contar em um intervalo
+é medir seu volume de fases. Fixados \(V,N\), escrevemos
+\[
+\begin{aligned}
+\Omega(E)&=\lambda_N\{z:H(z)\le E\},\\
+g(E)&=\frac{\partial\Omega}{\partial E}(E).
+\end{aligned}
+\]
+\(\Omega\) é o volume acumulado até \(E\).
+Onde \(\Omega\) é finita e a regularidade da
+\hyperref[sec:superficies-energia]{construção de superfície}
+se aplica, \(g(E)=J_1(E)\) é a \emph{densidade de
+estados}. Ela tem unidade de energia inversa.
+A medida da faixa é a integral de \(g\) entre
+\(E\) e \(E+\Delta\), se a faixa é regular. Em
+particular, para \(g(E)>0\) e contínua ali,
+\[
+\frac{\lambda_N(B_\Delta(E))}{\Delta\,g(E)}
+\longrightarrow 1\qquad(\Delta\to0).
+\]
+Para uma largura finita, a aproximação exige
+variação relativa pequena de \(g\) dentro da
+faixa. Uma largura pequena em comparação a \(E\)
+por si só dá pouca informação sobre essa variação.
+
+Para ver a diferença entre \(g\) e \(\Omega\),
+usemos um gás clássico ideal monoatômico em três
+dimensões. No interior do recipiente, a energia
+é toda cinética,
+\[
+H=\sum_{i=1}^N\frac{|p_i|^2}{2m}.
+\]
+Integrar as posições em todo o recipiente dá
+\(V^N\) na descrição com rótulos. Os momentos
+com energia até \(E>0\) preenchem uma bola de
+dimensão \(3N\) e raio \(\sqrt{2mE}\).
+Para partículas idênticas, usamos a convenção
+clássica \(c_N=N!h^{3N}\), onde \(h\) é a
+constante de Planck, de unidade de ação. O
+fator \(N!\) retira a contagem por permutações
+de rótulos. O volume \(h^{3N}\) é a escala
+de contagem semiclássica adotada para o gás
+diluído \citep[seção 2.1]{tong-gases-micro}.
+Com \(b_d\) o volume da bola unitária em
+\(\R^d\), segue
+\[
+\begin{gathered}
+a=\frac{3N}{2},\\
+\Omega(E,V,N)=
+\frac{V^N b_{3N}(2mE)^a}{N!\,h^{3N}},\\
+g(E,V,N)=\frac{a}{E}\,\Omega(E,V,N).
+\end{gathered}
+\]
+O expoente \(a\) vem de elevar o raio
+proporcional a \(\sqrt E\) à dimensão \(3N\).
+Derivar o acumulado reduz o expoente de energia
+em um. Essa diferença aparecerá no contato de
+dois gases finitos.
+
+\subsection{A entropia de Boltzmann}
+\label{sec:entropias-microcanonicas}
+
+Com o conjunto acessível definido, o
+\href{entropia.pdf#def:entropia-boltzmann}{logaritmo da multiplicidade}
+transforma o produto de contagens em soma. Em
+um nível discreto de multiplicidade \(W(E)>0\),
+a entropia de Boltzmann é \(k_{\mathrm B}\ln W(E)\).
+Na descrição contínua, há três escolhas a distinguir.
+
+\begin{definition}[Entropias microcanônicas]
+\phantomsection
+\label{def:entropias-microcanonicas}
+Onde os argumentos dos logaritmos são positivos
+e finitos, definimos
+\[
+\begin{aligned}
+S_\Delta(E)&=k_{\mathrm B}\ln\lambda_N(B_\Delta(E)),\\
+S_{\mathrm B}(E)&=k_{\mathrm B}\ln[\varepsilon_0 g(E)],\\
+S_{\mathrm G}(E)&=k_{\mathrm B}\ln\Omega(E).
+\end{aligned}
+\]
+A primeira é a entropia de uma faixa especificada.
+A segunda é a convenção de superfície de Boltzmann.
+Usamos uma energia de referência fixa
+\(\varepsilon_0>0\) para tornar seu logaritmo
+adimensional. A terceira é a convenção de volume
+de Gibbs, que acumula os estados com energia até
+\(E\).
+\end{definition}
+
+A entropia de faixa registra a resolução da preparação.
+No caso discreto, ela conta os níveis contidos na faixa
+com suas multiplicidades. A de superfície usa a densidade
+em um nível regular, ou uma densidade suavizada quando
+há muitos níveis discretos em cada intervalo de resolução.
+Mudar \(\varepsilon_0\) por um fator constante desloca
+\(S_{\mathrm B}\) por uma constante, sem efeito em
+derivadas a parâmetros fixos de referência. A entropia
+de volume pode ser avaliada para a mesma preparação em
+energia exata. O logaritmo acumulado é uma função de
+estado construída a partir de todos os níveis inferiores.
+A lei do ensemble continua restrita ao nível preparado.
+Essa convenção de Gibbs também se distingue da
+\href{liouville.pdf#sec:reversibilidade}{entropia fina de uma densidade transportada}.
+
+Na faixa estreita regular, a relação entre
+as duas primeiras é
+\[
+\begin{aligned}
+\frac{S_\Delta(E)-S_{\mathrm B}(E)}{k_{\mathrm B}}
+&=\ln(\Delta/\varepsilon_0)\\
+&\quad+o(1)
+\end{aligned}
+\]
+quando \(\Delta\to0\) com o sistema fixo. A divergência do
+termo em \(\ln\Delta\) mostra por que especificar
+a resolução. Ao variar \(E\), convém declarar se
+\(\Delta\) foi mantida fixa. Uma largura que
+depende de \(E\) pode contribuir para a derivada
+da entropia de faixa. A comparação com \(S_{\mathrm G}\)
+é de outra natureza. \(g\) pode decrescer em
+parte do espectro, enquanto \(\Omega\) é
+não decrescente. Os critérios em que cada
+convenção entra serão examinados no contato e
+nas relações termodinâmicas.
+
+\subsection{Condições de aditividade e extensividade}
+\label{sec:aditividade-extensividade}
+
+O roteiro da contagem muda quando retiramos uma
+restrição. Se \(A\) e \(B\) estão separados, com
+faixas de energia especificadas individualmente,
+o conjunto acessível é um produto cartesiano.
+Sob a medida produto, o peso é o produto dos
+pesos e \(S_{\Delta,AB}=S_{\Delta,A}+S_{\Delta,B}\).
+O mesmo vale para multiplicidades exatas discretas.
+Para as densidades de superfície, o produto
+\(g_A(E_A)g_B(E_B)\) é uma densidade em
+\emph{duas} energias fixadas separadamente.
+A aditividade do seu logaritmo usa uma energia
+de referência para cada eixo.
+
+Depois do contato, uma só condição fixa a soma
+das energias. A região acessível agora reúne
+muitas partilhas. Para um sistema contínuo,
+o peso de cada partilha vem de um produto, e
+a densidade total vem de uma integral desses
+produtos. No caso discreto, usa-se uma soma.
+Para \(S_{\mathrm G}\), a aditividade também
+vale se impomos separadamente \(H_A\le E_A\)
+e \(H_B\le E_B\), que definem um produto.
+O subnível único \(H_A+H_B\le E_A+E_B\)
+em geral inclui outras partilhas e seu volume
+é diferente desse produto. As igualdades de
+aditividade dependem de quais restrições
+continuam em vigor.
+
+A \emph{extensividade} é uma questão de escala.
+Fixamos a energia e o volume por partícula,
+\(u=E/N\) e \(v=V/N\), e perguntamos se
+a entropia tem um termo principal proporcional a
+\(N\). Para o gás ideal, use
+\(b_d=\pi^{d/2}/\Gamma(1+d/2)\), obtido
+integrando uma gaussiana radial em dimensão
+\(d\). A \href{entropia.pdf#prop:stirling}{aproximação de Stirling}
+para \(N!\) e a função gama
+\citep[seção 5.11]{nist-stirling} dá
+\[
+\begin{aligned}
+\frac{S_{\mathrm G}}{Nk_{\mathrm B}}
+&=\ln\!\left[
+v\left(\frac{4\pi m u}{3h^2}\right)^{3/2}
+\right]\\
+&\quad+\frac52+O\!\left(\frac{\ln N}{N}\right).
+\end{aligned}
+\]
+Na conta, o termo \(N\ln N\) vindo de \(V^N\)
+se cancela com o de \(\ln N!\). A potência
+de \(N\) que entra ao substituir \(E=Nu\)
+se cancela com o termo correspondente da função
+gama. Ambos os cancelamentos são necessários
+para deixar finita a entropia por partícula.
+O argumento do logaritmo é adimensional,
+pois \(m u/h^2\) tem unidade de comprimento
+inverso ao quadrado.
+
+Para o mesmo gás e \(u>0\) fixo,
+\[
+\frac{S_{\mathrm B}-S_{\mathrm G}}{k_{\mathrm B}}
+=\ln\!\left(\frac{3\varepsilon_0}{2u}\right).
+\]
+A diferença permanece de ordem um e as duas
+convenções dão o mesmo termo extensivo.
+Mais geralmente, a separação de sistemas com
+interações de curto alcance pode deixar efeitos
+de interface subextensivos, desde que o modelo
+seja estável e a geometria do limite controle
+a razão entre área e volume. Interações de
+longo alcance ou restrições globais podem
+impedir esse argumento. Fatorização da contagem,
+existência de um limite por partícula e
+equivalência de convenções são afirmações com
+hipóteses próprias.
+
+\subsection{Equilíbrio térmico entre dois sistemas}
+\label{sec:contato-termico}
+
+Voltemos aos dois recipientes inicialmente isolados.
+Agora a parede comum fixa \(V_A,V_B,N_A,N_B\)
+e permite a troca de energia. Se o trabalho
+para estabelecer o contato é desprezível, a energia
+total \(U\) é a soma das duas energias iniciais,
+dentro da resolução do modelo. No regime de acoplamento
+fraco descrito acima, substituímos o Hamiltoniano
+pela soma e atribuímos ao composto sua lei
+microcanônica. Queremos a probabilidade de
+medir \(E_A\) perto de \(e\).
+
+Para duas faixas pequenas, os pesos se multiplicam.
+Na distribuição produto em \((E_A,E_B)\), mudamos
+variáveis para \((e,U)=(E_A,E_A+E_B)\).
+O jacobiano em valor absoluto é um. Condicionar
+pela energia total, no sentido do limite de
+faixas regulares, dá a densidade
+\[
+p(e\mid U)=\frac{g_A(e)\,g_B(U-e)}{g_{AB}(U)} ,
+\]
+com
+\[
+g_{AB}(U)=\int g_A(x)g_B(U-x)\,dx .
+\]
+A integral é sobre as partilhas admissíveis e
+supomos seu valor finito e positivo. A expressão
+discreta usa \(W_A(e)W_B(U-e)\) dividida pela soma
+sobre as energias admissíveis. Para uma faixa total
+finita de \(U\) a \(U+\Delta\), o peso da parte \(e\)
+é \(g_A(e)\) vezes o volume de fases de \(B\) na faixa
+de \(U-e\) a \(U+\Delta-e\). Assim a forma de
+condicionar determina a contagem relevante.
+Esses pesos comparam o
+número de maneiras de realizar uma partilha,
+contando todas as combinações dentro de cada
+recipiente.
+
+Onde as densidades são positivas e
+diferenciáveis, o logaritmo do peso, a menos de
+uma constante, é
+\([S_{\mathrm B,A}(e)+S_{\mathrm B,B}(U-e)]/k_{\mathrm B}\).
+Defina por enquanto as inclinações
+\(\beta_i(E)=\partial_E[S_{\mathrm B,i}(E)/k_{\mathrm B}]\)
+a \(V_i,N_i\) fixos. A derivada de \(\ln[\varepsilon_0 p(e\mid U)]\) é
+\[
+\beta_A(e)-\beta_B(U-e).
+\]
+Se a diferença é positiva, uma transferência
+pequena de \(B\) para \(A\) aumenta o peso da
+partilha. Se é negativa, a transferência no
+sentido oposto o aumenta. Essa é uma comparação
+estatística de pesos de estados. Uma previsão
+para a corrente de energia durante a evolução
+exige um modelo do acoplamento. Num máximo
+interior diferenciável as inclinações coincidem.
+Para um máximo local estrito, basta que
+\(\beta'_A(e)+\beta'_B(U-e)<0\) nesse ponto.
+Para escolher entre máximos locais, deve-se
+comparar seus pesos, inclusive nas bordas.
+
+\subsection{A emergência da temperatura como variável conjugada à energia}
+\label{sec:temperatura-microcanonica}
+
+A inclinação \(\beta\) condensa a informação
+de um sistema que precisamos para comparar
+transferências pequenas de energia. Na convenção
+de superfície, escrevemos
+\[
+\frac1{T_{\mathrm B}}
+=\left(\frac{\partial S_{\mathrm B}}{\partial E}
+\right)_{V,N}
+=k_{\mathrm B}\beta .
+\]
+Ela tem unidade \(\mathrm K/\mathrm J\).
+Uma transferência \(\delta E\) altera
+\(S_{\mathrm B}\) em primeira ordem por
+\(\delta E/T_{\mathrm B}\).
+Neste sentido \(1/T_{\mathrm B}\) é o coeficiente
+conjugado à energia na representação pela entropia.
+Em um máximo interior da densidade de partilha,
+esse coeficiente tem o mesmo valor nos dois
+recipientes. Se é diferente de zero, equivale à
+igualdade de \(T_{\mathrm B}\). Se é zero, há uma
+temperatura inversa nula e a escrita por \(T\)
+finito deixa de ser adequada.
+
+Dois gases ideais permitem distinguir a moda da
+partilha de sua média. Ponha \(a=3N_A/2\),
+\(b=3N_B/2\) e \(x=E_A/U\). Para \(U>0\),
+as densidades de estados dão, para \(0<x<1\),
+uma densidade de \(x\) proporcional a
+\[
+w(x)=x^{a-1}(1-x)^{b-1}.
+\]
+Como \(a,b>1\), sua derivada logarítmica tem
+uma única raiz e é estritamente decrescente.
+Se \(\bar x\) é a média e \(x_{\mathrm{mod}}\)
+é a moda, obtemos
+\[
+\begin{gathered}
+x_{\mathrm{mod}}=\frac{a-1}{a+b-2},\\
+\bar x=\frac{a}{a+b},\\
+\Var(x)=\frac{\bar x(1-\bar x)}{a+b+1}.
+\end{gathered}
+\]
+Para conferir a média, integre a derivada de
+\(x^a(1-x)^b\) entre zero e um. O termo de borda
+é nulo, logo \(a\int(1-x)w=b\int xw\).
+Aplicando o mesmo argumento a
+\(x^{a+1}(1-x)^b\), segue
+\((a+1)\int x(1-x)w=b\int x^2w\).
+Normalizar por \(\int w\) dá o segundo
+momento e, ao subtrair \(\bar x^2\), a variância.
+
+Neste exemplo, usar \(S_{\mathrm G}\)
+no lugar de \(S_{\mathrm B}\) dá inclinações
+\(a/E_A\) e \(b/E_B\) para as entropias
+divididas por \(k_{\mathrm B}\). Igualá-las
+seleciona \(x=\bar x\). A igualdade baseada
+em \(S_{\mathrm B}\) seleciona
+\(x_{\mathrm{mod}}\), pois as inclinações
+são \((a-1)/E_A\) e \((b-1)/E_B\).
+A distinção é observável em sistemas pequenos.
+Se \(N_B=3N_A\), temos, por exemplo,
+\[
+\begin{array}{c|ccc}
+N_A & 1 & 2 & 8\\
+\hline
+x_{\mathrm{mod}} & 1/8 & 1/5 & 11/46\\
+\bar x & 1/4 & 1/4 & 1/4\\
+\Var(x) & 3/112 & 3/208 & 3/784
+\end{array}
+\]
+Quando \(N_A,N_B\) crescem na mesma proporção,
+a diferença entre as duas frações tende a zero,
+e a \href{regularidades.pdf#prop:chebyshev}{desigualdade de Chebyshev}
+mostra que a fração de energia se concentra em
+torno da média. A densidade tem largura
+finita para todo tamanho finito.
+
+\hypertarget{lab-microcanonico}{\textbf{Bancada web.}
+Varie o número de partículas do gás \(A\), com
+\(N_B=3N_A\) e energia total por partícula fixa.
+O eixo horizontal é \(x=E_A/U\). A curva mostra
+a densidade dividida pela altura de sua moda, de
+modo que o pico fica sempre em um. Compare posição
+da moda, média e largura. A normalização pela
+altura facilita a comparação das formas e deixa
+a integral da curva diferente de um em geral.}
+
+Para uma densidade de estados decrescente,
+\(\beta<0\) e, nesta convenção, \(T_{\mathrm B}<0\).
+O sinal também aparece no modelo discreto de
+\(N\) unidades localizadas, cada uma com dois níveis,
+de energias \(0,\epsilon\). A multiplicidade de
+\(E=k\epsilon\) é \(\binom Nk\). O incremento
+de \(S_{\mathrm B}/k_{\mathrm B}\) por unidade de
+energia, para \(0\le k<N\), é
+\[
+\frac1\epsilon\ln\!\left(\frac{N-k}{k+1}\right).
+\]
+Ele é negativo no ramo em que a multiplicidade
+decresce. Em um sistema desse tipo, o limite
+superior para a energia e a persistência das
+restrições físicas são partes do modelo.
+A inclinação calculada pelo acumulado de Gibbs
+é não negativa, pois o acumulado só aumenta.
+Nas transferências pequenas, o sentido de aumento
+do peso é ordenado pela temperatura inversa
+usada na contagem. Uma inclinação negativa fica
+abaixo de qualquer inclinação positiva nessa
+ordem. Para leituras de espectros discretos
+finitos, o incremento acima é uma diferença
+finita. Interpretá-lo como derivada exige uma
+escala em que a contagem possa ser suavizada.
+
+\subsection{Equilíbrio mecânico e químico}
+\label{sec:equilibrio-mecanico-quimico}
+
+A parede pode permitir mais de um tipo de troca.
+Um pistão móvel permite mudar \(V_A\) e \(V_B\).
+Uma abertura adequada permite transferir uma
+espécie e mudar \(N_A,N_B\).
+Suponhamos que as interações de interface
+sejam desprezíveis, que as variáveis possam
+ser trocadas independentemente e que o máximo
+seja interior. Mantemos fixos os totais
+\(E_A+E_B\), \(V_A+V_B\) e \(N_A+N_B\)
+para os processos em questão. Na contagem
+microcanônica, o peso de uma partilha fixada
+continua sendo o produto dos pesos dos dois lados.
+Aqui \(S_A+S_B\) é o logaritmo desse produto
+multiplicado por \(k_{\mathrm B}\). Usamos
+multiplicidades discretas ou densidades de
+estados, conforme o modelo de partilha.
+
+Para uma entropia \(S(E,V,N)\) diferenciável
+no regime considerado, com \(S_E\ne0\), escrevemos
+\[
+\begin{aligned}
+S_E&=1/T,\\
+S_V&=P/T,\\
+S_N&=-\mu/T.
+\end{aligned}
+\]
+Os índices denotam derivadas parciais, com as
+outras variáveis fixas. A notação dá \(P\) em
+unidade de energia por volume e \(\mu\) em energia
+por partícula. Em um sistema discreto,
+comparamos pesos para transferências inteiras.
+A derivada em \(N\) representa uma descrição
+suavizada para muitas partículas.
+
+Ao aumentar uma variável em \(A\), diminuímos
+a correspondente em \(B\) na mesma quantidade.
+Portanto, o máximo de \(S_A+S_B\) para as trocas
+admitidas iguala os coeficientes correspondentes,
+\[
+\begin{aligned}
+1/T_A&=1/T_B,\\
+P_A/T_A&=P_B/T_B,\\
+\mu_A/T_A&=\mu_B/T_B.
+\end{aligned}
+\]
+Com contato térmico e temperatura comum finita
+e não nula, as duas últimas relações são
+\(P_A=P_B\) e \(\mu_A=\mu_B\), quando volume e
+matéria, respectivamente, podem ser trocados.
+Para um pistão que restringe as variações
+simultâneas de energia e volume, é preciso
+variar apenas nas direções admissíveis.
+Uma restrição que impede a troca por completo
+dispensa a igualdade do coeficiente associado.
+Essas equações dão critérios de primeira ordem.
+A estabilidade requer que a soma das entropias
+seja de fato máxima sob as restrições.
+
+Com várias espécies, o critério de igualdade se
+aplica a cada espécie que pode atravessar a parede.
+Numa reação interna em um recipiente isolado e
+rígido, as quantidades variam conjuntamente segundo
+\(dN_i=\nu_i\,d\xi\), com \(\nu_i\) os coeficientes
+estequiométricos com sinal e \(\xi\) o avanço.
+A energia e o volume ficam fixos. A condição de
+extremo interior em \(\xi\), a \(T\) finita e
+não nula, dá \(\sum_i\nu_i\mu_i=0\).
+
+\subsection{Fundamentos estatísticos das relações termodinâmicas}
+\label{sec:relacoes-termodinamicas}
+
+Com as definições acima, a diferencial do
+estado de equilíbrio é
+\[
+dS=\frac1T\,dE+\frac PT\,dV-\frac{\mu}{T}\,dN .
+\]
+Se podemos usar \(S,V,N\) como coordenadas locais,
+isolamos \(dE\) e obtemos
+\[
+dE=T\,dS-P\,dV+\mu\,dN .
+\]
+A contagem determina os coeficientes das trocas
+pelas derivadas da função de estado.
+Na representação pela energia, \(T\) e \(\mu\)
+são as derivadas em \(S\) e \(N\), e
+\(-P\) é a derivada em \(V\).
+A diferencial descreve estados vizinhos de
+equilíbrio. Para composição fixa em um processo
+reversível com trabalho apenas de compressão,
+\(-P\,dV\) é o trabalho recebido e
+\(T\,dS\) é o calor recebido.
+
+Há um teste microscópico distinto da concentração
+da partilha. Seja \(X\) um parâmetro contínuo
+em um Hamiltoniano \(H_X\) suave, num domínio
+e medida de fases que não mudam com \(X\).
+Considere níveis regulares e uma região na
+qual se pode diferenciar a integral de subnível.
+A força generalizada exercida pelo sistema é
+\(F_X=-\partial_X H_X\). Ao variar \(X\) com \(E\)
+fixo, o bordo do subnível move-se com velocidade
+normal \(F_X/\|\nabla_z H_X\|\), obtida de
+\(H_X(z)=E\). Integrar a velocidade normal no
+bordo, com a convenção da medida de fases, dá
+\[
+\partial_X\Omega(E,X)=g(E,X)\langle F_X\rangle_E ,
+\]
+onde a média é tomada na lei de superfície.
+Daí, usando \(S_{\mathrm G}=k_{\mathrm B}\ln\Omega\),
+\[
+\begin{aligned}
+\partial_E S_{\mathrm G}&=k_{\mathrm B}g/\Omega,\\
+\partial_X S_{\mathrm G}
+&=(\partial_E S_{\mathrm G})\langle F_X\rangle_E .
+\end{aligned}
+\]
+A convenção de volume reproduz exatamente a
+força média nesta identidade, inclusive em
+sistemas finitos. A derivada da entropia de
+superfície envolve \(\partial_X g\) e pode
+levar a outra expressão. Essa propriedade de
+derivação do volume e o critério de moda do
+contato são resultados diferentes. A literatura
+usa ambos para discutir as condições de validade
+das convenções \citep{hilbert-hanggi-dunkel,frenkel-warren}.
+
+Para o gás ideal, a fórmula explícita de
+\(\Omega\) dá \(1/T_{\mathrm G}=k_{\mathrm B}a/E\)
+e \(P_{\mathrm G}/T_{\mathrm G}=k_{\mathrm B}N/V\).
+Segue \(P_{\mathrm G}V=Nk_{\mathrm B}T_{\mathrm G}\)
+e \(E=(3/2)Nk_{\mathrm B}T_{\mathrm G}\).
+No mesmo gás, \(1/T_{\mathrm B}=k_{\mathrm B}(a-1)/E\).
+Com \(E/N=u\) fixo, as temperaturas inversas se
+aproximam com diferença \(k_{\mathrm B}/E\).
+Essa equivalência no limite foi verificada aqui
+pelas fórmulas do modelo.
+
+Se, adicionalmente, a entropia termodinâmica
+é homogênea de grau um nas variáveis extensivas,
+derivar \(S(\alpha E,\alpha V,\alpha N)=\alpha S\)
+em \(\alpha=1\) dá
+\[
+E=TS-PV+\mu N.
+\]
+Comparar a diferencial dessa igualdade com a
+relação fundamental acima dá
+\(S\,dT-V\,dP+N\,d\mu=0\) para a fase homogênea.
+Essas relações usam a extensividade além da
+diferenciabilidade. A contagem finita do gás
+ideal já mostra por que a homogeneidade é
+uma propriedade da descrição termodinâmica
+de escala, com correções em tamanhos finitos.
+
+No problema deste capítulo, a energia do
+composto ficou fixa. A mesma contagem permite
+formular outra pergunta. Se acompanharmos
+apenas um recipiente pequeno em contato com
+um sistema muito maior, que distribuição
+resulta para a energia que ele pode trocar?
