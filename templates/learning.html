@@ -1,0 +1,42 @@
+<div data-learning-interactive hidden>
+<div class="fluctuations-controls learning-controls">
+<label for="learning-successes">Sucessos observados <span data-learning-successes aria-hidden="true"></span></label>
+<input type="range" id="learning-successes" min="0" max="10" step="1" value="8">
+<label for="learning-prior">Expoente da priori <span data-learning-prior aria-hidden="true"></span></label>
+<input type="range" id="learning-prior" min="0" max="12" step="1" value="2">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 210" role="img" aria-label="Altura relativa da verossimilhança e da densidade a posteriori em função da probabilidade de sucesso, com uma marca vertical na probabilidade populacional">
+<path class="microcanonical-axes" d="M44 16H398 M44 91H398 M44 16V166H398"></path>
+<g class="microcanonical-labels">
+<text x="22" y="22">1</text>
+<text x="22" y="97">½</text>
+<text x="22" y="172">0</text>
+<text x="44" y="187">0</text>
+<text x="221" y="187">½</text>
+<text x="398" y="187">1</text>
+<text x="405" y="204">θ</text>
+</g>
+<line y1="16" y2="166" data-learning-population></line>
+<path data-learning-likelihood></path>
+<path data-learning-posterior></path>
+<circle r="3.5" cy="16" data-learning-likelihood-mode></circle>
+<circle r="5.5" cy="16" data-learning-posterior-mode></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="learning-likelihood-key" aria-hidden="true"></i> Verossimilhança</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Posterior</span>
+<span><i class="learning-population-key" aria-hidden="true"></i> Probabilidade efetiva</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Máxima verossimilhança</dt><dd data-learning-mv></dd></div>
+<div><dt>Modo a posteriori</dt><dd data-learning-map></dd></div>
+<div><dt>Risco da máxima verossimilhança</dt><dd data-learning-mv-risk></dd></div>
+<div><dt>Risco do modo a posteriori</dt><dd data-learning-map-risk></dd></div>
+</dl>
+</div>
+</div>

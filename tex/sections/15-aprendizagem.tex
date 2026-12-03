@@ -1,0 +1,718 @@
+\section{O problema matemático da aprendizagem}
+\label{sec:aprendizagem}
+
+Um sensor devolve oito sinais positivos em dez leituras.
+Para prever a próxima leitura, podemos tomar \(8/10\)
+como probabilidade de um sinal positivo. Essa decisão
+depende de como as leituras foram produzidas, de quais
+leis consideramos e de como vamos medir o erro.
+O objetivo deste capítulo é separar essas escolhas
+e demonstrar o que cada uma permite concluir.
+
+\subsection{O problema inverso da determinação de distribuições}
+\label{sec:problema-inverso-aprendizagem}
+
+Até aqui resolvemos problemas diretos. Dadas as energias
+de um modelo e a temperatura, a
+\href{canonico.pdf#sec:derivacao-gibbs}{lei de Gibbs}
+atribui pesos aos estados. Com o mecanismo de um sensor
+conhecido, a
+\href{informacao.pdf#sec:informacao-observacao}{lei conjunta do sinal e da leitura}
+permite calcular o que se aprende de uma observação.
+Agora os dados são conhecidos e buscamos uma lei
+capaz de descrevê-los. Uma amostra finita pode ter
+probabilidade positiva sob muitas leis distintas.
+
+Se o sensor só devolve \(0\) ou \(1\) e as leituras
+são produzidas independentemente nas mesmas condições,
+podemos modelá-las por uma probabilidade fixa de
+sucesso. Se o instrumento alterna entre regimes,
+uma frequência agregada pode reproduzir a média
+e perder a dependência temporal que seria relevante
+para prever o próximo sinal. A escolha do modelo
+delimita quais diferenças os dados poderão revelar.
+
+\subsection{Modelos estatísticos paramétricos}
+\label{sec:modelos-parametricos}
+
+Denote por \(P\) a lei efetiva das observações
+e por \(\{P_\theta:\theta\in\Theta\}\) a família que
+será usada para representá-la, com
+\(\Theta\subseteq\R^d\). Assumiremos, quando
+escrevermos densidades, uma medida comum \(\mu\)
+e versões especificadas de
+\(p_\theta=dP_\theta/d\mu\).
+Para variáveis discretas, a medida de contagem dá
+as probabilidades de cada resultado. Para variáveis
+contínuas, a medida de Lebesgue dá densidades.
+O modelo está bem especificado se \(P=P_{\theta_0}\)
+para algum \(\theta_0\). Quando \(P\) fica fora da
+família, o critério de ajuste determina o sentido
+em que procuramos uma aproximação.
+
+O parâmetro é a quantidade que indexa as leis.
+No modelo de Bernoulli, \(\theta\in[0,1]\) é a
+probabilidade de observar \(1\).
+Outras famílias incluem uma variável explicativa
+\(X\). Em uma regressão probabilística,
+\(p_\theta(y\mid x)\) descreve a lei da resposta
+para uma entrada \(x\). Nesse caso, pode-se
+tratar as entradas como parte do desenho
+experimental e ajustar apenas a lei condicional.
+A convenção escolhida deve corresponder a
+como as observações foram produzidas.
+
+\subsection{A construção da função de verossimilhança}
+\label{sec:verossimilhanca}
+
+Suponha \(Z_1,\ldots,Z_n\) independentes e
+identicamente distribuídos sob cada \(P_\theta\).
+Pela \href{flutuacoes.pdf#def:independencia-variaveis}{independência},
+a densidade conjunta em relação a \(\mu^n\)
+é um produto. Fixados os resultados
+\(z=(z_1,\ldots,z_n)\), esse produto é lido
+como função do parâmetro.
+
+\begin{definition}[Verossimilhança]
+\phantomsection
+\label{def:verossimilhanca}
+\[
+L(\theta;z)=\prod_{i=1}^{n}p_\theta(z_i).
+\]
+A função \(L\) atribui a cada parâmetro o peso
+que seu modelo dá aos mesmos dados. Se partirmos
+de observações independentes com leis condicionais
+a entradas fixadas, os fatores são \(p_\theta(y_i\mid x_i)\).
+\end{definition}
+
+Nos dados de Bernoulli, seja \(k=\sum_i z_i\).
+Para uma sequência ordenada, a verossimilhança é
+\(\theta^k(1-\theta)^{n-k}\).
+Se o experimento registra só \(k\), a
+\href{entropia.pdf#prop:coeficientes-ocupacao}{contagem das sequências de \(k\) sucessos}
+introduz o fator \(\binom nk\).
+O fator é constante em \(\theta\).
+Assim as razões de verossimilhança entre
+parâmetros são as mesmas nos dois registros.
+Essa observação prepara a noção de suficiência.
+
+Para densidades contínuas, \(L\) pode exceder um
+e depende da medida de referência dos dados.
+Uma mudança invertível de coordenadas das
+observações, com jacobiano independente de
+\(\theta\), multiplica as densidades por um
+fator comum para os dados fixos. As razões
+continuam iguais. Em modelos com dependências
+temporais, a lei conjunta precisa representar
+essas dependências. A mesma ideia de verossimilhança
+vale com os fatores condicionais da
+\href{probabilidade.pdf#sec:conjuntas}{regra da cadeia da probabilidade}.
+
+\subsection{Estimação por máxima verossimilhança}
+\label{sec:maxima-verossimilhanca}
+
+Na máxima verossimilhança escolhe-se um parâmetro
+que dê a maior verossimilhança aos dados observados.
+Suponha que os valores de \(L\) sejam finitos
+e que exista ao menos um \(\theta\) com \(L>0\).
+Para os dados fixos, escreva
+\(\ell_n(\theta)=-\ln L(\theta;z)\), com a
+convenção \(-\ln 0=+\infty\).
+
+\begin{proposition}[Forma de minimização da máxima verossimilhança]
+\phantomsection
+\label{prop:mv-perda-log}
+\[
+\arg\max_{\Theta} L=\arg\min_{\Theta}\ell_n .
+\]
+\end{proposition}
+\begin{proof}
+A função \(-\ln t\) reverte estritamente a
+ordem em \(t>0\). Os parâmetros que dão
+verossimilhança zero têm perda infinita
+e ficam excluídos dos minimizadores quando
+algum valor de \(L\) é positivo. Logo todo
+maximizador de \(L\) é minimizador da perda
+e vale a recíproca. Se o extremo não é
+atingido, ambos os conjuntos são vazios.
+\end{proof}
+
+No caso independente, temos
+\(\ell_n(\theta)=-\sum_i\ln p_\theta(z_i)\).
+O produto de pesos vira soma de perdas
+logarítmicas. Para \(0<k<n\), a derivada
+da log-verossimilhança de Bernoulli é
+\[
+\frac{k}{\theta}-\frac{n-k}{1-\theta}
+=\frac{k-n\theta}{\theta(1-\theta)}.
+\]
+Ela é positiva antes de \(k/n\) e negativa
+depois. O maximizador é \(\widehat\theta_{\mathrm{MV}}=k/n\).
+Se \(k=0\) ou \(k=n\), o máximo em \([0,1]\)
+fica na respectiva fronteira. Se \(\Theta=(0,1)\),
+nesses mesmos dados o supremo existe e fica apenas
+no limite. A equivalência de objetivos, portanto,
+preserva a questão de existência.
+
+\subsection{Inferência bayesiana e estimação MAP}
+\label{sec:bayes-map}
+
+A verossimilhança compara os parâmetros a
+partir dos dados. Para atribuir uma
+distribuição ao parâmetro, é preciso escolher
+uma lei a priori. Seja \(\pi_0(\theta)\) uma
+densidade a priori finita em relação à medida
+\(\nu\) fixada no espaço de parâmetros. Se a evidência
+\(\int L(\vartheta;z)\pi_0(\vartheta)\,d\nu(\vartheta)\)
+é positiva e finita, a
+\href{probabilidade.pdf#prop:bayes}{regra de Bayes}
+normaliza o produto. Escrevemos
+\[
+\pi(\theta\mid z)\ \propto\
+L(\theta;z)\pi_0(\theta),
+\]
+onde a constante de proporcionalidade
+é independente de \(\theta\).
+A distribuição a posteriori descreve
+a incerteza sobre o parâmetro sob o
+modelo e a hipótese a priori adotados.
+A estimação \emph{MAP} escolhe um modo da
+densidade a posteriori nessa referência.
+
+Sob as mesmas condições de ordenação
+da \hyperref[prop:mv-perda-log]{proposição de máxima verossimilhança},
+um modo a posteriori minimiza
+\[
+\ell_n(\theta)-\ln \pi_0(\theta).
+\]
+Tomar o negativo do logaritmo da posterior
+dá a identidade acima mais uma constante
+independente de \(\theta\).
+Uma priori nula produz penalidade infinita,
+com a mesma convenção da verossimilhança.
+Na medida de Lebesgue de \(\R^d\), uma
+priori gaussiana centrada com covariância
+\(\tau^2 I\), \(\tau>0\), produz a
+penalidade quadrática \(\|\theta\|^2/(2\tau^2)\),
+a menos de uma constante.
+Se usarmos a perda média \(\ell_n/n\),
+a mesma priori fixa acrescenta
+\(\|\theta\|^2/(2n\tau^2)\).
+A normalização da perda, portanto,
+entra na interpretação do coeficiente.
+
+No exemplo de Bernoulli, uma densidade
+\(\mathrm{Beta}(r+1,r+1)\), \(r\ge0\),
+é proporcional a
+\(\theta^r(1-\theta)^r\).
+Com \(k\) sucessos, o produto que define a
+posterior é proporcional a
+\(\theta^{k+r}(1-\theta)^{n-k+r}\).
+Logo o modo em \([0,1]\), na coordenada
+\(\theta\), é
+\[
+\widehat\theta_{\mathrm{MAP}}=\frac{k+r}{n+2r}.
+\]
+Para \(r>0\) ele fica entre a frequência
+observada e \(1/2\). Para \(r=0\),
+recuperamos o modo de máxima verossimilhança.
+O efeito é puxar a estimativa na direção
+favorecida pela priori.
+
+A posição do modo depende da coordenada
+em que se mede a densidade. Por exemplo,
+com \(k=8,n=10,r=0\), a posterior em
+\(\theta\) é proporcional a
+\(\theta^8(1-\theta)^2\), de modo que o
+modo vale \(8/10\).
+Na coordenada \(\eta=\ln[\theta/(1-\theta)]\),
+o jacobiano da transformação inversa é
+\(d\theta/d\eta=\theta(1-\theta)\).
+A densidade em \(\eta\), expressa em função
+de \(\theta\), tem então potências \(9\) e \(3\).
+Seu modo equivale a \(\theta=9/12\).
+A transformação preserva a lei das observações
+sob cada parâmetro e a medida a posteriori,
+mas o jacobiano altera o pico da densidade
+\href{informacao.pdf#sec:entropia-diferencial}{ao mudar a referência}.
+
+\subsection{Famílias exponenciais e estatísticas suficientes}
+\label{sec:exponenciais-suficientes}
+
+Vimos na
+\href{principios-variacionais.pdf#sec:familias-exponenciais-variacionais}{construção por máxima entropia}
+uma classe de leis determinada por médias
+de observáveis. Em suas coordenadas naturais,
+escreva uma densidade da família exponencial como
+\[
+p_\theta(z)=h(z)e^{\theta\cdot T(z)-A(\theta)},
+\]
+onde \(h\ge0\) é o peso de referência,
+\(T(z)\in\R^d\) a estatística e
+\[
+A(\theta)=\ln \int h(z)e^{\theta\cdot T(z)}\,d\mu(z).
+\]
+O domínio inclui os parâmetros para os
+quais o integral é positivo e finito.
+Para dados independentes, definir
+\(S(z)=\sum_i T(z_i)\) dá
+\[
+L(\theta;z)=
+\left[\prod_i h(z_i)\right]
+e^{\theta\cdot S(z)-nA(\theta)}.
+\]
+A parte da verossimilhança que distingue
+parâmetros depende dos dados por \(S\).
+
+Em um espaço amostral discreto, dizer que
+\(S\) é \emph{suficiente} para \(\theta\) significa
+que, condicionado a \(S=s\), o restante da
+amostra tem uma lei independente de \(\theta\).
+De fato, na fibra \(S(z)=s\), o exponencial
+é comum a todos os pontos e cancela no
+quociente de condicionamento. Em Bernoulli,
+dado o número \(k\) de sucessos,
+todas as sequências compatíveis são
+equiprováveis. O total \(k\) é suficiente
+para o parâmetro desse modelo.
+
+A mesma ideia vale em suporte comum para
+densidades. Fixe \(\theta_0\). A razão das
+densidades da amostra entre \(\theta\) e
+\(\theta_0\) é uma função positiva
+\(w(S)\) da estatística. Para uma leitura
+limitada \(g(z)\), a
+\href{flutuacoes.pdf#def:esperanca-condicional}{esperança condicional}
+sob \(\theta_0\) de \(g\) dado \(S\) também
+satisfaz a identidade definidora sob \(\theta\).
+Com efeito, ao integrar em um evento determinado
+por \(S\), a troca de lei só multiplica o
+integrando por \(w(S)\), que já é determinado
+pelo condicionamento. Assim as leis condicionais,
+quando representadas por versões regulares,
+podem ser escolhidas sem depender de \(\theta\)
+nessa família.
+
+Para investigar os extremos, as derivadas
+de \(A\) recuperam os momentos de \(T\).
+Suponha que \(h(z)e^{\theta\cdot T(z)}\)
+e suas primeiras e segundas derivadas em
+\(\theta\) admitam envelopes integráveis
+localmente em um aberto do domínio.
+Isso é automático em suporte finito com
+estatísticas finitas. Pela
+\href{flutuacoes.pdf#prop:dominada}{convergência dominada},
+podemos diferenciar sob a integral.
+
+\begin{proposition}[Momentos do potencial log-partição]
+\phantomsection
+\label{prop:momentos-aprendizagem}
+Sob essas hipóteses,
+\[
+\begin{gathered}
+\nabla A(\theta)=\E_\theta T,\\
+\nabla^2 A(\theta)=\operatorname{Cov}_\theta(T).
+\end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+Escreva \(Z(\theta)=e^{A(\theta)}\).
+A derivada \(\partial_j Z\) é o
+integral do peso vezes \(T_j\).
+Dividir por \(Z\) dá \(\partial_j A=\E_\theta T_j\).
+A derivada mista \(\partial_k\partial_jZ\)
+insere \(T_jT_k\) no mesmo integral.
+Pela regra de derivação do quociente,
+\[
+\partial_k\partial_j A
+=\E_\theta[T_jT_k]-\E_\theta T_j\,\E_\theta T_k.
+\]
+Essa é a entrada \((j,k)\) da covariância.
+\end{proof}
+
+A estrutura é a mesma da
+\href{particao.pdf#sec:hessiana-covariancia}{Hessiana do potencial log-partição}
+em mecânica estatística. Na representação
+natural, o escore é \(T-\E_\theta T\), e
+a \href{informacao.pdf#prop:identidades-fisher}{informação de Fisher}
+coincide com essa Hessiana sob regularidade.
+Para a log-verossimilhança negativa média,
+a primeira derivada é
+\[
+\nabla(\ell_n/n)=\E_\theta T-\frac{S(z)}n .
+\]
+Num extremo interior, a condição de primeira ordem
+iguala o momento ajustado à média amostral.
+Nos extremos de Bernoulli já vistos, essa
+igualdade pode exigir um parâmetro natural
+infinito, pois a coordenada natural é o
+logit da probabilidade de sucesso.
+
+\subsection{Funções de perda e risco esperado}
+\label{sec:perda-risco}
+
+O parâmetro mais plausível segundo os dados
+é uma resposta possível. Também podemos
+perguntar como uma decisão ou previsão
+será avaliada ao receber uma observação nova.
+Se \(f\) é a regra escolhida e \(Z\) tem
+a lei \(P\) de interesse, escrevemos
+\(\mathcal L(f,Z)\) para a perda que a
+avaliação atribui a essa combinação.
+O risco populacional é
+\[
+R(f)=\E_{Z\sim P}\mathcal L(f,Z).
+\]
+Ele descreve uma média sobre a distribuição
+efetiva, inclusive quando ela é desconhecida.
+Para classificar um par \(Z=(X,Y)\), a
+perda de zero ou um vale
+\(\mathbf 1_{\{f(X)\ne Y\}}\). Seu risco
+é a probabilidade de erro. Para prever
+uma distribuição, a perda logarítmica
+avalia a probabilidade atribuída ao valor
+realizado. Ela distingue duas previsões
+que escolhem a mesma classe com confianças
+diferentes.
+
+Para um alfabeto finito e uma lei-alvo
+fixa \(P\), a perda logarítmica do
+modelo \(P_\theta\) é \(-\ln p_\theta(Z)\).
+Sua média é a
+\href{informacao.pdf#def:entropia-cruzada}{entropia cruzada}.
+Pela identidade demonstrada na seção sobre
+\href{informacao.pdf#sec:entropia-cruzada}{entropia cruzada e excesso de custo},
+\[
+R(\theta)=H(P)+D(P\Vert P_\theta).
+\]
+Se \(H(P)\) é finita, somar essa constante
+preserva a ordem das divergências, mesmo
+quando alguns modelos têm risco infinito.
+Assim, quando há candidatos de risco finito,
+minimizar o risco logarítmico populacional
+é escolher uma aproximação de \(P\) que minimize
+\(D(P\Vert P_\theta)\) na família.
+Se \(P\) pertence à família, toda solução
+representa a própria lei \(P\). Se \(P\)
+está fora da família, a direção da
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergência}
+faz parte do critério.
+
+Para densidades contínuas \(p\) e \(p_\theta\)
+na mesma referência, se \(\ln p\)
+é integrável sob \(P\), o mesmo cancelamento
+dá \(R(\theta)=h(P)+D(P\Vert P_\theta)\)
+quando \(R(\theta)=\E_P[-\ln p_\theta]\)
+está bem definida. Aqui \(h(P)\) é a
+\href{informacao.pdf#sec:entropia-diferencial}{entropia diferencial}
+na referência adotada. Quando a entropia
+da lei-alvo não é finita, a troca de objetivo
+exige cuidado. Por exemplo, uma lei discreta
+de entropia infinita já tem \(H(P,P)=+\infty\)
+e \(D(P\Vert P)=0\). Subtrair a entropia
+da entropia cruzada pode então ser indefinido.
+
+\subsection{Minimização do risco empírico}
+\label{sec:risco-empirico}
+
+Se \(P\) é desconhecida, podemos trocar sua
+esperança pela média nas observações disponíveis.
+Para uma amostra \(z_1,\ldots,z_n\), escrevemos
+\[
+\widehat R_n(f)=\frac1n\sum_{i=1}^n\mathcal L(f,z_i).
+\]
+É o risco da regra \(f\) sob a medida
+empírica que dá massa \(1/n\) a cada
+observação, contando repetições.
+Minimizar \(\widehat R_n\) em uma classe
+\(\mathcal F\) produz um minimizador do
+risco empírico, quando o ínfimo é atingido.
+Para a perda logarítmica num modelo
+que fatora a densidade conjunta,
+\(\widehat R_n(\theta)=\ell_n(\theta)/n\).
+A \hyperref[prop:mv-perda-log]{equivalência de objetivos}
+identifica essa minimização com máxima verossimilhança.
+
+Se os dados são independentes e identicamente
+distribuídos segundo \(P\) e
+\(\E_P|\mathcal L(f,Z)|<\infty\),
+a \href{regularidades.pdf#prop:lei-forte}{lei forte dos grandes números}
+dá \(\widehat R_n(f)\to R(f)\) quase
+certamente para cada \(f\) fixada.
+O candidato escolhido ao minimizar
+\(\widehat R_n\) depende da amostra.
+Assim surge a questão central de generalização.
+Precisamos controlar a diferença entre
+as duas médias para candidatos que também
+foram escolhidos usando os dados.
+
+\subsection{Generalização e sobreajuste}
+\label{sec:generalizacao-aprendizagem}
+
+Considere \(X\) uniforme em \([0,1]\) e
+\(Y=0\) sempre. A regra que devolve \(0\) nos
+pontos de treinamento e \(1\) fora deles
+tem erro empírico zero. Um novo \(X\)
+independente cai num conjunto finito
+com probabilidade zero. Portanto seu
+risco populacional é um, enquanto a
+regra constante zero tem risco zero.
+Em uma classe que contém essas regras,
+as duas são minimizadoras empíricas.
+O exemplo localiza o sobreajuste na
+capacidade de uma classe reproduzir
+detalhes da amostra sem acertar o que
+ocorre fora dela.
+
+Para ver quando o ajuste pode generalizar,
+suponha que \(\mathcal F\) seja uma classe
+finita e não vazia, escolhida antes de observar a
+amostra, e que \(0\le\mathcal L\le1\).
+Para \(f\) fixada e amostra independente
+com lei \(P\), a desigualdade de Hoeffding
+dá, para \(\epsilon>0\),
+\[
+\Prob\bigl(|\widehat R_n(f)-R(f)|>\epsilon\bigr)
+\le 2e^{-2n\epsilon^2}.
+\]
+Aplicar a mesma cota a \(1-\mathcal L\)
+controla a outra cauda
+\citep[teorema 2]{hoeffding-aprendizagem}.
+Para fazê-la valer simultaneamente,
+some essas probabilidades usando a cota
+da união. Para \(0<\delta<1\), isso
+dá o seguinte resultado.
+
+\begin{proposition}[Controle uniforme para classe finita]
+\phantomsection
+\label{prop:classe-finita-aprendizagem}
+Com probabilidade ao menos \(1-\delta\),
+vale para todo \(f\in\mathcal F\)
+\[
+\begin{gathered}
+|\widehat R_n(f)-R(f)|\le\epsilon_n,\\
+\epsilon_n=\sqrt{\frac{\ln(2|\mathcal F|/\delta)}{2n}} .
+\end{gathered}
+\]
+Se \(\widehat f\) minimiza o risco empírico
+e \(f_\ast\) minimiza o risco populacional
+em \(\mathcal F\), nesse mesmo evento
+\(R(\widehat f)\le R(f_\ast)+2\epsilon_n\).
+\end{proposition}
+\begin{proof}
+A probabilidade de qualquer violação
+da primeira desigualdade é, pela união,
+no máximo \(2|\mathcal F|e^{-2n\epsilon_n^2}=\delta\).
+No evento complementar, podemos aplicar
+a cota tanto a \(\widehat f\) quanto a
+\(f_\ast\). Isso dá
+\[
+\begin{aligned}
+R(\widehat f)&\le\widehat R_n(\widehat f)+\epsilon_n\\
+             &\le\widehat R_n(f_\ast)+\epsilon_n\\
+             &\le R(f_\ast)+2\epsilon_n .
+\end{aligned}
+\]
+O passo do meio usa apenas a definição
+de minimizador empírico.
+\end{proof}
+
+A cota explicita por que o tamanho da
+classe entra no problema. Uma classe
+mais ampla pode reduzir o erro de
+aproximação e dificultar o controle
+simultâneo sobre todas as regras.
+O resultado supõe uma perda limitada e
+a mesma lei para a amostra e para o
+risco avaliado. Aplicá-lo à perda
+logarítmica requer, por exemplo, limitar
+as probabilidades previstas longe de
+zero e reescalar a perda para \([0,1]\).
+Avaliar a regra em dados independentes
+daqueles usados para escolhê-la permite
+estimar seu risco sob a lei da avaliação.
+
+\subsection{Regularização}
+\label{sec:regularizacao-aprendizagem}
+
+Quando várias regras ajustam os dados
+quase igualmente, podemos atribuir
+um custo adicional às que têm alguma
+propriedade indesejada. Para um
+funcional de penalização \(\Omega(f)\),
+um problema regularizado tem a forma
+\[
+\min_{f\in\mathcal F}
+\bigl\{\widehat R_n(f)+\lambda\Omega(f)\bigr\},
+\qquad \lambda\ge0 .
+\]
+O termo extra pode favorecer coeficientes
+pequenos ou outra estrutura escolhida a
+partir do problema. Uma restrição
+\(\Omega(f)\le c\) também pode limitar
+as regras admissíveis. Uma penalidade
+positiva seleciona um limite \(c\)
+correspondente a uma solução obtida,
+quando essa solução existe. Para ver
+isso, se uma regra dentro desse limite
+tivesse risco estritamente menor, ela
+também teria objetivo penalizado menor,
+contradizendo a otimalidade.
+A correspondência inversa para um
+limite imposto depende da estrutura
+do problema e do multiplicador da
+restrição \href{variacional.pdf#sec:otimizacao-restrita}{nas condições de otimalidade}.
+
+A \hyperref[sec:bayes-map]{estimativa MAP}
+é um mecanismo para construir penalidades
+no caso logarítmico. Para a priori
+\(\mathrm{Beta}(r+1,r+1)\) em Bernoulli,
+tome \(n=10\) e suponha que a probabilidade
+efetiva seja \(3/5\). A avaliação populacional
+é feita com essa lei, enquanto a amostra
+fornece apenas \(k\). Os valores abaixo
+usam \(r=2\). Cada risco está em nats.
+\[
+\begin{array}{c|cc}
+k & R(\widehat\theta_{\mathrm{MV}}) &
+    R(\widehat\theta_{\mathrm{MAP}})\\
+\hline
+6 & 0{,}67301 & 0{,}67469\\
+8 & 0{,}77766 & 0{,}70299\\
+10 & +\infty & 0{,}87085
+\end{array}
+\]
+Com oito sucessos, puxar a estimativa em
+direção a \(1/2\) a aproxima de \(3/5\)
+e reduz o risco. Com seis sucessos,
+a estimativa de máxima verossimilhança
+já tem o menor risco populacional e o
+deslocamento o aumenta. Com dez sucessos,
+a máxima verossimilhança na fronteira
+atribui probabilidade zero a uma falha,
+que tem peso positivo na população.
+Essas comparações são feitas para amostras
+específicas, com a população mantida fixa.
+
+\hypertarget{lab-aprendizagem}{\textbf{Bancada web.}
+Varie o número \(k\) de sucessos em dez observações
+e o expoente \(r\) da priori simétrica, de \(0\) a \(12\).
+Compare os picos da verossimilhança e da densidade
+a posteriori, cada curva dividida pela sua própria
+altura máxima. A linha vertical marca a probabilidade
+efetiva \(3/5\), que usamos para avaliar o risco.
+Alterne entre \(k=6\), \(k=8\) e \(k=10\).
+O risco populacional é calculado a partir da
+probabilidade prevista no pico de cada curva.}
+
+\subsection{Aprendizagem como problema de otimização}
+\label{sec:otimizacao-aprendizagem}
+
+Uma vez escolhidos o modelo e o critério,
+resta encontrar uma solução ou uma
+aproximação controlada. Na família
+exponencial em coordenadas naturais,
+para dados de peso de referência positivo,
+a perda média toma a forma
+\[
+\frac{\ell_n(\theta)}n=A(\theta)-\theta\cdot\overline T+C,
+\]
+com \(\overline T=S(z)/n\) e \(C\) constante em
+\(\theta\). A
+\hyperref[prop:momentos-aprendizagem]{Hessiana de \(A\)}
+é uma \href{flutuacoes.pdf#prop:matriz-covariancia}{matriz de covariância}
+e, portanto, positiva semidefinida.
+Em um domínio convexo onde valem as
+derivadas, isso torna a perda convexa.
+Se a Hessiana é positiva definida
+em todo esse domínio, há no máximo
+um mínimo. Atingi-lo ainda exige
+condições de existência, como
+compacidade dos subníveis apropriados.
+
+A condição de primeira ordem também
+sugere como construir um passo.
+Se \(F\) é diferenciável e seu gradiente
+é Lipschitz com constante \(M>0\)
+ao longo do segmento entre \(\theta\)
+e \(\theta-\eta\nabla F(\theta)\),
+integre a derivada direcional nesse
+segmento. Ao deslocar por \(u\),
+o termo restante após
+\(\nabla F(\theta)\cdot u\) fica
+limitado superiormente por
+\(\int_0^1 Mt\|u\|^2dt=M\|u\|^2/2\).
+Escreva \(g=\nabla F(\theta)\) e
+\(\theta^+=\theta-\eta g\). Substituindo
+\(u=-\eta g\), obtemos
+\[
+\begin{aligned}
+F(\theta^+)&\le F(\theta)\\
+ &\quad-\eta(1-M\eta/2)\|g\|^2 .
+\end{aligned}
+\]
+Para \(0<\eta<2/M\), o passo reduz a
+função sempre que o gradiente é não nulo.
+Em problemas não convexos, esse
+mecanismo de descida pode levar a uma
+região estacionária sem assegurar um
+mínimo global. O risco também continua
+a depender da distribuição de avaliação,
+mesmo que a otimização empírica seja exata.
+
+\subsection{Identificabilidade e limitações dos modelos estatísticos}
+\label{sec:identificabilidade}
+
+Há casos em que o objetivo foi bem
+formulado e a otimização é simples,
+mas os dados só distinguem certas
+combinações de parâmetros. Um modelo
+é identificável se
+\(P_\theta=P_{\theta'}\) implica
+\(\theta=\theta'\).
+Essa propriedade diz respeito à lei
+de população. Mesmo em um modelo
+identificável, uma amostra finita pode
+ser compatível com muitos parâmetros,
+e restrições do espaço
+paramétrico podem afetar a existência
+de estimadores.
+
+Para uma falha de identificabilidade,
+considere um modelo de Bernoulli
+com dois parâmetros que produz
+probabilidade \(q=\sigma(a+b)\),
+onde \(\sigma(t)=1/(1+e^{-t})\).
+Todos os pares da reta \(a+b=c\)
+têm a mesma lei e a mesma verossimilhança
+para qualquer amostra.
+A perda média tem Hessiana
+\[
+q(1-q)
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}.
+\]
+A forma quadrática zera na direção
+\((1,-1)\). Nas hipóteses do
+\href{informacao.pdf#sec:geometria-informacao}{modelo regular em espaço de parâmetros},
+essa direção tem comprimento de Fisher
+nulo, pois mover-se nela deixa a lei
+inalterada. Uma penalidade quadrática
+pode selecionar \(a=b\) entre pares com
+a mesma soma. Essa escolha usa o critério
+extra, enquanto a informação da amostra
+sobre a lei permanece concentrada em \(a+b\).
+
+Quando a lei efetiva está fora da família,
+um parâmetro bem identificado dentro
+do modelo ainda pode dar uma aproximação
+inadequada. E quando os dados de avaliação
+provêm de outra população, o risco
+relevante muda. Para construir modelos
+mais flexíveis, precisaremos entender
+quais funções suas parametrizações podem
+representar e como calcular as derivadas
+que o ajuste demanda. Essas são duas
+perguntas distintas sobre as redes neurais.

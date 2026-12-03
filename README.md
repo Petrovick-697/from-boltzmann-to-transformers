@@ -21,6 +21,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 13 · Interações, fenômenos coletivos e o modelo de Ising | [LaTeX](tex/sections/12-ising.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/ising.html) |
 | 14 · Dinâmica estocástica e simulação de sistemas estatísticos | [LaTeX](tex/sections/13-monte-carlo.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/monte-carlo.html) |
 | 15 · A teoria matemática da informação | [LaTeX](tex/sections/14-informacao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/informacao.html) |
+| 16 · O problema matemático da aprendizagem | [LaTeX](tex/sections/15-aprendizagem.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/aprendizagem.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

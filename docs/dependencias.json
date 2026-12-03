@@ -84,7 +84,26 @@
     { "from": "informacao.html#prop:identidades-fisher", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
     { "from": "informacao.html#sec:informacao-fisher", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
     { "from": "informacao.html#sec:informacao-fisher", "to": "particao.html#sec:hessiana-covariancia", "kind": "aplicação" },
-    { "from": "informacao.html#prop:kl-local-fisher", "to": "informacao.html#prop:identidades-fisher", "kind": "lógica" }
+    { "from": "informacao.html#prop:kl-local-fisher", "to": "informacao.html#prop:identidades-fisher", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:problema-inverso-aprendizagem", "to": "canonico.html#sec:derivacao-gibbs", "kind": "motivação" },
+    { "from": "aprendizagem.html#sec:problema-inverso-aprendizagem", "to": "informacao.html#sec:informacao-observacao", "kind": "motivação" },
+    { "from": "aprendizagem.html#def:verossimilhanca", "to": "flutuacoes.html#def:independencia-variaveis", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:verossimilhanca", "to": "combinatoria.html#prop:coeficientes-ocupacao", "kind": "aplicação" },
+    { "from": "aprendizagem.html#sec:verossimilhanca", "to": "probabilidade.html#sec:conjuntas", "kind": "generalização" },
+    { "from": "aprendizagem.html#sec:bayes-map", "to": "probabilidade.html#prop:bayes", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:bayes-map", "to": "informacao.html#sec:entropia-diferencial", "kind": "aplicação" },
+    { "from": "aprendizagem.html#sec:exponenciais-suficientes", "to": "principios-variacionais.html#sec:familias-exponenciais-variacionais", "kind": "generalização" },
+    { "from": "aprendizagem.html#prop:momentos-aprendizagem", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:exponenciais-suficientes", "to": "particao.html#sec:hessiana-covariancia", "kind": "generalização" },
+    { "from": "aprendizagem.html#sec:exponenciais-suficientes", "to": "informacao.html#prop:identidades-fisher", "kind": "aplicação" },
+    { "from": "aprendizagem.html#sec:perda-risco", "to": "informacao.html#sec:entropia-cruzada", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:perda-risco", "to": "informacao.html#sec:entropia-diferencial", "kind": "generalização" },
+    { "from": "aprendizagem.html#sec:risco-empirico", "to": "regularidades.html#prop:lei-forte", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:risco-empirico", "to": "aprendizagem.html#prop:mv-perda-log", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:regularizacao-aprendizagem", "to": "variacional.html#sec:otimizacao-restrita", "kind": "aprofundamento" },
+    { "from": "aprendizagem.html#lab-aprendizagem", "to": "aprendizagem.html#sec:bayes-map", "kind": "aplicação" },
+    { "from": "aprendizagem.html#sec:otimizacao-aprendizagem", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:identificabilidade", "to": "informacao.html#sec:geometria-informacao", "kind": "aplicação" }
   ],
   "pending": []
 }

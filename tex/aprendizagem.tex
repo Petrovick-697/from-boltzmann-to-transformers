@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aprender com uma amostra exige escolher uma lei candidata e
+explicitar como ela será avaliada. Construímos a verossimilhança
+e calculamos os estimadores de máxima verossimilhança e MAP.
+Nas famílias exponenciais, um ótimo interior iguala a
+média amostral ao momento previsto pelo modelo.
+O problema de generalização surge ao trocar a distribuição
+dos dados por uma amostra, antes mesmo de escolher um
+algoritmo de otimização.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{15}
+\input{sections/15-aprendizagem}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

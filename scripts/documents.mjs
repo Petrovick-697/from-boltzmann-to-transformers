@@ -115,5 +115,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 15 · Teoria da informação', entry: 'sec:informacao',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'monte-carlo.html', previousLabel: 'Dinâmica estocástica e simulação de sistemas estatísticos',
+    next: 'aprendizagem.html', nextLabel: 'O problema matemático da aprendizagem',
+  }),
+  Object.freeze({
+    id: 'aprendizagem', source: 'aprendizagem.tex', html: 'aprendizagem.html', pdf: 'aprendizagem.pdf',
+    scripts: Object.freeze(['information.js', 'learning.js', 'learning-lab.js']),
+    label: 'Capítulo 16 · Aprendizagem estatística', entry: 'sec:aprendizagem',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'informacao.html', previousLabel: 'A teoria matemática da informação',
   }),
 ]);
