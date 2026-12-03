@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Construímos o modelo de Ising e resolvemos a cadeia periódica
+pela matriz de transferência. A solução permite avaliar o campo
+médio e investigar a quebra de simetria no limite termodinâmico.
+A rede quadrada e os ciclos frustrados mostram como a geometria
+e os acoplamentos alteram o comportamento coletivo, ideia que
+prepara o estudo das redes de Hopfield.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{12}
+\input{sections/12-ising}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

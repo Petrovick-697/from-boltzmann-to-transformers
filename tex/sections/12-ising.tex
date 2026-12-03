@@ -1,0 +1,629 @@
+\section{Interações, fenômenos coletivos e o modelo de Ising}
+\label{sec:ising}
+
+Dois spins podem apontar em cada sentido com probabilidade
+\(1/2\), e ainda assim medir um deles ajuda a prever o outro.
+Vamos construir essa dependência a partir da energia e
+perguntar quando ela pode sustentar ordem macroscópica.
+
+\subsection{As limitações dos modelos de constituintes independentes}
+\label{sec:limites-independencia-ising}
+
+A \href{canonico.pdf#sec:fatorizacao-particao}{fatorização canônica}
+parte de uma energia aditiva. Se cada termo depende de um único
+constituinte e as configurações formam um produto cartesiano,
+a lei de Gibbs é um produto de leis locais. Nesse caso,
+medir um constituinte deixa inalteradas as probabilidades dos outros.
+
+Compare dois sinais justos independentes com dois sinais que
+são sempre iguais, com sentidos escolhidos ao acaso. Em ambos
+os casos, cada sinal isolado tem média nula. O produto dos dois
+sinais tem média zero no primeiro caso e um no segundo.
+Para prever essa leitura conjunta, precisamos saber se
+o sistema favorece determinadas relações entre os sinais.
+Vamos representar essa preferência por uma contribuição
+à energia de cada par.
+
+\subsection{Graus de liberdade discretos}
+\label{sec:graus-discretos-ising}
+
+Escolhemos um problema em que uma leitura local tem dois
+resultados. Uma variável \(s_i\in\{-1,+1\}\) registra o sentido
+em relação a um eixo escolhido. Essa escolha pode modelar
+um momento magnético restrito a dois sentidos, ou representar
+uma variável binária em outro contexto. No modelo, \(s_i\)
+é adimensional e os pesos energéticos carregam as unidades.
+
+O conjunto \(\{-1,+1\}\) já fornece uma simetria de inversão
+e um produto \(s_i s_j\) que distingue concordância de
+discordância. Ele também permite separar duas escolhas físicas.
+Uma energia pode favorecer um sentido em um sítio ou favorecer
+uma relação entre sítios.
+
+\subsection{Spins e configurações}
+\label{sec:configuracoes-ising}
+
+Os sítios formam o conjunto \(V\) de um grafo \(G=(V,\mathcal E)\).
+O conjunto \(\mathcal E\) indica quais pares interagem. Para
+\(N=|V|\) sítios, uma configuração é o vetor \(s=(s_i)_{i\in V}\),
+e o espaço de configurações é \(\Omega=\{-1,+1\}^{V}\),
+com \(2^N\) elementos. A noção de vizinhança pertence ao
+grafo. Uma cadeia, uma rede quadrada e um grafo completo
+têm as mesmas variáveis locais e conectividades distintas.
+
+Chamaremos \(S_i\) à variável aleatória que devolve \(s_i\)
+quando se sorteia uma configuração \(s\). A distinção permite
+escrever \(H(s)\) para a energia de uma configuração e
+\(\langle S_i\rangle\) para uma média sobre o ensemble.
+A lei desse sorteio será determinada pelo Hamiltoniano.
+
+\subsection{A construção do Hamiltoniano de Ising}
+\label{sec:hamiltoniano-ising}
+
+Se a energia de um par é invariante sob a inversão simultânea
+dos dois spins, ela toma um valor \(E_{\mathrm a}\) para o
+alinhamento e outro \(E_{\mathrm o}\) para sentidos opostos.
+Uma constante mais o termo \(-J_{ij}s_i s_j\) reproduz
+os dois valores, com \(J_{ij}=(E_{\mathrm o}-E_{\mathrm a})/2\).
+Para um sítio isolado, toda diferença de energia entre os
+dois sentidos pode ser representada por \(-h_i s_i\).
+Somamos essas contribuições e omitimos as constantes
+independentes da configuração.
+
+\begin{definition}[Hamiltoniano de Ising]
+\phantomsection
+\label{def:hamiltoniano-ising}
+Em um grafo finito, com acoplamentos \(J_{ij}\) e campos \(h_i\),
+\[
+\begin{aligned}
+H(s)&=-\sum_{\{i,j\}\in\mathcal E} J_{ij}s_i s_j\\
+    &\quad-\sum_{i\in V} h_i s_i .
+\end{aligned}
+\]
+Cada aresta não orientada aparece uma vez.
+Os parâmetros \(J_{ij}\) e \(h_i\) têm unidades de energia.
+\end{definition}
+
+O modelo restringe a energia aos campos locais e aos pares
+especificados. Se \(s^{(i)}\) é obtida ao inverter somente
+o spin \(i\), os termos que mudam são os que contêm \(s_i\).
+Escrevendo \(j\sim i\) para os vizinhos de \(i\), temos
+\[
+\begin{aligned}
+\ell_i(s)&=h_i+\sum_{j\sim i}J_{ij}s_j,\\
+H(s^{(i)})-H(s)&=2s_i\ell_i(s).
+\end{aligned}
+\]
+O campo local \(\ell_i\) mede a preferência energética
+vista pelo spin quando seus vizinhos estão fixos. Essa
+mesma diferença controlará a probabilidade condicional
+e, mais adiante, o efeito de uma atualização numa rede.
+
+\subsection{Interações ferromagnéticas e antiferromagnéticas}
+\label{sec:sinais-ising}
+
+Uma ligação com \(J_{ij}>0\) é ferromagnética. Ela tem
+energia \(-|J_{ij}|\) quando os spins são iguais e
+\(+|J_{ij}|\) quando são diferentes. Para \(J_{ij}<0\),
+o mínimo ocorre com spins diferentes e a ligação é
+antiferromagnética. Uma ligação fora de seu mínimo custa
+\(2|J_{ij}|\) a mais.
+
+Com campo nulo e todos os acoplamentos positivos em
+um grafo conexo, as duas configurações uniformes
+minimizam simultaneamente todas as ligações. Com todos
+os acoplamentos negativos em um grafo bipartido,
+as duas partes podem ter sinais opostos e todas as
+ligações também atingem seu mínimo. Esse raciocínio
+depende da possibilidade de satisfazer as ligações
+ao mesmo tempo. Num triângulo antiferromagnético,
+por exemplo, inverter o sentido a cada aresta exigiria
+que o spin inicial fosse igual a seu próprio oposto.
+
+\subsection{Campos externos}
+\label{sec:campos-ising}
+
+O campo uniforme \(h_i=h\) soma à energia o termo
+\(-hM(s)\), com \(M(s)=\sum_i s_i\). Um campo positivo
+favorece magnetizações positivas. Para um momento
+magnético de módulo \(\mu_{\mathrm s}\) neste modelo
+de dois sentidos, pode-se tomar \(h=\mu_{\mathrm s}B_{\mathrm{ext}}\),
+onde \(B_{\mathrm{ext}}\) é a componente da indução magnética
+ao longo do eixo. Usaremos \(h\) como energia conjugada a \(M\).
+
+Se \(h=0\), a inversão global \(s\mapsto-s\) conserva
+o Hamiltoniano. Um campo uniforme diferente de zero
+altera essa propriedade. Comparar os limites com e sem
+campo será nosso modo de investigar se uma preferência
+macroscópica pode persistir quando o campo é retirado.
+
+\subsection{Magnetização e correlações}
+\label{sec:magnetizacao-correlacoes}
+
+Fixamos a temperatura \(T>0\), escrevemos
+\(\beta=(k_{\mathrm B}T)^{-1}\) e usamos \(\langle\cdot\rangle\)
+para médias na \href{canonico.pdf#sec:derivacao-gibbs}{lei canônica}.
+A magnetização média por sítio é \(m_N=\langle M\rangle/N\).
+Para saber se a influência de uma leitura se estende a
+outro ponto, usamos a correlação conectada
+\[
+C_{ij}=\langle S_iS_j\rangle
+       -\langle S_i\rangle\langle S_j\rangle .
+\]
+Para um sinal \(\sigma\in\{-1,+1\}\), o indicador de
+\(S_i=\sigma\) é \((1+\sigma S_i)/2\). Multiplicar
+dois desses indicadores e tirar a média mostra que
+o produto médio e as médias individuais determinam
+a lei do par. Ela se fatoriza exatamente quando \(C_{ij}=0\).
+Em campo nulo, o pareamento de cada \(s\) com \(-s\) anula
+todas as médias ímpares em volume finito. O produto \(S_iS_j\)
+é par e permite medir ordem mesmo com \(m_N=0\).
+
+As relações de
+\href{particao.pdf#sec:suscetibilidades-equilibrio}{flutuação e resposta}
+tornam essa leitura espacial mensurável pela resposta global.
+Mantendo \(T\) e os acoplamentos fixos, derive a média em
+relação a \(h\). Obtemos
+\[
+\begin{aligned}
+\chi_N&=\partial_h m_N
+       =\frac{\beta}{N}\Var(M),\\
+\Var(M)&=\sum_{i,j\in V}C_{ij}.
+\end{aligned}
+\]
+A suscetibilidade \(\chi_N\) tem unidades de energia inversa
+com esta convenção para \(h\). A soma percorre pares ordenados
+e inclui as variâncias de cada sítio. Assim a resposta cresce
+quando muitas flutuações locais se somam de modo coerente.
+
+\subsection{Função de partição de sistemas interagentes}
+\label{sec:particao-ising}
+
+A energia determina os pesos canônicos. É útil introduzir
+\(K_{ij}=\beta J_{ij}\) e \(b_i=\beta h_i\), ambos adimensionais,
+e escrever \(A(s)=\sum_{\mathcal E}K_{ij}s_i s_j+\sum_i b_i s_i\).
+Então
+\[
+\begin{aligned}
+Z&=\sum_{s\in\Omega}e^{A(s)},\\
+\Prob(S=s)&=e^{A(s)}/Z .
+\end{aligned}
+\]
+O termo \(s_i s_j\) acopla os índices da soma. Sem acoplamentos,
+\(Z=\prod_i 2\cosh b_i\). Num grafo com componentes desconexas,
+a fatorização vale entre componentes. No interior de uma
+componente, procuraremos somas parciais que preservem a informação
+necessária para ligar uma parte à outra.
+
+Derivar \(\ln Z\) em \(b_i\) dá \(\langle S_i\rangle\).
+Derivar novamente em \(b_j\) dá \(C_{ij}\), pela
+\href{particao.pdf#sec:hessiana-covariancia}{identidade entre a Hessiana e as covariâncias}.
+Já a derivada em \(K_{ij}\) dá \(\langle S_iS_j\rangle\).
+Os dois tipos de parâmetros mostram quais estatísticas
+a estrutura do Hamiltoniano controla. Para fixar os vizinhos,
+basta conservar na energia os termos que contêm \(s_i\).
+Se \(S_{\ne i}=s_{\ne i}\), a lei condicional de \(S_i=\sigma\) é
+\[
+\frac{e^{\beta\sigma\ell_i(s)}}{2\cosh(\beta\ell_i(s))},
+\qquad \sigma\in\{-1,+1\}.
+\]
+Sua média é \(\tanh(\beta\ell_i(s))\). Portanto
+a dependência local se lê diretamente no campo
+produzido pelos vizinhos.
+
+\subsection{Solução exata de sistemas com poucos spins}
+\label{sec:poucos-spins-ising}
+
+Considere uma única ligação \(J\) entre dois spins e um
+campo uniforme \(h\). Escreva \(K=\beta J\), \(b=\beta h\).
+As duas configurações alinhadas têm pesos \(e^{K+2b}\)
+e \(e^{K-2b}\). As duas antialinhadas têm peso \(e^{-K}\)
+cada uma. Somando,
+\[
+Z_2=2e^{K}\cosh(2b)+2e^{-K}.
+\]
+Em \(b=0\), as marginais são justas e os produtos
+valem \(+1\) no primeiro setor e \(-1\) no segundo.
+Segue que
+\[
+\begin{aligned}
+\langle S_1 S_2\rangle&=\tanh K,\\
+\Prob(S_2=S_1\mid S_1)&=\frac{1+\tanh K}{2}.
+\end{aligned}
+\]
+O sinal da correlação acompanha o sinal do acoplamento.
+Quando \(K=0\), obtemos a lei independente. Quando \(K\)
+cresce positivamente, saber o primeiro spin informa cada
+vez mais sobre o segundo, apesar de a média de cada um
+continuar nula.
+
+Acrescente um terceiro spin numa cadeia aberta e mantenha
+\(b=0\) e o mesmo \(K\) nas duas ligações. Condicionados a
+\(S_2\), os extremos são independentes, cada um com média
+\(S_2\tanh K\). Pela
+\href{flutuacoes.pdf#def:esperanca-condicional}{esperança condicional},
+\(\langle S_1S_3\rangle=(\tanh K)^2\). O spin intermediário
+transmite uma dependência sem ligação direta entre os
+extremos. Numa cadeia maior, queremos calcular essa transmissão
+sem enumerar novamente todas as configurações.
+
+\subsection{O modelo de Ising unidimensional e o método da matriz de transferência}
+\label{sec:transferencia-ising}
+
+Agora fechamos uma cadeia de \(N\ge3\) sítios em um anel,
+com \(s_{N+1}=s_1\), acoplamento \(J\) e campo \(h\).
+Uma ligação recebe metade do campo de cada ponta. Definimos
+a matriz de transferência \(\mathsf T\) por
+\[
+\mathsf T_{\sigma,\tau}
+=e^{K\sigma\tau+b(\sigma+\tau)/2}.
+\]
+No produto de seus elementos ao redor do anel, cada spin
+aparece em duas metades do campo e cada ligação aparece
+uma vez. Somar um índice compartilhado equivale a
+multiplicar matrizes. Como o último índice fecha sobre o
+primeiro, resta \(Z_N=\operatorname{tr}(\mathsf T^N)\).
+Na ordem \(+1,-1\), a matriz é
+\[
+\mathsf T=
+\begin{pmatrix}
+e^{K+b} & e^{-K}\\
+e^{-K} & e^{K-b}
+\end{pmatrix}.
+\]
+Denote \(D=\sqrt{\sinh^2 b+e^{-4K}}\).
+O traço da matriz é \(2e^K\cosh b\).
+A semidiferença diagonal é \(e^K\sinh b\), e seu quadrado
+mais o quadrado do elemento fora da diagonal dá a
+separação dos autovalores. Assim,
+\[
+\lambda_\pm=e^K(\cosh b\pm D).
+\]
+O traço da potência dá \(Z_N=\lambda_+^N+\lambda_-^N\).
+Como \(\cosh b>0\) e \(D>0\) para \(K,b\) finitos,
+\(\lambda_+>|\lambda_-|\), inclusive quando
+\(J<0\) e \(\lambda_-<0\).
+Trocar a soma de \(2^N\) pesos por duas potências foi
+possível porque o próximo passo depende do spin na ponta,
+e o traço implementa a condição periódica.
+
+Para calcular a correlação a distância \(1\le r<N\) em
+campo nulo, contamos sítios módulo \(N\) e usamos
+\(\mathsf D_s=\operatorname{diag}(1,-1)\).
+Inserir \(\mathsf D_s\) em cada sítio medido multiplica
+o peso pelo sinal daquele sítio. O numerador de
+\(\langle S_iS_{i+r}\rangle\) é
+\(\operatorname{tr}(\mathsf D_s\mathsf T^r
+\mathsf D_s\mathsf T^{N-r})\).
+Em \(b=0\), \(\mathsf T\) tem autovetores
+proporcionais a \((1,1)\) e \((1,-1)\), que
+\(\mathsf D_s\) troca. Nessa base,
+o traço é \(\lambda_-^r\lambda_+^{N-r}
++\lambda_+^r\lambda_-^{N-r}\).
+Então, para \(a=\tanh K\),
+\[
+\langle S_iS_{i+r}\rangle
+=\frac{a^r+a^{N-r}}{1+a^N}.
+\]
+Os dois termos do numerador correspondem aos
+dois caminhos entre os sítios ao redor do anel.
+Essa expressão também vale no caso antiferromagnético,
+quando os sinais das potências dependem da paridade.
+
+\subsection{O limite termodinâmico}
+\label{sec:limite-termodinamico-ising}
+
+A função de partição cresce com \(N\). O objeto que
+esperamos ter limite é o potencial por sítio
+\(\psi_N=N^{-1}\ln Z_N\). A energia livre por sítio
+é \(-k_{\mathrm B}T\psi_N\). Ao fazer \(N\to\infty\)
+na cadeia, mantemos \(K,b\) fixos. Escreva
+\(q=\lambda_-/\lambda_+\). A fórmula anterior dá
+\[
+\begin{aligned}
+\psi_N&=\ln\lambda_++\frac1N\ln(1+q^N),\\
+\lim_{N\to\infty}\psi_N&=\ln\lambda_+ .
+\end{aligned}
+\]
+Em qualquer região compacta de \(K,b\) finitos,
+o módulo da razão dos autovalores é limitado por uma
+constante menor que um. O termo restante e suas derivadas
+de ordem fixa tendem a zero localmente, pois fatores
+polinomiais em \(N\) são dominados pelo decaimento
+geométrico. A expressão limite é analítica para
+\(T>0\) e campos reais finitos.
+
+Derivar \(\ln\lambda_+\) em \(b\) dá a magnetização
+por sítio da cadeia infinita. De fato, o fator
+\(\cosh b + D\) tem derivada
+\(\sinh b(1+\cosh b/D)\).
+\[
+m_\infty(K,b)=
+\frac{\sinh b}{\sqrt{\sinh^2 b+e^{-4K}}}.
+\]
+Em \(b=0\), a magnetização é zero e
+\(\partial_b m_\infty(K,0)=e^{2K}\).
+A resposta a \(h\) é \(\beta e^{2K}\). Ela pode ser
+grande a temperaturas baixas com \(J>0\), e é finita
+para cada \(T>0\).
+
+Em campo nulo, tome \(N\to\infty\) com \(r\) fixo.
+A correlação torna-se \(a^r\), com \(a=\tanh K\).
+Para \(0<|a|<1\) seu módulo é \(e^{-r/\xi}\), com
+\[
+\xi=-\frac{1}{\ln|\tanh K|}.
+\]
+\(\xi\) é medida em espaçamentos da rede. Para \(K=0\)
+as correlações a distância positiva são nulas. No caso
+ferromagnético, \(\xi\) diverge no limite \(T\downarrow0\).
+Para cada \(T>0\), a probabilidade de desacordo em uma
+ligação é \((1-\tanh K)/2>0\).
+Essas paredes entre trechos de sinais distintos têm
+custo finito em uma dimensão. A fórmula da correlação
+mostra que o alinhamento local se perde a longas distâncias.
+
+Em redes maiores, a forma de tomar o limite também importa.
+Para caixas que crescem em todas as direções de uma
+rede cúbica, com campo e ligações de vizinhos constantes
+por direção, trocar condições abertas por periódicas
+modifica apenas um número de ligações proporcional
+à área da fronteira. Se dois Hamiltonianos diferem em
+módulo por no máximo \(B\) em cada configuração, segue de
+comparar os pesos que
+\[
+|\ln Z'-\ln Z|\le \beta B .
+\]
+A diferença por sítio desaparece quando a razão entre
+fronteira e volume vai a zero. Para ver a existência do
+limite nessa sequência, decomponha uma caixa de lado
+grande em caixas abertas de lado fixo \(L\).
+Ao remover ligações entre elas, a partição se fatoriza.
+O erro por sítio é limitado por uma constante vezes \(1/L\),
+mais uma contribuição da sobra que vai a zero para
+\(L\) fixo. Assim o limite superior e o inferior da
+sequência ficam a distância arbitrariamente pequena
+quando \(L\) cresce. Essa justificativa usa acoplamentos
+de alcance curto e limitados. A independência do limite
+da energia livre em relação à fronteira é compatível
+com estados locais distintos selecionados por ela.
+
+\subsection{Aproximação de campo médio}
+\label{sec:campo-medio-ising}
+
+Resolver a cadeia mostrou quanto trabalho as correlações
+exigem. Para propor uma aproximação em uma rede regular
+de grau \(z\) com \(J>0\), considere apenas produtos
+\(q_m\) em que todos os sítios têm média \(m\in[-1,1]\).
+A probabilidade de um spin \(\sigma\) é
+\((1+m\sigma)/2\). Usaremos o
+\href{principios-variacionais.pdf#prop:principio-variacional-gibbs}{princípio variacional de Gibbs}
+para escolher \(m\). Minimizar sobre um subconjunto
+das leis fornece um limite superior para a energia
+livre exata. A restrição impõe
+\(\langle S_iS_j\rangle_{q_m}=m^2\) para \(i\ne j\)
+e descarta as correlações conectadas entre sítios.
+
+Há \(Nz/2\) ligações e a entropia do produto é
+a soma das entropias binárias. Defina
+\(u_\pm=(1\pm m)/2\) e
+\(\eta(m)=-u_+\ln u_+-u_-\ln u_-\).
+Escreva \(\alpha=\beta zJ\). Em unidades de \(k_{\mathrm B}T\),
+a energia livre por sítio da lei de teste é
+\[
+\beta f_{\mathrm{CM}}(m)
+=-\tfrac12\alpha m^2-bm-\eta(m).
+\]
+No interior, \(\eta'(m)=-\operatorname{artanh}m\).
+A condição estacionária é
+\(\operatorname{artanh}m=\alpha m+b\), ou
+\[
+m=\tanh(\alpha m+b).
+\]
+A equação também resulta de substituir os vizinhos
+por sua média \(m\) no campo local. A construção
+variacional diz qual solução escolher quando há
+mais de uma. A curvatura adimensional é
+\[
+\beta f_{\mathrm{CM}}''(m)=\frac{1}{1-m^2}-\alpha .
+\]
+Para \(b=0\) e \(\alpha\le1\), a energia livre
+de teste tem seu único mínimo em \(m=0\). Para
+\(\alpha>1\), o zero é um máximo local. Em \(m>0\),
+a derivada da energia de teste primeiro diminui
+e depois cresce até \(+\infty\), pois a curvatura
+cresce de \(1-\alpha\) a \(+\infty\). Portanto há um
+único mínimo positivo \(m_\ast^{\mathrm{CM}}\) e, pela
+simetria, outro igual em \(-m_\ast^{\mathrm{CM}}\).
+Como \(f_{\mathrm{CM}}'\) tende a \(-\infty\) perto de \(-1\)
+e a \(+\infty\) perto de \(1\), os extremos ficam
+excluídos dos mínimos em temperatura positiva.
+Um \(b>0\) favorece o lado
+positivo e seleciona o único mínimo nesse lado.
+
+A temperatura crítica prevista por essa aproximação é
+\(k_{\mathrm B}T_c^{\mathrm{CM}}=zJ\).
+Na cadeia, \(z=2\), então o campo médio prevê
+magnetização espontânea para \(K>1/2\).
+A solução exata deu \(\lim_{b\downarrow0}m_\infty(K,b)=0\)
+para todo \(K\) finito. O desvio já em uma dimensão
+localiza o que a aproximação perdeu. Na cadeia exata
+são possíveis trechos ordenados que mudam de sinal
+com a distância.
+
+\hypertarget{lab-ising}{\textbf{Bancada web.}
+Varie \(K=\beta J\) e compare a magnetização da cadeia
+infinita com a aproximação de campo médio de grau dois.
+O gráfico vai de \(b=0^+\) a \(b=1\), com \(b=\beta h\).
+Examine o valor na extremidade esquerda do gráfico
+quando \(K\) atravessa \(1/2\).}
+
+A tabela mostra a magnetização em \(b\downarrow0\)
+em três acoplamentos. O último valor de campo médio
+vem da raiz positiva de \(m=\tanh(3m/2)\).
+\[
+\begin{array}{c|cc}
+K & \text{Cadeia} & \text{Campo médio}\\
+\hline
+1/4 & 0 & 0\\
+1/2 & 0 & 0\\
+3/4 & 0 & \approx 0{,}859
+\end{array}
+\]
+
+\subsection{Quebra espontânea de simetria}
+\label{sec:quebra-simetria-ising}
+
+Em campo exatamente nulo, a lei de Gibbs de qualquer
+grafo finito é invariante sob \(s\mapsto-s\).
+Sua média de magnetização é zero mesmo se as
+configurações mais prováveis tiverem quase todos
+os spins alinhados. Para perguntar se um sentido
+pode persistir no sistema macroscópico, a ordem
+das operações deve ser especificada.
+\[
+\begin{aligned}
+m_+(T)&=\lim_{h\downarrow0}\lim_{N\to\infty}m_N(T,h),\\
+m_-(T)&=\lim_{h\uparrow0}\lim_{N\to\infty}m_N(T,h).
+\end{aligned}
+\]
+Consideramos uma sequência de caixas regulares e
+condições de contorno simétricas, com acoplamentos fixos.
+Quando os limites existem, a inversão global dá
+\(m_-=-m_+\). Se \(m_+>0\), um campo arbitrariamente
+pequeno seleciona um sentido antes de ser retirado.
+Se retirarmos o campo a cada volume finito e só depois
+tomarmos \(N\to\infty\), obtemos zero. É essa diferença
+que caracteriza a quebra espontânea medida pela
+magnetização. Fronteiras fixadas em sentidos opostos
+também podem selecionar fases diferentes quando
+há ordem ferromagnética.
+
+Na cadeia com \(T>0\) os dois limites em campo nulo
+dão zero. Já a solução de campo médio pode dar
+uma escolha de sentido em sua energia de teste.
+Para observar o fenômeno no próprio modelo com
+alcance curto, precisamos de uma geometria em que
+ligações locais consigam sustentar ordem a grandes distâncias.
+
+\subsection{Transições de fase e comportamento crítico}
+\label{sec:transicoes-ising}
+
+Para cada \(N\) finito, \(Z_N\) é uma soma finita
+de pesos positivos para parâmetros reais, e \(\ln Z_N\)
+é analítico para \(T>0\). Uma transição termodinâmica
+surge quando a energia livre no limite infinito perde
+analiticidade. O limite pode ter essa propriedade
+mesmo que cada função da sequência seja analítica.
+No ferromagneto, \(m=-\partial_h f\) em pontos
+diferenciáveis. Duas magnetizações laterais distintas
+sinalizam uma quina na energia livre em \(h=0\).
+
+Na rede quadrada infinita, para \(J>0\), vizinhos
+mais próximos e campo nulo, a solução de Onsager
+estabelece uma transição em
+\(\sinh(2K_c)=1\), isto é,
+\[
+K_c=\tfrac12\ln(1+\sqrt{2}).
+\]
+A energia interna é contínua na transição térmica
+em \(h=0\), mas o calor específico por sítio diverge
+logaritmicamente \citep{onsager-ising}.
+O resultado de Yang dá, para \(T<T_c\),
+\[
+m_+(T)=\bigl[1-\sinh^{-4}(2K)\bigr]^{1/8}.
+\]
+Para \(T\ge T_c\), \(m_+(T)=0\) \citep{yang-ising}.
+A identificação com o limite de campo positivo
+liga a magnetização espontânea de campo nulo
+à derivada lateral da energia livre
+\citep{benettin-magnetizacao}.
+Como o termo entre colchetes tem um zero simples
+em \(T_c\), a magnetização se anula como uma
+constante vezes \(t^{1/8}\), com \(t=(T_c-T)/T_c\).
+São resultados exatos para a rede quadrada especificada.
+
+No campo médio, expandir \(\operatorname{artanh}m\)
+perto de \(m=0\) em campo nulo dá
+\(\alpha-1=m^2/3+O(m^4)\) no ramo positivo.
+Sua magnetização crítica, portanto, se anula com
+expoente \(1/2\) na temperatura crítica prevista
+pela aproximação. A diferença entre os expoentes
+revela quanto a lei de produto pode alterar a predição
+das flutuações coletivas. Na cadeia, uma parede
+entre domínios rompe uma ligação. Na rede quadrada,
+um domínio invertido dentro de uma região alinhada
+custa \(2J\) por ligação que cruza seu contorno.
+O custo cresce com o comprimento do contorno.
+O número de contornos possíveis também cresce,
+de modo que a ordem depende do balanço com a entropia.
+
+\subsection{Frustração e introdução aos sistemas desordenados}
+\label{sec:frustracao-ising}
+
+Até aqui, para discutir ordem ferromagnética,
+escolhemos ligações cujas preferências podiam ser
+satisfeitas simultaneamente. Para uma ligação
+com \(J_{ij}\ne0\), satisfazê-la significa ter
+\(s_i s_j=\operatorname{sgn}J_{ij}\).
+Num ciclo, o produto dos \(s_i s_j\) vale um,
+porque cada spin aparece duas vezes. Portanto,
+se o produto dos sinais dos acoplamentos no ciclo
+vale \(-1\), ao menos uma ligação fica fora de seu
+mínimo. Chamamos o ciclo de \emph{frustrado}.
+O inverso vale para a possibilidade de satisfazer
+todas as ligações do grafo. Se todos os ciclos têm
+produto positivo, escolha um spin inicial em cada
+componente e propague os sinais ao longo dos caminhos.
+Dois caminhos entre os mesmos sítios dão a mesma
+escolha, pois seus sinais diferem pelo produto em
+um percurso fechado, que se decompõe em ciclos.
+
+No triângulo com três ligações iguais \(-J_0\),
+com \(J_0>0\), uma configuração de energia mínima
+tem dois spins de um sentido e um do outro.
+Duas ligações são satisfeitas e uma fica frustrada.
+A energia é \(-J_0\), e há seis mínimos, pois
+qualquer um dos três sítios pode ser o minoritário
+em qualquer um dos dois sentidos. Assim a competição
+cabe num sistema pequeno e pode ocorrer sem
+aleatoriedade nos acoplamentos.
+
+Em um modelo com \emph{desordem congelada}, sorteia-se
+a coleção \(J=(J_{ij})\) e ela permanece fixa durante
+a média térmica dos spins. No modelo de
+Edwards e Anderson, os acoplamentos aleatórios podem
+criar ligações de sinais concorrentes \citep{edwards-anderson}.
+Em volume finito, sob integrabilidade, a energia
+livre média por sítio é
+\(-k_{\mathrm B}T\,\E_J[\ln Z_J]/N\).
+Se os acoplamentos também podem se equilibrar,
+e sua medida de referência é a própria lei usada
+no sorteio, o normalizador conjunto é \(\E_J[Z_J]\).
+Nesse caso, o logaritmo vem \emph{depois} da média.
+A concavidade do logaritmo dá
+\[
+\E_J[\ln Z_J]\le \ln\E_J[Z_J],
+\]
+quando o lado direito é finito.
+É a ordem de equilíbrio e média que distingue os
+dois cálculos. A frustração local, por si só,
+determina uma incompatibilidade entre ligações.
+Estabelecer uma fase de vidro de spin exigiria
+informação adicional sobre a estrutura no limite infinito.
+
+Uma rede de Hopfield usa spins binários com ligações
+simétricas escolhidas para representar padrões, em
+vez de apenas favorecer o alinhamento uniforme
+\citep{hopfield-1982}. Na mesma convenção do Hamiltoniano
+acima, uma atualização assíncrona que escolhe o sinal
+de \(\ell_i(s)\) diminui estritamente a energia sempre
+que vira um spin com \(s_i\ell_i(s)<0\).
+Se um empate conserva o spin, todo movimento efetivo
+diminui a energia e, no espaço finito, a dinâmica acaba
+em um estado estável a inversões individuais.
+A memória associativa usa esses estados e suas bacias
+de atração para recuperar um padrão a partir de uma pista.
+Isso requer uma escolha de acoplamentos e uma dinâmica
+de atualização. A lei de equilíbrio, por sua vez,
+atribui pesos às configurações. Essas duas perguntas
+sobre a mesma energia antecipam o estudo das redes.

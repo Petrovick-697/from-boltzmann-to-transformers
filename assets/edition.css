@@ -185,6 +185,12 @@
 [data-partition-point] { fill:var(--accent); stroke:var(--paper); stroke-width:1 }
 .plot-legend .partition-curve-key { height:0; border-top:2px solid var(--accent) }
 [data-gibbs-inference-count] { display:block; white-space:nowrap }
+[data-ising-coupling] { display:block; white-space:nowrap }
+[data-ising-chain],[data-ising-mean-field] { fill:none; vector-effect:non-scaling-stroke }
+[data-ising-chain] { stroke:var(--accent); stroke-width:2.2 }
+[data-ising-mean-field] { stroke:var(--ink); stroke-width:1.6; stroke-dasharray:5 4 }
+.plot-legend .ising-chain-key { height:0; border-top:2px solid var(--accent) }
+.plot-legend .ising-mean-field-key { height:0; border-top:2px dashed var(--ink) }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -213,7 +219,7 @@
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
 }
 @media print {
-  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive] { display:none !important }
+  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
   .wrap { padding:0; width:100% }
   .chapter { max-width:none; margin-top:24px }

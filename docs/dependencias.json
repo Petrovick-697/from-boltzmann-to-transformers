@@ -51,7 +51,12 @@
     { "from": "principios-variacionais.html#sec:construcao-jaynes", "to": "variacional.html#prop:lagrange-afim", "kind": "lógica" },
     { "from": "principios-variacionais.html#sec:contagem-e-inferencia", "to": "canonico.html#lab-canonico", "kind": "aplicação" },
     { "from": "principios-variacionais.html#sec:familias-exponenciais-variacionais", "to": "particao.html#sec:parametros-log-particao", "kind": "generalização" },
-    { "from": "principios-variacionais.html#sec:log-sum-exp-variacional", "to": "particao.html#sec:convexidade-log-particao", "kind": "aprofundamento" }
+    { "from": "principios-variacionais.html#sec:log-sum-exp-variacional", "to": "particao.html#sec:convexidade-log-particao", "kind": "aprofundamento" },
+    { "from": "ising.html#sec:limites-independencia-ising", "to": "canonico.html#sec:fatorizacao-particao", "kind": "lógica" },
+    { "from": "ising.html#sec:magnetizacao-correlacoes", "to": "particao.html#sec:suscetibilidades-equilibrio", "kind": "aplicação" },
+    { "from": "ising.html#sec:particao-ising", "to": "particao.html#sec:hessiana-covariancia", "kind": "aplicação" },
+    { "from": "ising.html#sec:poucos-spins-ising", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "aplicação" },
+    { "from": "ising.html#sec:campo-medio-ising", "to": "principios-variacionais.html#prop:principio-variacional-gibbs", "kind": "aplicação" }
   ],
   "pending": []
 }

@@ -91,5 +91,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 12 · Princípios variacionais', entry: 'sec:principios-variacionais',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'particao.html', previousLabel: 'A função de partição como geradora de observáveis',
+    next: 'ising.html', nextLabel: 'Interações, fenômenos coletivos e o modelo de Ising',
+  }),
+  Object.freeze({
+    id: 'ising', source: 'ising.tex', html: 'ising.html', pdf: 'ising.pdf',
+    scripts: Object.freeze(['ising.js', 'ising-lab.js']),
+    label: 'Capítulo 13 · Modelo de Ising', entry: 'sec:ising',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'principios-variacionais.html', previousLabel: 'Entropia, energia livre e princípios variacionais',
   }),
 ]);
