@@ -15,6 +15,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 7 · Da mecânica microscópica à descrição estatística | [LaTeX](tex/sections/06-mecanica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/mecanica.html) |
 | 8 · O teorema de Liouville e o problema do equilíbrio | [LaTeX](tex/sections/07-liouville.tex) | Prévia na edição compilada |
 | 9 · O ensemble microcanônico | [LaTeX](tex/sections/08-microcanonico.tex) | Prévia na edição compilada |
+| 10 · O ensemble canônico e a distribuição de Gibbs | [LaTeX](tex/sections/09-canonico.tex) | Prévia na edição compilada |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

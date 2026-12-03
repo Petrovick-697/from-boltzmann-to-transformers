@@ -1,0 +1,43 @@
+<div data-canonical-interactive hidden>
+<div class="fluctuations-controls">
+<label for="canonical-particles">Partículas do reservatório <span data-canonical-count aria-hidden="true"></span></label>
+<input type="range" id="canonical-particles" min="2" max="64" step="2" value="2">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 195" role="img" aria-label="Probabilidades dos três microestados sob a contagem exata e a lei canônica">
+<path class="microcanonical-axes" d="M46 16H405 M46 91H405 M46 16V166H405"></path>
+<g class="microcanonical-labels">
+<text x="24" y="22">1</text>
+<text x="24" y="97">½</text>
+<text x="24" y="172">0</text>
+<text x="107" y="188">0</text>
+<text x="224" y="188">1</text>
+<text x="341" y="188">2</text>
+</g>
+<g class="canonical-finite">
+<rect x="72" width="33" data-canonical-bar="finite"></rect>
+<rect x="189" width="33" data-canonical-bar="finite"></rect>
+<rect x="306" width="33" data-canonical-bar="finite"></rect>
+</g>
+<g class="canonical-limit">
+<rect x="109" width="33" data-canonical-bar="limit"></rect>
+<rect x="226" width="33" data-canonical-bar="limit"></rect>
+<rect x="343" width="33" data-canonical-bar="limit"></rect>
+</g>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="phase-legend-density" aria-hidden="true"></i> Reservatório finito</span>
+<span><i class="canonical-limit-key" aria-hidden="true"></i> Lei canônica</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Energia total do composto</dt><dd data-canonical-total></dd></div>
+<div><dt>Temperatura inversa na referência</dt><dd data-canonical-beta></dd></div>
+<div><dt>Estado superior · reservatório finito</dt><dd data-canonical-finite></dd></div>
+<div><dt>Estado superior · lei canônica</dt><dd data-canonical-limit></dd></div>
+</dl>
+</div>
+</div>

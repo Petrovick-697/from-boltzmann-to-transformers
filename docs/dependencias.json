@@ -32,12 +32,13 @@
     { "from": "microcanonico.html#sec:entropias-microcanonicas", "to": "combinatoria.html#def:entropia-boltzmann", "kind": "generalização" },
     { "from": "microcanonico.html#sec:aditividade-extensividade", "to": "combinatoria.html#prop:stirling", "kind": "lógica" },
     { "from": "microcanonico.html#sec:temperatura-microcanonica", "to": "microcanonico.html#sec:contato-termico", "kind": "lógica" },
-    { "from": "microcanonico.html#sec:temperatura-microcanonica", "to": "regularidades.html#prop:chebyshev", "kind": "lógica" }
+    { "from": "microcanonico.html#sec:temperatura-microcanonica", "to": "regularidades.html#prop:chebyshev", "kind": "lógica" },
+    { "from": "canonico.html#sec:pesos-reservatorio", "to": "microcanonico.html#sec:postulado-microcanonico", "kind": "lógica" },
+    { "from": "canonico.html#sec:expansao-reservatorio", "to": "microcanonico.html#def:entropias-microcanonicas", "kind": "lógica" },
+    { "from": "canonico.html#sec:derivacao-gibbs", "to": "flutuacoes.html#prop:dominada", "kind": "lógica" },
+    { "from": "canonico.html#sec:funcao-particao", "to": "flutuacoes.html#prop:gerador", "kind": "aplicação" },
+    { "from": "canonico.html#sec:grande-canonico", "to": "microcanonico.html#sec:relacoes-termodinamicas", "kind": "lógica" },
+    { "from": "variacional.html#sec:simplex-variacional", "to": "canonico.html#sec:funcao-particao", "kind": "aprofundamento" }
   ],
-  "pending": [
-    {
-      "from": "variacional.html#sec:simplex-variacional",
-      "question": "Determinação da lei de máxima entropia com média prescrita. O capítulo demonstra existência e unicidade; o cálculo explícito pertence ao princípio variacional de Gibbs."
-    }
-  ]
+  "pending": []
 }

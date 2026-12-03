@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{2 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Um sistema em contato térmico admite várias energias, embora
+a energia do conjunto permaneça fixa. Contamos os estados que
+o reservatório oferece a cada microestado e deduzimos a lei
+canônica controlando a expansão de sua entropia. A curvatura
+mede a primeira correção de um reservatório finito. A mesma
+contagem leva à função de partição, à fatorização e ao ensemble
+grande canônico quando há também troca de partículas.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{9}
+\input{sections/09-canonico}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

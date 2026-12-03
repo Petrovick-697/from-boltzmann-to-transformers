@@ -66,5 +66,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 9 · Ensemble microcanônico', entry: 'sec:microcanonico',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'liouville.html', previousLabel: 'O teorema de Liouville e o problema do equilíbrio',
+    next: 'canonico.html', nextLabel: 'O ensemble canônico e a distribuição de Gibbs',
+  }),
+  Object.freeze({
+    id: 'canonico', source: 'canonico.tex', html: 'canonico.html', pdf: 'canonico.pdf',
+    scripts: Object.freeze(['canonical.js', 'canonical-lab.js']),
+    label: 'Capítulo 10 · Ensemble canônico', entry: 'sec:canonico',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'microcanonico.html', previousLabel: 'O ensemble microcanônico',
   }),
 ]);

@@ -137,6 +137,7 @@ export function webFiles() {
     ['phase-space.cjs', 'phase-space.js'], ['phase-space-lab.js', 'phase-space-lab.js'],
     ['liouville.cjs', 'liouville.js'], ['liouville-lab.js', 'liouville-lab.js'],
     ['microcanonical.cjs', 'microcanonical.js'], ['microcanonical-lab.js', 'microcanonical-lab.js'],
+    ['canonical.cjs', 'canonical.js'], ['canonical-lab.js', 'canonical-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
