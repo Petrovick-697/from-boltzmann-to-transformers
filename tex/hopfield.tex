@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma rede de Hopfield recupera informação fazendo evoluir uma
+configuração binária. O Hamiltoniano de Ising fornece a energia,
+e a regra hebbiana escolhe as interações a partir dos padrões.
+A variação da energia em uma atualização isolada explica por
+que a rede assíncrona se estabiliza. Um ciclo síncrono e a
+recuperação de uma única memória delimitam o alcance do resultado.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{17}
+\input{sections/17-hopfield}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

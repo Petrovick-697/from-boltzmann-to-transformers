@@ -1,0 +1,70 @@
+<div class="hopfield-interactive" data-hopfield-interactive hidden>
+<div class="hopfield-setup">
+<div>
+<label for="hopfield-scenario">Configuração da rede</label>
+<select id="hopfield-scenario">
+<option value="recuperacao">Memória de 5 sinais</option>
+<option value="ciclo">2 neurônios sem viés</option>
+<option value="vies">2 neurônios com viés</option>
+</select>
+</div>
+<dl class="hopfield-parameters">
+<div><dt data-hopfield-reference-label>Memória armazenada</dt><dd data-hopfield-pattern></dd></div>
+<div><dt>Interações e viés</dt><dd class="hopfield-couplings"><span data-hopfield-weights></span><span data-hopfield-bias></span></dd></div>
+</dl>
+<fieldset>
+<legend>Pista inicial. Pressione um sinal para invertê-lo.</legend>
+<div class="hopfield-spins" data-hopfield-spins>
+<button type="button"></button>
+<button type="button"></button>
+<button type="button"></button>
+<button type="button"></button>
+<button type="button"></button>
+</div>
+</fieldset>
+<div class="hopfield-actions">
+<button type="button" data-hopfield-step>Avançar um passo</button>
+<button type="button" data-hopfield-reset>Voltar à pista</button>
+</div>
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 182" role="img" aria-label="Energia nos passos mais recentes, em escala vertical fixa para a configuração escolhida">
+<path class="microcanonical-axes" d="M57 20V143H324"></path>
+<g class="microcanonical-labels">
+<text x="15" y="23">E</text>
+<text x="27" y="41" text-anchor="middle" data-hopfield-high></text>
+<text x="27" y="141" text-anchor="middle" data-hopfield-low></text>
+<text x="57" y="163" text-anchor="middle" data-hopfield-start>0</text>
+<text x="306" y="163" text-anchor="middle" data-hopfield-end></text>
+<text x="321" y="171">t</text>
+</g>
+<polyline class="hopfield-curve hopfield-parallel" data-hopfield-parallel></polyline>
+<polyline class="hopfield-curve hopfield-cyclic" data-hopfield-cyclic></polyline>
+<circle class="hopfield-cyclic-dot" r="4" data-hopfield-cyclic-dot></circle>
+<rect class="hopfield-parallel-dot" width="11" height="11" data-hopfield-parallel-dot></rect>
+</svg>
+</div>
+<figcaption class="plot-legend hopfield-key">
+<span><i class="hopfield-cyclic-key" aria-hidden="true"></i> Cíclica</span>
+<span><i class="hopfield-parallel-key" aria-hidden="true"></i> Simultânea</span>
+</figcaption>
+</figure>
+<div class="hopfield-results fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<p>Passo <span data-hopfield-time></span></p>
+<div class="hopfield-summary">
+<div>
+<h3>Atualização cíclica</h3>
+<p data-hopfield-cyclic-state></p>
+<p data-hopfield-cyclic-energy></p>
+<p data-hopfield-cyclic-info></p>
+</div>
+<div>
+<h3>Atualização simultânea</h3>
+<p data-hopfield-parallel-state></p>
+<p data-hopfield-parallel-energy></p>
+<p data-hopfield-parallel-info></p>
+</div>
+</div>
+</div>
+</div>

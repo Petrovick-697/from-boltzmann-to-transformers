@@ -242,6 +242,34 @@
 .ad-table { width:100%; border-collapse:collapse; font-size:14px }
 .ad-table th,.ad-table td { padding:8px 4px; text-align:center; border-bottom:1px solid var(--line) }
 .ad-table thead th { color:var(--muted); font-weight:600 }
+.hopfield-setup { display:grid; gap:14px; padding:20px; background:var(--soft) }
+.hopfield-setup label { display:block; margin-bottom:6px }
+.hopfield-setup select,.hopfield-setup button { min-height:44px; max-width:100%; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit }
+.hopfield-setup button { cursor:pointer }
+.hopfield-setup select { width:100% }
+.hopfield-setup fieldset { min-width:0; margin:0; padding:0; border:0 }
+.hopfield-setup legend { margin-bottom:6px; padding:0 }
+.hopfield-parameters { display:grid; gap:8px; margin:0 }
+.hopfield-parameters dt { color:var(--muted); font-size:14px }
+.hopfield-parameters dd { margin:4px 0 0 }
+.hopfield-couplings { display:flex; flex-wrap:wrap; column-gap:14px }
+.hopfield-spins,.hopfield-actions { display:flex; flex-wrap:wrap; gap:6px }
+.hopfield-spins { gap:4px }
+.hopfield-spins button { width:44px; padding-inline:4px }
+.hopfield-spins button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent) }
+.hopfield-actions button:first-child { background:var(--accent); border-color:var(--accent); color:var(--paper) }
+.hopfield-chart { max-width:440px }
+.hopfield-curve { fill:none; stroke-width:1.8; vector-effect:non-scaling-stroke }
+.hopfield-cyclic { stroke:var(--accent) }
+.hopfield-parallel { stroke:var(--ink); stroke-dasharray:5 4 }
+.hopfield-cyclic-dot { fill:var(--accent) }
+.hopfield-parallel-dot { fill:none; stroke:var(--ink); stroke-width:1.4; vector-effect:non-scaling-stroke }
+.hopfield-key .hopfield-cyclic-key { height:0; border-top:2px solid var(--accent) }
+.hopfield-key .hopfield-parallel-key { height:0; border-top:2px dashed var(--ink) }
+.hopfield-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.chapter .hopfield-results p { margin:0 0 8px }
+.chapter .hopfield-results h3 { margin:0 0 10px; font-size:16px }
+.chapter .hopfield-summary p:last-child { margin-bottom:0 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -269,6 +297,8 @@
   .plot-legend { font-size:14px }
   .monte-carlo-controls,.monte-carlo-visual,.neural-controls { grid-template-columns:minmax(0,1fr) }
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
+  .hopfield-setup { padding:16px }
+  .hopfield-summary { grid-template-columns:minmax(0,1fr) }
 }
 @media print {
   [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive],[data-information-interactive],[data-learning-interactive],[data-xor-interactive],[data-ad-interactive] { display:none !important }
@@ -278,4 +308,5 @@
   .hero h1 { font-size:40px }
   .chapter h2 { break-after:avoid }
   .chapter p { orphans:3; widows:3 }
+  [data-hopfield-interactive] { display:none !important }
 }

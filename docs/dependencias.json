@@ -116,7 +116,17 @@
     { "from": "redes-neurais.html#sec:backpropagation", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" },
     { "from": "redes-neurais.html#sec:descida-gradiente-redes", "to": "aprendizagem.html#sec:otimizacao-aprendizagem", "kind": "lógica" },
     { "from": "redes-neurais.html#sec:descida-estocastica-redes", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
-    { "from": "redes-neurais.html#sec:gradientes-profundos", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica" }
+    { "from": "redes-neurais.html#sec:gradientes-profundos", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica" },
+    { "from": "hopfield.html#sec:hopfield", "to": "ising.html#def:hamiltoniano-ising", "kind": "motivação" },
+    { "from": "hopfield.html#sec:configuracoes-hopfield", "to": "ising.html#sec:configuracoes-ising", "kind": "aplicação" },
+    { "from": "hopfield.html#sec:rede-interagente-hopfield", "to": "redes-neurais.html#sec:neuronio-artificial", "kind": "generalização" },
+    { "from": "hopfield.html#sec:rede-interagente-hopfield", "to": "redes-neurais.html#sec:rede-multicamada", "kind": "motivação" },
+    { "from": "hopfield.html#sec:correspondencia-ising-hopfield", "to": "ising.html#def:hamiltoniano-ising", "kind": "lógica" },
+    { "from": "hopfield.html#sec:correspondencia-ising-hopfield", "to": "canonico.html#sec:derivacao-gibbs", "kind": "motivação" },
+    { "from": "hopfield.html#sec:campo-local-hopfield", "to": "ising.html#sec:campos-ising", "kind": "aplicação" },
+    { "from": "hopfield.html#prop:convergencia-hopfield", "to": "hopfield.html#prop:monotonicidade-hopfield", "kind": "lógica" },
+    { "from": "hopfield.html#lab-hopfield", "to": "hopfield.html#sec:sincrona-hopfield", "kind": "aplicação" },
+    { "from": "hopfield.html#lab-hopfield", "to": "hopfield.html#sec:recuperacao-hopfield", "kind": "aplicação" }
   ],
   "pending": []
 }

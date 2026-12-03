@@ -131,5 +131,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 17 · Redes neurais', entry: 'sec:redes-neurais',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'aprendizagem.html', previousLabel: 'O problema matemático da aprendizagem',
+    next: 'hopfield.html', nextLabel: 'Das interações de Ising às redes de Hopfield',
+  }),
+  Object.freeze({
+    id: 'hopfield', source: 'hopfield.tex', html: 'hopfield.html', pdf: 'hopfield.pdf',
+    scripts: Object.freeze(['hopfield.js', 'hopfield-lab.js']),
+    label: 'Capítulo 18 · Redes de Hopfield', entry: 'sec:hopfield',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'redes-neurais.html', previousLabel: 'Redes neurais como objetos matemáticos',
   }),
 ]);

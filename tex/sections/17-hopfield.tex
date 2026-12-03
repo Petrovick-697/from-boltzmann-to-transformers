@@ -1,0 +1,526 @@
+\section{Das interações de Ising às redes de Hopfield}
+\label{sec:hopfield}
+
+Como reconstruir uma palavra a partir de uma pista corrompida?
+Em \href{ising.pdf#def:hamiltoniano-ising}{Ising}, as interações
+eram dadas. Agora vamos escolhê-las para que a dinâmica
+recupere um padrão.
+
+\subsection{O problema da memória endereçável por conteúdo}
+\label{sec:memoria-enderecavel}
+
+Podemos recuperar um item de uma lista usando seu índice.
+Quando a consulta é um fragmento do próprio item, o índice
+em geral está ausente. Suponha que um circuito receba
+\((-1,+1,-1,+1,-1)\), enquanto a palavra previamente gravada
+era \((+1,+1,-1,+1,-1)\). Para corrigir o primeiro sinal,
+o circuito precisa que os outros quatro forneçam evidência
+coletiva sobre o valor que deveria estar ali.
+
+Uma estratégia consiste em percorrer uma lista e comparar a
+consulta com cada padrão. A rede de Hopfield realiza uma
+construção diferente. Os padrões determinam os pesos das
+interações, a consulta é convertida no estado inicial da rede
+e a resposta é a configuração atingida após sucessivas
+atualizações. O artigo de \citet{hopfield-1982} formula essa
+ideia como uma propriedade coletiva de unidades binárias.
+A reconstrução aqui usa estados em \(\{-1,+1\}\) e uma ordem
+cíclica explícita para examinar as condições de convergência.
+
+\subsection{Armazenamento e recuperação de padrões}
+\label{sec:armazenamento-hopfield}
+
+Sejam \(\xi^1,\ldots,\xi^p\) os \(p\) padrões de \(N\) sinais.
+O armazenamento é a escolha de uma matriz de pesos \(W\) e de
+vieses \(b\). Durante a recuperação, esses parâmetros são
+fixos. A rede parte de uma pista \(s(0)\) e atualiza as
+coordenadas de \(s\). Se a pista veio de \(\xi^\nu\), dizemos
+que houve recuperação exata quando o estado final é
+\(\xi^\nu\).
+
+Há dois requisitos distintos no projeto da rede. O primeiro
+é que um padrão intacto permaneça como está quando qualquer
+coordenada for consultada. O segundo é que as pistas de
+interesse cheguem até ele. Para uma ordem de atualização
+fixada, chamamos de \emph{bacia de atração} de um ponto fixo
+o conjunto de estados iniciais que chegam a ele. A definição
+permite formular a tarefa em termos concretos. Desejamos
+que certas perturbações de um padrão pertençam à sua bacia.
+Para testar primeiro uma dessas propriedades, precisamos
+especificar como uma única coordenada muda.
+
+\subsection{Estados binários e configurações neuronais}
+\label{sec:configuracoes-hopfield}
+
+A codificação \(s_i\in\{-1,+1\}\) se obtém de uma variável de
+ativação binária \(a_i\in\{0,1\}\) pela relação \(s_i=2a_i-1\).
+Uma configuração da rede é \(s=(s_1,\ldots,s_N)\) e há \(2^N\)
+configurações possíveis. É o mesmo espaço discreto das
+\href{ising.pdf#sec:configuracoes-ising}{configurações de Ising}.
+Nessa codificação, \(s_i\xi_i^\mu\) vale \(+1\) para um
+acordo e \(-1\) para um desacordo. Se \(d_{\mathrm H}\)
+conta quantas coordenadas diferem, segue a relação.
+
+\phantomsection
+\label{eq:hamming-hopfield}
+\[
+ (\xi^\mu)^{\mathsf T}s=N-2d_{\mathrm H}(s,\xi^\mu).
+\]
+A soma dos produtos fornece uma medida de proximidade
+entre a pista e uma memória. Precisaremos descobrir
+como uma unidade isolada pode explorar essa informação
+sem consultar a palavra inteira.
+
+\subsection{Redes de neurônios interagentes}
+\label{sec:rede-interagente-hopfield}
+
+No \href{redes-neurais.pdf#sec:neuronio-artificial}{neurônio
+de limiar}, a entrada é um vetor e a saída depende do sinal
+de uma combinação afim. Aqui as entradas do neurônio \(i\)
+são os estados dos outros neurônios. Quando \(i\) muda, passa
+a fornecer outra entrada a quem recebe seu sinal. Os pesos
+são fixos, mas os sinais circulam.
+
+Na \href{redes-neurais.pdf#sec:rede-multicamada}{rede
+multicamada} do capítulo anterior, a saída era obtida
+percorrendo uma sequência de camadas. A recorrência introduz
+outra questão matemática. Uma aplicação da regra produz
+um novo estado que ainda pode mudar. Para prever a saída,
+temos de acompanhar a trajetória até saber se ela para,
+oscila ou depende da ordem das atualizações.
+
+\subsection{Matrizes de interação sináptica}
+\label{sec:matriz-sinaptica-hopfield}
+
+Escrevemos \(W_{ij}\) para a influência de \(j\) sobre \(i\).
+Se \(W_{ij}>0\), a contribuição de \(j\) favorece \(s_i=s_j\).
+Se \(W_{ij}<0\), favorece \(s_i=-s_j\).
+O viés \(b_i\) adiciona uma preferência independente dos
+vizinhos. O modelo clássico deste capítulo impõe
+\[
+ W_{ij}=W_{ji},\qquad W_{ii}=0 .
+\]
+A primeira condição faz a influência entre duas unidades
+ser recíproca. A segunda deixa a escolha de \(s_i\) depender
+dos outros sinais e do viés. Ambas são escolhas estruturais
+da rede que vamos analisar.
+
+A mesma matriz pode representar um grafo esparso, com muitos
+pesos nulos, ou uma rede densa. Para a memória associativa
+usaremos em geral pares de índices quaisquer. Essa liberdade
+permite que dois sinais distantes na representação de um
+padrão se influenciem diretamente.
+
+\subsection{Correspondência formal com Hamiltonianos de Ising}
+\label{sec:correspondencia-ising-hopfield}
+
+No \href{ising.pdf#def:hamiltoniano-ising}{Hamiltoniano de
+Ising com interações a pares}, uma aresta de peso \(J_{ij}\)
+contribui com \(-J_{ij}s_is_j\) e um campo local externo
+contribui com \(-b_i s_i\). Podemos incluir qualquer par
+no grafo, com \(J_{ij}=0\) onde não houver interação.
+A energia resultante é
+
+\phantomsection
+\label{eq:hamiltoniano-hopfield}
+\[
+ \mathcal H(s)=-\sum_{i<j}J_{ij}s_is_j-\sum_i b_i s_i .
+\]
+Se queremos interpretar o grafo como uma rede, o acoplamento
+da aresta torna-se o peso recíproco \(W_{ij}=W_{ji}=J_{ij}\)
+e o campo externo torna-se o viés \(b_i\). O espaço de estados
+e o valor da energia em cada estado são preservados.
+
+O Hamiltoniano fornece uma comparação entre estados.
+A regra de evolução ainda precisa ser escolhida. Uma
+\href{canonico.pdf#sec:derivacao-gibbs}{distribuição canônica}
+daria probabilidades a todas as configurações acessíveis.
+Aqui uma trajetória parte de uma pista particular. Vamos
+construir sua transição de um passo procurando o sinal que
+reduz a energia quando os outros ficam temporariamente fixos.
+
+\subsection{Campo local e atualização neuronal}
+\label{sec:campo-local-hopfield}
+
+Reunamos em \(\mathcal H\) apenas os termos que contêm
+\(s_i\). Cada vizinho contribui com um produto \(-s_i W_{ij}s_j\),
+mesmo quando o par aparece na soma como \((j,i)\). Assim,
+
+\phantomsection
+\label{eq:campo-hopfield}
+\[
+ h_i(s)=\sum_{j\ne i}W_{ij}s_j+b_i .
+\]
+Fixados os vizinhos, a energia é \(-s_i h_i(s)\) mais uma
+constante. O sinal do campo escolhe o menor dos dois valores.
+Quando \(h_i=0\), há empate e mantemos o sinal anterior.
+Escrevemos \(u_i(s)\) para a nova coordenada.
+
+\phantomsection
+\label{eq:atualizacao-hopfield}
+\[
+ u_i(s)=
+ \begin{cases}
+  +1 & h_i(s)>0,\\
+  -1 & h_i(s)<0,\\
+  s_i & h_i(s)=0 .
+ \end{cases}
+\]
+A relação com o
+\href{ising.pdf#sec:campos-ising}{campo efetivo de Ising}
+é direta. O efeito do restante da configuração sobre uma
+coordenada é resumido por um número. Em particular, vários
+vizinhos podem se reforçar ou se cancelar na soma.
+
+\subsection{Construção da função de energia de Hopfield}
+\label{sec:energia-hopfield}
+
+Ao escrever em forma matricial, o par \(i,j\) aparece como
+\(W_{ij}s_i s_j\) e como \(W_{ji}s_j s_i\). Dividimos a parte
+quadrática por dois para recuperar a energia das arestas.
+O termo linear já contém cada índice uma única vez.
+
+\phantomsection
+\label{eq:energia-hopfield}
+\[
+ E(s)=-\tfrac12 s^{\mathsf T}Ws-b^{\mathsf T}s .
+\]
+Essa é a função de energia de Hopfield na convenção adotada
+aqui. Uma constante aditiva preserva todas as comparações.
+Multiplicar \(W\) e \(b\) pelo mesmo escalar positivo altera
+a escala de \(E\) e preserva os sinais dos campos.
+
+Há duas pistas sobre as hipóteses da construção. Para uma
+matriz qualquer, \(s^{\mathsf T}Ws\) enxerga somente a parte
+simétrica de \(W\), pois \(s^{\mathsf T}(W-W^{\mathsf T})s=0\).
+Já o campo calculado a partir de uma linha de \(W\) enxerga
+também sua parte antissimétrica. Além disso, como \(s_i^2=1\),
+uma diagonal altera \(E\) por uma constante, mas alteraria o
+campo se fosse incluída na atualização. A simetria e a
+exclusão das autointerações alinham as duas descrições.
+
+\subsection{Regra hebbiana de armazenamento}
+\label{sec:regra-hebbiana-hopfield}
+
+Para armazenar um único padrão \(\xi\) com \(b=0\), desejamos
+que o neurônio \(j\), quando estiver em \(\xi_j\), contribua
+para empurrar \(i\) na direção de \(\xi_i\). Escolher
+\(W_{ij}=\xi_i\xi_j/N\) para \(i\ne j\) faz a contribuição
+\(W_{ij}\xi_j\) valer \(\xi_i/N\). Como há \(N-1\) termos
+iguais, \(h_i(\xi)=(N-1)\xi_i/N\). Quando \(N\geq2\), o
+padrão intacto é estritamente estável para cada atualização.
+
+Com várias memórias, somamos as contribuições a cada par.
+
+\phantomsection
+\label{eq:hebb-hopfield}
+\[
+ W_{ij}=\frac1N\sum_{\mu=1}^{p}\xi_i^\mu\xi_j^\mu
+ \quad (i\ne j).
+\]
+Mantemos \(W_{ii}=0\).
+Cada memória reforça o peso para sinais iguais e o
+enfraquece para sinais diferentes. O fator \(1/N\) mantém a
+contribuição alinhada de um padrão ao campo da ordem da
+unidade à medida que \(N\) cresce. Somar produtos de pares
+é uma escolha de armazenamento. Em particular, o campo
+favorável produzido por uma memória pode ser contrariado
+pelas demais.
+
+\subsection{Interpretação geométrica dos pesos hebbianos}
+\label{sec:geometria-hebb-hopfield}
+
+Se \(X\) é a matriz com colunas \(\xi^1,\ldots,\xi^p\), a
+matriz \(XX^{\mathsf T}/N\) reúne os produtos de pares.
+Sua diagonal vale \(p/N\) porque cada sinal tem quadrado
+igual a um. Subtraindo a diagonal e definindo as
+sobreposições \(m_\mu(s)=(\xi^\mu)^{\mathsf T}s/N\), obtemos,
+para \(b=0\),
+
+\phantomsection
+\label{eq:energia-sobreposicoes-hopfield}
+\begin{align*}
+ W&=\tfrac1N XX^{\mathsf T}-\tfrac pN I,\\
+ E(s)&=\tfrac p2-\tfrac N2\sum_{\mu=1}^{p}m_\mu(s)^2 .
+\end{align*}
+De fato, \(X^{\mathsf T}s\) reúne os produtos internos,
+e \(s^{\mathsf T}s=N\) torna a correção diagonal constante.
+Cada \(m_\mu\) é o produto interno dos vetores unitários
+\(s/\sqrt N\) e \(\xi^\mu/\sqrt N\). Pela
+\hyperref[eq:hamming-hopfield]{relação com a distância de Hamming},
+ele decresce de \(+1\) a \(-1\)
+quando passamos do próprio padrão para sua inversão.
+Como \(E\) envolve quadrados, a energia favorece grandes
+módulos das sobreposições. Por isso, para \(b=0\), as
+energias de \(s\) e \(-s\) coincidem.
+
+Se as colunas são mutuamente ortogonais, \(XX^{\mathsf T}/N\)
+é a projeção ortogonal sobre o espaço gerado pelas memórias.
+Logo \(W\xi^\nu=(1-p/N)\xi^\nu\). Para \(p<N\) cada padrão
+é um ponto fixo estrito. No limite \(p=N\) dessa construção
+ortogonal, \(W=0\) e a regra de empate conserva toda pista.
+A escolha dos pesos que favorece uma memória também precisa
+produzir margens locais que a distingam das outras
+configurações.
+
+\subsection{Dinâmica determinística assíncrona}
+\label{sec:assincrona-hopfield}
+
+Definimos \(U_i(s)\) como o estado obtido ao substituir
+somente \(s_i\) por \(u_i(s)\). Escolhida uma sequência
+de índices \(i_0,i_1,\ldots\), a evolução é
+\[
+ s(t+1)=U_{i_t}(s(t)).
+\]
+Cada campo é calculado com o estado atual. Logo a mudança
+em um passo pode afetar o campo consultado no passo seguinte.
+Usaremos em exemplos a ordem cíclica \(1,2,\ldots,N,1,\ldots\).
+Uma passagem pelos \(N\) índices é uma \emph{varredura}.
+
+Considere duas unidades com \(W_{12}=W_{21}=1\) e \(b=0\).
+Partindo de \((+1,-1)\), atualizar primeiro a coordenada
+\(1\) produz \((-1,-1)\). Se a coordenada \(2\) for a
+primeira, obtemos \((+1,+1)\). Cada um desses estados
+permanece fixo nas consultas seguintes. Até com os mesmos
+pesos e a mesma pista, a ordem pode decidir qual resposta
+será encontrada.
+
+\subsection{Atualização síncrona e possibilidade de ciclos}
+\label{sec:sincrona-hopfield}
+
+Na política síncrona, todos os campos são calculados
+com a configuração antiga. Depois substituímos todos
+os sinais de uma vez. Para as duas unidades do exemplo,
+cada uma toma o sinal da outra. A pista \((+1,-1)\)
+produz \((-1,+1)\) e esta produz \((+1,-1)\).
+A energia é \(+1\) nos dois estados do ciclo.
+
+Acrescentemos \(b=(1/2,0)\) mantendo os mesmos pesos.
+Os dois estados ainda trocam entre si, pois o viés
+\(1/2\) é insuficiente para inverter a escolha feita
+pelo campo de magnitude \(1\) vindo do outro neurônio.
+Agora \(E(+1,-1)=1/2\) e \(E(-1,+1)=3/2\).
+Esse passo simultâneo pode \emph{aumentar} a energia,
+embora cada uma das duas trocas decididas isoladamente
+a reduzisse no estado de partida.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Política, \(b=0\)} & \(\boldsymbol{s(1)}\) &
+\(\boldsymbol{E(s(1))}\)\\
+\hline
+Primeiro índice \(1\) & \((-1,-1)\) & \(-1\)\\
+Primeiro índice \(2\) & \((+1,+1)\) & \(-1\)\\
+Passo simultâneo & \((-1,+1)\) & \(+1\)\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Funções de Lyapunov}
+\label{sec:lyapunov-hopfield}
+
+Para controlar trajetórias, procuramos uma função escalar
+que diminua em cada transição da família de atualizações.
+Chamaremos \(V\) de função de Lyapunov comum quando
+\(V(U_i(s))\le V(s)\) para todo \(s,i\). Neste problema,
+a propriedade decisiva é a desigualdade estrita para
+\(U_i(s)\ne s\). Se uma sequência de mudanças retornasse
+ao estado de partida, retornaria ao mesmo valor de \(V\),
+o que entraria em conflito com a redução estrita.
+
+O ciclo síncrono com energia constante mostra por que
+somente a desigualdade não estrita é insuficiente.
+Para provar convergência assíncrona, vamos mostrar que
+\(E\) fornece precisamente a propriedade estrita quando
+a atualização efetivamente troca um sinal.
+
+\subsection{Demonstração da monotonicidade da energia}
+\label{sec:monotonicidade-hopfield}
+
+\begin{proposition}[Variação em uma atualização isolada]
+\label{prop:monotonicidade-hopfield}
+Para \(W=W^{\mathsf T}\) com diagonal nula e
+\(s'=U_i(s)\), vale
+
+\phantomsection
+\label{eq:variacao-energia-hopfield}
+\[
+ \Delta E=-(s_i'-s_i)h_i(s)\le 0 .
+\]
+Aqui \(\Delta E=E(s')-E(s)\).
+Na política que mantém \(s_i\) quando \(h_i=0\), a
+desigualdade é estrita sempre que \(s'\ne s\).
+\end{proposition}
+
+\begin{proof}
+Seja \(\delta=s_i'-s_i\) e \(e_i\) o \(i\)-ésimo vetor
+da base canônica. Temos \(s'=s+\delta e_i\). Na diferença
+entre as partes quadráticas, sobram os dois termos
+mistos e o termo quadrático em \(\delta\).
+\begin{align*}
+ \Delta E&=-\tfrac12\delta e_i^{\mathsf T}Ws
+           -\tfrac12\delta s^{\mathsf T}We_i\\
+          &\quad-\tfrac12\delta^2 W_{ii}-\delta b_i .
+\end{align*}
+Por simetria, os dois termos mistos são iguais.
+Como \(W_{ii}=0\), desaparece o termo em \(\delta^2\).
+Assim \(\Delta E=-\delta((Ws)_i+b_i)=-\delta h_i(s)\).
+Se houve troca, então \(s_i'=-s_i\), \(h_i(s)\ne0\) e
+\(s_i' h_i(s)=|h_i(s)|\). Portanto
+\(\Delta E=-2|h_i(s)|<0\). Se não houve troca,
+\(\delta=0\) e \(\Delta E=0\).
+\end{proof}
+
+Para uma mudança de várias coordenadas, ponha
+\(d=s'-s\). A mesma expansão dá
+\[
+ \Delta E=-d^{\mathsf T}(Ws+b)-\tfrac12 d^{\mathsf T}Wd .
+\]
+O primeiro termo agrega as variações isoladas calculadas
+no estado antigo. O segundo corrige a energia dos pares
+em que os dois sinais foram trocados, e seu sinal pode
+ser positivo. No exemplo sem viés, a partir de \((+1,-1)\),
+os dois termos são \(-4\) e \(+4\). O cancelamento explica
+a energia constante do ciclo.
+
+As hipóteses da proposição têm consequências distintas.
+Se \(W_{12}=1\), \(W_{21}=-1\), \(b=0\) e a diagonal é
+nula, as consultas \(2,1,2,1\) levam \((+1,+1)\) por
+\((+1,-1)\), \((-1,-1)\), \((-1,+1)\) e de volta ao início.
+A recorrência vem dos sinais incompatíveis das interações.
+Com um único neurônio e \(W_{11}=-1\), incluir a
+autointeração no campo faz o sinal alternar, mesmo com a
+energia constante. Um peso diagonal poderia ser aceito
+na expressão de \(E\) se fosse excluído do campo. Por fim,
+se em \(h_i=0\) a regra mandasse inverter o sinal, um
+neurônio de campo sempre nulo poderia oscilar com
+\(\Delta E=0\). A convenção de desempate escolhida
+elimina esse movimento sem custo.
+
+\subsection{Convergência para estados estacionários}
+\label{sec:convergencia-hopfield}
+
+Um estado é estacionário para a rede quando
+\(U_i(s)=s\) para todo \(i\). Com o desempate adotado,
+isso equivale a \(s_i h_i(s)\geq 0\) em cada coordenada.
+Pela variação de energia, a condição equivale também a
+ser um mínimo local no hipercubo, no sentido de que
+nenhum vizinho a distância de Hamming \(1\) tem energia
+menor. O mínimo é estrito se todas as desigualdades
+para os vizinhos forem estritas.
+
+\begin{proposition}[Estabilização assíncrona]
+\label{prop:convergencia-hopfield}
+Para a dinâmica da
+\hyperref[prop:monotonicidade-hopfield]{proposição anterior}, se cada índice
+é consultado infinitas vezes, a configuração alcança um
+ponto fixo após um número finito de passos.
+\end{proposition}
+
+\begin{proof}
+Após cada troca, a energia é menor que antes e por isso
+nenhum estado visitado antes de uma troca pode reaparecer
+depois dela. Há \(2^N\) estados, logo ocorrem no máximo
+\(2^N-1\) trocas. A partir da última delas, ou desde o
+início se não houve trocas, o estado fica constante.
+Se existisse alguma coordenada instável nesse estado,
+ela seria consultada posteriormente, por hipótese,
+e produziria outra troca. Logo todas são estáveis.
+\end{proof}
+
+Na ordem cíclica, uma varredura inteira sem trocas
+certifica a estacionariedade. Uma consulta isolada
+sem troca certifica apenas que a coordenada consultada
+ficou como estava. A hipótese sobre a sequência é
+necessária para a garantia geral. Se \(W=0\),
+\(b=(1,1)\), \(s(0)=(+1,-1)\) e só consultamos \(i=1\),
+o estado permanece constante embora \(i=2\) pudesse mudar.
+
+O resultado fornece um ponto fixo que pode depender da
+pista e da ordem de atualização. A energia pode ter
+outros mínimos locais e a descida só inspeciona um
+vizinho por vez. Para recuperar uma memória, é preciso
+ainda determinar quais pistas levam ao mínimo desejado.
+
+\subsection{Recuperação de padrões corrompidos}
+\label{sec:recuperacao-hopfield}
+
+Para uma única memória \(\xi\), use a regra hebbiana com
+\(b=0\), \(N\geq 2\), e escreva \(r_i=\xi_i s_i\). Seja
+\(M=\sum_i r_i\) o excesso de acordos sobre desacordos.
+Excluindo \(i\) da soma que define seu campo, obtemos
+
+\phantomsection
+\label{eq:maioria-hopfield}
+\[
+ \xi_i h_i(s)=\tfrac{M-r_i}{N}.
+\]
+Se \(M>0\), toda coordenada correta tem \(r_i=+1\) e
+\(M-r_i\ge 0\), logo será mantida. Para uma coordenada
+incorreta temos \(r_i=-1\), de modo que \(M-r_i>0\).
+Assim que ela é consultada, torna-se correta e \(M\)
+aumenta em dois. Por indução esse raciocínio se aplica
+em todos os passos seguintes. Uma primeira varredura
+que visite todos os índices corrige todos os erros.
+
+Como \(M=N-2d_{\mathrm H}(s,\xi)\), o critério
+\(M>0\) equivale a \(d_{\mathrm H}(s,\xi)<N/2\).
+Para \(M<0\), o mesmo argumento com \(-\xi\)
+leva ao padrão invertido. Quando \(M=0\), o primeiro
+índice consultado troca de sinal, pois
+\(\xi_i h_i(s)=-r_i/N\). A troca leva a \(M=-2r_i\),
+e a partir daí o destino é determinado pela maioria.
+O empate global é portanto decidido pela ordem,
+mesmo usando uma regra que conserva o sinal quando
+o \emph{campo local} é nulo.
+
+Por exemplo, seja \(\xi=(+1,+1,-1,+1,-1)\) e inverta
+somente o primeiro sinal. Inicialmente \(M=3\) e
+\(h_1=4/5\). A primeira consulta na ordem cíclica
+corrige o erro, elevando \(M\) a \(5\). Da expressão
+da energia em termos das sobreposições, neste caso
+\(E=(1-M^2/N)/2\), obtemos
+
+\phantomsection
+\label{eq:exemplo-recuperacao-hopfield}
+\[
+ E\bigl(s(0)\bigr)=-\tfrac25,\qquad
+ E(\xi)=-2 .
+\]
+Portanto \(\Delta E=-8/5\).
+O cálculo coincide com \(-2h_1\), previsto pela
+variação local. Se invertermos três dos cinco
+sinais, \(M=-1\) e a rede converge a \(-\xi\).
+O destino é estacionário em ambos os casos,
+embora apenas um seja a palavra que gerou a pista.
+
+\hypertarget{lab-hopfield}{\textbf{Bancada web.}
+Compare a atualização cíclica com a simultânea partindo
+da mesma pista. Na rede de cinco sinais, inverta um,
+dois ou três sinais e acompanhe a recuperação. Na rede
+de dois sinais, escolha a pista \((+1,-1)\) e observe o
+ciclo síncrono. Com viés no primeiro neurônio, compare
+os valores \(1/2\) e \(3/2\) nos dois estados do ciclo.
+Cada passo consulta um índice na trajetória cíclica e
+todos os índices na simultânea.}
+
+Quando as memórias se superpõem, a estabilidade de
+cada uma precisa ser verificada. Como exemplo, aplique
+a regra hebbiana a estes três padrões de quatro sinais.
+\[
+ \begin{array}{c|rrrr}
+ &1&2&3&4\\\hline
+ \xi^1&+1&+1&+1&+1\\
+ \xi^2&-1&+1&+1&+1\\
+ \xi^3&-1&-1&+1&+1
+ \end{array}
+\]
+A primeira linha de \(W\) tem entradas fora da diagonal
+tais que \(4(W_{12},W_{13},W_{14})=(1,-1,-1)\). Logo o
+campo \(h_1(\xi^1)=-1/4\) manda trocar o primeiro sinal
+da própria memória \(\xi^1\). A energia continua descendo
+quando a atualização é assíncrona. O que falhou foi
+a escolha dos pesos para essa tarefa. Medir como vários
+padrões competem no campo local é o problema estatístico
+que essa construção deixa em aberto.

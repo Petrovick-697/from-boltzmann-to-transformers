@@ -146,6 +146,7 @@ export function webFiles() {
     ['information.cjs', 'information.js'], ['information-lab.js', 'information-lab.js'],
     ['learning.cjs', 'learning.js'], ['learning-lab.js', 'learning-lab.js'],
     ['neural.cjs', 'neural.js'], ['neural-lab.js', 'neural-lab.js'],
+    ['hopfield.cjs', 'hopfield.js'], ['hopfield-lab.js', 'hopfield-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
