@@ -20,6 +20,12 @@ def main():
     destinations = {name: reader.named_destinations for name, reader in readers.items()}
     errors = []
     links = {"internos": 0, "entre_pdfs": 0}
+    targets = manifest.get("targets")
+    if targets is not None:
+        for name in readers:
+            for label in targets[name]:
+                if label not in destinations[name]:
+                    errors.append(f"{name}: rótulo LaTeX sem destino nomeado → {label}")
 
     for name, reader in readers.items():
         for number, page in enumerate(reader.pages, 1):
@@ -46,7 +52,10 @@ def main():
 
     if errors:
         raise SystemExit("Destinos PDF ausentes:\n" + "\n".join(errors))
-    print(json.dumps({"pdfs": len(readers), **links}, ensure_ascii=False))
+    report = {"pdfs": len(readers), **links}
+    if targets is not None:
+        report["rotulos"] = sum(len(labels) for labels in targets.values())
+    print(json.dumps(report, ensure_ascii=False))
 
 
 if __name__ == "__main__":

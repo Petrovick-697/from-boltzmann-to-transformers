@@ -30,6 +30,29 @@ export function inputHashes() {
   return Object.fromEntries(files.sort().map(file => [portablePath(sourceRoot, file), sha256(fs.readFileSync(file))]));
 }
 
+function scientificTargets() {
+  const tex = path.join(sourceRoot, 'tex');
+  return Object.fromEntries(documents.map(document => {
+    const targets = new Set();
+    function collect(name, ancestors = []) {
+      if (ancestors.includes(name)) throw new Error('Inclusão LaTeX circular: ' + name);
+      const source = fs.readFileSync(path.join(tex, name), 'utf8');
+      // Auditar os comandos explícitos da edição. Pandoc e Tectonic
+      // verificam o que cada mecanismo produz a partir dessas declarações.
+      for (const [, command, value] of source.matchAll(/^[ \t]*\\(input|label|hypertarget)\{([\w:/.-]+)\}/gm)) {
+        if (command === 'input') {
+          collect(value.endsWith('.tex') ? value : value + '.tex', [...ancestors, name]);
+        } else {
+          if (targets.has(value)) throw new Error('Rótulo LaTeX duplicado em ' + document.source + ': ' + value);
+          targets.add(value);
+        }
+      }
+    }
+    collect(document.source);
+    return [document.pdf, [...targets]];
+  }));
+}
+
 function run(executable, args, cwd, extraEnv = {}, input) {
   const result = spawnSync(executable, args, {
     cwd, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
@@ -186,6 +209,7 @@ function atomicWrite(file, data) {
 
 export function build() {
   const inputs = inputHashes();
+  const targets = scientificTargets();
   // Só gravar a edição depois que ambos os compiladores concluírem sem erro.
   const outputs = webFiles();
   for (const document of documents) outputs[document.pdf] = compilePdf(document);
@@ -196,6 +220,7 @@ export function build() {
   atomicWrite(path.join(publicRoot, 'build.json'), JSON.stringify({
     schema: 1, tools: { pandoc: '3.8.3', tectonic: '0.15.0' }, inputs,
     outputs: Object.fromEntries(Object.entries(outputs).map(([file, data]) => [file, sha256(data)])),
+    targets,
   }, null, 2) + '\n');
   verify();
   console.log('Unidades compiladas: cada página e PDF vêm do mesmo LaTeX.');
@@ -208,6 +233,9 @@ export function verify(directory = publicRoot) {
   }
   if (JSON.stringify(manifest.inputs) !== JSON.stringify(inputHashes())) {
     throw new Error('Os fontes mudaram. Recompile a edição antes de usar os derivados.');
+  }
+  if (JSON.stringify(manifest.targets) !== JSON.stringify(scientificTargets())) {
+    throw new Error('O inventário de destinos está ausente ou desatualizado. Recompile a edição.');
   }
   for (const [file, hash] of Object.entries(manifest.outputs)) {
     if (sha256(fs.readFileSync(path.join(directory, file))) !== hash) {

@@ -6,7 +6,7 @@ const { test } = require('node:test');
 test('publicação: páginas, notas, PDFs e recursos funcionam no subcaminho do GitHub Pages', async () => {
   const { verify, publicRoot } = await import('../scripts/build.mjs');
   const { documents } = await import('../scripts/documents.mjs');
-  const { outputs } = verify();
+  const { outputs, targets } = verify();
   const host = 'https://preview.invalid';
   const prefix = '/from-boltzmann-to-transformers/';
   const anchors = new Map();
@@ -16,7 +16,11 @@ test('publicação: páginas, notas, PDFs e recursos funcionam no subcaminho do 
     const ids = [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/gi)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, 'Identificador duplicado em ' + unit.html);
     assert.ok(ids.includes(unit.entry), 'A âncora da unidade mudou: ' + unit.entry);
-    anchors.set(unit.html, new Set(ids));
+    const pageAnchors = new Set(ids);
+    for (const label of targets[unit.pdf]) {
+      assert.ok(pageAnchors.has(label), 'Rótulo LaTeX ausente em ' + unit.html + ': ' + label);
+    }
+    anchors.set(unit.html, pageAnchors);
     pages.set(unit.html, html);
   }
   for (const unit of documents) {
@@ -48,6 +52,7 @@ test('publicação: páginas, notas, PDFs e recursos funcionam no subcaminho do 
 
   const { relations, pending } = require('../docs/dependencias.json');
   const logical = new Map();
+  const recorded = new Set();
   function checkNode(node) {
     const [page, id] = node.split('#');
     assert.ok(id && anchors.get(page)?.has(id), 'Destino do grafo ausente: ' + node);
@@ -55,7 +60,10 @@ test('publicação: páginas, notas, PDFs e recursos funcionam no subcaminho do 
   for (const { from, to, kind } of relations) {
     checkNode(from);
     checkNode(to);
-    if (kind === 'lógica') {
+    const key = JSON.stringify([from, to, kind]);
+    assert.ok(!recorded.has(key), 'Relação duplicada: ' + key);
+    recorded.add(key);
+    if (kind === 'lógica' || kind === 'pré-requisito') {
       if (!logical.has(from)) logical.set(from, []);
       logical.get(from).push(to);
     }

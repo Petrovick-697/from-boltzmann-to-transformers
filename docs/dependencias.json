@@ -126,7 +126,19 @@
     { "from": "hopfield.html#sec:campo-local-hopfield", "to": "ising.html#sec:campos-ising", "kind": "aplicação" },
     { "from": "hopfield.html#prop:convergencia-hopfield", "to": "hopfield.html#prop:monotonicidade-hopfield", "kind": "lógica" },
     { "from": "hopfield.html#lab-hopfield", "to": "hopfield.html#sec:sincrona-hopfield", "kind": "aplicação" },
-    { "from": "hopfield.html#lab-hopfield", "to": "hopfield.html#sec:recuperacao-hopfield", "kind": "aplicação" }
+    { "from": "hopfield.html#lab-hopfield", "to": "hopfield.html#sec:recuperacao-hopfield", "kind": "aplicação" },
+    { "from": "probabilidade.html#sec:conjuntas", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "antecipação" },
+    { "from": "liouville.html#sec:reversibilidade", "to": "principios-variacionais.html#sec:kl-continua", "kind": "antecipação" },
+    { "from": "ising.html#sec:quebra-simetria-ising", "to": "flutuacoes.html#def:variancia", "kind": "aplicação" },
+    { "from": "monte-carlo.html#prop:convergencia-markov", "to": "canonico.html#sec:derivacao-gibbs", "kind": "analogia" },
+    { "from": "monte-carlo.html#sec:dinamicas-amostragem", "to": "hopfield.html#sec:gibbs-hopfield", "kind": "antecipação" },
+    { "from": "informacao.html#sec:entropia-diferencial", "to": "liouville.html#sec:reversibilidade", "kind": "aplicação" },
+    { "from": "aprendizagem.html#prop:mv-suporte-finito", "to": "aprendizagem.html#prop:momentos-aprendizagem", "kind": "lógica" },
+    { "from": "aprendizagem.html#prop:mv-suporte-finito", "to": "variacional.html#sec:existencia-variacional", "kind": "lógica" },
+    { "from": "aprendizagem.html#sec:otimizacao-aprendizagem", "to": "principios-variacionais.html#sec:construcao-jaynes", "kind": "generalização" },
+    { "from": "redes-neurais.html#sec:descida-estocastica-redes", "to": "aprendizagem.html#sec:otimizacao-aprendizagem", "kind": "lógica" },
+    { "from": "hopfield.html#sec:gibbs-hopfield", "to": "monte-carlo.html#sec:amostragem-gibbs", "kind": "lógica" },
+    { "from": "hopfield.html#sec:gibbs-hopfield", "to": "hopfield.html#prop:monotonicidade-hopfield", "kind": "lógica" }
   ],
   "pending": []
 }

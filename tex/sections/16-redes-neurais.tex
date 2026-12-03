@@ -733,18 +733,41 @@ eles também têm flutuações em torno
 do passo de gradiente completo.
 Sob suavidade do objetivo ao longo
 dos passos possíveis, a cota de
-descida pode ser aplicada a
-\(-\eta G_B\) antes da média.
-O termo linear esperado é
-\(-\eta\|\nabla F(\theta)\|^2\).
-Já a cota do termo quadrático
-inclui \(\E[\|G_B\|^2\mid\theta]\),
-que depende tanto da norma
-do gradiente completo quanto
-da variabilidade do minilote.
-Isso explica por que passo,
-tamanho do minilote e ruído
-precisam ser considerados juntos.
+descida usa o deslocamento aleatório
+\(-\eta G_B\). Suponha que a mesma
+constante de Lipschitz \(M\) para
+o gradiente vale em todos os segmentos
+possíveis. Escreva \(g=\nabla F(\theta)\).
+Expandir o quadrado em torno de \(g\)
+elimina o termo cruzado em esperança,
+pois \(\E[G_B-g\mid\theta]=0\).
+A esperança do quadrado da norma
+de \(G_B-g\) é a soma das variâncias
+de suas coordenadas. Logo
+\[
+ \E[\|G_B\|^2\mid\theta]
+ =\|g\|^2+\frac{\operatorname{tr}\Sigma(\theta)}{B}.
+\]
+Inserir essa identidade na cota
+da \href{aprendizagem.pdf#sec:otimizacao-aprendizagem}{descida por suavidade}
+torna explícito o efeito dos dois termos.
+Denote por \(\Delta=\E[F(\theta^+)\mid\theta]-F(\theta)\)
+a mudança esperada no objetivo.
+\[
+\begin{aligned}
+\Delta &\le -\eta(1-M\eta/2)\|g\|^2\\
+ &\quad+\frac{M\eta^2}{2B}\operatorname{tr}\Sigma(\theta).
+\end{aligned}
+\]
+Para \(0<\eta<2/M\), a primeira
+parcela favorece a descida.
+Já a segunda cresce com a
+variabilidade dos gradientes individuais
+e cai ao aumentar o minilote.
+Perto de um ponto com \(g=0\),
+a cota pode deixar de certificar
+descida média, mesmo que a estimativa
+do gradiente tenha média correta.
 
 \subsection{Instabilidade dos gradientes em redes profundas}
 \label{sec:gradientes-profundos}

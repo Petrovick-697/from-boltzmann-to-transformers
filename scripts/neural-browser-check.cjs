@@ -45,10 +45,14 @@ async function checkInteractive(browser, url, width) {
     );
     assert.deepEqual(wide, []);
     if (width === 320) {
-      const link = page.locator('a[href="aprendizagem.html#sec:otimizacao-aprendizagem"]');
-      const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()]);
-      await popup.locator('[id="sec:otimizacao-aprendizagem"]').waitFor({ state: 'attached' });
-      await popup.close();
+      const links = await page.locator('a[href="aprendizagem.html#sec:otimizacao-aprendizagem"]').all();
+      assert.ok(links.length > 0);
+      for (const link of links) {
+        const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+        try {
+          await popup.locator('[id="sec:otimizacao-aprendizagem"]').waitFor({ state: 'attached' });
+        } finally { await popup.close(); }
+      }
     }
     assert.deepEqual(errors, []);
   } finally { await page.close(); }

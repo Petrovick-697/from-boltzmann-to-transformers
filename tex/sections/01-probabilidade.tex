@@ -763,6 +763,11 @@ Quando \(p_Y(y)>0\), a distribuição condicional de \(X\), dado \(Y=y\), é
 A soma sobre \(x\in S\) é um porque o numerador, somado, é exatamente
 \(p_Y(y)\). Se \(p_Y(y)=0\), cada entrada da coluna também é zero; a
 normalização não define a distribuição condicional nessa coluna.
+Podemos completá-la com qualquer vetor de probabilidade se quisermos
+uma tabela definida para todo \(y\). Ao reconstruir a lei conjunta
+por \(p_{X\mid Y}(x\mid y)p_Y(y)\), todas essas escolhas dão zero
+na coluna. Essa liberdade em eventos nulos reaparece na
+\href{flutuacoes.pdf#def:esperanca-condicional}{definição de esperança condicional}.
 
 Nesse contexto finito, dizemos que \(X\) e \(Y\) são independentes se,
 para todos \(U\subseteq S\) e \(V\subseteq T\), os eventos

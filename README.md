@@ -62,10 +62,13 @@ na fonte e o `\label` semântico no destino. A edição web converte o nome
 do arquivo pelo registro de unidades. Para navegar entre PDFs, mantenha-os
 na mesma pasta e use um leitor que aceite links relativos entre documentos.
 O comando `python scripts/check-pdf-links.py`, com `pypdf` instalado,
-confere os destinos nos PDFs compilados. O [grafo](docs/dependencias.json)
+confere as anotações de link e os rótulos LaTeX declarados no manifesto
+da edição. O teste de publicação confere os mesmos rótulos nas páginas
+HTML. O [grafo](docs/dependencias.json)
 registra dependências e retomadas usando o par página e âncora.
-A [revisão transversal](docs/revisoes/2026-12-02.md) registra as
-alterações científicas e as conferências da edição.
+Os registros de revisão descrevem as alterações científicas e as
+conferências da edição. [Primeira revisão transversal](docs/revisoes/2026-12-02.md) ·
+[Revisão transversal até Hopfield](docs/revisoes/2026-12-03-transversal-ate-hopfield.md)
 
 ## Atualizações
 

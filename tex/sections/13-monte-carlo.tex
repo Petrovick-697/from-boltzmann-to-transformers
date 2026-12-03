@@ -150,16 +150,20 @@ linha de \(P^r\) pode ser escrita como
 com \(R\) estocástica quando \(\varepsilon<1\).
 Se \(\varepsilon=1\), todas as linhas já são \(u\).
 Em um bloco de \(r\) passos, duas leis ganham
-a mesma parte \(\varepsilon u\). Como aplicar uma
-matriz estocástica à parte restante pode no
-máximo manter a distância em variação total,
+a mesma parte \(\varepsilon u\). Ao comparar as
+duas leis, essa parcela se cancela. A parcela
+restante passa por \(R\), que pode no máximo
+manter a distância em variação total,
 \[
 d_{\mathrm{TV}}(\mu P^r,\nu P^r)
 \le(1-\varepsilon)d_{\mathrm{TV}}(\mu,\nu).
 \]
-Aqui \(d_{\mathrm{TV}}(\mu,\nu)=\tfrac12\sum_x|\mu(x)-\nu(x)|\),
-e a contração para \(R\) segue da desigualdade
+Aqui \(d_{\mathrm{TV}}(\mu,\nu)=\tfrac12\sum_x|\mu(x)-\nu(x)|\).
+A contração para \(R\) segue da desigualdade
 triangular e da soma unitária de cada linha.
+É a mesma distância usada para controlar a
+\href{canonico.pdf#sec:derivacao-gibbs}{aproximação do reservatório finito},
+agora entre leis que evoluem por um mesmo núcleo.
 Fazer \(\nu=\pi\) e repetir a contração prova a
 convergência. Passos adicionais preservam o limite
 pois também são contrações. Duas leis estacionárias
@@ -554,6 +558,17 @@ produza médias com incerteza administrável.
 O número de tentativas então mede trabalho
 computacional, e trocar a regra de atualização
 pode mudar a autocorrelação com o mesmo alvo.
+
+Uma mesma energia também pode orientar a
+\href{hopfield.pdf#sec:energia-hopfield}{dinâmica determinística de Hopfield}.
+O campo local é o mesmo quando escolhemos os
+mesmos acoplamentos, mas a regra de atualização
+fixa o objetivo computacional. A regra de Gibbs
+atribui probabilidades às duas orientações.
+Na dinâmica de Hopfield, cada consulta procura
+reduzir a energia preservando o sinal em caso
+de empate. A \href{hopfield.pdf#sec:gibbs-hopfield}{comparação no limite de temperatura baixa}
+mostra quando as duas regras concordam.
 
 A distinção prepara as máquinas de Boltzmann
 \citep{ackley-boltzmann}. Nelas, os pesos das

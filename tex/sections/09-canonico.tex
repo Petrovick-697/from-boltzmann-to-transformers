@@ -225,13 +225,17 @@ no expoente é, portanto,
 Ele é adimensional, pois \(k_{\mathrm B}\)
 e \(C_\star\) têm unidade \(\mathrm J/\mathrm K\).
 Para \(C_\star>0\), entregar energia \(x>0\)
-ao sistema esfria o reservatório. A inclinação
-\(f'\) aumenta e o peso do estado de energia
-mais alta fica abaixo da previsão tangente,
-quando comparamos pesos com a mesma
-referência. O termo quadrático mede essa
-resposta finita. Para \(C_\star<0\), seu
-sinal se inverte. O resto cúbico e os
+ao sistema desloca o reservatório para um
+valor maior de \(f'\), ao menos localmente.
+No ramo de temperatura positiva, isso descreve
+um resfriamento. Para comparar também ramos de
+temperatura negativa, a variável ordenada no
+critério de \href{microcanonico.pdf#sec:temperatura-microcanonica}{troca térmica} é \(\beta=f'\).
+Com a mesma referência, a curvatura negativa
+reduz o peso do estado de energia mais alta
+em relação à previsão tangente, na ordem
+quadrática. Para \(C_\star<0\), a correção
+quadrática tem sinal oposto. O resto cúbico e os
 termos seguintes medem variações da própria
 curvatura ao longo da transferência.
 
@@ -286,30 +290,68 @@ e^{-2\delta}
 \]
 A mesma comparação vale para as leis
 condicionadas a uma janela com essa cota.
-Para comparar as leis globais, devemos
-também controlar a probabilidade fora
-dela e verificar cortes de suporte.
+Para recuperar uma comparação global, denote
+por \(P\) a lei exata e por \(Q\) a canônica.
+A distância em variação total
+\(d_{\mathrm{TV}}(P,Q)\) é o maior módulo de
+\(P(A)-Q(A)\) entre eventos \(A\). Para leis
+com densidades, equivale à metade da integral
+do módulo da diferença, pois suas partes
+positiva e negativa têm a mesma integral.
+
+Se a janela \(B\) tem massa positiva nas duas
+leis, \(d_{\mathrm{TV}}(P,P(\cdot\mid B))=P(B^{\mathrm c})\).
+De fato, para cada evento \(A\), a diferença
+das probabilidades é
+\(P(A\cap B^{\mathrm c})-P(B^{\mathrm c})P(A\mid B)\).
+Seu módulo é no máximo \(P(B^{\mathrm c})\),
+valor atingido em \(A=B^{\mathrm c}\).
+Na janela, a razão de densidades fornece
+\(d_{\mathrm{TV}}(P(\cdot\mid B),Q(\cdot\mid B))
+\le (e^{2\delta}-1)/2\), integrando o módulo
+da diferença e dividindo por dois. Portanto
+\[
+\begin{aligned}
+d_{\mathrm{TV}}(P,Q)
+&\le P(B^{\mathrm c})+Q(B^{\mathrm c})\\
+&\quad+\tfrac12(e^{2\delta}-1).
+\end{aligned}
+\]
+Esse limite separa a qualidade da expansão
+dentro da janela do peso perdido nas caudas.
+Um corte de energia do reservatório pode dar
+\(P(B^{\mathrm c})=0\) mesmo quando \(Q\)
+atribui peso apreciável fora de \(B\).
 
 Para um sistema finito, se todas as suas
 energias se tornam acessíveis, \(\beta_\star\)
 converge a \(\beta\) e \(M_2\) tende a zero
 na faixa que as contém, os pesos
 normalizados convergem à lei canônica.
-Com energias ilimitadas, uma condição
-suficiente adicional é a seguinte.
-Escolha \(E_\star\) como limite inferior,
-de modo que \(x\ge0\). Se \(f\) é côncava
-em todo o intervalo acessível a partir
-de \(u_\star\), o peso relativo é limitado
-pela tangente \(e^{-\beta_\star x}\).
-Estenda o peso exato por zero fora de
-seu suporte. Com \(\beta_\star\ge \beta_{\min}>0\),
-suportes que acabam incluindo cada energia finita e
+Para energias ilimitadas acima, uma condição
+suficiente usa a mesma expansão local e um
+majorante global. Mantenha o sistema e sua medida
+\(\lambda_S\) fixos, e escolha \(E_\star\) como limite
+inferior, de modo que \(x\ge0\).
+Ao aumentar o reservatório, suponha que cada
+janela fixa \(0\le x\le L\) se torne acessível,
+que a cota \(M_2\) dessa janela tenda a zero
+e que \(\beta_\star\to\beta\). Isso dá
+convergência pontual dos pesos relativos.
+Se \(f\) é côncava em todo o intervalo
+entre a energia de referência e as
+energias acessíveis do banho, a tangente
+limita esses pesos por \(e^{-\beta_\star x}\).
+Fora do suporte, o peso exato é zero.
+Com \(\beta_\star\ge\beta_{\min}>0\) e
 \(\int e^{-\beta_{\min}x}\,d\lambda_S<\infty\),
 a \href{flutuacoes.pdf#prop:dominada}{convergência dominada}
-passa o limite pontual para o normalizador
-e para a lei em \(L^1\). Nessa situação,
-a cauda deixa de ser uma hipótese implícita.
+dá convergência dos pesos em \(L^1(\lambda_S)\).
+As integrais convergem para o normalizador
+canônico, que é positivo para uma medida de
+referência não nula. Dividir pelas
+respectivas integrais preserva a convergência
+em \(L^1\), e portanto em variação total.
 
 Voltemos aos três estados do início.
 Escolha um gás ideal monoatômico com

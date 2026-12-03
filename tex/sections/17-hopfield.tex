@@ -339,6 +339,7 @@ a atualização efetivamente troca um sinal.
 \label{sec:monotonicidade-hopfield}
 
 \begin{proposition}[Variação em uma atualização isolada]
+\phantomsection
 \label{prop:monotonicidade-hopfield}
 Para \(W=W^{\mathsf T}\) com diagonal nula e
 \(s'=U_i(s)\), vale
@@ -411,6 +412,7 @@ menor. O mínimo é estrito se todas as desigualdades
 para os vizinhos forem estritas.
 
 \begin{proposition}[Estabilização assíncrona]
+\phantomsection
 \label{prop:convergencia-hopfield}
 Para a dinâmica da
 \hyperref[prop:monotonicidade-hopfield]{proposição anterior}, se cada índice
@@ -442,6 +444,49 @@ pista e da ordem de atualização. A energia pode ter
 outros mínimos locais e a descida só inspeciona um
 vizinho por vez. Para recuperar uma memória, é preciso
 ainda determinar quais pistas levam ao mínimo desejado.
+
+\phantomsection
+\label{sec:gibbs-hopfield}
+\textbf{A mesma energia sob atualização de Gibbs.}
+Fixe os vizinhos de \(i\) e use a mesma energia para
+definir uma lei canônica em temperatura positiva.
+As contribuições que independem de \(s_i\) se cancelam
+na \href{monte-carlo.pdf#sec:amostragem-gibbs}{probabilidade condicional de Gibbs}.
+Assim, a razão entre os pesos de \(s_i=+1\) e \(s_i=-1\)
+é \(e^{2\beta h_i(s)}\). Normalizar os dois pesos dá
+\[
+ \Prob_\beta(s_i=+1\mid s_{-i})
+ =\frac{1}{1+e^{-2\beta h_i(s)}}.
+\]
+Aqui \(s_{-i}\) é o vetor dos demais sinais.
+Na consulta de um sítio com \(h_i(s)\ne 0\), a
+probabilidade de escolher o sinal do campo tende a um
+quando \(\beta\to+\infty\). No empate, ambos os pesos são
+iguais para todo \(\beta\). O limite sorteia o sinal,
+enquanto a convenção de Hopfield o conserva.
+É justamente a conservação no empate que torna
+cada troca uma descida \hyperref[prop:monotonicidade-hopfield]{estrita}.
+
+O limite da \emph{lei} canônica descreve outra
+operação. Se \(E_{\min}\) é o mínimo global no
+hipercubo finito, podemos dividir todos os pesos
+por \(e^{-\beta E_{\min}}\). Os pesos dos minimizadores
+ficam iguais a um, e cada peso acima do mínimo
+tende a zero. A lei-limite é uniforme sobre os
+mínimos globais. A prova de estabilização de
+Hopfield chega a um mínimo de um passo a partir
+da pista, que pode ter energia maior que \(E_{\min}\).
+
+Na rede de dois neurônios com acoplamento \(1\)
+e viés \(b=(1/2,0)\), parta de \((+1,-1)\) e
+consulte primeiro o neurônio \(1\). A rede fica
+em \((-1,-1)\), com energia \(-1/2\). O mínimo
+global \((+1,+1)\) tem energia \(-3/2\).
+Na \href{hopfield.html#lab-hopfield}{bancada}, o painel da
+atualização cíclica permite reproduzir esse
+passo. A lei canônica no limite de temperatura
+nula, por sua vez, concentra todo o peso
+em \((+1,+1)\).
 
 \subsection{Recuperação de padrões corrompidos}
 \label{sec:recuperacao-hopfield}

@@ -475,11 +475,18 @@ K & \text{Cadeia} & \text{Campo médio}\\
 
 Em campo exatamente nulo, a lei de Gibbs de qualquer
 grafo finito é invariante sob \(s\mapsto-s\).
-Sua média de magnetização é zero mesmo se as
-configurações mais prováveis tiverem quase todos
-os spins alinhados. Para perguntar se um sentido
-pode persistir no sistema macroscópico, a ordem
-das operações deve ser especificada.
+Escreva \(M_N(s)=N^{-1}\sum_i s_i\) para a magnetização
+de uma configuração e \(m_N=\langle M_N\rangle\) para
+sua média. A inversão troca o sinal de \(M_N\) e
+impõe \(m_N=0\). Se a lei de \(M_N\) concentra
+seu peso perto de dois valores opostos, a média
+zero vem do cancelamento entre os dois picos.
+A \href{flutuacoes.pdf#def:variancia}{variância} \(\langle M_N^2\rangle\)
+discrimina essa situação de uma lei concentrada
+perto de zero, mesmo sem introduzir um campo.
+Para perguntar se um sentido pode persistir no
+sistema macroscópico, a ordem das operações deve
+ser especificada.
 \[
 \begin{aligned}
 m_+(T)&=\lim_{h\downarrow0}\lim_{N\to\infty}m_N(T,h),\\

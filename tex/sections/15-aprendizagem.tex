@@ -626,9 +626,80 @@ Em um domínio convexo onde valem as
 derivadas, isso torna a perda convexa.
 Se a Hessiana é positiva definida
 em todo esse domínio, há no máximo
-um mínimo. Atingi-lo ainda exige
-condições de existência, como
-compacidade dos subníveis apropriados.
+um mínimo. Para entender quando
+esse mínimo é atingido, retomemos
+a \href{principios-variacionais.pdf#sec:construcao-jaynes}{questão das médias extremas},
+agora com mais de uma estatística.
+
+\begin{proposition}[Existência do ajuste em suporte finito]
+\phantomsection
+\label{prop:mv-suporte-finito}
+Suponha suporte finito fixo com pesos de referência
+\(w_x>0\), \(t_x=T(x)\) e todo parâmetro natural
+\(\theta\in\R^d\) admissível.
+Existe um estimador de máxima verossimilhança
+finito exatamente quando \(\overline T\)
+está no interior relativo do conjunto convexo
+\(C=\operatorname{conv}\{t_x\}\).
+A lei ajustada é única. O parâmetro é único a
+menos de direções em que \(\theta\cdot t_x\)
+muda pela mesma constante para todo \(x\).
+\end{proposition}
+
+\begin{proof}
+Escreva \(V=\operatorname{span}\{t_x-t_{x_0}\}\)
+para um ponto fixo \(x_0\) do suporte.
+Direções em \(V^\perp\) acrescentam a mesma constante
+ao expoente de todos os pesos, que sai na
+normalização. Basta ajustar \(\theta\in V\).
+Pela \hyperref[prop:momentos-aprendizagem]{identidade de momentos},
+um mínimo finito precisa satisfazer
+\(\E_\theta T=\overline T\).
+Como a lei tem peso positivo em cada \(x\),
+sua média permite pequenas variações em \(V\).
+Para vê-lo, escolha uma base entre os vetores
+\(t_x-t_{x_0}\) e varie ligeiramente os pesos dos
+pontos correspondentes, compensando o total no
+peso de \(x_0\). Isso preenche uma vizinhança
+da média dentro do espaço afim de \(C\).
+Logo \(\overline T\) tem de ser interior em relação
+a esse espaço.
+
+Reciprocamente, se \(\overline T\) está no interior
+relativo e \(V\ne\{0\}\), existe \(r>0\) tal que
+\(\overline T+r\theta/\|\theta\|\in C\) para todo
+\(\theta\in V\) não nulo. A soma que define \(A\)
+contém o termo do ponto que maximiza
+\(\theta\cdot t_x\). Como esse máximo também
+domina o valor de \(\theta\) em toda combinação
+convexa dos \(t_x\), obtemos
+\[
+ A(\theta)-\theta\cdot\overline T
+ \ge r\|\theta\|+\ln\min_x w_x.
+\]
+Pelo \href{variacional.pdf#sec:existencia-variacional}{critério de coercividade},
+a perda contínua atinge o mínimo em \(V\).
+A Hessiana é positiva definida em \(V\), pois
+uma variância \(\Var_\theta(v\cdot T)\) nula
+significaria que \(v\cdot t_x\) é constante
+em todo o suporte, isto é, \(v\in V^\perp\).
+Isso dá unicidade em \(V\). Se \(V=\{0\}\), o
+convexo tem um único ponto, o modelo tem uma
+única lei e a perda é constante em \(\theta\).
+\end{proof}
+
+Essa é a versão de suporte finito da
+parametrização por médias em famílias
+exponenciais \citep[seção 3.4]{wainwright-jordan}.
+
+A perda pode, portanto, ser estritamente
+convexa e ter seu melhor valor só no limite.
+Para Bernoulli em coordenada natural, quando todas
+as observações são sucessos, \(\overline T=1\)
+e o ajuste só chega a probabilidade um quando
+o parâmetro natural tende a \(+\infty\).
+O problema está no alvo da equação de momentos,
+mesmo que o algoritmo execute passos corretos.
 
 A condição de primeira ordem também
 sugere como construir um passo.

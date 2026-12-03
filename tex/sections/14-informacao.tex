@@ -473,7 +473,14 @@ D(p_t\Vert q_t)&\le tD(p\Vert q)\\
 &\quad+(1-t)D(p'\Vert q').
 \end{aligned}
 \]
-De fato, no índice \(i\), as duas parcelas da
+Nos extremos \(t=0\) e \(t=1\), o lado direito
+se reduz à divergência com peso um e vale igualdade.
+Para \(0<t<1\), se uma das divergências
+do lado direito é infinita, a cota já vale.
+Quando ambas são finitas, \(q_t(i)=0\)
+implica que os quatro pesos nesse índice
+são nulos, de modo que o omitimos.
+Nos outros índices, as duas parcelas da
 soma logarítmica têm numeradores \(tp_i\) e
 \((1-t)p_i'\), e denominadores \(tq_i\) e
 \((1-t)q_i'\). Somar as desigualdades em \(i\)
@@ -650,6 +657,12 @@ Se a primeira lei dá massa positiva
 a um conjunto nulo para a segunda, a
 divergência é infinita em ambas as
 coordenadas \citep[capítulo 8]{cover-thomas}.
+Em particular, aplicar uma mesma mudança
+de coordenadas à lei microscópica e à sua
+referência preserva a
+\href{liouville.pdf#sec:reversibilidade}{entropia fina relativa}.
+Escolher outra lei de referência ou
+agrupar os dados em células altera a comparação.
 
 Uma forma de recuperar a interpretação discreta
 é quantizar \(X\). Suponha \(f\) contínua em
