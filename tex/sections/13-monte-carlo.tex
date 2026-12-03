@@ -1,0 +1,578 @@
+\section{Dinâmica estocástica e simulação de sistemas estatísticos}
+\label{sec:monte-carlo}
+
+Se conhecemos a energia de cada configuração, conhecemos seus
+pesos relativos. Para uma rede grande, somá-los pode custar mais
+do que conseguimos calcular. Procuramos um processo que use
+esses pesos localmente e produza médias de equilíbrio a partir
+de uma sequência de configurações.
+
+\subsection{O problema computacional da função de partição}
+\label{sec:custo-particao}
+
+No ensemble canônico, para \(\beta=(k_{\mathrm B}T)^{-1}\),
+a probabilidade de uma configuração \(x\) é
+\(\pi(x)=e^{-\beta H(x)}/Z\), com \(T>0\).
+Calcular \(Z\) diretamente em uma rede de \(N\) spins
+requer somar \(2^N\) pesos. A
+\href{ising.pdf#sec:transferencia-ising}{matriz de transferência da cadeia}
+faz essa soma sem enumerar as configurações, aproveitando
+a geometria unidimensional. Em uma rede quadrada,
+a versão que transfere linhas inteiras precisa
+registrar a configuração de uma linha. Para largura
+\(L\), isso já significa \(2^L\) estados de fronteira.
+
+Podemos trocar a pergunta. Para estimar
+\(\langle f\rangle_\pi=\sum_x\pi(x)f(x)\), é suficiente gerar
+configurações com as frequências adequadas e fazer uma média.
+Num espaço finito em que as energias são finitas,
+a razão
+\[
+\frac{\pi(y)}{\pi(x)}
+=e^{-\beta[H(y)-H(x)]}
+\]
+elimina \(Z\). Para uma inversão de spin, a diferença
+de energia depende somente de um sítio e seus vizinhos.
+Essa informação é suficiente para construir transições
+locais. O desafio é demonstrar que suas consequências
+globais correspondem à distribuição desejada.
+
+\subsection{Cadeias de Markov}
+\label{sec:cadeia-markov}
+
+Escolher a configuração seguinte a partir da configuração
+atual permite evitar uma lista global de pesos. Seja
+\(X_t\) a configuração após \(t\) atualizações, com
+valores em um conjunto finito \(\Omega\).
+
+\begin{definition}[Propriedade de Markov]
+\phantomsection
+\label{def:cadeia-markov}
+Em histórias de probabilidade positiva, a lei de \(X_{t+1}\)
+condicionada à história até \(X_t\) depende dela apenas
+pelo estado \(X_t\). A cadeia é homogênea no tempo se essa
+lei condicional for a mesma em todos os passos.
+\end{definition}
+
+A propriedade é sobre a distribuição \emph{condicional}.
+Duas configurações sucessivas podem ser muito parecidas.
+Se a atualização escolhe só um spin, no máximo um sítio
+muda por passo. Para a cadeia homogênea, uma lei
+inicial e as probabilidades de um passo determinam
+a lei de toda trajetória.
+
+\subsection{Matrizes de transição}
+\label{sec:matriz-transicao}
+
+Usaremos leis como vetores-linha. Defina
+\(P(x,y)=\Prob(X_{t+1}=y\mid X_t=x)\).
+A matriz \(P\) tem entradas não negativas e cada
+linha soma um. A lei \(\mu_t\) de \(X_t\) evolui por
+\(\mu_{t+1}=\mu_tP\). Condicionar ao estado intermediário
+\(z\) explica a multiplicação de matrizes.
+\[
+P^2(x,y)=\sum_z P(x,z)P(z,y).
+\]
+Em geral, \(P^n(x,y)\) é a probabilidade de ir de
+\(x\) a \(y\) em \(n\) passos. O expoente \(n\) conta
+atualizações. A distribuição \(\mu_0P^n\) é a lei
+de um estado no tempo \(n\), enquanto uma trajetória
+contém um estado por tempo.
+
+\subsection{Distribuições estacionárias}
+\label{sec:estacionaria-markov}
+
+Se prepararmos muitas cópias com a lei \(\pi\) e aplicarmos
+um passo a cada uma, queremos que a fração esperada em
+cada estado continue dada por \(\pi\). Isso exige
+\[
+\pi P=\pi .
+\]
+Tal lei é \emph{estacionária}. A configuração de
+cada cópia ainda pode mudar. Em um conjunto finito
+sempre existe ao menos uma lei estacionária.
+Para vê-lo, faça a média das leis
+\(\mu_0,\mu_0P,\ldots,\mu_0P^{n-1}\) e denote-a por
+\(\nu_n\). Então \(\nu_nP-\nu_n=(\mu_0P^n-\mu_0)/n\),
+que tende a zero. A compacidade do simplex
+fornece uma subsequência convergente e a continuidade
+da multiplicação por \(P\) torna seu limite estacionário.
+
+Por exemplo, em dois estados \(A,B\), escreva
+\(P(A,B)=a\) e \(P(B,A)=c\), com \(a,c>0\).
+A igualdade \(\pi(A)a=\pi(B)c\) dá
+\(\pi(A)=c/(a+c)\) e \(\pi(B)=a/(a+c)\).
+O resultado inclui \(a=c=1\). Nesse extremo,
+uma cadeia iniciada em \(A\) alterna entre os
+dois estados e sua lei no tempo \(n\) oscila.
+O exemplo separa a existência de uma lei estacionária
+da questão de alcançá-la.
+
+\subsection{Irredutibilidade e aperiodicidade}
+\label{sec:irredutibilidade}
+
+Uma cadeia é \emph{irredutível} se de qualquer
+estado se pode chegar a qualquer outro por um
+número finito de passos com probabilidade positiva.
+Isso permite mover massa entre todos os estados.
+Uma lei estacionária de uma cadeia finita
+irredutível é positiva em todo estado, pois
+qualquer estado de massa positiva pode enviar
+massa a qualquer outro em algum número de passos.
+O período de um estado é
+\[
+\gcd\{n\ge1:P^n(x,x)>0\}.
+\]
+Numa cadeia irredutível, os períodos coincidem.
+Ela é \emph{aperiódica} se o período comum é um.
+Uma probabilidade positiva de permanecer em algum
+estado basta nesse caso. Na cadeia que alterna
+deterministicamente entre \(A\) e \(B\), apenas
+retornos em tempos pares são possíveis.
+
+\begin{proposition}[Convergência em espaço finito]
+\phantomsection
+\label{prop:convergencia-markov}
+Uma cadeia finita, homogênea, irredutível e
+aperiódica tem uma única lei estacionária \(\pi\).
+Para qualquer lei inicial \(\mu\), \(\mu P^n\)
+converge a \(\pi\) em variação total.
+\end{proposition}
+
+\begin{proof}
+A irredutibilidade e a aperiodicidade garantem
+que existe \(r\) tal que todas as entradas de \(P^r\)
+são positivas \citep[proposição 1.7]{levin-peres-markov}.
+Se \(u\) é a lei uniforme e
+\(\varepsilon=|\Omega|\min_{x,y}P^r(x,y)\), cada
+linha de \(P^r\) pode ser escrita como
+\(\varepsilon u+(1-\varepsilon)R(x,\cdot)\),
+com \(R\) estocástica quando \(\varepsilon<1\).
+Se \(\varepsilon=1\), todas as linhas já são \(u\).
+Em um bloco de \(r\) passos, duas leis ganham
+a mesma parte \(\varepsilon u\). Como aplicar uma
+matriz estocástica à parte restante pode no
+máximo manter a distância em variação total,
+\[
+d_{\mathrm{TV}}(\mu P^r,\nu P^r)
+\le(1-\varepsilon)d_{\mathrm{TV}}(\mu,\nu).
+\]
+Aqui \(d_{\mathrm{TV}}(\mu,\nu)=\tfrac12\sum_x|\mu(x)-\nu(x)|\),
+e a contração para \(R\) segue da desigualdade
+triangular e da soma unitária de cada linha.
+Fazer \(\nu=\pi\) e repetir a contração prova a
+convergência. Passos adicionais preservam o limite
+pois também são contrações. Duas leis estacionárias
+teriam sua distância contraída sem mudar, de modo
+que precisam coincidir.
+\end{proof}
+
+A unicidade já vale sem aperiodicidade. Com
+\(I\) a matriz identidade, a cadeia de transição
+\((I+P)/2\) permanece irredutível, tem laços em
+todos os estados e preserva exatamente as mesmas
+leis que \(P\). Aplicar a proposição a essa cadeia
+prova a unicidade também para a original.
+
+A demonstração estabelece a convergência, mas
+o fator obtido pode dar uma estimativa muito
+imprecisa do número de passos necessário.
+Num sistema grande, construir uma cadeia e
+investigar sua velocidade são problemas distintos.
+
+\subsection{Balanço detalhado}
+\label{sec:balanco-detalhado}
+
+A equação de estacionariedade cancela fluxo total
+em cada estado. Podemos impor uma condição mais
+forte em cada par,
+\[
+\pi(x)P(x,y)=\pi(y)P(y,x).
+\]
+Essa igualdade é o \emph{balanço detalhado}.
+Somar em \(x\) reduz o lado direito a \(\pi(y)\)
+e prova a estacionariedade. Se a cadeia começa
+em \(\pi\), a mesma identidade aplicada passo a
+passo iguala as probabilidades de cada trajetória
+finita e de sua trajetória invertida. Essa é a
+reversibilidade probabilística em equilíbrio.
+Pode haver estacionariedade com circulação.
+Um ciclo dirigido de três estados preserva a
+lei uniforme, embora o fluxo de um par seja
+inteiramente em um único sentido.
+
+Para construir uma cadeia de amostragem, balanço
+detalhado comprova que escolhemos a lei correta.
+A conectividade das transições e seus tempos de
+retorno são verificados além dessa identidade.
+
+\subsection{Amostragem de Monte Carlo}
+\label{sec:amostragem-monte-carlo}
+
+De uma sequência de configurações obtemos o estimador
+\[
+\overline f_n=\frac1n\sum_{t=1}^{n} f(X_t).
+\]
+Se as configurações fossem independentes com lei
+\(\pi\), \(\overline f_n\) teria variância
+\(\Var_\pi(f)/n\). Na amostragem de Monte Carlo por
+cadeias de Markov, as configurações compartilham
+a história. Para uma cadeia finita irredutível,
+o teorema ergódico das cadeias dá
+\(\overline f_n\to\langle f\rangle_\pi\) quase certamente
+de qualquer estado inicial. A aperiodicidade foi
+necessária na proposição para a convergência da
+lei a um tempo fixo. A convergência da média
+temporal também vale no exemplo que alterna
+entre \(A\) e \(B\)
+\citep[capítulo 4]{levin-peres-markov}.
+
+É preciso contabilizar os passos em que a cadeia
+permanece onde está. Um estado do qual se sai
+raramente passa mais tempo na trajetória.
+Se registrássemos apenas as mudanças, alteraríamos
+essa ponderação e, em geral, a lei visitada pelos
+registros. Numa cadeia reversível, por exemplo,
+a cadeia dos saltos tem pesos estacionários
+proporcionais a \(\pi(x)[1-P(x,x)]\), se todos
+os estados têm probabilidade positiva de saída.
+Daí em diante, contaremos atualizações, inclusive
+as que deixam a configuração inalterada.
+
+\subsection{Algoritmo de Metropolis}
+\label{sec:metropolis}
+
+De um estado \(x\), proponha um estado \(y\) pela
+probabilidade \(q(x,y)\). No algoritmo de Metropolis,
+a proposta é simétrica e aceitamos \(y\) com
+\[
+\begin{aligned}
+\Delta H&=H(y)-H(x),\\
+\alpha(x,y)&=\min\{1,e^{-\beta\Delta H}\}.
+\end{aligned}
+\]
+Sorteie um uniforme em \([0,1)\). Se ele for
+menor que \(\alpha(x,y)\), o novo estado é \(y\).
+Em caso contrário, o novo estado permanece \(x\).
+Com \(x\ne y\),
+\(\pi(x)P(x,y)=q(x,y)\min\{\pi(x),\pi(y)\}\).
+A expressão é simétrica, o que prova o balanço
+detalhado. Assim o algoritmo aceita todos os
+movimentos de energia não crescente e reduz a
+frequência dos movimentos que elevam a energia
+\citep{metropolis-1953}.
+
+Se \(q\) for assimétrica, a correção de Hastings
+compara também as duas probabilidades de proposta.
+Quando \(q(x,y)>0\), usa-se
+\[
+\alpha(x,y)=
+\min\left\{1,\frac{\pi(y)q(y,x)}{\pi(x)q(x,y)}\right\}.
+\]
+Se \(q(y,x)=0\), essa proposta é recusada.
+O fluxo agora é o mínimo de
+\(\pi(x)q(x,y)\) e \(\pi(y)q(y,x)\).
+A conectividade precisa ser conferida no grafo
+dos movimentos efetivamente aceitos.
+Em ambas as fórmulas de aceitação, \(Z\) se cancela
+\citep{hastings-1970}.
+
+Para spins de Ising, propor a inversão de um sítio
+sorteado uniformemente dá uma proposta simétrica.
+Todos os pares ligados por uma inversão têm
+probabilidade positiva de transição para parâmetros
+finitos, e qualquer configuração pode ser obtida
+por uma sequência de inversões. Se \(K=b=0\),
+essa versão sempre inverte um spin e alterna a
+paridade do número de spins positivos. Para garantir
+aperiodicidade em todo o domínio da bancada,
+usamos \(P_{\mathrm L}=(I+P)/2\), com \(I\) a identidade.
+Isso equivale a deixar o estado quieto com
+probabilidade \(1/2\) antes de tentar o passo de
+Metropolis. A mistura preserva a mesma lei.
+
+\subsection{Amostragem de Gibbs}
+\label{sec:amostragem-gibbs}
+
+Outra estratégia é escolher um sítio \(i\) e
+sortear diretamente seu novo valor pela lei
+condicional a todos os demais. Se \(x\) e \(y\)
+coincidem fora do sítio \(i\), escrevemos
+\(z=x_{\ne i}=y_{\ne i}\). Seja \(p_z(\sigma)\)
+a probabilidade condicional de \(S_i=\sigma\)
+dado \(S_{\ne i}=z\). A transição \(P_i\) tem fluxo
+\[
+\pi(x)P_i(x,y)
+=\pi(z)p_z(x_i)p_z(y_i).
+\]
+Aqui \(\pi(z)\) é a lei marginal do restante
+da rede. O produto é simétrico em \(x_i,y_i\).
+Os demais pares têm fluxo zero. Logo cada
+atualização de Gibbs satisfaz balanço detalhado.
+Escolher o sítio ao acaso por uma lei fixa
+produz uma mistura reversível. Percorrer os sítios
+em ordem fixa também preserva \(\pi\) a cada ciclo
+completo, pois cada fator a preserva. O núcleo
+composto em geral perde a reversibilidade,
+pois inverter a ordem dos fatores pode alterar o produto
+\citep{geman-geman}.
+
+Para o \href{ising.pdf#sec:hamiltoniano-ising}{Hamiltoniano de Ising},
+fixar os demais spins produz o campo local \(\ell_i(x)\).
+Com \(z=x_{\ne i}\), a probabilidade condicional
+de o novo spin ser \(\sigma\in\{-1,+1\}\) é
+\[
+p_z(\sigma)=\frac{e^{\beta\sigma\ell_i(x)}}{2\cosh(\beta\ell_i(x))}.
+\]
+O sorteio pode devolver o valor atual.
+Se \(x^{(i)}\) inverte apenas \(x_i\) e
+\(\Delta_i H=H(x^{(i)})-H(x)=2x_i\ell_i(x)\),
+a probabilidade de inverter o spin escolhido é
+\[
+p_i(x)=\frac{1}{1+e^{\beta\Delta_i H}}.
+\]
+Essa atualização é também chamada de \emph{banho térmico}.
+Na escolha aleatória do sítio, com pesos positivos
+para todos os sítios, as duas opções de cada
+condicional têm probabilidade positiva. Podemos
+percorrer o hipercubo por inversões e permanecer
+no estado atual. Isso estabelece irredutibilidade
+e aperiodicidade para energias e \(\beta\) finitos.
+
+\subsection{Dinâmica de Glauber}
+\label{sec:glauber}
+
+Podemos dar às inversões uma ordem aleatória em
+tempo contínuo. Uma escolha de taxas de banho
+térmico, do tipo Glauber, é
+\[
+w_i(x)=\frac{\gamma}{1+e^{\beta\Delta_i H}},
+\qquad \gamma>0 .
+\]
+\(\gamma\) tem unidades de tempo inverso. Para
+\(dt\) pequeno, \(w_i(x)\,dt+o(dt)\) é a
+probabilidade de uma inversão do sítio \(i\)
+nesse intervalo, partindo de \(x\).
+Uma construção equivalente dá a cada sítio
+um relógio de Poisson de taxa \(\gamma\) e
+atualiza o spin por sua condicional quando
+o relógio toca. A escolha da taxa e do tempo de
+atualização é parte do modelo cinético
+\citep{glauber-1963}.
+
+Como \(\Delta_i H\) muda de sinal quando
+invertemos \(i\), a razão
+\(w_i(x)/w_i(x^{(i)})=e^{-\beta\Delta_i H}\).
+Então \(\pi(x)w_i(x)=\pi(x^{(i)})w_i(x^{(i)})\).
+Para uma função \(f\) da configuração, escreva
+\(\Delta_i f(x)=f(x^{(i)})-f(x)\). O efeito
+instantâneo das taxas é descrito pelo gerador
+\[
+(\mathcal Lf)(x)=\sum_i w_i(x)\Delta_i f(x).
+\]
+Para obter a derivada inicial da média de \(f\),
+some a mudança de \(f\) em cada inversão
+ponderada por sua taxa. Sob \(\pi\), as
+contribuições dos pares se cancelam, de modo
+que \(\langle\mathcal L f\rangle_\pi=0\)
+para todo \(f\). Isso dá a estacionariedade
+em tempo contínuo. No algoritmo discreto da
+bancada, uma unidade de contagem é uma tentativa,
+independentemente do tempo que um relógio físico
+levaria para realizar uma atualização.
+
+\subsection{Equilibração, autocorrelação e convergência}
+\label{sec:autocorrelacao-monte-carlo}
+
+Uma simulação iniciada com todos os spins positivos
+começa longe do equilíbrio se o alvo tem pesos
+comparáveis nos dois sentidos. O \emph{tempo de mistura}
+quantifica quanto a lei ao fim de \(n\) passos
+depende da condição inicial. Para uma tolerância
+\(\delta\in(0,1)\), toma-se o menor \(n\) tal que
+\[
+\max_x d_{\mathrm{TV}}\bigl(P^n(x,\cdot),\pi\bigr)
+\le\delta .
+\]
+Descartar um trecho inicial pode reduzir o viés
+de preparação. Por si só, o descarte nada diz
+sobre o número de transições necessárias
+para amostrar regiões que a cadeia visita
+raramente. Trajetórias iniciadas em configurações
+distintas ajudam a revelar uma dependência
+persistente da preparação.
+
+Suponha agora a cadeia iniciada em \(\pi\), com
+\(\sigma_f^2=\Var_\pi(f)>0\). Defina a autocovariância
+\(\Gamma(k)=\operatorname{Cov}(f(X_0),f(X_k))\) e
+a autocorrelação \(\rho(k)=\Gamma(k)/\sigma_f^2\).
+Na expansão da variância de \(\overline f_n\),
+há \(n\) termos de atraso zero e \(2(n-k)\) termos
+com atraso \(k\ge1\). Esta contagem dá
+\[
+\begin{gathered}
+\Var(\overline f_n)=\frac{\sigma_f^2}{n}\tau_n,\\
+\tau_n=1+2\sum_{k=1}^{n-1}(1-k/n)\rho(k).
+\end{gathered}
+\]
+Para uma cadeia finita irredutível e aperiódica,
+o decaimento geométrico obtido na
+\hyperref[prop:convergencia-markov]{proposição de convergência}
+garante a somabilidade absoluta de \(\rho(k)\),
+pois \(f\) é limitado. Assim \(\tau_n\to\tau\),
+com \(\tau=1+2\sum_{k\ge1}\rho(k)\). Se \(\tau>0\),
+o número efetivo \(n/\tau\) compara a variância
+assintótica da média com a de amostras independentes.
+Essa comparação depende do observável e do
+intervalo entre registros.
+
+Um exemplo permite medir o efeito. Tome uma cadeia
+de dois estados representados por \(f=\pm1\).
+Ela muda de estado com probabilidade \(a\) a
+cada passo, com \(0<a<1/2\). Sua lei estacionária
+é uniforme. Como
+\(\E[f(X_{t+1})\mid X_t]=(1-2a)f(X_t)\),
+iterar a esperança condicional dá
+\(\rho(k)=(1-2a)^k\). Somar a série geométrica dá
+\(\tau=(1-a)/a\). Com \(a=1/100\), uma
+sequência longa tem aproximadamente \(n/99\)
+amostras efetivas para essa média, apesar de
+cada estado em equilíbrio ter a lei marginal correta.
+
+Numa simulação, podemos estimar a incerteza por
+médias de blocos, com blocos bastante longos em
+relação aos tempos de correlação e em número
+suficiente para comparar suas flutuações.
+Para modos lentos, uma trajetória curta pode
+ocultar parte da autocorrelação e subestimar o
+erro. Uma média que já parece plana é compatível
+com uma cadeia que permaneceu no mesmo setor.
+
+\subsection{Simulação numérica do modelo de Ising}
+\label{sec:simulacao-ising}
+
+Escolheremos uma rede quadrada periódica de
+\(L=4\), com \(N=L^2=16\) sítios. Cada sítio
+fornece uma ligação para a direita e outra
+para baixo. Com o fechamento periódico, isso
+conta as \(2N\) ligações uma vez. Escreva
+\(K=\beta J\), \(b=\beta h\) e
+\[
+\begin{aligned}
+M(s)&=\sum_i s_i,\\
+Q(s)&=\sum_{\{i,j\}\in\mathcal E}s_i s_j .
+\end{aligned}
+\]
+O peso da configuração é \(e^{KQ(s)+bM(s)}\).
+O observável \(m=M/N\) registra o sentido
+coletivo e \(c=Q/(2N)\) é o produto médio por
+ligação, incluindo ambos os sentidos da rede.
+Usar \(c\) ao lado de \(m\) permite distinguir
+alinhamento local de magnetização média nula.
+
+O tamanho é pequeno para podermos conferir o
+método. Enumeramos as \(2^{16}=65\,536\)
+configurações e contamos sua multiplicidade
+\(g(q,m_0)\) para \(Q=q\) e \(M=m_0\).
+A função de partição de referência fica
+\[
+Z=\sum_{q,m_0} g(q,m_0)e^{Kq+bm_0}.
+\]
+Na mesma soma, multiplicar o peso por \(m_0/N\)
+ou \(q/(2N)\) e dividir por \(Z\) dá as duas
+médias de referência. O termo dominante pode
+ser extraído dos pesos para estabilizar a conta
+\href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{como no potencial log-sum-exp}.
+Os valores abaixo foram arredondados após a
+enumeração completa.
+\[
+\begin{array}{cc|rr}
+K & b & \langle m\rangle_\pi & \langle c\rangle_\pi\\
+\hline
+0 & 0 & 0 & 0\\
+0{,}25 & 0{,}10 & 0{,}36382 & 0{,}37583\\
+0{,}50 & 0 & 0 & 0{,}87769\\
+0{,}50 & 0{,}10 & 0{,}85527 & 0{,}90815
+\end{array}
+\]
+Em \(b=0\), \(s\mapsto -s\) inverte \(m\)
+e deixa \(c\) inalterado. Por isso
+\(\langle m\rangle_\pi=0\) e
+\(\langle c\rangle_\pi\) pode ser grande.
+Numa trajetória curta, uma configuração inicialmente
+alinhada pode continuar com maioria de spins positivos.
+A média amostral pode então estimar bem o
+alinhamento e ainda errar a magnetização.
+
+\hypertarget{lab-monte-carlo}{\textbf{Bancada web.}
+Ajuste \(K\) e \(b\), escolha Metropolis com
+probabilidade \(1/2\) de ficar parado antes da proposta
+ou Gibbs por banho térmico e avance a simulação.
+Uma varredura consiste em \(N\) tentativas com reposição,
+de modo que um sítio pode ser visitado mais de uma vez.
+A bancada mede \(m\) e \(c\) ao fim de cada varredura.
+No gráfico, compare a média acumulada de \(m\)
+com o valor da enumeração.}
+
+Na bancada, \(K\) varia de \(0\) a \(0{,}55\);
+\(b\) varia de \(-0{,}30\) a \(0{,}30\).
+Com \(J>0\) fixo, aumentar \(K\) significa
+reduzir a temperatura. Campo e acoplamento são
+ajustados em suas formas reduzidas. Para manter
+\(h/J\) fixo ao mudar a temperatura, mantém-se
+\(b/K=h/J\), para \(K>0\).
+O gráfico exibe até \(96\) médias acumuladas
+recentes, cada uma calculada desde a primeira
+varredura. O estado inicial tem todos os spins positivos.
+Cada mudança de parâmetro reinicia a cadeia com
+a mesma semente pseudoaleatória, \(51349\), para
+tornar cada trajetória reproduzível. A bancada
+mantém as medidas do transiente de propósito.
+Em \(b=0\), compare \(K=0\) com \(K=0{,}50\).
+O caso de acoplamento maior pode levar muitas
+varreduras para alternar o sinal de \(m\).
+Um campo positivo favorece o setor inicial.
+Um campo negativo pode tornar visível o atraso
+até a mudança de setor. A comparação é em
+volume finito e usa a enumeração como referência,
+de modo que nenhum patamar da trajetória é tomado
+como evidência de transição termodinâmica.
+
+\subsection{Dinâmica física, dinâmica estocástica e método de amostragem}
+\label{sec:dinamicas-amostragem}
+
+A \href{mecanica.pdf#sec:fluxo-hamiltoniano}{dinâmica hamiltoniana}
+parte de equações de movimento e de um tempo físico.
+Em uma descrição estocástica efetiva, como a
+dinâmica de Glauber, as taxas modelam transições
+após eliminar graus de liberdade do ambiente.
+Usá-las para prever tempos de relaxação requer
+hipóteses cinéticas, além da escolha da lei
+de equilíbrio. No método de amostragem, escolhemos
+um núcleo que preserve a lei desejada e que
+produza médias com incerteza administrável.
+O número de tentativas então mede trabalho
+computacional, e trocar a regra de atualização
+pode mudar a autocorrelação com o mesmo alvo.
+
+A distinção prepara as máquinas de Boltzmann
+\citep{ackley-boltzmann}. Nelas, os pesos das
+interações entram numa função de energia,
+e a lei conjunta está normalizada por \(Z\).
+Fixar um subconjunto de unidades muda a
+distribuição alvo para uma condicional. As
+demais unidades podem ser atualizadas pela
+regra de Gibbs. Para um parâmetro \(\theta\),
+a \href{particao.pdf#sec:parametros-log-particao}{derivada do logaritmo do normalizador}
+mostra qual média a aprendizagem precisa obter.
+Se \(Z_\theta=\sum_x e^{-\beta H_\theta(x)}\),
+com \(\beta\) fixa, então
+\[
+\partial_\theta\ln Z_\theta
+=-\beta\langle\partial_\theta H_\theta\rangle_{\pi_\theta}.
+\]
+No caso de uma interação entre duas unidades,
+essa média depende do produto de seus valores
+no ensemble. A qualidade da estimação por uma
+cadeia passa a influenciar a qualidade do
+gradiente usado para ajustar a energia.

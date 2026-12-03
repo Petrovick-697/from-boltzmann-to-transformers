@@ -56,7 +56,12 @@
     { "from": "ising.html#sec:magnetizacao-correlacoes", "to": "particao.html#sec:suscetibilidades-equilibrio", "kind": "aplicação" },
     { "from": "ising.html#sec:particao-ising", "to": "particao.html#sec:hessiana-covariancia", "kind": "aplicação" },
     { "from": "ising.html#sec:poucos-spins-ising", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "aplicação" },
-    { "from": "ising.html#sec:campo-medio-ising", "to": "principios-variacionais.html#prop:principio-variacional-gibbs", "kind": "aplicação" }
+    { "from": "ising.html#sec:campo-medio-ising", "to": "principios-variacionais.html#prop:principio-variacional-gibbs", "kind": "aplicação" },
+    { "from": "monte-carlo.html#sec:custo-particao", "to": "ising.html#sec:transferencia-ising", "kind": "lógica" },
+    { "from": "monte-carlo.html#sec:amostragem-gibbs", "to": "ising.html#sec:hamiltoniano-ising", "kind": "aplicação" },
+    { "from": "monte-carlo.html#sec:simulacao-ising", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" },
+    { "from": "monte-carlo.html#sec:dinamicas-amostragem", "to": "mecanica.html#sec:fluxo-hamiltoniano", "kind": "lógica" },
+    { "from": "monte-carlo.html#sec:dinamicas-amostragem", "to": "particao.html#sec:parametros-log-particao", "kind": "aplicação" }
   ],
   "pending": []
 }

@@ -99,5 +99,13 @@ export const documents = Object.freeze([
     label: 'Capítulo 13 · Modelo de Ising', entry: 'sec:ising',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'principios-variacionais.html', previousLabel: 'Entropia, energia livre e princípios variacionais',
+    next: 'monte-carlo.html', nextLabel: 'Dinâmica estocástica e simulação de sistemas estatísticos',
+  }),
+  Object.freeze({
+    id: 'monte-carlo', source: 'monte-carlo.tex', html: 'monte-carlo.html', pdf: 'monte-carlo.pdf',
+    scripts: Object.freeze(['ising-monte-carlo.js', 'ising-monte-carlo-lab.js']),
+    label: 'Capítulo 14 · Dinâmica estocástica', entry: 'sec:monte-carlo',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'ising.html', previousLabel: 'Interações, fenômenos coletivos e o modelo de Ising',
   }),
 ]);

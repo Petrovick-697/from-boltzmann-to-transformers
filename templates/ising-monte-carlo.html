@@ -1,0 +1,53 @@
+<div data-monte-carlo-interactive hidden>
+<div class="fluctuations-controls monte-carlo-controls">
+<label for="monte-carlo-coupling">Acoplamento reduzido <span data-monte-carlo-coupling aria-hidden="true"></span></label>
+<input type="range" id="monte-carlo-coupling" min="0" max="0.55" step="0.05" value="0.5">
+<label for="monte-carlo-field">Campo reduzido <span data-monte-carlo-field aria-hidden="true"></span></label>
+<input type="range" id="monte-carlo-field" min="-0.3" max="0.3" step="0.05" value="0">
+<label for="monte-carlo-method">Regra de atualização</label>
+<select id="monte-carlo-method">
+<option value="metropolis">Metropolis com pausa</option>
+<option value="gibbs">Gibbs por banho térmico</option>
+</select>
+<div class="monte-carlo-actions">
+<button type="button" data-monte-carlo-step="1">Avançar 1</button>
+<button type="button" data-monte-carlo-step="32">Avançar 32</button>
+<button type="button" data-monte-carlo-reset>Reiniciar</button>
+</div>
+</div>
+<figure class="fluctuations-plot monte-carlo-visual">
+<div>
+<div data-monte-carlo-lattice role="img" aria-label="Configuração dos spins na rede periódica"></div>
+<div class="monte-carlo-lattice-label">Configuração atual</div>
+</div>
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 200" role="img" aria-label="Média acumulada da magnetização e média de referência em função das varreduras">
+<path class="microcanonical-axes" d="M44 16H398 M44 16V160H398 M44 88H398"></path>
+<g class="microcanonical-labels">
+<text x="20" y="21">1</text>
+<text x="20" y="93">0</text>
+<text x="20" y="165">−1</text>
+<text x="50" y="181" data-monte-carlo-start></text>
+<text x="390" y="181" data-monte-carlo-end></text>
+<text x="221" y="193">Varreduras</text>
+</g>
+<line x1="44" x2="398" data-monte-carlo-reference></line>
+<path data-monte-carlo-curve></path>
+<circle r="4" data-monte-carlo-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="monte-carlo-curve-key" aria-hidden="true"></i> Média acumulada</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Enumeração</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div class="monte-carlo-count"><dt>Varreduras concluídas</dt><dd data-monte-carlo-count></dd></div>
+<div><dt>Magnetização na trajetória</dt><dd data-monte-carlo-sample-m></dd></div>
+<div><dt>Magnetização por enumeração</dt><dd data-monte-carlo-exact-m></dd></div>
+<div><dt>Produto por ligação na trajetória</dt><dd data-monte-carlo-sample-c></dd></div>
+<div><dt>Produto por ligação por enumeração</dt><dd data-monte-carlo-exact-c></dd></div>
+</dl>
+</div>
+</div>

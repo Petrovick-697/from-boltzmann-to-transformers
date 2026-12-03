@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{3 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma cadeia de Markov permite calcular médias canônicas usando
+diferenças locais de energia. Construímos as regras de Metropolis,
+Gibbs e Glauber, demonstramos as condições que ligam suas
+transições à lei de equilíbrio e examinamos a incerteza das
+médias correlacionadas. Uma rede de Ising com dezesseis sítios
+permite conferir a simulação por enumeração.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{13}
+\input{sections/13-monte-carlo}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

@@ -191,6 +191,20 @@
 [data-ising-mean-field] { stroke:var(--ink); stroke-width:1.6; stroke-dasharray:5 4 }
 .plot-legend .ising-chain-key { height:0; border-top:2px solid var(--accent) }
 .plot-legend .ising-mean-field-key { height:0; border-top:2px dashed var(--ink) }
+.monte-carlo-controls label > span { display:block; white-space:nowrap }
+.monte-carlo-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px }
+.monte-carlo-actions button { min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; cursor:pointer }
+.monte-carlo-visual { display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr); align-items:center; gap:16px }
+.monte-carlo-visual figcaption,.monte-carlo-count { grid-column:1 / -1 }
+.monte-carlo-lattice-label { color:var(--muted); font-size:14px; text-align:center; margin-top:8px }
+[data-monte-carlo-lattice] { width:min(100%,150px); margin:0 auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+[data-monte-carlo-lattice] span { display:grid; place-items:center; aspect-ratio:1; border:1px solid var(--line); border-radius:4px; font-weight:600; color:var(--ink) }
+[data-monte-carlo-lattice] [data-spin="1"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent) }
+[data-monte-carlo-reference],[data-monte-carlo-curve],[data-monte-carlo-point] { vector-effect:non-scaling-stroke }
+[data-monte-carlo-reference] { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4 }
+[data-monte-carlo-curve] { fill:none; stroke:var(--accent); stroke-width:2.2 }
+[data-monte-carlo-point] { fill:var(--accent) }
+.plot-legend .monte-carlo-curve-key { height:0; border-top:2px solid var(--accent) }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -216,10 +230,11 @@
   .fluctuations-results dd,.measurement-observation { font-size:16px }
   .fluctuations-plot { padding:20px 24px }
   .plot-legend { font-size:14px }
+  .monte-carlo-controls,.monte-carlo-visual { grid-template-columns:minmax(0,1fr) }
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
 }
 @media print {
-  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive] { display:none !important }
+  [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }
   .wrap { padding:0; width:100% }
   .chapter { max-width:none; margin-top:24px }

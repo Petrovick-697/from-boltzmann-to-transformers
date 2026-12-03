@@ -141,6 +141,8 @@ export function webFiles() {
     ['partition.cjs', 'partition.js'], ['partition-lab.js', 'partition-lab.js'],
     ['gibbs-inference.cjs', 'gibbs-inference.js'], ['gibbs-inference-lab.js', 'gibbs-inference-lab.js'],
     ['ising.cjs', 'ising.js'], ['ising-lab.js', 'ising-lab.js'],
+    ['ising-monte-carlo.cjs', 'ising-monte-carlo.js'],
+    ['ising-monte-carlo-lab.js', 'ising-monte-carlo-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
