@@ -1,0 +1,43 @@
+<div data-gibbs-inference-interactive hidden>
+<div class="fluctuations-controls">
+<label for="gibbs-inference-particles">Partículas do reservatório <span data-gibbs-inference-count aria-hidden="true"></span></label>
+<input type="range" id="gibbs-inference-particles" min="2" max="64" step="2" value="2">
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 195" role="img" aria-label="Probabilidades dos três níveis pela contagem do reservatório e pela máxima entropia com a mesma média">
+<path class="microcanonical-axes" d="M46 16H405 M46 91H405 M46 16V166H405"></path>
+<g class="microcanonical-labels">
+<text x="24" y="22">1</text>
+<text x="24" y="97">½</text>
+<text x="24" y="172">0</text>
+<text x="107" y="188">0</text>
+<text x="224" y="188">1</text>
+<text x="341" y="188">2</text>
+</g>
+<g class="canonical-finite">
+<rect x="72" width="33" data-gibbs-inference-bar="physical"></rect>
+<rect x="189" width="33" data-gibbs-inference-bar="physical"></rect>
+<rect x="306" width="33" data-gibbs-inference-bar="physical"></rect>
+</g>
+<g class="canonical-limit">
+<rect x="109" width="33" data-gibbs-inference-bar="inferred"></rect>
+<rect x="226" width="33" data-gibbs-inference-bar="inferred"></rect>
+<rect x="343" width="33" data-gibbs-inference-bar="inferred"></rect>
+</g>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="phase-legend-density" aria-hidden="true"></i> Contagem</span>
+<span><i class="canonical-limit-key" aria-hidden="true"></i> Máxima entropia</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Energia média comum</dt><dd data-gibbs-inference-mean></dd></div>
+<div><dt>Ganho de entropia da lei inferida</dt><dd data-gibbs-inference-gap></dd></div>
+<div><dt>Terceiro nível pela contagem</dt><dd data-gibbs-inference-physical></dd></div>
+<div><dt>Terceiro nível pela máxima entropia</dt><dd data-gibbs-inference-inferred></dd></div>
+</dl>
+</div>
+</div>

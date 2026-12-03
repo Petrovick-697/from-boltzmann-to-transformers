@@ -1,0 +1,838 @@
+\section{Entropia, energia livre e princípios variacionais}
+\label{sec:principios-variacionais}
+
+Uma lista de energias admite muitas leis de probabilidade.
+No \href{canonico.pdf#sec:derivacao-gibbs}{contato com um reservatório},
+contamos quantos estados do ambiente podem acompanhar
+cada estado do sistema. A lei de Gibbs apareceu no
+limite em que a entropia do reservatório se deixa
+linearizar. Queremos saber que propriedade distingue
+essa lei de todas as outras, e que informação seria
+suficiente para obtê-la por um argumento de inferência.
+As duas perguntas se encontram em uma diferença exata
+de energia livre.
+
+\subsection{A entropia de Gibbs}
+\label{sec:entropia-gibbs}
+
+Trabalharemos principalmente com \(n\ge1\) microestados
+numerados por \(i\), de energias finitas \(E_i\).
+Uma lei \(p=(p_1,\ldots,p_n)\) pertence ao simplex
+\(\Delta_n\), isto é, \(p_i\ge0\) e \(\sum_i p_i=1\).
+Em um sorteio segundo \(p\), a leitura
+\(-\ln p_i\) vale mais para um resultado de menor
+probabilidade. Sua média é a
+\href{entropia.pdf#def:entropia-finita}{entropia de Shannon}
+da lei. Em unidades termodinâmicas, escrevemos
+\[
+\begin{gathered}
+h(p)=-\sum_i p_i\ln p_i,\\
+S_{\mathrm{Gibbs}}[p]=k_{\mathrm B}h(p).
+\end{gathered}
+\]
+Todos os logaritmos são naturais e \(0\ln0=0\)
+por continuidade. O colchete em \(S_{\mathrm{Gibbs}}[p]\)
+indica que seu argumento é a distribuição inteira.
+A lei uniforme em \(w\) microestados tem
+entropia \(k_{\mathrm B}\ln w\). Alterar os pesos
+dentro desse mesmo suporte em geral altera a entropia.
+
+Para o volume de fases, fixa-se a medida de
+referência \(\lambda\) e usa-se a densidade
+\(\rho\) em relação a ela. A versão contínua,
+quando a integral é finita, é
+\[
+S_{\mathrm{Gibbs}}[\rho]
+=-k_{\mathrm B}\int \rho\ln\rho\,d\lambda .
+\]
+A escala da medida faz parte da definição. Se
+\(d\lambda'=c\,d\lambda\), com \(c>0\), a mesma
+lei tem densidade \(\rho/c\) na nova medida e
+a entropia ganha \(k_{\mathrm B}\ln c\).
+Usaremos a mesma referência ao comparar leis.
+O nome também deve ser lido pelo argumento.
+O \href{microcanonico.pdf#def:entropias-microcanonicas}{logaritmo do volume acumulado}
+da convenção microcanônica de Gibbs é uma função
+da energia. Aqui a entropia de Gibbs descreve
+uma lei sobre microestados.
+
+\subsection{Relações e diferenças entre as entropias de Gibbs e Boltzmann}
+\label{sec:gibbs-boltzmann-entropias}
+
+Considere uma partição do espaço em
+macroregiões \(\Gamma_m\). Uma medição de
+resolução \(m\) indica em qual região caiu o
+microestado. Se \(W_m=|\Gamma_m|>0\), a
+\href{entropia.pdf#def:entropia-boltzmann}{entropia de Boltzmann}
+do macroestado é
+\(S_{\mathrm B}(m)=k_{\mathrm B}\ln W_m\).
+Ela usa o conjunto de estados compatíveis com
+a leitura. A entropia de Gibbs, por sua vez,
+usa a lei de uma preparação, inclusive a
+probabilidade de que a leitura \(m\) ocorra.
+
+Se \(q_m=\sum_{i\in\Gamma_m}p_i\) e
+\(p^{(m)}\) é a lei condicional para \(q_m>0\),
+então \(p_i=q_m p_i^{(m)}\) dentro da região.
+Separar os dois termos do logaritmo dá a
+\href{entropia.pdf#prop:entropia-agrupamento}{regra de agrupamento}
+\[
+\begin{aligned}
+S_{\mathrm{Gibbs}}[p]
+&=k_{\mathrm B}h(q)\\
+&\quad+\sum_{m:q_m>0} q_m S_{\mathrm{Gibbs}}[p^{(m)}].
+\end{aligned}
+\]
+Se \(p^{(m)}\) é uniforme na região, seu termo
+condicional é \(S_{\mathrm B}(m)\). Se a lei
+inteira é uniforme em uma única região, as
+duas entropias coincidem. Para pesos
+condicionais desiguais, a entropia
+condicional fica abaixo de \(k_{\mathrm B}\ln W_m\)
+pela \href{entropia.pdf#prop:entropia-maxima}{propriedade de máximo da lei uniforme}.
+
+Por exemplo, tome duas regiões, de tamanhos
+\(1\) e \(3\), cada uma escolhida com probabilidade
+\(1/2\), e sorteie uniformemente dentro de cada
+região. A entropia de Gibbs em unidades de
+\(k_{\mathrm B}\) é \(\ln 2+\tfrac12\ln 3\).
+A entropia de Boltzmann da leitura vale
+\(0\) em uma região e \(\ln 3\) na outra,
+nas mesmas unidades. O termo \(\ln 2\)
+registra a incerteza sobre qual região
+será observada. Essa distinção também
+permite comparar a
+\href{liouville.pdf#sec:reversibilidade}{entropia fina preservada pelo fluxo}
+com a entropia atribuída à região que
+um estado visita.
+
+\subsection{Energia livre de Helmholtz}
+\label{sec:energia-livre-helmholtz}
+
+Quando o sistema troca calor com um
+reservatório, a energia do sistema é
+uma leitura variável. Para uma lei \(p\),
+sua energia média é
+\(U[p]=\sum_i E_i p_i\).
+À temperatura externa \(T>0\) e com
+volume e composição fixos, definimos
+o funcional de energia livre
+\[
+\mathcal F_T[p]=U[p]-T S_{\mathrm{Gibbs}}[p].
+\]
+A temperatura é um dado do problema.
+Ela converte a entropia em energia e
+fixa o custo relativo de energia média
+e dispersão dos pesos. A expressão vale
+para leis candidatas, que podemos comparar
+antes de decidir qual descreve o equilíbrio.
+
+Para a lei do reservatório
+\(p_i^\beta=e^{-\beta E_i}/Z(\beta)\), com
+\(\beta=(k_{\mathrm B}T)^{-1}\), o cálculo da
+\href{particao.pdf#sec:conteudo-particao}{energia livre canônica}
+dá
+\[
+F=\mathcal F_T[p^\beta]=-k_{\mathrm B}T\ln Z.
+\]
+Esse cálculo avalia o funcional em uma lei
+específica. Falta demonstrar que ela fornece
+o menor valor entre todas as leis para
+o mesmo sistema. Para isso, precisamos
+de uma expressão para a diferença entre
+\(\mathcal F_T[p]\) e \(F\).
+
+\subsection{Potenciais termodinâmicos e transformações de Legendre}
+\label{sec:potenciais-legendre}
+
+A escolha de energia livre também pode
+ser compreendida na descrição macroscópica.
+Na \href{microcanonico.pdf#sec:relacoes-termodinamicas}{relação fundamental}
+de um sistema simples, a energia interna
+\(U(S,V,N)\) satisfaz, para estados vizinhos
+de equilíbrio,
+\[
+dU=T\,dS-P\,dV+\mu\,dN .
+\]
+Se impomos \(T\), podemos trocar \(S\)
+pelo coeficiente que multiplica \(dS\).
+Para uma energia convexa em \(S\) a
+\(V,N\) fixos, isso toma a forma
+\[
+F=\inf_S\,[U(S,V,N)-TS].
+\]
+É o negativo do conjugado convexo de
+\(S\mapsto U(S,V,N)\), avaliado em \(T\).
+Em um ramo diferenciável, um minimizador
+interior satisfaz \(\partial_S U=T\).
+A convexidade garante que essa condição
+é suficiente. A convexidade estrita dá
+unicidade nesse ramo. O ínfimo continua
+a definir a transformação quando a
+derivada no interior deixa de selecionar
+um único estado.
+
+Ao diferenciar \(U-TS\) em equilíbrio,
+o termo \(T\,dS\) se cancela e resulta
+\[
+dF=-S\,dT-P\,dV+\mu\,dN .
+\]
+Assim, as derivadas de \(F\) recuperam
+\(S,P,\mu\) a partir de \(T,V,N\), com
+os sinais indicados na diferencial.
+Ao trocar \(V\) por sua variável
+conjugada, o coeficiente em \(dU\)
+é \(-P\), por isso somamos \(PV\).
+Ao trocar \(N\) por \(\mu\), subtraímos
+\(\mu N\). As outras combinações
+usuais são
+\[
+\begin{aligned}
+\mathcal H&=U+PV,\\
+G&=F+PV,\\
+\Phi&=F-\mu N.
+\end{aligned}
+\]
+Em equilíbrio, as diferenciais são
+\[
+\begin{aligned}
+d\mathcal H&=T\,dS+V\,dP+\mu\,dN,\\
+dG&=-S\,dT+V\,dP+\mu\,dN,\\
+d\Phi&=-S\,dT-P\,dV-N\,d\mu .
+\end{aligned}
+\]
+Aqui \(\mathcal H\) é a entalpia, \(G\) a
+energia livre de Gibbs e \(\Phi\) o
+potencial grande canônico. As
+diferenciais valem onde as funções de
+estado são diferenciáveis. A interpretação
+global por minimização requer estabilidade
+nas variáveis que se deixam variar.
+Nas variáveis intensivas impostas pelo
+reservatório, o ínfimo de funções afins
+é côncavo. Por exemplo, \(F\) é côncava
+em \(T\) a \(V,N\) fixos
+\citep[seção 4.4]{tong-potenciais}.
+
+Essas diferenciais tratam \(N\) como variável
+macroscópica contínua. Em um sistema finito,
+a \href{canonico.pdf#sec:grande-canonico}{soma grande canônica}
+mantém os setores inteiros. Com \(F_N\) o valor
+canônico de cada setor, ela soma os pesos
+\(e^{-\beta(F_N-\mu N)}\).
+Minimizar \(F_N-\mu N\) identifica o setor
+de maior peso, enquanto a soma também registra
+os demais setores.
+
+\subsection{O problema da determinação da distribuição de equilíbrio}
+\label{sec:problema-equilibrio-variacional}
+
+O problema microscópico a temperatura
+fixa permite todos os vetores \(p\in\Delta_n\).
+Cada candidato tem sua própria energia
+média, e o funcional \(\mathcal F_T\) compara
+essas médias com as entropias correspondentes.
+Fixam-se os microestados, suas energias
+e a temperatura do ambiente.
+
+Há outra pergunta possível com a mesma
+lista de energias. Se nos foi dada a média
+\(u\), queremos escolher uma lei no
+subconjunto definido por \(U[p]=u\).
+Nesse subconjunto a energia média é
+constante, então maximizar a entropia
+equivale a minimizar \(\mathcal F_T\)
+para qualquer \(T>0\) escolhido.
+Essa observação só compara candidatos
+dentro da restrição. Para demonstrar
+uma equivalência entre os problemas,
+é preciso ligar \(u\) à temperatura
+que seleciona essa média sem a restrição.
+
+\subsection{Divergência de Kullback--Leibler}
+\label{sec:divergencia-kl}
+
+Para comparar duas leis \(p,q\), tire
+um microestado segundo \(p\) e registre
+o logaritmo da razão entre os dois
+pesos atribuídos a ele. A média dessa
+leitura é a \emph{divergência de
+Kullback--Leibler}
+\citep{kullback-leibler}.
+
+\begin{definition}[Divergência relativa]
+\phantomsection
+\label{def:divergencia-kl}
+Para leis finitas \(p,q\),
+\[
+D(p\Vert q)=\sum_{i:p_i>0} p_i\ln\frac{p_i}{q_i},
+\]
+com valor \(+\infty\) quando algum \(q_i=0\)
+tem \(p_i>0\). Termos com \(p_i=0\)
+contribuem com zero.
+\end{definition}
+
+A ordem dos argumentos importa, pois
+é \(p\) que determina a média. Para
+\(p=(1,0)\) e \(q=(1/2,1/2)\),
+temos \(D(p\Vert q)=\ln 2\).
+Na ordem \(D(q\Vert p)\), o segundo
+estado tem peso positivo na média
+e peso nulo na referência. O valor
+é infinito. A divergência é adimensional
+e usa unidades naturais de informação.
+
+Para leis gerais \(P,Q\), se \(P\ll Q\)
+e \(f=dP/dQ\), a extensão é
+\(\int f\ln f\,dQ\).
+Como \(Q\) é uma probabilidade e
+\(x\ln x\) é limitado inferiormente
+em \(x\ge0\), essa integral tem
+um valor bem definido em
+\(\R\cup\{+\infty\}\). Se \(P\)
+dá massa positiva a um conjunto
+de massa nula para \(Q\), definimos
+o valor como \(+\infty\).
+
+\subsection{Desigualdade de Gibbs}
+\label{sec:desigualdade-gibbs}
+
+\begin{proposition}[Não negatividade e igualdade]
+\phantomsection
+\label{prop:desigualdade-gibbs}
+Para duas leis \(p,q\), vale
+\(D(p\Vert q)\ge0\), com igualdade
+exatamente quando \(p=q\).
+\end{proposition}
+
+\begin{proof}
+Se a divergência é infinita, a
+desigualdade vale. Caso contrário,
+para cada \(i\) com \(p_i>0\), use
+\(-\ln x\ge1-x\) em \(x=q_i/p_i\).
+A desigualdade do logaritmo segue
+de que \(x-1-\ln x\) tem mínimo
+zero em \(x=1\). Multiplicar por \(p_i\)
+e somar dá
+\[
+D(p\Vert q)
+\ge 1-\sum_{i:p_i>0}q_i\ge0 .
+\]
+A igualdade exige \(q_i=p_i\)
+em cada termo de peso positivo
+e massa total um nesse suporte.
+Isso é precisamente \(p=q\).
+
+Para a extensão contínua já
+definida, quando \(P\ll Q\),
+a desigualdade \(f\ln f\ge f-1\)
+é integrada em relação a \(Q\).
+Vale \(\int(f-1)\,dQ=0\), e a
+igualdade exige \(f=1\) quase em
+toda parte para \(Q\).
+\end{proof}
+
+Se \(q\) é uniforme em \(n\)
+microestados, a própria definição
+dá \(D(p\Vert q)=\ln n-h(p)\).
+A desigualdade de Gibbs prova
+que \(h(p)\le \ln n\) e identifica
+a lei uniforme como único máximo.
+Usaremos a mesma desigualdade
+com a lei canônica no lugar
+da uniforme.
+
+\subsection{Minimização da energia livre sobre o espaço de distribuições}
+\label{sec:minimizacao-energia-livre}
+
+Para uma lista finita de energias,
+\(\mathcal F_T[p]\) é contínua em
+todo o simplex. A extensão
+\(0\ln 0=0\) garante a continuidade
+na fronteira. Como o simplex é
+compacto, existe pelo menos um
+minimizador. A energia média
+é linear e o termo
+\(k_{\mathrm B}T\sum_i p_i\ln p_i\)
+é estritamente convexo para \(T>0\),
+pela \href{entropia.pdf#prop:entropia-concavidade}{concavidade estrita da entropia}.
+Se dois vetores distintos fossem
+minimizadores, a média dos dois
+teria valor menor. Portanto o
+minimizador é único.
+
+Essa prova garante existência e
+unicidade sem precisar resolver
+equações para os pesos. Para
+identificá-los, podemos aproveitar
+a expressão da lei obtida por
+contagem. O logaritmo de \(p_i^\beta\)
+já contém o termo linear em \(E_i\)
+e a constante comum que normaliza
+os pesos. São exatamente os termos
+que aparecem quando escrevemos
+a divergência em relação a \(p^\beta\).
+
+\subsection{Demonstração do princípio variacional de Gibbs}
+\label{sec:principio-variacional-gibbs}
+
+\begin{proposition}[Princípio variacional de Gibbs]
+\phantomsection
+\label{prop:principio-variacional-gibbs}
+Para \(T>0\), com \(\beta=(k_{\mathrm B}T)^{-1}\),
+a distribuição \(p^\beta\) é o único
+minimizador de \(\mathcal F_T\) no simplex.
+O valor mínimo é \(F=-k_{\mathrm B}T\ln Z\), e
+\[
+\mathcal F_T[p]-F=k_{\mathrm B}T\,D(p\Vert p^\beta).
+\]
+\end{proposition}
+
+\begin{proof}
+Como \(\ln p_i^\beta=-\beta E_i-\ln Z\),
+\[
+\begin{aligned}
+D(p\Vert p^\beta)
+&=-h(p)+\beta U[p]+\ln Z\\
+&=\beta\bigl(\mathcal F_T[p]-F\bigr).
+\end{aligned}
+\]
+A derivação usa a normalização de
+\(p\) para somar o termo constante
+\(\ln Z\). Multiplicar por
+\(k_{\mathrm B}T\) dá a identidade.
+Pela \hyperref[prop:desigualdade-gibbs]{desigualdade de Gibbs},
+o lado direito é não negativo
+e zera exatamente em \(p^\beta\).
+\end{proof}
+
+A igualdade dá a diferença de energia
+livre em joules para cada candidato.
+Para uma distribuição contínua,
+o mesmo cálculo vale quando a lei
+canônica é normalizável e as
+integrais de energia e entropia
+envolvidas são finitas, com a
+mesma medida de referência. Para
+uma lista finita e \(T=0\), o
+funcional se reduz à energia média.
+Se o menor nível é degenerado,
+toda lei apoiada nele minimiza.
+O limite \(T\downarrow0\) da lei
+canônica seleciona a uniforme
+nesse nível. Em um modelo finito
+com \(T<0\), o fator \(k_{\mathrm B}T\)
+muda de sinal e a mesma identidade
+caracteriza o único máximo do funcional.
+
+\subsection{Maximização da entropia sob restrições}
+\label{sec:entropia-sob-restricoes}
+
+Agora fixamos dados sobre a lei.
+Se \(x_i\in\R^d\) é o vetor de
+leituras no microestado \(i\),
+uma média observada \(m\)
+especifica o conjunto
+\[
+\mathcal C_m
+=\{p\in\Delta_n:\textstyle\sum_i p_i x_i=m\}.
+\]
+Ele é não vazio exatamente quando
+\(m\) pertence à envoltória convexa
+dos \(x_i\). Para uma lista finita,
+essa condição é a de existir uma
+combinação convexa dos \(x_i\)
+com valor \(m\). O conjunto admissível
+é fechado, compacto e convexo.
+Portanto \(h(p)\), contínua e
+estritamente côncava, tem um único
+máximo nesse conjunto. Se houvesse
+dois máximos distintos, sua mistura
+teria entropia maior. O mesmo argumento
+vale para \(h(p)+\sum_i p_i\ln r_i\)
+com \(r_i>0\), pois o termo extra é
+linear. Essa é a versão com uma
+referência \(r\), a ser usada adiante.
+
+Quando podemos derivar no máximo?
+Seja \(I_m\) o conjunto de índices
+que têm peso positivo em pelo menos
+uma lei admissível. Há uma lei
+admissível \(q\) positiva em todo
+\(I_m\), obtida pela média de
+uma lei testemunha para cada índice.
+Suponha que um máximo \(p^*\) zere
+em parte de \(I_m\). Na mistura
+\((1-t)p^*+tq\), os termos antes
+nulos ganham entropia da forma
+\(a t\ln(1/t)+O(t)\), com
+\(a>0\) a massa de \(q\) nesses
+índices. Os termos positivos
+de \(p^*\) mudam por \(O(t)\),
+assim como o termo linear de
+referência. O ganho é positivo
+para \(t>0\) pequeno, uma contradição.
+Assim o ótimo é positivo em \(I_m\).
+
+Em particular, se \(m\) está no interior
+relativo da envoltória convexa, todos os índices
+estão em \(I_m\). Para cada \(i\), escolher
+\(t>0\) pequeno mantém
+\((m-tx_i)/(1-t)\) na envoltória convexa.
+Escrever esse ponto como combinação
+convexa e adicionar \(t x_i\) dá uma
+lei admissível com peso positivo em \(i\).
+O interior relativo é tomado dentro
+do subespaço afim das leituras,
+de modo a incluir restrições
+redundantes. Na fronteira, a
+restrição pode obrigar alguns
+pesos a zero. A diferenciação
+será feita apenas no suporte
+admissível.
+
+\subsection{Uma segunda construção da distribuição de Gibbs, segundo Jaynes}
+\label{sec:construcao-jaynes}
+
+A abordagem de Jaynes toma as restrições
+disponíveis como dados de inferência
+\citep{jaynes-entropia-maxima}.
+No caso de energia média \(u\) e
+referência uniforme nos microestados,
+maximizamos \(h(p)\) sob
+\(\sum_i p_i=1\) e
+\(\sum_i E_i p_i=u\).
+Suponha que haja ao menos duas energias
+distintas e que \(u\) esteja
+estritamente entre a menor e a maior.
+Pela seção anterior, o ótimo tem
+peso positivo em todo estado.
+
+As direções que preservam as restrições
+satisfazem \(\sum_i v_i=0\) e
+\(\sum_i E_i v_i=0\).
+No ótimo, a derivada de \(h\)
+é ortogonal a todas essas direções.
+Pela \href{variacional.pdf#prop:lagrange-afim}{condição para restrições afins},
+o vetor gradiente é uma combinação dos
+dois vetores de restrição. Assim existem
+\(a,\beta\in\R\) tais que
+\[
+-(1+\ln p_i)=a+\beta E_i .
+\]
+Isolar \(p_i\) e normalizar dá
+\[
+p_i^\beta=\frac{e^{-\beta E_i}}{Z(\beta)} .
+\]
+O multiplicador da energia é
+determinado pela restrição.
+Pelas \href{particao.pdf#sec:flutuacoes-energia-particao}{derivadas da função de partição},
+\[
+\begin{gathered}
+U(\beta)=\sum_i E_i p_i^\beta
+=-\partial_\beta\ln Z(\beta),\\
+U'(\beta)=-\Var_\beta(E)<0 .
+\end{gathered}
+\]
+A variância é estritamente positiva
+porque todos os pesos são positivos
+e as energias variam. Quando
+\(\beta\to+\infty\), fatorar o
+peso da menor energia mostra
+que \(U\) tende a esse extremo.
+Quando \(\beta\to-\infty\), é a
+maior energia que domina.
+Por continuidade e monotonicidade,
+existe um único \(\beta\) finito
+para cada média interior.
+
+Na média extrema, apenas os estados
+da energia correspondente podem
+ter peso positivo. O ótimo é
+uniforme nesse nível e é o limite
+apropriado da família.
+Se todos os estados têm a mesma
+energia, a única média viável é
+essa energia. O ótimo é uniforme
+e qualquer \(\beta\) produz
+a mesma distribuição. Assim a
+unicidade da lei e a unicidade
+do multiplicador são propriedades
+distintas.
+
+A conexão com a transformação de
+Legendre pode ser escrita sem
+introduzir temperatura. Seja
+\(s(u)=\max_{U[p]=u}h(p)\) para
+uma média viável. Ao inserir o
+logaritmo da lei canônica na
+divergência, obtemos
+\(D(p\Vert p^\beta)=\beta u+\ln Z-h(p)\)
+quando \(U[p]=u\).
+A desigualdade de Gibbs dá
+\[
+s(u)=\inf_{\beta\in\R}\,[\beta u+\ln Z(\beta)].
+\]
+Para uma média interior, a
+igualdade é obtida no \(\beta\)
+que a reproduz. Na fronteira,
+o limite em que domina o nível
+extremo dá o logaritmo de sua
+multiplicidade e recupera o
+mesmo valor do ínfimo.
+
+\subsection{Equivalência matemática e distinção epistemológica entre as construções}
+\label{sec:contagem-e-inferencia}
+
+No argumento de
+\href{canonico.pdf#sec:expansao-reservatorio}{contagem física},
+as hipóteses são sobre o composto.
+Ele tem energia total controlada,
+acoplamento suficientemente fraco
+e um reservatório cujo logaritmo
+da densidade de estados pode ser
+linearizado. A inclinação do
+reservatório fornece \(\beta\).
+A lei assim obtida permite
+predizer a energia média
+do sistema.
+
+Na inferência, a média \(u\) já
+faz parte da informação usada
+para escolher a lei. A regra
+é maximizar a entropia nos
+microestados especificados,
+em relação à referência
+escolhida. O multiplicador
+\(\beta\) decorre da exigência
+de reproduzir \(u\). A
+interpretação desse número
+como temperatura física
+requer um modelo que conecte
+a inferência à preparação.
+
+As duas construções dão a mesma
+lei quando usam os mesmos
+microestados, a mesma referência
+e a média compatível com o
+\(\beta\) do reservatório no
+regime canônico. Para ver o
+papel dessas condições, retome
+o \href{canonico.pdf#lab-canonico}{reservatório finito}
+do sistema de três energias
+\(0,\varepsilon,2\varepsilon\).
+Com duas partículas no
+reservatório ideal do exemplo,
+a lei por contagem \(p_R\) dá pesos
+\(4/5,1/5,0\), em ordem de
+energia. Portanto a energia
+média é \(\varepsilon/5\).
+
+Se o dado de inferência é essa
+média, e os três estados
+permanecem admissíveis, a lei
+de máxima entropia \(p_J\) tem pesos
+proporcionais a \(1,r,r^2\).
+Escrever a média em unidades
+de \(\varepsilon\) dá
+\((r+2r^2)/(1+r+r^2)=1/5\).
+Logo, com \(B=1+r+r^2\),
+\[
+r=\frac{\sqrt{13}-2}{9}.
+\]
+\[
+\begin{array}{c|cc}
+E/\varepsilon & p_R & p_J\\
+\hline
+0 & 4/5 & 1/B\\
+1 & 1/5 & r/B\\
+2 & 0 & r^2/B
+\end{array}
+\]
+As energias médias coincidem,
+mas a lei inferida atribui
+peso positivo ao terceiro
+estado. A contagem conhece
+o corte de energia do
+composto. Se incluirmos
+esse corte como restrição
+na inferência, sobram dois
+estados e a média fixa
+seus pesos. O exemplo
+mostra o que cada argumento
+conhece sobre a preparação.
+
+Como as médias coincidem, os termos
+\(\beta U\) se cancelam ao subtrair as
+entropias dadas pela identidade da
+\hyperref[sec:construcao-jaynes]{dedução de Jaynes}. Assim,
+\[
+\begin{aligned}
+\Delta S/k_{\mathrm B}&=h(p_J)-h(p_R)\\
+&=D(p_R\Vert p_J).
+\end{aligned}
+\]
+
+\hypertarget{lab-principios-variacionais}{\textbf{Bancada web.}
+Varie o número de partículas do reservatório.
+Para cada tamanho, a segunda lei é construída
+com a energia média calculada pela contagem.
+Compare as probabilidades dos três níveis,
+indicados em unidades de \(\varepsilon\).
+Em particular, observe o terceiro estado
+no menor reservatório. A diferença de
+entropia é medida em unidades de \(k_{\mathrm B}\).}
+
+\subsection{Introdução às famílias exponenciais}
+\label{sec:familias-exponenciais-variacionais}
+
+O argumento se estende a
+várias leituras com médias
+prescritas. Tome uma lei de referência
+\(r\in\Delta_n\) com \(r_i>0\) e
+maximize \(-D(p\Vert r)\)
+em \(\mathcal C_m\).
+Pela \hyperref[sec:entropia-sob-restricoes]{prova de existência e suporte},
+o máximo existe, é único e é
+positivo nos índices admissíveis.
+Para uma média no interior
+relativo, isso autoriza a
+derivação em todos os estados.
+O gradiente tem coordenadas
+\(-1-\ln(p_i/r_i)\).
+Sua ortogonalidade às direções
+que preservam as médias produz
+uma combinação linear das
+leituras e uma constante.
+Após normalizar, obtemos
+\[
+\begin{gathered}
+A_r(\theta)=\ln\sum_i r_i e^{\theta\cdot x_i},\\
+p^\theta_i=r_i e^{\theta\cdot x_i-A_r(\theta)} .
+\end{gathered}
+\]
+Essa é a forma de uma
+\emph{família exponencial}.
+Uma referência uniforme
+reduz esse problema à
+maximização de \(h\),
+pois o termo da referência
+é constante. Para a
+energia como única leitura
+temos \(\theta=-\beta\)
+na convenção do
+\href{particao.pdf#sec:parametros-log-particao}{potencial log-partição}.
+
+Dados os parâmetros naturais
+\(\theta\), a média é
+\(\nabla A_r(\theta)\) e a
+Hessiana é a matriz de
+covariâncias das leituras.
+Para encontrar os parâmetros
+a partir das médias,
+resolvemos \(\nabla A_r=m\).
+Restrições linearmente redundantes
+podem dar parâmetros diferentes
+com os mesmos pesos.
+Para uma média na fronteira
+que obriga estados a receber
+peso nulo, a expressão por
+multiplicadores é feita em
+\(I_m\), com a soma restrita
+ao suporte admissível.
+
+Podemos reunir a normalização
+e a otimização em uma
+identidade. Da definição de
+\(p^\theta\),
+\[
+\begin{aligned}
+D(p\Vert p^\theta)
+&=D(p\Vert r)-\theta\cdot\E_p x\\
+&\quad+A_r(\theta).
+\end{aligned}
+\]
+Minimizar o lado esquerdo
+no simplex dá zero apenas
+em \(p^\theta\). Assim,
+\[
+A_r(\theta)=
+\max_{p\in\Delta_n}\,[\theta\cdot\E_p x-D(p\Vert r)] .
+\]
+Essa é uma formulação
+variacional do mesmo
+normalizador
+\citep{wainwright-jordan}.
+
+\subsection{A função log-sum-exp como potencial convexo}
+\label{sec:log-sum-exp-variacional}
+
+Em uma lista de escores
+\(a=(a_1,\ldots,a_n)\),
+tomamos o vetor coordenado
+de cada estado como sua
+leitura. Para referência
+de contagem, sem o fator
+constante \(1/n\),
+o potencial é
+\(L(a)=\ln\sum_i e^{a_i}\).
+A mesma identidade de
+divergência dá
+\[
+L(a)=\max_{p\in\Delta_n}\,[p\cdot a+h(p)].
+\]
+De fato, se \(q_i=e^{a_i}/\sum_j e^{a_j}\),
+a diferença entre \(L(a)\)
+e o termo a maximizar é
+\(D(p\Vert q)\).
+A lei \(q\), a \emph{softmax}
+dos escores, é o único
+máximo. Como \(L\) é o
+máximo de funções afins
+de \(a\), é convexa.
+Sua \href{particao.pdf#sec:convexidade-log-particao}{Hessiana}
+é \(\operatorname{diag}(q)-qq^{\mathsf T}\).
+
+O conjugado convexo de \(L\)
+completa a ligação com
+a entropia. Para
+\(p\in\Delta_n\), a identidade
+acima dá
+\(p\cdot a-L(a)\le-h(p)\).
+Se \(p\) é positivo, tomar
+\(a_i=\ln p_i\) realiza
+a igualdade. Na fronteira,
+aproxime \(p\) por
+\(p^{(\eta)}=(1-\eta)p+\eta\mathbf1/n\).
+Tomar \(a_i=\ln p_i^{(\eta)}\)
+e \(\eta\downarrow0\) realiza
+a igualdade no limite, pois
+só os índices de peso positivo
+em \(p\) contribuem à soma.
+Assim
+\[
+L^*(p)=\sup_a[p\cdot a-L(a)]=-h(p)
+\]
+no simplex. Fora dele,
+se \(\sum_i p_i\ne1\),
+deslocar todos os escores
+por uma constante faz
+o supremo ser infinito.
+Se \(\sum_i p_i=1\) mas
+algum \(p_i<0\), enviar
+o escore correspondente
+para \(-\infty\), mantendo
+os demais fixos, também
+dá supremo infinito
+\citep[exemplo 3.25]{boyd-vandenberghe-convex}.
+
+A mesma soma de exponenciais
+pesa as configurações físicas
+e normaliza escores de uma
+família exponencial. O
+potencial registra essa
+normalização, seu gradiente
+recupera as médias e o
+conjugado explicita a
+restrição que torna
+essas médias admissíveis.

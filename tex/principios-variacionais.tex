@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{2 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma distribuição canônica pode ser obtida pelo contato
+com um reservatório ou pela maximização da entropia com
+energia média prescrita. A divergência de Kullback--Leibler
+permite demonstrar existência, unicidade e a diferença
+exata de energia livre entre uma lei e o equilíbrio.
+Relacionamos os dois problemas variacionais às transformações
+de Legendre, às famílias exponenciais e à função log-sum-exp.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{11}
+\input{sections/11-principios-variacionais}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

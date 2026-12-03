@@ -44,7 +44,14 @@
     { "from": "particao.html#sec:cumulantes-energia", "to": "flutuacoes.html#def:gerador", "kind": "lógica" },
     { "from": "particao.html#sec:hessiana-covariancia", "to": "flutuacoes.html#prop:matriz-covariancia", "kind": "aplicação" },
     { "from": "particao.html#sec:suscetibilidades-equilibrio", "to": "particao.html#sec:hessiana-covariancia", "kind": "lógica" },
-    { "from": "particao.html#sec:maxwell-boltzmann-particao", "to": "flutuacoes.html#sec:gaussiana", "kind": "lógica" }
+    { "from": "particao.html#sec:maxwell-boltzmann-particao", "to": "flutuacoes.html#sec:gaussiana", "kind": "lógica" },
+    { "from": "principios-variacionais.html#sec:gibbs-boltzmann-entropias", "to": "combinatoria.html#prop:entropia-agrupamento", "kind": "lógica" },
+    { "from": "principios-variacionais.html#sec:potenciais-legendre", "to": "microcanonico.html#sec:relacoes-termodinamicas", "kind": "lógica" },
+    { "from": "principios-variacionais.html#sec:energia-livre-helmholtz", "to": "particao.html#sec:conteudo-particao", "kind": "lógica" },
+    { "from": "principios-variacionais.html#sec:construcao-jaynes", "to": "variacional.html#prop:lagrange-afim", "kind": "lógica" },
+    { "from": "principios-variacionais.html#sec:contagem-e-inferencia", "to": "canonico.html#lab-canonico", "kind": "aplicação" },
+    { "from": "principios-variacionais.html#sec:familias-exponenciais-variacionais", "to": "particao.html#sec:parametros-log-particao", "kind": "generalização" },
+    { "from": "principios-variacionais.html#sec:log-sum-exp-variacional", "to": "particao.html#sec:convexidade-log-particao", "kind": "aprofundamento" }
   ],
   "pending": []
 }

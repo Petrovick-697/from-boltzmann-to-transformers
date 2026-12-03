@@ -139,6 +139,7 @@ export function webFiles() {
     ['microcanonical.cjs', 'microcanonical.js'], ['microcanonical-lab.js', 'microcanonical-lab.js'],
     ['canonical.cjs', 'canonical.js'], ['canonical-lab.js', 'canonical-lab.js'],
     ['partition.cjs', 'partition.js'], ['partition-lab.js', 'partition-lab.js'],
+    ['gibbs-inference.cjs', 'gibbs-inference.js'], ['gibbs-inference-lab.js', 'gibbs-inference-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

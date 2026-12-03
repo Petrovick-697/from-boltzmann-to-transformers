@@ -82,5 +82,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 11 · Função de partição', entry: 'sec:particao',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'canonico.html', previousLabel: 'O ensemble canônico e a distribuição de Gibbs',
+    next: 'principios-variacionais.html', nextLabel: 'Entropia, energia livre e princípios variacionais',
+  }),
+  Object.freeze({
+    id: 'principios-variacionais', source: 'principios-variacionais.tex',
+    html: 'principios-variacionais.html', pdf: 'principios-variacionais.pdf',
+    scripts: Object.freeze(['canonical.js', 'gibbs-inference.js', 'gibbs-inference-lab.js']),
+    label: 'Capítulo 12 · Princípios variacionais', entry: 'sec:principios-variacionais',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'particao.html', previousLabel: 'A função de partição como geradora de observáveis',
   }),
 ]);
