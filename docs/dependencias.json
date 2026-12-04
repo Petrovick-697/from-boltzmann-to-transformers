@@ -221,7 +221,14 @@
     { "from": "memorias-associativas-densas.html#sec:capacidade-polinomial-densa", "to": "hopfield-estatistica.html#sec:capacidade-hopfield", "kind": "aplicação" },
     { "from": "memorias-associativas-densas.html#sec:capacidade-exponencial-densa", "to": "hopfield.html#eq:hamming-hopfield", "kind": "lógica" },
     { "from": "memorias-associativas-densas.html#lab-memoria-densa", "to": "memorias-associativas-densas.html#eq:campo-denso", "kind": "aplicação" },
-    { "from": "memorias-associativas-densas.html#sec:comparacao-densa", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" }
+    { "from": "memorias-associativas-densas.html#sec:comparacao-densa", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" },
+    { "from": "hopfield-continuo.html#sec:hopfield-continuo", "to": "memorias-associativas-densas.html#eq:campo-exponencial-denso", "kind": "motivação" },
+    { "from": "hopfield-continuo.html#sec:energia-hopfield-continuo", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "lógica" },
+    { "from": "hopfield-continuo.html#eq:jacobiana-hopfield-continuo", "to": "particao.html#sec:hessiana-covariancia", "kind": "aplicação" },
+    { "from": "hopfield-continuo.html#sec:variacional-hopfield-continuo", "to": "principios-variacionais.html#prop:principio-variacional-gibbs", "kind": "aplicação" },
+    { "from": "hopfield-continuo.html#sec:variacional-hopfield-continuo", "to": "principios-variacionais.html#def:divergencia-kl", "kind": "lógica" },
+    { "from": "hopfield-continuo.html#sec:capacidade-hopfield-continuo", "to": "memorias-associativas-densas.html#sec:garantia-aleatoria-densa", "kind": "aplicação" },
+    { "from": "hopfield-continuo.html#lab-hopfield-continuo", "to": "hopfield-continuo.html#eq:duas-memorias-hopfield-continuo", "kind": "aplicação" }
   ],
   "pending": []
 }

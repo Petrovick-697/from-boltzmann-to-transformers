@@ -175,5 +175,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 22 · Memórias associativas densas', entry: 'sec:memorias-associativas-densas',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'maquinas-boltzmann-restritas.html', previousLabel: 'Máquinas de Boltzmann restritas',
+    next: 'hopfield-continuo.html', nextLabel: 'Redes de Hopfield contínuas modernas',
+  }),
+  Object.freeze({
+    id: 'hopfield-continuo', source: 'hopfield-continuo.tex',
+    html: 'hopfield-continuo.html', pdf: 'hopfield-continuo.pdf',
+    scripts: Object.freeze(['continuous-hopfield.js', 'continuous-hopfield-lab.js']),
+    label: 'Capítulo 23 · Redes de Hopfield contínuas modernas', entry: 'sec:hopfield-continuo',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'memorias-associativas-densas.html', previousLabel: 'Memórias associativas densas',
   }),
 ]);

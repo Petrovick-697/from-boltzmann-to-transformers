@@ -297,6 +297,7 @@
 .boltzmann-plot .plot-legend { justify-content:center }
 .boltzmann-plot .plot-legend > span { display:block }
 .boltzmann-plot .legend-mean { margin-right:4px; vertical-align:middle }
+.boltzmann-plot .continuous-path-key { height:0; border-top:2px solid var(--muted) }
 [data-bm-interactive] .fluctuations-results:has(> [hidden]) { padding:0; border:0 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
@@ -340,5 +341,5 @@
   .chapter h2 { break-after:avoid }
   .chapter p { orphans:3; widows:3 }
   [data-hopfield-interactive],[data-hopfield-statistics],[data-bm-interactive],[data-rbm-interactive] { display:none !important }
-  [data-dense-interactive] { display:none !important }
+  [data-dense-interactive],[data-continuous-hopfield] { display:none !important }
 }

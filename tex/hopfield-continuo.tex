@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma rede de Hopfield contínua transforma as compatibilidades
+entre uma pista e as memórias em pesos de Gibbs. Derivamos
+a atualização como a minimização de uma aproximação
+quadrática da energia e calculamos a queda a cada passo.
+A covariância das memórias ponderadas controla a contração,
+a estabilidade e a recuperação em torno de um padrão.
+Um exemplo mostra a seleção entre duas memórias. Outro
+constrói um atrator próximo da média de um grupo.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{22}
+\input{sections/22-hopfield-continuo}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

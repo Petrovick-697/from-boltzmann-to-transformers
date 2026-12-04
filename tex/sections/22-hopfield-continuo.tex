@@ -1,0 +1,538 @@
+\section{Redes de Hopfield contínuas modernas}
+\label{sec:hopfield-continuo}
+
+Na memória exponencial discreta, cada sinal era
+atualizado somando as propostas das memórias com
+pesos dados por suas
+\href{memorias-associativas-densas.pdf#eq:campo-exponencial-denso}{sobreposições
+parciais}. Quando os sinais passam a ser coordenadas
+reais, uma média desse tipo pode ser o próprio estado
+seguinte. Uma pista que se parece com duas memórias
+pode então retornar um vetor entre elas. Para estudar
+a dinâmica produzida por essa escolha, precisamos
+descobrir o que a média faz à energia e em que
+condições ela conduz a uma memória específica.
+
+\subsection{Compatibilidade vetorial e energia}
+\label{sec:energia-hopfield-continuo}
+
+Sejam \(\xi^1,\ldots,\xi^P\in\R^d\) as memórias,
+com \(P\geq1\), e \(x\in\R^d\) o estado. Atribuímos
+à memória \(\mu\) a compatibilidade
+\(z_\mu(x)=\langle \xi^\mu,x\rangle\).
+Se todas as memórias têm a mesma norma, aumentar
+esse produto interno equivale a diminuir
+\(\|x-\xi^\mu\|\). Isso decorre de
+\(\|x-\xi^\mu\|^2=\|x\|^2+\|\xi^\mu\|^2-2z_\mu(x)\).
+Com normas diferentes, as duas ordenações podem divergir.
+
+Para que uma compatibilidade grande reduza
+a energia, usamos o negativo de uma versão
+suave do máximo. Retomemos a
+\href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{função
+log-sum-exp}, com \(\beta>0\) fixo, e acrescentemos
+um termo quadrático que penaliza estados de
+norma grande. A energia de \citet{ramsauer-hopfield}
+pode ser escrita, a menos de uma constante, como
+
+\phantomsection
+\label{eq:energia-hopfield-continuo}
+\[
+\begin{aligned}
+U_\beta(x)
+&=\frac1\beta\ln\!\left(
+ \frac1P\sum_{\mu=1}^P e^{\beta z_\mu(x)}
+ \right),\\
+E_\beta(x)&=\tfrac12\|x\|^2-U_\beta(x).
+\end{aligned}
+\]
+A normalização \(1/P\) é útil quando \(\beta\)
+varia, e não altera o gradiente a \(\beta\) fixo.
+Com \(M=\max_\mu\|\xi^\mu\|\), temos
+\(U_\beta(x)\leq\max_\mu z_\mu(x)\leq M\|x\|\).
+Assim \(E_\beta(x)\) é limitada inferiormente e
+cresce quando \(\|x\|\to\infty\). O inverso de
+\(\beta\) é uma temperatura efetiva para as
+compatibilidades entre a pista e as memórias.
+
+\subsection{Uma média de Gibbs e sua Jacobiana}
+\label{sec:media-gibbs-hopfield-continuo}
+
+Derivar \(U_\beta\) em \(x\) multiplica cada
+exponencial por \(\beta\xi^\mu\) e divide a soma
+pela sua normalização. Definimos
+
+\phantomsection
+\label{eq:mapa-hopfield-continuo}
+\[
+\begin{aligned}
+p_\mu(x)&=
+\frac{e^{\beta z_\mu(x)}}{\sum_\nu e^{\beta z_\nu(x)}},\\
+T_\beta(x)&=\nabla U_\beta(x)
+=\sum_\mu p_\mu(x)\xi^\mu .
+\end{aligned}
+\]
+Os \(p_\mu(x)\) são probabilidades de Gibbs sobre
+os índices das memórias, com energias
+\(-z_\mu(x)\). Se \(X\) é a matriz cujas colunas são
+as memórias, a média se escreve
+\(X\operatorname{softmax}(\beta X^\top x)\).
+Ela pertence ao fecho convexo \(C\) das memórias,
+isto é, ao conjunto de suas combinações convexas.
+O gradiente da energia é
+\(\nabla E_\beta(x)=x-T_\beta(x)\).
+Logo seus pontos estacionários satisfazem
+\(x=T_\beta(x)\).
+
+O quociente que define \(p_\mu\) também permite
+medir quanto a média muda quando variamos a pista.
+Temos
+\(\nabla p_\mu(x)=\beta p_\mu(x)(\xi^\mu-T_\beta(x))\).
+Ao derivar a média, o produto da memória pela
+variação de seu peso dá
+
+\phantomsection
+\label{eq:jacobiana-hopfield-continuo}
+\[
+\begin{aligned}
+&J_\beta(x)=DT_\beta(x)=\nabla^2 U_\beta(x)\\
+&\quad=\beta \sum_\mu p_\mu(x)\xi^\mu(\xi^\mu)^\top\\
+&\qquad-\beta T_\beta(x)T_\beta(x)^\top .
+\end{aligned}
+\]
+É a matriz de covariância das memórias sob
+\(p(x)\), multiplicada por \(\beta\). Em uma direção
+unitária \(v\), a forma \(v^\top J_\beta(x)v\)
+é \(\beta\operatorname{Var}_{p(x)}(\langle v,\xi\rangle)\).
+Isso prova que \(J_\beta(x)\) é simétrica
+semidefinida positiva e que \(U_\beta\) é convexa.
+A identidade é o caso vetorial da relação entre
+\href{particao.pdf#sec:hessiana-covariancia}{a Hessiana
+do log-normalizador e as covariâncias}.
+
+\subsection{A atualização pela desigualdade do hiperplano tangente}
+\label{sec:descida-hopfield-continuo}
+
+A energia é a soma do termo convexo
+\(\|x\|^2/2\) com o termo côncavo \(-U_\beta(x)\).
+Pelo hiperplano tangente de \(U_\beta\), para
+todo \(y\) vale
+\[
+U_\beta(y)\geq U_\beta(x)+\langle T_\beta(x),y-x\rangle .
+\]
+Substituir o termo côncavo pela sua aproximação
+afim em \(x\) dá uma função quadrática que fica
+acima da energia e coincide com ela em \(x\).
+\[
+\begin{aligned}
+Q_x(y)&=\tfrac12\|y\|^2-U_\beta(x)\\
+&\quad-\langle T_\beta(x),y-x\rangle,\\
+E_\beta(y)&\leq Q_x(y),\qquad Q_x(x)=E_\beta(x).
+\end{aligned}
+\]
+Minimizar \(Q_x\) exige \(y=T_\beta(x)\).
+Isso deriva a atualização \(x_{t+1}=T_\beta(x_t)\)
+pelo procedimento convexo-côncavo
+\citep{yuille-rangarajan-cccp,ramsauer-hopfield}.
+Ela também é o passo \(x-\nabla E_\beta(x)\).
+A justificativa para seu tamanho de passo vem
+da aproximação quadrática, que vale para
+qualquer \(\beta>0\).
+
+\begin{proposition}[Queda da energia por atualização]
+\phantomsection
+\label{prop:descida-hopfield-continuo}
+Para \(y=T_\beta(x)\), vale
+
+\phantomsection
+\label{eq:descida-hopfield-continuo}
+\[
+E_\beta(x)-E_\beta(y)\geq \tfrac12\|y-x\|^2 .
+\]
+A energia cai estritamente sempre que \(y\ne x\).
+\end{proposition}
+
+\begin{proof}
+Pelo hiperplano tangente,
+\[
+\begin{aligned}
+E_\beta(x)-E_\beta(y)
+&\geq \langle T_\beta(x),y-x\rangle\\
+&\quad-\tfrac12(\|y\|^2-\|x\|^2).
+\end{aligned}
+\]
+Com \(y=T_\beta(x)\), o lado direito é
+\(\tfrac12\|y-x\|^2\).
+Equivalentemente, completar o quadrado em
+\(Q_x\) dá \(Q_x(x)-Q_x(y)=\|x-y\|^2/2\).
+\end{proof}
+
+\subsection{A mesma descida pela minimização em dois blocos}
+\label{sec:variacional-hopfield-continuo}
+
+Podemos recuperar o mapa por meio do
+\href{principios-variacionais.pdf#prop:principio-variacional-gibbs}{princípio
+variacional de Gibbs}. Escrevamos \(u_\mu=1/P\)
+e \(m(q)=\sum_\mu q_\mu\xi^\mu\) para a média sob
+uma distribuição \(q\) nas memórias. Consideremos
+\[
+\begin{aligned}
+\mathcal A(x,q)
+&=\tfrac12\|x\|^2-\langle x,m(q)\rangle\\
+&\quad+\tfrac1\beta D(q\Vert u).
+\end{aligned}
+\]
+Usamos aqui a
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergência
+de Kullback--Leibler}. Como
+\(\ln(p_\mu(x)/u_\mu)=\beta z_\mu(x)-\beta U_\beta(x)\),
+a substituição na divergência dá
+\[
+\mathcal A(x,q)=E_\beta(x)+\tfrac1\beta D(q\Vert p(x)).
+\]
+Com \(x\) fixo, o mínimo em \(q\) é atingido em
+\(p(x)\) e vale \(E_\beta(x)\). Com \(q=p(x)\)
+fixo, a função é quadrática no estado e o
+mínimo é \(y=m(p(x))=T_\beta(x)\).
+Alternar os dois mínimos reproduz a dinâmica.
+Além disso, \(\mathcal A(x,p(x))-\mathcal A(y,p(x))\)
+é exatamente \(\|y-x\|^2/2\). O próximo rearranjo
+dos pesos acrescenta à queda o termo de divergência.
+\[
+\begin{aligned}
+E_\beta(x)-E_\beta(y)
+&=\tfrac12\|y-x\|^2\\
+&\quad+\tfrac1\beta D(p(x)\Vert p(y)).
+\end{aligned}
+\]
+Essa identidade quantifica a diferença entre
+minimizar a aproximação quadrática em um passo
+e reavaliar a energia do estado que resulta.
+
+\subsection{Convergência, pontos fixos e contração}
+\label{sec:estabilidade-hopfield-continuo}
+
+Pela \hyperref[eq:descida-hopfield-continuo]{cota de
+descida}, a sequência \(E_\beta(x_t)\) é decrescente
+e limitada inferiormente. Somar a cota até um
+tempo arbitrário mostra que
+\(\sum_{t\geq0}\|x_{t+1}-x_t\|^2\) é finita.
+Em particular, \(x_{t+1}-x_t\to0\).
+Como \(x_t\in C\) a partir de \(t=1\), há
+subsequências convergentes. Se \(x_{t_j}\to x_*\),
+também \(x_{t_j+1}\to x_*\). Pela continuidade
+de \(T_\beta\), temos \(T_\beta(x_*)=x_*\).
+Todos os pontos de acumulação têm a mesma
+energia limite.
+
+A soma dos quadrados dos passos, sozinha,
+não estabelece um limite para os estados.
+Uma condição adicional suficiente é haver apenas
+finitos pontos fixos no nível de energia limite
+dentro de \(C\). De fato, a distância do estado
+ao conjunto desses pontos tende a zero por
+compacidade. Para tempos grandes, o estado está
+em uma de suas vizinhanças disjuntas e o passo é
+menor que a distância entre as vizinhanças. A
+trajetória fica em uma delas e converge para
+seu ponto fixo. Identificar qual ponto é o
+limite pede ainda informação sobre a pista.
+
+A \hyperref[eq:jacobiana-hopfield-continuo]{Jacobiana}
+dá um critério direto de estabilidade local.
+Se, num ponto fixo \(x_*\),
+\(\|J_\beta(x_*)\|_{\mathrm{op}}<1\), a continuidade
+da Jacobiana garante a mesma cota com algum
+\(q<1\) numa bola suficientemente pequena.
+Integrar a Jacobiana ao longo do segmento de
+\(x_*\) até \(x\) dá
+\(\|T_\beta(x)-x_*\|\leq q\|x-x_*\|\).
+A bola é invariante e as trajetórias nela
+convergem geometricamente para \(x_*\).
+Como \(\nabla^2 E_\beta=I-J_\beta\), esse ponto
+é um mínimo local estrito. Se a Jacobiana tem
+um autovalor maior que um, a energia tem uma
+direção de curvatura negativa. Há estados
+arbitrariamente próximos com energia menor,
+que não podem convergir para \(x_*\) por
+descida de energia. No limiar de autovalor
+igual a um, é preciso examinar a não linearidade.
+
+Também há uma condição global. Seja
+\(D=\max_{\mu,\nu}\|\xi^\mu-\xi^\nu\|\) o diâmetro
+do conjunto de memórias. Para qualquer direção
+unitária, suas projeções ficam em um intervalo
+de comprimento no máximo \(D\). Medir os
+quadrados das distâncias ao ponto médio desse
+intervalo dá um limite superior \(D^2/4\) para
+a variância. Logo
+\[
+\|J_\beta(x)\|_{\mathrm{op}}\leq \beta D^2/4 .
+\]
+Se \(\beta D^2/4<1\), \(T_\beta\) é uma contração
+em todo o espaço. Pelo teorema do ponto fixo
+de Banach, existe um único ponto fixo e todas
+as pistas convergem para ele. Essa convergência
+global pode levar a uma média de várias memórias.
+
+\subsection{Bacias de atração e recuperação de um padrão}
+\label{sec:bacias-hopfield-continuo}
+
+A bacia de um ponto fixo \(x_*\) é o conjunto
+de pistas cujas trajetórias convergem para \(x_*\).
+Para localizar uma bacia associada a \(\xi^\mu\),
+avaliemos quanto essa memória supera todas as
+outras quando ela própria é a pista. Para \(P\geq2\),
+definimos sua separação
+\[
+\Delta_\mu=\min_{\nu\ne\mu}
+   \langle \xi^\mu-\xi^\nu,\xi^\mu\rangle .
+\]
+Se \(\|x-\xi^\mu\|\leq r\), Cauchy--Schwarz dá
+\(z_\mu(x)-z_\nu(x)\geq\Delta_\mu-Dr\).
+A soma dos pesos relativos das concorrentes
+é, portanto, no máximo
+
+\phantomsection
+\label{eq:eta-hopfield-continuo}
+\[
+\eta_\mu(r)=(P-1)e^{-\beta(\Delta_\mu-Dr)} .
+\]
+Como dividir essa soma por um mais ela dá
+a massa \(1-p_\mu(x)\), temos
+\(1-p_\mu(x)\leq\eta_\mu(r)\). Na bola fechada de
+centro \(\xi^\mu\) e raio \(r\), obtemos
+
+\phantomsection
+\label{eq:cotas-recuperacao-hopfield-continuo}
+\[
+\begin{aligned}
+\|T_\beta(x)-\xi^\mu\|&\leq D\eta_\mu(r),\\
+\|J_\beta(x)\|_{\mathrm{op}}&\leq \beta D^2\eta_\mu(r).
+\end{aligned}
+\]
+A primeira resulta de escrever a diferença
+como \(\sum_{\nu\ne\mu}p_\nu(x)(\xi^\nu-\xi^\mu)\)
+e aplicar a desigualdade triangular. Para a
+segunda, a variância de \(\langle v,\xi\rangle\)
+fica abaixo de seu erro quadrático em relação
+a \(\langle v,\xi^\mu\rangle\). Para \(v\) unitário,
+cada concorrente contribui com no máximo
+\(p_\nu(x)D^2\), enquanto o padrão alvo
+contribui com zero.
+
+Se \(D\eta_\mu(r)<r\), o mapa leva a bola para
+seu interior. Se também \(\beta D^2\eta_\mu(r)<1\),
+ele é uma contração na bola. Assim existe ali um
+único atrator \(x_\mu^*\), e toda pista da bola
+converge para ele. Tanto o primeiro estado
+atualizado quanto \(x_\mu^*\) estão a no máximo
+\(D\eta_\mu(r)\) da memória. É uma recuperação
+aproximada, com um erro controlado pela separação.
+Um padrão armazenado só é ponto fixo exato
+se coincidir com a média ponderada calculada
+ao usá-lo como pista.
+
+\subsection{Um atrator próximo da média de um grupo}
+\label{sec:metaestabilidade-hopfield-continuo}
+
+Memórias muito parecidas podem reter juntas quase
+toda a massa de Gibbs. Um atrator pode então ficar
+perto da média do grupo. Isso ocorre na análise de
+estados metaestáveis de \citet{ramsauer-hopfield}.
+Podemos construir um caso em que esse atrator
+é um mínimo local com energia maior que a de
+outro estado.
+
+Em duas dimensões, escolhemos as memórias
+\((1,1/4)\), \((1,-1/4)\) e \((-2,0)\), com
+\(\beta=2\). Na reta de segunda coordenada zero,
+as duas primeiras têm o mesmo peso. Se o estado
+é \((z,0)\), o peso da terceira é
+\(q(z)=1/(2e^{6z}+1)\) e
+\[
+T_\beta(z,0)=(1-3q(z),0).
+\]
+Para \(1/2\leq z\leq1\), vale \(q(z)<1/40\).
+O mapa preserva esse segmento, e seus pontos
+têm uma Jacobiana diagonal por simetria.
+Pela covariância, as entradas diagonais são
+\(18q(z)(1-q(z))\) e \((1-q(z))/8\).
+Ambas ficam abaixo de um. O mapa é uma
+contração no segmento, com ponto fixo
+\((z_*,0)\) a menos de \(3/40\) da média
+\((1,0)\). As mesmas cotas na Jacobiana do ponto
+fixo dão estabilidade local no plano.
+
+Como \(z_*>0\), a maior compatibilidade nesse
+ponto é \(z_*\). Segue que
+\(E_\beta(z_*,0)\geq z_*^2/2-z_*\geq-1/2\).
+Em \((-2,0)\), a terceira memória, sozinha,
+já garante \(U_\beta(-2,0)\geq 4-(\ln 3)/2\).
+Por isso \(E_\beta(-2,0)\leq -2+(\ln 3)/2<-1/2\).
+O atrator do grupo é metaestável nesse sentido
+energético. A dinâmica determinística o
+preserva quando uma trajetória chega a ele.
+
+\subsection{Quando a capacidade pode crescer exponencialmente}
+\label{sec:capacidade-hopfield-continuo}
+
+Para obter muitos atratores distintos, precisamos
+de bolas de recuperação disjuntas e da
+\hyperref[eq:cotas-recuperacao-hopfield-continuo]{contração
+em cada bola}. Vamos verificar essas condições
+com memórias de norma \(\sqrt d\), cujas coordenadas
+são sinais independentes e equiprováveis.
+Os estados ainda pertencem a \(\R^d\).
+
+Fixemos \(0<a<1\), \(0<\gamma<(1-a)/2\) e
+\(\beta>0\). Seja \(P=\lfloor e^{\alpha d}\rfloor\).
+A \href{memorias-associativas-densas.pdf#sec:garantia-aleatoria-densa}{cota
+exponencial para produtos internos} dá, para cada par,
+\(\Prob(\langle\xi^\mu,\xi^\nu\rangle>ad)\leq e^{-d I(a)}\),
+onde
+\[
+\begin{aligned}
+I(a)&=\tfrac{1+a}{2}\ln(1+a)\\
+&\quad+\tfrac{1-a}{2}\ln(1-a).
+\end{aligned}
+\]
+Por união sobre os pares, com probabilidade
+tendendo a um as compatibilidades entre memórias
+distintas ficam abaixo de \(ad\) se \(2\alpha<I(a)\).
+Nesse evento, \(D\leq2\sqrt d\) e
+\(\Delta_\mu\geq(1-a)d\) para cada \(\mu\).
+Com \(r=\gamma\sqrt d\), a
+\hyperref[eq:eta-hopfield-continuo]{massa concorrente}
+fica limitada por
+\[
+\eta_\mu(r)\leq
+\exp\!\left(d[\alpha-\beta(1-a-2\gamma)]\right).
+\]
+Se \(\alpha<\beta(1-a-2\gamma)\), essa cota cai
+exponencialmente. Logo \(D\eta_\mu(r)<r\) e
+\(\beta D^2\eta_\mu(r)<1\) para \(d\) grande.
+A distância entre memórias é pelo menos
+\(\sqrt{2(1-a)d}\), maior que \(2r\).
+As bolas são disjuntas e cada uma contém seu
+próprio ponto fixo atrator. Obtemos, assim,
+uma carga exponencial suficiente para
+
+\phantomsection
+\label{eq:capacidade-hopfield-continuo}
+\[
+\begin{aligned}
+0<\alpha&<I(a)/2,\\
+\alpha&<\beta(1-a-2\gamma).
+\end{aligned}
+\]
+O argumento usa a escala dos produtos
+internos e a separação simultânea dos pares.
+Dividir as memórias e os estados por \(\sqrt d\)
+divide as compatibilidades por \(d\).
+Para preservar seus pesos de Gibbs após essa
+mudança de escala, é preciso multiplicar
+\(\beta\) por \(d\). \citet[teorema~3]{ramsauer-hopfield}
+tratam uma distribuição diferente, com padrões
+aleatórios em uma esfera de raio proporcional a
+\(\sqrt{d-1}\). Tanto lá como aqui, a garantia
+depende da distribuição, da escala e do
+critério de recuperação.
+
+\subsection{Duas memórias opostas e o limiar de estabilidade}
+\label{sec:duas-memorias-hopfield-continuo}
+
+Em uma dimensão, para as memórias \(-1\) e \(+1\),
+as fórmulas se reduzem a
+
+\phantomsection
+\label{eq:duas-memorias-hopfield-continuo}
+\[
+\begin{aligned}
+T_\beta(x)&=\tanh(\beta x),\\
+E_\beta(x)&=\tfrac12 x^2-\beta^{-1}\ln\cosh(\beta x),\\
+T_\beta'(x)&=\beta\bigl(1-\tanh^2(\beta x)\bigr).
+\end{aligned}
+\]
+Para \(0<\beta\leq1\), temos
+\(0<\tanh(\beta x)<x\) quando \(x>0\).
+A trajetória positiva decresce até \(0\).
+Por simetria, o mesmo limite vale para toda
+pista negativa. Em \(\beta=1\), esse resultado
+usa a desigualdade estrita da função tangente
+hiperbólica, embora a derivada no ponto fixo
+seja um.
+
+Para \(\beta>1\), a função
+\(f(x)=\tanh(\beta x)-x\) tem derivada positiva
+em zero, é estritamente côncava em \(x>0\)
+e tem \(f(1)<0\). Logo há uma única raiz
+positiva \(x_*\in(0,1)\), e \(T_\beta'(x_*)<1\).
+Como \(T_\beta\) é crescente, uma pista
+positiva abaixo de \(x_*\) sobe sem ultrapassá-lo,
+e uma pista acima desce sem cruzá-lo.
+As pistas negativas convergem por simetria
+para \(-x_*\). A pista exatamente nula
+permanece em zero, o ponto fixo repulsivo.
+
+Com \(x_0=1/4\), podemos comparar o primeiro
+passo e o limite das três trajetórias.
+
+\begin{center}
+\begin{tabular}{ccc}
+\(\beta\) & \(x_1\) & \(\lim_{t\to\infty}x_t\)\\
+\hline
+\(1/2\) & \(\simeq 0{,}1244\) & \(0\)\\
+\(1\) & \(\simeq 0{,}2449\) & \(0\)\\
+\(2\) & \(\simeq 0{,}4621\) & \(\simeq 0{,}9575\)
+\end{tabular}
+\end{center}
+
+\hypertarget{lab-hopfield-continuo}{\textbf{Bancada web.}
+Escolha \(\beta\), a pista \(x_0\) e o número de
+iterações. No gráfico, a curva mostra \(T_\beta(x)\)
+e a diagonal marca os pontos em que entrada
+e saída coincidem. O primeiro segmento vertical
+vai de \((x_0,x_0)\) a \((x_0,T_\beta(x_0))\).
+Voltar horizontalmente à diagonal coloca
+o novo estado no eixo das entradas.
+Compare \(\beta=1\) e \(\beta=2\) com a mesma
+pista positiva. Depois escolha \(x_0=0\)
+com \(\beta=2\) e observe o que acontece com
+o estado e com a energia.}
+
+\subsection{Limites de temperatura efetiva}
+\label{sec:temperatura-hopfield-continuo}
+
+Se \(\beta\downarrow0\) com as memórias e a
+pista fixas, os pesos se tornam uniformes.
+A média \(T_\beta(x)\) converge para
+\(\bar\xi=\sum_\mu\xi^\mu/P\), e
+\(U_\beta(x)\to\langle \bar\xi,x\rangle\)
+pela expansão das exponenciais em \(\beta=0\).
+Como o fecho convexo das memórias é compacto,
+a convergência da média é uniforme nele.
+Para \(\beta\) suficientemente pequeno, o
+mapa é uma contração e seu único ponto fixo
+se aproxima de \(\bar\xi\).
+
+Se \(\beta\to\infty\) a pista fixa, o potencial
+se aproxima de \(\max_\mu z_\mu(x)\), com erro
+limitado por \((\ln P)/\beta\). Isso se obtém
+fatorando a maior exponencial na soma.
+Os pesos se concentram nos índices que
+maximizam a compatibilidade. Se há um
+único índice máximo, a atualização tende
+para sua memória. Em caso de empate, o
+limite da atualização é a média dos
+vetores empatados. Esse é um limite a pista
+fixa. O exemplo das duas memórias opostas
+mostra uma mistura que permanece fixa para
+qualquer \(\beta\).
+
+A atualização de Hopfield contínua reúne
+em uma operação o cálculo das compatibilidades,
+sua normalização de Gibbs e a média resultante.
+No próximo capítulo vamos examinar como
+essa operação reaparece em um mecanismo
+de recuperação treinável.

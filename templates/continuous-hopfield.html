@@ -1,0 +1,43 @@
+<div data-continuous-hopfield hidden>
+<div class="fluctuations-controls boltzmann-controls">
+<label class="weight-label" for="continuous-beta">Temperatura inversa <span data-continuous-beta aria-hidden="true"></span></label>
+<input id="continuous-beta" type="range" min="0.5" max="3" step="0.05" value="2">
+<label class="weight-label" for="continuous-start">Pista inicial <span data-continuous-start aria-hidden="true"></span></label>
+<input id="continuous-start" type="range" min="-1" max="1" step="0.05" value="0.25">
+<label class="weight-label" for="continuous-steps">Número de iterações <span data-continuous-steps aria-hidden="true"></span></label>
+<input id="continuous-steps" type="range" min="0" max="20" step="1" value="5">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 247" role="img" aria-labelledby="continuous-chart-title" aria-describedby="continuous-chart-state">
+<title id="continuous-chart-title">Mapa de atualização, diagonal e trajetória do estado</title>
+<desc id="continuous-chart-state" data-continuous-description></desc>
+<path class="microcanonical-axes" d="M58 21V213H326 M53 21H58 M53 117H58 M53 213H58 M192 213V218 M326 213V218"></path>
+<path class="chart-mean" d="M58 213L326 21"></path>
+<g class="microcanonical-labels">
+<text x="30" y="27">1</text>
+<text x="30" y="123">0</text>
+<text x="30" y="219">−1</text>
+<text x="58" y="239">−1</text>
+<text x="192" y="239">0</text>
+<text x="326" y="239">1</text>
+</g>
+<path class="boltzmann-curve" data-continuous-curve></path>
+<path class="chart-before" data-continuous-path></path>
+<circle class="boltzmann-point" r="4" data-continuous-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend hopfield-key">
+<span><i class="hopfield-cyclic-key" aria-hidden="true"></i> Mapa \(T_\beta(x)\)</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Diagonal \(y=x\)</span>
+<span><i class="continuous-path-key" aria-hidden="true"></i> Trajetória</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Estado atual</dt><dd data-continuous-state></dd></div>
+<div><dt>Queda acumulada da energia</dt><dd data-continuous-drop></dd></div>
+<div><dt>Inclinação no estado atual</dt><dd data-continuous-slope></dd></div>
+</dl>
+</div>
+</div>

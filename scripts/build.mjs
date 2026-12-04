@@ -178,6 +178,8 @@ export function webFiles() {
     ['restricted-boltzmann-lab.js', 'restricted-boltzmann-lab.js'],
     ['dense-memory.cjs', 'dense-memory.js'],
     ['dense-memory-lab.js', 'dense-memory-lab.js'],
+    ['continuous-hopfield.cjs', 'continuous-hopfield.js'],
+    ['continuous-hopfield-lab.js', 'continuous-hopfield-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
