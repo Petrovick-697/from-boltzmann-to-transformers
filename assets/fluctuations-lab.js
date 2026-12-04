@@ -20,6 +20,19 @@
     return node;
   }
 
+  function renderVarianceFractions(bench, result) {
+    const total = result.before.variance;
+    for (const key of ['within', 'between']) {
+      const value = result[key];
+      const share = model.rational(
+        value.numerator * total.denominator, value.denominator * total.numerator,
+      );
+      math(bench.querySelector('[data-variance-share="' + key + '"]'), tex(share));
+      const ratio = Number(share.numerator) / Number(share.denominator);
+      bench.querySelector('[data-variance-segment="' + key + '"]').style.width = 100 * ratio + '%';
+    }
+  }
+
   function draw(bench, result, distribution, conditional) {
     const chart = bench.querySelector('[data-chart]');
     const layers = document.createDocumentFragment();
@@ -87,6 +100,7 @@
       prior.setAttribute('aria-valuetext', percent.format(Number(result.prior.numerator) / Number(result.prior.denominator)));
       for (const [key, value] of Object.entries(values)) math(bench.querySelector(`[data-result="${key}"]`), value);
       if (conditional) {
+        renderVarianceFractions(bench, result);
         math(bench.querySelector('[data-observation]'), `X_1=b=${b}`);
         math(bench.querySelector('[data-observation-probability]'), `\\mathbb P(X_1=${b})=${tex(result.observationProbability)}`);
       }

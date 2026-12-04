@@ -1,13 +1,13 @@
 \section{Variáveis aleatórias, médias e flutuações}
 \label{sec:flutuacoes}
 
-Os capítulos anteriores distinguiram duas preparações de uma caixa com
-partículas. Escolher o lado de cada partícula independentemente e escolher
-um único lado para todas elas dão a mesma probabilidade marginal de
-ocupação. Entretanto, produzem distribuições diferentes da contagem total.
-Se nos limitarmos a perguntar qual é a contagem média, conseguiremos
-distinguir essas preparações? Que informação se perde quando substituímos
-uma distribuição inteira por um número?
+Nas três \href{introducao.pdf#sec:paridade-ocupacao}{preparações da
+caixa}, cada partícula tem chance \(1/2\) de estar à esquerda. A
+contagem tem a mesma média nos três protocolos. Para quatro partículas,
+a preparação independente e a de paridade têm também a mesma variância,
+com probabilidades diferentes na faixa central. Que informação
+conservamos quando passamos dos resultados completos à contagem?
+Que parte ainda se perde quando resumimos a lei por alguns números?
 
 Vamos construir a resposta em três níveis. Um observável associa uma
 leitura a cada resultado; sua lei reúne os pesos das leituras possíveis;
@@ -22,7 +22,8 @@ e a
 \href{probabilidade.pdf#prop:continuidade}{continuidade da probabilidade}.
 Pressuporemos cálculo de uma variável, séries geométricas e álgebra
 linear finita. Construiremos a integral em relação a uma medida.
-Na normalização da gaussiana, usaremos coordenadas polares.
+Na normalização da gaussiana, usaremos integração em duas dimensões
+e coordenadas polares.
 A existência da esperança condicional geral usará o teorema
 de Radon--Nikodym, identificado no ponto de uso.
 
@@ -65,15 +66,17 @@ de \((\Omega,\mathcal F)\) em \((\R,\mathcal B(\R))\), onde
 Para todo \(B\in\mathcal B(\R)\), devemos ter \(X^{-1}(B)\in\mathcal F\).
 \end{definition}
 
-A função \(X\) é fixa; a aleatoriedade está nos pesos dados aos resultados
-\(\omega\). Em um espaço finito com todos os subconjuntos como eventos,
-qualquer função real é mensurável. Com menos informação, isso pode
-falhar. Se \(\mathcal F=\sigma(n)\), os eventos são uniões de classes de
-mesma contagem. As sequências \((E,D,D,D)\) e \((D,E,D,D)\) pertencem à
-mesma classe para \(N=4\). O evento \(\{X_1=1\}\) separa essas sequências e não é uma
-união de classes; portanto \(X_1\) não é mensurável nessa sigma-álgebra.
-A contagem é uma leitura disponível nesse registro; a identidade da
-primeira partícula não é.
+A função \(X\) prescreve uma leitura para cada resultado \(\omega\).
+A medida \(\Prob\) dá pesos aos eventos. Em um espaço finito com todos
+os subconjuntos como eventos, qualquer função real é mensurável. Para
+um aparelho que só lê a contagem, tome \(\mathcal F=\sigma(n)\), a
+sigma-álgebra gerada pelas imagens inversas \(n^{-1}(B)\) de conjuntos
+borelianos \(B\). Na caixa, ela consiste nas uniões das classes de mesma
+contagem. As sequências \((E,D,D,D)\) e \((D,E,D,D)\) pertencem à
+mesma classe para \(N=4\). O evento \(\{X_1=1\}\) separa essas sequências
+e escapa a \(\mathcal F\). O lado da primeira partícula só se torna
+uma variável aleatória se admitirmos eventos que distingam essas
+sequências.
 
 \begin{proposition}[Critério pelas semirretas]
 \phantomsection
@@ -99,12 +102,16 @@ A interseção é enumerável e pertence a \(\mathcal F\).
 \end{proof}
 
 Também precisaremos operar com observáveis. Se \(X_1,\ldots,X_d\) são
-mensuráveis, a imagem inversa de uma caixa aberta de \(\R^d\) é uma
-interseção finita de eventos. Todo aberto de \(\R^d\) é união
-enumerável de caixas com extremos racionais. Assim, aplicar uma função
-contínua às \(d\) leituras produz uma variável mensurável. Isso justifica
-somas, produtos, potências inteiras e valores absolutos. Supremos
-enumeráveis também são mensuráveis, pois
+mensuráveis, a imagem inversa de uma caixa aberta pelo vetor de leituras
+é a interseção dos eventos correspondentes a cada coordenada. As caixas
+com extremos racionais geram os borelianos de \(\R^d\), pois todo aberto
+é união enumerável de caixas desse tipo. A coleção de conjuntos com
+imagem inversa mensurável é uma sigma-álgebra, como na prova anterior.
+Logo o vetor de leituras é mensurável. Compor com uma função boreliana
+preserva a mensurabilidade, pois a imagem inversa da composição se
+obtém em duas etapas. Isso cobre somas e produtos, que são contínuos,
+e indicadores de conjuntos borelianos. Supremos enumeráveis também
+são mensuráveis, pois
 \[
 \{\sup_k X_k>t\}=\bigcup_k\{X_k>t\}.
 \]
@@ -153,7 +160,7 @@ em toda subfamília finita. Essa é a extensão da
 a observáveis com valores contínuos.
 
 Quando \(X\) toma valores em um conjunto enumerável
-\(\{x_1,x_2,\ldots\}\), escrevemos
+\(\{x_1,x_2,\ldots\}\), listados sem repetição, escrevemos
 \[
 \begin{gathered}
 p_X(x_j)=\Prob(X=x_j),\\
@@ -198,7 +205,9 @@ um espaço de medida \((S,\mathcal A,m)\): \(m\) tem valores em
 \(m(\varnothing)=0\), mas não precisa ter massa total um. Isso
 abrange tanto uma probabilidade como a medida de comprimento \(\lambda\)
 em \(\mathcal B(\R)\), com \(\lambda([a,b])=b-a\) para \(a\leq b\).
-Assumimos sua existência \citep[seção 2D, resultados 2.68 e 2.69]{axler-integracao}.
+Tomamos como dados o comprimento de intervalos (resultado 2.14) e
+a construção da medida de Lebesgue nos borelianos (resultados 2.68
+e 2.69) de \citet{axler-integracao}.
 Sua restrição a \([0,1]\) deu a
 \href{probabilidade.pdf#sec:continuo}{lei uniforme da primeira posição}.
 
@@ -207,7 +216,8 @@ Uma função simples não negativa tem a forma
 s=\sum_{j=1}^r a_j\mathbf1_{A_j},
 \qquad a_j\geq0,
 \]
-com os \(A_j\) formando uma partição mensurável finita de \(S\).
+com coeficientes reais finitos e os \(A_j\) formando uma partição
+mensurável finita de \(S\).
 Definimos
 \[
 \int s\,dm=\sum_{j=1}^r a_j m(A_j),
@@ -372,7 +382,9 @@ da mesma passagem monótona, dão
 \[
 \E[g(X)]=\sum_j g(x_j)p_X(x_j).
 \]
-Se os termos têm sinais diferentes, exigimos a soma absoluta finita.
+Para uma esperança finita com termos de ambos os sinais, a série
+precisa convergir absolutamente. Se só uma das duas partes tem
+soma infinita, vale a convenção de valor estendido definida acima.
 Uma densidade descreve outra situação. Dizemos que a lei de \(X\)
 tem densidade \(f_X\) em relação ao comprimento se \(f_X\geq0\) é
 boreliana e
@@ -395,6 +407,26 @@ nesse intervalo e massa total um. Se \(X\) tem densidade, cada
 variável de Bernoulli, que concentra massa em zero e um, não tem
 densidade em relação ao comprimento.
 
+\phantomsection
+\label{sec:lei-mista}
+\textbf{Uma lei pode combinar um átomo e uma parte com densidade.}
+Com probabilidade \(\alpha\in(0,1)\), registre zero. Com
+probabilidade \(1-\alpha\), sorteie um valor uniforme em \([0,1]\).
+Somar as duas contribuições dá
+\[
+F_X(t)=
+\begin{cases}
+0, & t<0,\\
+\alpha+(1-\alpha)t, & 0\leq t<1,\\
+1, & t\geq1.
+\end{cases}
+\]
+O salto em zero tem altura \(\alpha\). A inclinação em \((0,1)\)
+é \(1-\alpha\), e fora de \([0,1]\) a função é constante. Integrar
+a derivada onde existe recupera apenas a massa \(1-\alpha\).
+A função de distribuição registra também a massa do ponto.
+Essa lei não tem densidade em relação ao comprimento.
+
 Precisaremos ainda de uma condição que permita trocar limites de
 funções com suas esperanças. Apenas convergência pontual não basta.
 Em \((0,1)\) com a lei uniforme, ponha
@@ -403,8 +435,11 @@ X_k(\omega)=k\mathbf1_{(0,\frac1k)}(\omega).
 \]
 Para cada \(\omega>0\), temos \(X_k(\omega)\to0\), mas
 \(\E X_k=k(\frac1k)=1\). A altura crescente compensa o intervalo
-decrescente. Não há aqui uma função integrável que domine todos os
-\(X_k\).
+decrescente. Para ver por que não há um majorante integrável, suponha
+que \(G\geq X_k\) q.c. para todo \(k\). Em cada intervalo disjunto
+\((1/(k+1),1/k)\), temos \(G\geq k\) q.c. Essa parte contribui com
+pelo menos \(1/(k+1)\) para a integral de \(G\). A soma das
+contribuições diverge.
 
 \begin{proposition}[Convergência dominada]
 \phantomsection
@@ -526,8 +561,10 @@ as probabilidades somam um e
 \E X^2=3\sum_{k\geq1}1=\infty.
 \end{gathered}
 \]
-Sua média existe, mas sua dispersão quadrática é infinita. Mais
-radicalmente, se os valores \(+2^k\) e \(-2^k\) recebem, cada um,
+A média é finita. O desvio quadrático médio \(\E[(X-3)^2]\)
+é infinito, pois \(X^2\leq2(X-3)^2+18\). Assim a condição
+\(X\in L^2\) da definição de variância finita faz diferença.
+Se os valores \(+2^k\) e \(-2^k\) recebem, cada um,
 probabilidade \(2^{-k-1}\), a massa total também é um, porém
 \(\E X^+=\E X^-=\infty\). A esperança não existe. Agrupar
 artificialmente cada par simétrico e declarar média zero seria
@@ -595,19 +632,20 @@ Para variâncias positivas, \(|\rho|=1\) significa uma relação
 linear exata entre os desvios, q.c.
 \end{proof}
 
-Para relacionar covariância e independência, vamos explicitar uma
-regra frequentemente usada de maneira implícita. Dizemos que \(X,Y\)
-são independentes quando \(\{X\in B\}\) e \(\{Y\in C\}\) são
-independentes para todos os borelianos \(B,C\). Para indicadores
-desses eventos,
+Para relacionar covariância e independência, partimos da
+\hyperref[def:independencia-variaveis]{independência das leituras}
+\(X,Y\). Para indicadores de borelianos \(B,C\),
 \[
 \E[\mathbf1_B(X)\mathbf1_C(Y)]
 =\mu_X(B)\mu_Y(C).
 \]
 Combinações finitas dão a fatoração para funções simples não
-negativas de \(X\) e de \(Y\). Aproximá-las crescentemente e usar
-convergência monótona dá a fatoração para funções não negativas
-cujas esperanças são finitas. Em particular, se \(X,Y\in L^1\)
+negativas de \(X\) e de \(Y\). Para duas funções borelianas finitas
+e não negativas \(f,g\), tome aproximações simples \(f_k\uparrow f\)
+e \(g_k\uparrow g\). O produto \(f_k(X)g_k(Y)\) cresce para
+\(f(X)g(Y)\). Aplicar a convergência monótona ao produto e
+a cada fator dá a mesma fatoração quando as duas esperanças
+são finitas. Em particular, se \(X,Y\in L^1\)
 são independentes,
 \[
 \E|XY|=\E|X|\,\E|Y|<\infty.
@@ -740,9 +778,11 @@ somar uma energia a uma posição sem conversão não define uma
 leitura física.
 
 No \href{mecanica.pdf#lab-fases}{oscilador em espaço de fases},
-a aplicação \(A\) é uma rotação no plano da posição e do momento.
-A matriz transportada explica a inclinação da distribuição e
-permite calcular os termos cruzados em cada instante.
+a aplicação \(A\) é uma rotação nas coordenadas adimensionais
+\((Q,P)\). Se \(S\) converte \((q,p)\) em \((Q,P)\), a transformação
+nas coordenadas originais é \(S^{-1}AS\). A matriz de covariância
+transportada nas coordenadas escolhidas mede a inclinação dos
+desvios e permite calcular os termos cruzados em cada instante.
 
 \subsection{A mesma média pode ocultar flutuações coletivas}
 \label{sec:preparacoes-flutuacoes}
@@ -805,8 +845,12 @@ u^{\mathsf T}\Sigma u
 &\quad+\frac a4\left(\sum_i u_i\right)^2.
 \end{aligned}
 \]
-Em \(a=1\), todas as diferenças \(X_i-X_j\) são nulas, e a
-matriz tem apenas uma direção independente de flutuação.
+A matriz \(\mathbf1\mathbf1^{\mathsf T}\) multiplica \(\mathbf1\) por
+\(N\) e anula qualquer vetor de coeficientes com soma zero. Logo
+a variância na direção unitária \(\mathbf1/\sqrt N\) é
+\((1-a+aN)/4\). Nas direções unitárias de soma zero, ela é
+\((1-a)/4\). Em \(a=1\), estas últimas combinações são nulas q.c.
+e toda a flutuação está na direção da contagem.
 
 Para \(0\leq k\leq N\), as leis exatas da contagem são
 \[
@@ -828,14 +872,14 @@ O controle de \(a\) usa passos de \(\frac18\), enquanto as fórmulas
 valem para todo \(a\in[0,1]\). As barras e os momentos resultam
 da lei finita exata, sem amostragem ou ajuste experimental.}
 
-Em \(a=0\), a variância de \(\frac nN\) é \(\frac1{4N}\); em
-\(a=1\), é \(\frac14\), independentemente de \(N\). Para
-\(a>0\) fixo, a fórmula exata tende a \(\frac a4\) ao aumentar
-\(N\). A média \(\frac12\) não distingue nenhuma dessas situações.
-Não inferimos daqui um teorema geral de concentração ou uma lei
-universal de flutuações: calculamos como uma dependência especificada
-muda uma variância neste modelo. Ainda falta perguntar que parte
-da dispersão resta quando fazemos uma medida parcial.
+Em \(a=0\), a variância de \(\frac nN\) é \(\frac1{4N}\). Em
+\(a=1\), ela é \(\frac14\) para qualquer \(N\). Para \(a>0\)
+fixo, a variância tende a \(\frac a4\). Também podemos ver
+diretamente um limite à concentração neste modelo. Sempre que
+a preparação compartilhada é escolhida, \(n/N\) vale zero ou
+um, a distância \(1/2\) da média. Assim
+\(\Prob(|n/N-1/2|>1/4)\geq a\) para todo \(N\).
+Quanto dessa dispersão resta depois de observar uma partícula?
 
 \subsection{Médias condicionais: o que uma informação permite prever}
 \label{sec:esperanca-condicional}
@@ -975,11 +1019,16 @@ a definição para \(UX\).
 Escrever \(\E[X\mid Y]\) significa condicionar a
 \(\sigma(Y)\), a sigma-álgebra gerada pelos eventos \(\{Y\in B\}\)
 para \(B\) boreliano.
-Se \(Y\) é discreta, recuperamos as médias em seus eventos de
-probabilidade positiva. No caso contínuo, a definição não divide
-por \(\Prob(Y=y)=0\). A versão só é determinada q.c.; não se
-pode inferir um valor único em cada resultado de probabilidade
-zero por essa definição.
+Para toda observação \(y\) com \(\Prob(Y=y)>0\), a definição
+recupera a média no evento \(\{Y=y\}\). Se esse evento tem peso
+zero, podemos alterar uma versão \(Z\) somando
+\(c\mathbf1_{\{Y=y\}}\), com \(c\in\R\) arbitrário. O resultado
+continua mensurável para \(\sigma(Y)\) e nenhuma das integrais que
+definem a esperança condicional muda. Essa liberdade é compatível
+com as \href{probabilidade.pdf#sec:condicionamento-evento-nulo}{três
+janelas do capítulo anterior}. A identidade de integrais determina
+uma versão q.c. Os limites de razões condicionais em janelas
+dependem também de como se aproxima a observação.
 
 \begin{proposition}[Decomposição da variância total]
 \phantomsection
@@ -1012,19 +1061,19 @@ os racionais e, por continuidade, para todos os reais. Seu mínimo,
 em \(t=Z\), é \(W-Z^2\geq0\). Como \(\E W=\E X^2\),
 isso prova que \(Z\in L^2\).
 
-Para identificar a variância condicional com o erro residual,
-precisamos retirar um multiplicador que pode ser ilimitado.
-Fixe \(A\in\mathcal G\) e ponha
-\(U_k=\max(-k,\min(Z,k))\mathbf1_A\).
-Pela regra para multiplicadores limitados,
-\(\E(XU_k)=\E(ZU_k)\).
-O produto \(XZ\) é integrável por Cauchy--Schwarz, e \(Z^2\)
-é integrável. A convergência dominada permite \(k\to\infty\),
-obtendo
+Precisamos agora controlar o produto do erro \(X-Z\) com
+uma leitura da informação \(\mathcal G\). Seja \(U\in L^2\)
+mensurável para \(\mathcal G\), e ponha
+\(U_k=\max(-k,\min(U,k))\). Pela regra para multiplicadores
+limitados, \(\E[(X-Z)U_k]=0\). O majorante
+\(|X-Z|\,|U|\) é integrável por Cauchy--Schwarz. A convergência
+dominada dá
 \[
-\E[XZ\mathbf1_A]=\E[Z^2\mathbf1_A].
+\E[(X-Z)U]=0.
 \]
-Expandir o quadrado e usar a definição de \(W\) dá
+Em particular, para cada \(A\in\mathcal G\), podemos tomar
+\(U=Z\mathbf1_A\). Expandir o quadrado residual e usar essa
+igualdade e a definição de \(W\) dá
 \[
 \E[(X-Z)^2\mathbf1_A]
 =\E[(W-Z^2)\mathbf1_A].
@@ -1038,6 +1087,27 @@ condicional do quadrado residual. Finalmente, como \(\E Z=\E X\),
 \]
 Isso é \(\Var(X)\), pela identidade da variância.
 \end{proof}
+
+\phantomsection
+\label{sec:previsor-quadratico}
+\textbf{A média condicional como melhor previsão quadrática.}
+Compare \(Z=\E[X\mid\mathcal G]\) com qualquer previsor
+\(T\in L^2\) mensurável para \(\mathcal G\). Ao escrever
+\(X-T=(X-Z)+(Z-T)\), a parte \(Z-T\) é mensurável para
+\(\mathcal G\) e tem segundo momento finito. A igualdade
+\(\E[(X-Z)(Z-T)]=0\) provada acima dá
+\[
+\begin{aligned}
+\E[(X-T)^2]&=\E[(X-Z)^2]\\
+&\quad+\E[(Z-T)^2].
+\end{aligned}
+\]
+A segunda parcela mede o custo de usar \(T\) no lugar de \(Z\).
+Ela vale zero exatamente quando os previsores coincidem q.c.
+Logo \(Z\) é a previsão única, a menos de igualdade q.c., que
+minimiza o erro quadrático entre as previsões que usam
+\(\mathcal G\). Este erro esperado é um caso de
+\href{aprendizagem.pdf#sec:perda-risco}{risco populacional}.
 
 A primeira parcela é a dispersão que permanece dentro das classes
 de informação; a segunda é a dispersão entre suas médias. A
@@ -1099,21 +1169,30 @@ v_0+\frac{r^2}{4}
 \end{gathered}
 \]
 A última igualdade confere a decomposição com a variância
-calculada diretamente antes da medida.
+calculada diretamente antes da medida. Como a variância
+total é \(Nr/4\), a fração entre as médias é
+\[
+\frac{\Var(\E[n\mid X_1])}{\Var(n)}
+=\frac rN=a+\frac{1-a}{N}.
+\]
+Essa é a fração do erro quadrático inicial que a observação
+remove quando usamos a melhor previsão. O termo restante
+da variância é a média dos erros quadráticos dentro das classes.
 
 \hypertarget{lab-medida}{\textbf{Bancada web: medir uma partícula e separar duas dispersões.}
 Escolha \(N\), \(a\) e o resultado \(b\) da primeira partícula.
 As barras preenchidas mostram a lei da contagem depois dessa
 informação; os contornos mostram a lei antes da medida. Os eixos
-mantêm as mesmas escalas. Compare a média condicional \(m_b\),
-a variância restante \(v_b\) e as duas parcelas da variância
-total. Todos os eventos condicionantes têm peso \(\frac12\);
-nenhuma conta da bancada condiciona a um evento nulo.}
+mantêm as mesmas escalas. Na barra de frações da variância total,
+compare a parcela dentro das classes com a parcela entre as suas
+médias. Todos os eventos condicionantes têm peso \(\frac12\).}
 
 Em \(a=0\), conhecer uma partícula retira \(\frac14\) da variância
 da contagem e deixa as outras \(N-1\) contribuições. Em \(a=1\),
 a mesma observação determina todas as partículas: \(v_b=0\)
-e a variância entre as médias é \(\frac{N^2}4\). No caso intermediário
+e a variância entre as médias é \(\frac{N^2}4\). Com \(a\) fixo,
+as duas frações da barra independem do lado observado e a fração
+entre médias tende a \(a\) quando \(N\) cresce. No caso intermediário
 \(N=4\), \(a=\frac12\), observar \(b=1\) dá \(m_1=\frac{13}{4}\)
 e \(v_1=\frac{15}{16}\). A decomposição é
 \[
@@ -1122,6 +1201,8 @@ e \(v_1=\frac{15}{16}\). A decomposição é
 A capacidade de uma
 medida local prever uma leitura coletiva depende da lei conjunta,
 embora a probabilidade marginal da medida seja idêntica.
+Nesse exemplo, a fração entre médias é \(\frac58\) e a fração
+dentro das classes é \(\frac38\).
 
 \subsection{Geradores de momentos e cumulantes}
 \label{sec:geradores}
@@ -1204,8 +1285,15 @@ e \(M_X(-\delta)\) finitas e usar
 \[
 e^{\delta|X|}\leq e^{\delta X}+e^{-\delta X}.
 \]
-Não decorre apenas da existência de todos os momentos; veremos
-um contraexemplo depois de construir a gaussiana.
+Sob esse controle exponencial, para \(|t|<\delta\), as somas
+parciais da série de \(e^{tX}\) são dominadas em módulo por
+\(e^{|t||X|}\). Podemos integrar a série pela convergência
+dominada e obter
+\[
+M_X(t)=1+\sum_{j=1}^{\infty}\frac{\E X^j}{j!}\,t^j.
+\]
+Veremos, depois de construir a gaussiana, por que ter cada
+momento finito ainda não basta para justificar essa série.
 
 Para variáveis independentes com esse controle exponencial,
 a fatoração já demonstrada dá
@@ -1250,7 +1338,7 @@ do gerador às flutuações conjuntas. Em grandezas com unidades,
 cada \(t_i\) deve ter a unidade inversa da de \(X_i\), para
 que o argumento da exponencial seja adimensional.
 
-\subsection{A lei gaussiana como distribuição a ser demonstrada}
+\subsection{Normalizar a gaussiana e calcular seus momentos}
 \label{sec:gaussiana}
 
 Uma densidade proporcional a \(e^{-\frac{x^2}2}\) privilegia valores
@@ -1336,8 +1424,8 @@ O gerador é finito para os dois sinais de \(t\); a condição
 exponencial da \hyperref[prop:gerador]{proposição sobre derivadas}
 está satisfeita. O termo linear dá \(\E X=\mu\) e o quadrático
 dá \(\Var(X)=\sigma^2\). Como \(K_X\) é quadrática,
-\(\kappa_j=0\) para \(j\geq3\). Os momentos de ordem superior
-ainda podem ser positivos.
+\(\kappa_j=0\) para \(j\geq3\). Essa anulação dos cumulantes
+é compatível com momentos de ordem superior positivos.
 
 \phantomsection
 \label{eq:quarto-momento-normal}
@@ -1345,6 +1433,36 @@ Para \(Z\sim\mathcal N(0,1)\), a derivada de quarta
 ordem de \(e^{\frac{t^2}2}\) em zero é três, pois o coeficiente de
 \(t^4\) é \(\frac18\). Logo \(\E Z^4=\frac{4!}{8}=3\) e
 \(\E[(X-\mu)^4]=3\sigma^4\).
+
+\phantomsection
+\label{sec:quarto-cumulante-caixa}
+\textbf{A quarta ordem distingue as duas leis de ocupação.}
+Para \(Y\) centrada e com o controle exponencial da
+\hyperref[prop:gerador]{proposição sobre derivadas},
+escreva \(m_j=\E Y^j\). Até a quarta ordem,
+\[
+\begin{aligned}
+u(t)&=M_Y(t)-1\\
+&=\frac{m_2t^2}{2}+\frac{m_3t^3}{6}\\
+&\quad+\frac{m_4t^4}{24}+o(t^4).
+\end{aligned}
+\]
+Em \(\log(1+u)=u-u^2/2+o(u^2)\), o termo quadrático em \(u\)
+retira \(m_2^2t^4/8\). Portanto
+\(\kappa_4=m_4-3m_2^2\). O termo \(3m_2^2\) é o quarto momento
+que uma normal centrada de mesma variância teria.
+
+Na caixa de quatro partículas, tome \(Y=n-2\). Pela
+\href{introducao.pdf#sec:paridade-ocupacao}{tabela de ocupações},
+as preparações independente e de paridade têm \(m_2=1\).
+Na primeira, \(|Y|=2\) tem peso \(1/8\) e \(|Y|=1\) tem peso
+\(1/2\). Assim \(m_4=16/8+1/2=5/2\). Na paridade, todo o
+quarto momento vem de \(|Y|=2\), que tem peso \(1/4\). Logo
+\(m_4=4\). Os cumulantes de quarta ordem são, respectivamente,
+\(-1/2\) e \(1\). Os dois modelos se distinguem na quarta ordem
+mesmo com a mesma média e variância. A separação de ordens será
+retomada no cálculo dos
+\href{particao.pdf#sec:cumulantes-energia}{cumulantes da energia}.
 
 Os momentos inteiros podem existir mesmo quando o gerador
 diverge. Para \(Z\sim\mathcal N(0,1)\) e \(Y=e^Z\), temos
@@ -1357,8 +1475,14 @@ diverge. Para \(Z\sim\mathcal N(0,1)\) e \(Y=e^Z\), temos
 \]
 Como \(te^z-\frac{z^2}2\to\infty\) quando \(z\to+\infty\),
 o integrando é pelo menos um em uma semirreta. A integral
-diverge, e a escrita formal de uma série de momentos
-não produz um gerador finito perto de zero.
+diverge. Para \(t\ne0\), a razão entre os módulos de dois termos
+sucessivos da série formal de momentos é
+\[
+\frac{|t|e^{j+1/2}}{j+1}\longrightarrow\infty.
+\]
+A série tem raio de convergência zero, embora \(M_Y(t)\leq1\)
+para \(t\leq0\). A existência de momentos de todas as ordens
+não substitui o controle exponencial.
 
 Para \(\sigma=0\), a notação \(\mathcal N(\mu,0)\) designa a
 lei concentrada em \(\mu\), com variância zero. A fórmula
@@ -1366,5 +1490,8 @@ da densidade vale apenas para \(\sigma>0\).
 
 As preparações da caixa mostram que a dependência muda a
 escala dos desvios de uma contagem. Sob que hipóteses a média
-de muitas observações se estabiliza? Em que escala uma lei
-gaussiana pode descrever seus desvios?
+de muitas observações se estabiliza? A
+\href{regularidades.pdf#prop:lei-fraca-variancia}{lei dos grandes números}
+vai responder primeiro em termos da variância da média.
+O \href{regularidades.pdf#prop:limite-central}{teorema central do limite}
+identificará uma escala em que os desvios apresentam uma lei gaussiana.

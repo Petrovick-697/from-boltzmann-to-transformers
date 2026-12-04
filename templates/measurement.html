@@ -15,6 +15,11 @@
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
 <dl><div><dt>Média após a medida</dt><dd data-result="mean"></dd></div><div><dt>Variância restante</dt><dd data-result="variance"></dd></div><div><dt>Dispersão dentro das classes</dt><dd data-result="within"></dd></div><div><dt>Dispersão entre médias</dt><dd data-result="between"></dd></div><div class="variance-total"><dt>Variância total antes da medida</dt><dd data-result="total"></dd></div></dl>
+<figure class="variance-fractions" aria-labelledby="variance-fractions-title">
+<figcaption id="variance-fractions-title">Frações da variância total</figcaption>
+<div class="variance-fractions-track" aria-hidden="true"><span class="variance-within" data-variance-segment="within"></span><span class="variance-between" data-variance-segment="between"></span></div>
+<div class="plot-legend"><span><i class="variance-within" aria-hidden="true"></i>Dentro das classes <span data-variance-share="within"></span></span><span><i class="variance-between" aria-hidden="true"></i>Entre médias <span data-variance-share="between"></span></span></div>
+</figure>
 </div>
 <details class="fluctuations-table"><summary>Consultar as probabilidades exatas</summary><div class="table-scroll"><table><caption>Lei após a medida</caption><thead><tr><th scope="col" data-count-heading></th><th scope="col" data-law-heading></th></tr></thead><tbody data-probabilities></tbody></table></div></details>
 </div>

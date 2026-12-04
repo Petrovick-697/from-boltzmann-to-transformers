@@ -114,6 +114,12 @@
 .fluctuations-results dd { margin:0; font-size:17px }
 .fluctuations-results .katex { font-size:1.02em }
 .variance-total { grid-column:1 / -1; padding-top:20px; border-top:1px solid var(--line) }
+.variance-fractions { margin:24px 0 0 }
+.variance-fractions figcaption { font-size:15px; font-weight:600 }
+.variance-fractions-track { display:flex; overflow:hidden; height:14px; margin-top:12px; border:1px solid var(--line) }
+.variance-fractions-track span { flex:none }
+.variance-within { background:var(--accent) }
+.variance-between { background:repeating-linear-gradient(45deg,var(--ink) 0 3px,var(--paper) 3px 4px) }
 .fluctuations-table { padding:20px 22px; font-size:16px }
 .fluctuations-table summary { min-height:44px; cursor:pointer }
 .fluctuations-table table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:16px }

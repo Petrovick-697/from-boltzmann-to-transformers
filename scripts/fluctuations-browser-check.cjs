@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const { prepare } = require('../assets/fluctuations.cjs');
+const { prepare, rational } = require('../assets/fluctuations.cjs');
 
 const root = path.resolve(__dirname, '..');
 const site = path.resolve(root, process.env.EDITION_PUBLIC_DIR || 'dist');
@@ -68,13 +68,17 @@ async function readBench(bench) {
       observation: node.querySelector('[data-observation-probability] annotation')?.textContent,
       results: Object.fromEntries([...node.querySelectorAll('[data-result]')]
         .map(item => [item.dataset.result, item.querySelector('annotation')?.textContent])),
+      shares: [...node.querySelectorAll('[data-variance-share]')]
+        .map(item => item.querySelector('annotation').textContent),
+      shareWidths: [...node.querySelectorAll('[data-variance-segment]')]
+        .map(item => Number.parseFloat(item.style.width)),
       labels: [...node.querySelectorAll('[data-x-axis] annotation')].map(item => item.textContent),
       rows: [...node.querySelectorAll('[data-probabilities] tr')]
         .map(row => [annotation(row, 'th'), annotation(row, 'td')]),
       bars: bars('.chart-bar'),
       outlines: bars('.chart-before'),
       meanX: Number(node.querySelector('.chart-mean').getAttribute('x1')),
-      overflow: [...node.querySelectorAll('.fluctuations-controls, .fluctuations-results dd, .measurement-observation, .table-scroll')]
+      overflow: [...node.querySelectorAll('.fluctuations-controls, .fluctuations-results dd, .variance-fractions, .measurement-observation, .table-scroll')]
         .filter(overflow).map(item => item.className || item.dataset.result),
     };
   });
@@ -101,12 +105,22 @@ async function checkState(bench, N, prior, observed) {
     results.covariance = data.covariance;
     results.fraction = data.varianceFraction;
     assert.deepEqual(actual.outlines, []);
+    assert.deepEqual(actual.shares, []);
   } else {
     results.within = data.within;
     results.between = data.between;
     results.total = data.before.variance;
     assert.ok(actual.observation.endsWith(`=${tex(data.observationProbability)}`));
     checkBars(actual.outlines, data.before);
+    const scaledTotal = 8n * BigInt(N);
+    const scaledBetween = 8n + BigInt(prior) * BigInt(N - 1);
+    const shares = [scaledTotal - scaledBetween, scaledBetween].map(value => rational(value, scaledTotal));
+    assert.deepEqual(actual.shares, shares.map(tex));
+    assert.equal(actual.shareWidths.length, shares.length);
+    shares.forEach((share, i) => {
+      const expectedWidth = 100 * Number(share.numerator) / Number(share.denominator);
+      assert.ok(Math.abs(actual.shareWidths[i] - expectedWidth) < 1e-4);
+    });
   }
   assert.deepEqual(Object.keys(actual.results), Object.keys(results));
   for (const [key, value] of Object.entries(results)) {
@@ -132,7 +146,7 @@ async function run() {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   const results = [];
   try {
-    for (const width of [1440, 375]) {
+    for (const width of [1440, 375, 320]) {
       const context = await browserContext(browser, width);
       try {
         const page = await context.newPage();
@@ -143,7 +157,7 @@ async function run() {
         const audit = await page.evaluate(documentAudit);
         assert.equal(audit.pageOverflow, false);
         assert.equal(audit.unresolvedMath, 0);
-        assert.equal(audit.bodyFont, width === 375 ? '18px' : '19px');
+        assert.equal(audit.bodyFont, width <= 375 ? '18px' : '19px');
         assert.equal(audit.proofsUsingBodyFont, true);
         assert.deepEqual(audit.brokenAnchors, []);
         assert.deepEqual(audit.duplicateIds, []);
@@ -167,6 +181,7 @@ async function run() {
           assert.equal(await bench.getByRole('slider', { name: /Peso da preparação compartilhada/ }).count(), 1);
           if (entry.observed[0] !== null) {
             assert.equal(await bench.getByRole('combobox', { name: 'Lado observado da primeira partícula' }).count(), 1);
+            assert.equal(await bench.getByRole('figure', { name: 'Frações da variância total' }).count(), 1);
           }
           assert.equal(await bench.getByRole('img', { name: /probabilidades/i }).count(), 1);
           assert.equal(await bench.getByRole('status').count(), 1);
@@ -180,6 +195,7 @@ async function run() {
                 const state = await checkState(bench, N, prior, b);
                 if (N === 64 && prior === 8 && b === 1) {
                   assert.equal(state.results.variance, 'v_1=0');
+                  assert.deepEqual(state.shareWidths, [0, 100]);
                   assert.deepEqual(state.rows[64], ['64', '1']);
                   assert.equal(state.bars.filter(bar => bar[2] > 0).length, 1);
                 }
