@@ -1,0 +1,450 @@
+\section{Máquinas de Boltzmann restritas}
+\label{sec:maquinas-boltzmann-restritas}
+
+Considere novamente os dois sensores que costumam concordar.
+No \href{maquinas-boltzmann.pdf#sec:exemplo-maquina-boltzmann}{exemplo
+da unidade oculta comum}, os sensores interagem por meio de
+um terceiro sinal. Se conhecemos esse sinal, cada sensor tem
+seu próprio campo e pode ser sorteado separadamente. Ao
+esquecer o terceiro sinal, voltamos a encontrar uma
+correlação entre as duas leituras.
+
+Podemos organizar uma rede inteira em torno dessa propriedade.
+Ao ligar unidades visíveis a ocultas e retirar as ligações
+internas a cada grupo, tornamos possível somar os estados
+ocultos para qualquer entrada. O mesmo arranjo permite
+alternar atualizações de camadas inteiras. Vamos examinar o
+que esses dois ganhos oferecem para a
+\href{maquinas-boltzmann.pdf#eq:gradiente-maquina-boltzmann}{regra
+de aprendizagem} e por que vários sorteios baratos ainda
+podem ser necessários.
+
+\subsection{Grafo bipartido e energia da rede}
+\label{sec:topologia-rbm}
+
+Chamamos de \textit{máquina de Boltzmann restrita}, ou
+\textit{RBM}, uma máquina cujo grafo tem duas partes,
+visível e oculta, e cada ligação une vértices de partes
+diferentes. Seja \(v\in\{-1,+1\}^{m}\) o vetor visível
+e \(h\in\{-1,+1\}^{n}\) o vetor oculto, com \(m,n\geq1\).
+Os campos \(b\in\R^m\), \(c\in\R^n\) e a matriz
+\(W\in\R^{m\times n}\) têm entradas finitas. Uma ligação
+ausente corresponde a uma entrada de \(W\) fixada em zero.
+Vamos absorver a temperatura inversa \(\beta\) nos
+coeficientes, de modo que \(\mathcal E_\theta\) seja a
+energia adimensional e \(\theta=(b,c,W)\).
+A \href{maquinas-boltzmann.pdf#eq:energia-maquina-boltzmann}{energia
+de pares} toma a forma
+
+\phantomsection
+\label{eq:energia-rbm}
+\[
+\begin{aligned}
+\mathcal E_\theta(v,h)&=-b^\top v-c^\top h\\
+&\quad-v^\top Wh .
+\end{aligned}
+\]
+Cada termo \(W_{ij}v_i h_j\) conta uma ligação. A notação
+matricial escreve a mesma interação em ambos os sentidos,
+pois \(v^\top Wh=h^\top W^\top v\).
+A lei conjunta é \(p_\theta(v,h)=e^{-\mathcal E_\theta(v,h)}/Z_\theta\),
+com \(Z_\theta=\sum_{v,h}e^{-\mathcal E_\theta(v,h)}\).
+
+\subsection{Por que as camadas fatorizam quando condicionadas}
+\label{sec:condicionais-rbm}
+
+Fixado \(v\), cada oculto \(h_j\) sente o campo
+\(\gamma_j(v)=c_j+(W^\top v)_j\), e a energia tem a
+forma \(-b^\top v-\sum_j h_j\gamma_j(v)\).
+O peso de Boltzmann é \(e^{b^\top v}\) multiplicado
+por \(\prod_j e^{h_j\gamma_j(v)}\). Na
+\href{maquinas-boltzmann.pdf#eq:marginal-maquina-boltzmann}{normalização
+condicional}, o fator \(e^{b^\top v}\) se cancela.
+Como o domínio da soma é o produto cartesiano
+\(\{-1,+1\}^n\), a distributividade dá
+\[
+\begin{aligned}
+&\sum_h \prod_j e^{h_j\gamma_j(v)}\\
+&\quad=\prod_j\sum_{\sigma\in\{-1,+1\}}e^{\sigma\gamma_j(v)}\\
+&\quad=\prod_j 2\cosh\gamma_j(v).
+\end{aligned}
+\]
+Dividir os fatores do numerador pelos correspondentes
+do denominador mostra a
+\href{probabilidade.pdf#sec:conjuntas}{independência condicional}
+de todos os ocultos dado \(v\).
+
+\phantomsection
+\label{eq:ocultas-rbm}
+\[
+\begin{aligned}
+p_\theta(h\mid v)&=\prod_j p_\theta(h_j\mid v),\\
+p_\theta(H_j=\sigma\mid v)
+&=\frac{e^{\sigma\gamma_j(v)}}{2\cosh\gamma_j(v)} .
+\end{aligned}
+\]
+Em particular, \(p_\theta(H_j=+1\mid v)=(1+e^{-2\gamma_j(v)})^{-1}\)
+e \(\E_\theta[H_j\mid V=v]=\tanh\gamma_j(v)\).
+Fixado \(h\), a dependência em \(v\) se reduz
+a \(-\sum_i v_i\alpha_i(h)\), com
+\(\alpha_i(h)=b_i+(Wh)_i\). Somar separadamente os
+dois valores de cada \(v_i\) produz
+
+\phantomsection
+\label{eq:visiveis-rbm}
+\[
+\begin{aligned}
+p_\theta(v\mid h)&=\prod_i p_\theta(v_i\mid h),\\
+p_\theta(V_i=\sigma\mid h)
+&=\frac{e^{\sigma\alpha_i(h)}}{2\cosh\alpha_i(h)} .
+\end{aligned}
+\]
+A média de \(V_i\) dado \(h\) é \(\tanh\alpha_i(h)\).
+Assim podemos sortear em paralelo os sinais de uma camada
+inteira, usando campos calculados com a outra camada fixa.
+
+Se mantivermos uma ligação oculta de intensidade \(J\)
+entre \(h_j\) e \(h_\ell\), o peso, mesmo depois
+de fixar os demais sinais, terá um fator \(e^{Jh_jh_\ell}\).
+Na tabela condicional dos dois sinais, sejam \(p_{++}\),
+\(p_{+-}\), \(p_{-+}\) e \(p_{--}\) as probabilidades
+das quatro combinações. Campos e constante de normalização
+se cancelam na razão
+\[
+\frac{p_{++}p_{--}}{p_{+-}p_{-+}}=e^{4J}.
+\]
+Se os ocultos fossem independentes dado \(v\), os
+dois sinais continuariam independentes após fixar
+os demais, e a razão valeria um. Qualquer \(J\neq0\)
+impede, portanto, a fatorização da camada oculta.
+Retirar as ligações nas duas partes é a condição
+estrutural que torna possíveis ambos os sorteios em bloco.
+
+\subsection{A soma sobre ocultas e a energia livre visível}
+\label{sec:energia-livre-rbm}
+
+O mesmo produto que apareceu no denominador da
+\hyperref[eq:ocultas-rbm]{lei condicional} fornece o
+peso marginal. Agora o fator \(e^{b^\top v}\) precisa
+ser mantido, pois muda ao comparar duas entradas.
+Somar \(e^{-\mathcal E_\theta(v,h)}\) sobre \(h\) a
+\(v\) fixado dá \(e^{b^\top v}\prod_j 2\cosh\gamma_j(v)\).
+Seu logaritmo com sinal negativo é a
+\href{maquinas-boltzmann.pdf#sec:marginal-boltzmann}{energia
+livre efetiva}, aqui adimensional.
+
+\phantomsection
+\label{eq:energia-livre-rbm}
+\[
+\begin{aligned}
+F_\theta(v)&=-b^\top v\\
+&\quad-\sum_j\ln\bigl(2\cosh\gamma_j(v)\bigr),\\
+p_\theta(v)&=\frac{e^{-F_\theta(v)}}{\sum_{v'}e^{-F_\theta(v')}} .
+\end{aligned}
+\]
+A soma que enumeraria \(2^n\) configurações ocultas
+foi substituída por \(n\) fatores calculáveis a partir
+dos campos. Podemos comparar a probabilidade de duas
+entradas pela diferença \(F_\theta(v')-F_\theta(v)\),
+pois o normalizador comum cancela em
+\(p_\theta(v)/p_\theta(v')\). Para achar uma probabilidade
+absoluta, resta a soma sobre configurações visíveis.
+
+Cada fator da marginal pode depender de várias
+coordenadas de \(v\). Se uma oculta sem campo recebe
+pesos \(u_1,u_2\) de duas visíveis, sua contribuição
+vale \(2\cosh(u_1+u_2)\) quando elas concordam e
+\(2\cosh(u_1-u_2)\) quando discordam. Com campos
+visíveis nulos e \(u_1,u_2>0\), a primeira é maior.
+É a mesma origem da correlação entre os sensores,
+agora lida diretamente na energia livre.
+
+\subsection{Representação latente e geração por blocos}
+\label{sec:geracao-rbm}
+
+Para uma entrada \(v\), a rede associa o vetor
+\((\tanh\gamma_j(v))_{j=1}^n\). Cada componente resume
+a distribuição de um sinal oculto e depende da combinação
+de sinais visíveis que entra em seu campo. Podemos usar
+esse vetor como representação da entrada, ou amostrar
+os sinais ocultos quando precisamos de uma realização
+da distribuição. Como a inversão de uma unidade oculta
+acompanhada da troca de sinais em seu campo e em sua
+coluna de \(W\) preserva a soma sobre \(h\), as observações
+visíveis por si sós deixam alguns parâmetros
+\href{aprendizagem.pdf#sec:identificabilidade}{não identificáveis}.
+Permutar ocultas e permutar suas colunas e campos preserva
+a mesma lei visível.
+
+Para gerar uma entrada do modelo, podemos partir de
+\(V^{(0)}\), sortear todos os ocultos condicionados
+a esse vetor e sortear todos os visíveis condicionados
+ao oculto obtido. Um passo dessa cadeia visível completa
+os dois sorteios. Seu núcleo é
+
+\phantomsection
+\label{eq:nucleo-rbm}
+\[
+K_\theta(v,v')=\sum_h p_\theta(h\mid v)p_\theta(v'\mid h).
+\]
+Usando \(p_\theta(v)p_\theta(h\mid v)=p_\theta(h)p_\theta(v\mid h)\),
+obtemos
+\[
+\begin{aligned}
+&p_\theta(v)K_\theta(v,v')\\
+&\quad=\sum_h p_\theta(h)p_\theta(v\mid h)p_\theta(v'\mid h).
+\end{aligned}
+\]
+O lado direito é simétrico em \(v,v'\). O
+\href{monte-carlo.pdf#sec:balanco-detalhado}{balanço detalhado}
+implica que a marginal \(p_\theta(v)\) é estacionária
+para a cadeia visível. Cada entrada de \(K_\theta\)
+é positiva com parâmetros finitos. Logo a cadeia
+finita é irredutível, tem auto-transições e
+\href{monte-carlo.pdf#prop:convergencia-markov}{converge}
+para essa marginal a partir de qualquer distribuição inicial.
+A cada passo o modelo oferece uma reconstrução estocástica.
+Depois da convergência, a mesma operação permite gerar
+configurações com as frequências da lei aprendida.
+
+\subsection{O gradiente exato depois da marginalização}
+\label{sec:gradiente-rbm}
+
+Seja \(q(v)\) a distribuição empírica das observações.
+Queremos maximizar \(\ell(\theta)=\sum_v q(v)\ln p_\theta(v)\).
+Escrevamos
+\(\phi(v,h)=-\nabla_\theta\mathcal E_\theta(v,h)\),
+o vetor formado pelos sinais visíveis, ocultos e
+seus produtos \(v_i h_j\) para as ligações ajustáveis.
+Definimos \(M_\theta(v)=\E_\theta[\phi(v,H)\mid V=v]\).
+Cada componente está disponível analiticamente. Para
+o peso \(W_{ij}\), por exemplo, vale
+\[
+M_{\theta,ij}(v)=v_i\tanh\gamma_j(v).
+\]
+Para \(b_i\) o componente é \(v_i\), e para \(c_j\)
+é \(\tanh\gamma_j(v)\). O cálculo é o mesmo que se
+obtém diferenciando \(-F_\theta(v)\), pois
+\(\frac{d}{dx}\ln(2\cosh x)=\tanh x\).
+
+Pela \href{maquinas-boltzmann.pdf#prop:gradiente-maquina-boltzmann}{regra
+das duas fases}, e usando a esperança condicional na
+fase livre, o gradiente exato é
+
+\phantomsection
+\label{eq:gradiente-rbm}
+\[
+\begin{aligned}
+&\nabla_\theta\ell\\
+&\quad=\E_q[M_\theta(V)]-\E_{p_\theta(V)}[M_\theta(V)] .
+\end{aligned}
+\]
+A fase positiva exige apenas calcular campos e médias
+condicionais para os vetores observados. Na fase livre
+precisamos ainda de uma média sobre a marginal de
+equilíbrio. É nessa etapa que o custo de enumerar
+entradas, ou o tempo para amostrá-las, volta a importar.
+
+\subsection{Divergência contrastiva em \(k\) passos}
+\label{sec:cd-rbm}
+
+Em vez de esperar a cadeia livre atingir o equilíbrio
+para cada atualização dos parâmetros, podemos iniciá-la
+nos próprios dados e encerrá-la após \(k\geq1\) passos.
+Se \(q_0=q\) e \(q_k=qK_\theta^k\), a atualização
+média nessa implementação de \(\mathrm{CD}_k\) é
+
+\phantomsection
+\label{eq:cd-rbm}
+\[
+g_k(\theta)
+=\E_q[M_\theta(V)]-\E_{q_k}[M_\theta(V)] .
+\]
+Na prática sorteia-se \(V^{(0)}\) de \(q\) e alternam-se
+os blocos até \(V^{(k)}\). Para a segunda média, usa-se
+\(M_\theta(V^{(k)})\) ou sorteia-se um novo \(H\) condicionado
+a \(V^{(k)}\). O oculto que gerou \(V^{(k)}\) foi
+amostrado a partir do visível do passo anterior. Usar
+a condicional final garante a média indicada na
+\hyperref[eq:cd-rbm]{regra acima}.
+
+Repetir a cadeia curta reduz o erro de amostragem, mas
+a média converge para \(g_k\). Seu desvio em relação ao
+gradiente de máxima verossimilhança é
+\[
+\begin{aligned}
+&g_k-\nabla_\theta\ell\\
+&\quad=\E_{p_\theta(V)}[M_\theta(V)]-\E_{q_k}[M_\theta(V)] .
+\end{aligned}
+\]
+Como cada componente de \(M_\theta\) está entre \(-1\)
+e \(1\), o valor absoluto de cada desvio é limitado por
+\(\sum_v\lvert p_\theta(v)-q_k(v)\rvert\).
+Portanto \(g_k\to\nabla_\theta\ell\) quando \(k\to\infty\)
+a \(\theta\) fixo. Para \(k\) finito, a diferença das
+leis pode persistir mesmo quando usamos as médias exatas
+das transições \citep{carreira-hinton-cd}.
+
+\subsection{A função da qual vem o nome}
+\label{sec:divergencia-contrastiva-rbm}
+
+A regra foi motivada por uma diferença entre duas
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergências
+de Kullback--Leibler} \citep{hinton-cd}, definida por
+\[
+J_k=D(q\Vert p_\theta)-D(q_k\Vert p_\theta),
+\]
+em que \(p_\theta\) denota aqui a marginal visível.
+A primeira divergência mede a discrepância inicial
+com o modelo. A segunda mede a discrepância que resta
+depois de \(k\) passos. Ao diferenciar \(J_k\),
+há dois modos pelos quais \(\theta\) entra na
+segunda divergência. Ele muda \(p_\theta\) e também
+muda \(q_k\) por meio do núcleo \(K_\theta\).
+Como \(k\geq1\) e \(K_\theta\) tem entradas positivas,
+todo \(q_k(v)\) é positivo.
+
+Mantendo \(q\) fixo e escrevendo
+\(S_\theta(v)=\nabla_\theta\ln p_\theta(v)\), temos
+\(\nabla_\theta D(q\Vert p_\theta)=-\E_q[S_\theta(V)]\).
+Para \(q_k\), a regra do produto acrescenta a
+derivada da massa \(q_k(v)\). O termo que viria de
+\(\nabla_\theta\ln q_k(v)\) somado contra \(q_k(v)\)
+cancela, pois \(\sum_v\nabla_\theta q_k(v)=0\).
+Como \(S_\theta(v)=M_\theta(v)-\E_{p_\theta(V)}M_\theta(V)\),
+a diferença das médias do escore cancela o termo
+de equilíbrio. Assim
+
+\phantomsection
+\label{eq:derivada-cd-rbm}
+\[
+\begin{aligned}
+&-\nabla_\theta J_k\\
+&\quad=g_k+\sum_v\bigl(\nabla_\theta q_k(v)\bigr)
+     \ln\frac{q_k(v)}{p_\theta(v)} .
+\end{aligned}
+\]
+O \(\mathrm{CD}_k\) usual usa o primeiro termo,
+tratando as reconstruções como dadas ao calcular a
+atualização. Essa decisão evita diferenciar a lei
+da trajetória. O termo omitido é distinto do viés
+em relação à máxima verossimilhança, que decorre de
+substituir a fase livre por uma cadeia curta.
+
+\subsection{Uma reconstrução quase perfeita pode esconder o viés}
+\label{sec:exemplo-cd-rbm}
+
+Tomemos uma visível e uma oculta, ambas com campo
+nulo e energia adimensional \(-uvh\). Seja
+\(r=\tanh u\) e \(a=q(V=+1)\). Somar sobre \(h\) dá
+o peso \(2\cosh u\) para ambos os sinais visíveis,
+de modo que sua lei de equilíbrio é uniforme para
+todo \(u\). O modelo atribui \(1/2\) a cada sinal,
+mesmo se os dados tiverem \(a\neq1/2\).
+
+As médias condicionais são \(rv\) para o oculto dado
+\(v\) e \(rh\) para o visível dado \(h\).
+Pela \href{flutuacoes.pdf#def:esperanca-condicional}{esperança
+condicional}, a média de \(V^{(t+1)}\) dado
+\(V^{(t)}=v\) é \(r^2v\). Como o visível tem dois
+sinais possíveis, isto determina o núcleo e a média
+após \(k\) passos, dados por
+\[
+\begin{aligned}
+K(v,v')&=\frac{1+r^2vv'}{2},\\
+\E_{q_k}[V]&=(2a-1)r^{2k}.
+\end{aligned}
+\]
+Uma reconstrução preserva o sinal de partida com
+probabilidade \((1+r^2)/2\). Quanto maior \(\lvert r\rvert\),
+mais provável é reconstruir o sinal e mais lentamente
+a cadeia esquece a frequência dos dados.
+
+Introduzamos um campo visível \(b\) como parâmetro
+ajustável e avaliemos sua derivada em \(b=0\).
+Como \(M_b(v)=v\), a fase livre exata tem média zero.
+A fase livre de \(\mathrm{CD}_k\) ainda carrega parte
+da média inicial. Obtemos
+
+\phantomsection
+\label{eq:vies-cd-rbm}
+\[
+\begin{aligned}
+\left.\frac{\partial\ell}{\partial b}\right|_{b=0}&=2a-1,\\
+(g_k)_b&=(2a-1)(1-r^{2k}).
+\end{aligned}
+\]
+Se \(a\neq1/2\) e \(0<\lvert r\rvert<1\), as
+derivadas diferem para qualquer \(k\) finito. Para
+\(r=0\), um passo basta para alcançar o equilíbrio.
+Quando \(\lvert r\rvert\uparrow1\) com \(k\) fixo,
+a reconstrução acerta quase sempre e \((g_k)_b\)
+se aproxima de zero, embora o gradiente exato
+permaneça igual a \(2a-1\).
+
+Por exemplo, \(a=3/4\) e \(r=0{,}9\) dão
+probabilidade \(0{,}905\) de preservar o sinal.
+Após um passo, \(q_1(+1)=0{,}7025\), ainda distante
+de \(p_\theta(+1)=1/2\). Por isso a atualização
+média do campo é \(0{,}095\), quando a derivada
+exata vale \(0{,}5\).
+
+\begin{center}
+\begin{tabular}{rcc}
+\(k\) & \(q_k(+1)\) & \((g_k)_b\)\\
+\hline
+\(1\) & \(0{,}7025\) & \(0{,}0950\)\\
+\(5\) & \(\simeq 0{,}5872\) & \(\simeq 0{,}3257\)\\
+\(10\) & \(\simeq 0{,}5304\) & \(\simeq 0{,}4392\)\\
+\(\infty\) & \(0{,}5000\) & \(0{,}5000\)
+\end{tabular}
+\end{center}
+
+\hypertarget{lab-divergencia-contrastiva}{\textbf{Bancada web.}
+Escolha a frequência inicial \(a\), o acoplamento
+\(r=\tanh u\) e o número de passos \(k\). A curva
+mostra \(q_t(+1)=\tfrac12+\tfrac12(2a-1)r^{2t}\)
+e o marcador indica \(t=k\).
+Para \(a=3/4\) e \(r=0{,}9\), aumente \(k\)
+e observe como a derivada estimada se aproxima
+do valor exato \(0{,}5\). Em seguida aproxime
+\(r\) de \(1\) e repita a comparação. A bancada
+calcula as médias da cadeia, sem flutuações de
+uma amostra finita.}
+
+\subsection{O alcance da restrição}
+\label{sec:limites-rbm}
+
+Numa rede densa, calcular os campos de um bloco
+requer \(O(mn)\) operações, e os sorteios da camada
+são independentes após esse cálculo. A marginalização
+também permite calcular \(Z_\theta\) exatamente
+enumerando uma camada e somando a outra de forma
+analítica. Escolhendo a menor camada, essa enumeração
+tem \(2^{\min(m,n)}\) termos. O custo de obter cada
+amostra condicional diminui, enquanto a normalização
+global ainda exige uma soma potencialmente grande.
+
+O \hyperref[sec:exemplo-cd-rbm]{exemplo de dois sinais}
+isola outra limitação. O desvio da cadeia curta pode
+ser grande mesmo com estados fáceis de enumerar.
+Para redes maiores importa, portanto, tanto o custo
+de cada atualização quanto o número de passos
+necessário para explorar a lei de equilíbrio.
+Além disso, a
+\href{maquinas-boltzmann.pdf#eq:hessiana-maquina-boltzmann}{curvatura
+da verossimilhança marginal} segue como diferença de
+covariâncias. A fatorização condicional permite
+calcular a contribuição da fase positiva, sem impor
+concavidade global ao ajuste. Com parâmetros finitos,
+cada configuração visível recebe probabilidade
+estritamente positiva. Um alvo com probabilidade zero
+em alguma configuração só pode ser atingido, se for
+atingível, em um limite de parâmetros.
+
+A soma sobre variáveis ocultas mostrou como interações
+de pares em uma descrição ampliada induzem uma
+energia visível não linear. No próximo capítulo,
+vamos variar a própria forma da energia e perguntar
+o que muda na memória associativa quando a contribuição
+de cada sobreposição com um padrão deixa de ser quadrática.

@@ -1,0 +1,46 @@
+<div data-rbm-interactive hidden>
+<div class="fluctuations-controls boltzmann-controls">
+<label for="rbm-data">Frequência inicial de \(+1\)</label>
+<select id="rbm-data">
+<option value="0.25">25%</option>
+<option value="0.5">50%</option>
+<option value="0.75" selected>75%</option>
+<option value="1">100%</option>
+</select>
+<label class="weight-label" for="rbm-coupling">Acoplamento <span data-rbm-coupling aria-hidden="true"></span></label>
+<input id="rbm-coupling" type="range" min="0" max="0.99" step="0.01" value="0.9">
+<label class="weight-label" for="rbm-steps">Passos da cadeia <span data-rbm-steps aria-hidden="true"></span></label>
+<input id="rbm-steps" type="range" min="1" max="50" step="1" value="1">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 209" role="img" aria-labelledby="rbm-chart-title">
+<title id="rbm-chart-title">Frequência de sinais positivos por número de passos</title>
+<path class="microcanonical-axes" d="M56 27V167H337 M51 27H56 M51 97H56 M51 167H56 M196.5 167V173 M337 167V173"></path>
+<line class="chart-mean" x1="56" x2="337" y1="97" y2="97"></line>
+<g class="microcanonical-labels">
+<text x="26" y="33">1</text>
+<text x="26" y="103">0,5</text>
+<text x="26" y="173">0</text>
+<text x="56" y="195">0</text>
+<text x="196.5" y="195">25</text>
+<text x="337" y="195">50</text>
+</g>
+<path class="boltzmann-curve" data-rbm-curve></path>
+<circle class="boltzmann-point" r="4" data-rbm-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>\(q_t(+1)\) após \(t\) passos</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Equilíbrio em \(1/2\)</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Mesmo sinal após um passo</dt><dd data-rbm-same></dd></div>
+<div><dt>Frequência após \(k\) passos</dt><dd data-rbm-frequency></dd></div>
+<div><dt>Derivada exata no campo visível</dt><dd data-rbm-exact></dd></div>
+<div><dt>Atualização média por CD</dt><dd data-rbm-contrastive></dd></div>
+</dl>
+</div>
+</div>

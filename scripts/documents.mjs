@@ -157,5 +157,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 20 · Máquinas de Boltzmann', entry: 'sec:maquinas-boltzmann',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'hopfield-estatistica.html', previousLabel: 'A mecânica estatística das redes de Hopfield',
+    next: 'maquinas-boltzmann-restritas.html', nextLabel: 'Máquinas de Boltzmann restritas',
+  }),
+  Object.freeze({
+    id: 'maquinas-boltzmann-restritas', source: 'maquinas-boltzmann-restritas.tex',
+    html: 'maquinas-boltzmann-restritas.html', pdf: 'maquinas-boltzmann-restritas.pdf',
+    scripts: Object.freeze(['restricted-boltzmann.js', 'restricted-boltzmann-lab.js']),
+    label: 'Capítulo 21 · Máquinas de Boltzmann restritas', entry: 'sec:maquinas-boltzmann-restritas',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'maquinas-boltzmann.html', previousLabel: 'Máquinas de Boltzmann',
   }),
 ]);

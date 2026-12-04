@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A topologia bipartida de uma máquina de Boltzmann restrita
+torna independentes as unidades de uma camada quando a outra
+está fixada. Essa propriedade permite somar os estados ocultos
+analiticamente e amostrar por camadas. Derivamos a aprendizagem
+por divergência contrastiva e calculamos seu viés em uma rede
+de dois sinais. Nesse exemplo, reconstruir com precisão a entrada
+pode tornar mais difícil reconhecer um erro na distribuição do modelo.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{20}
+\input{sections/20-maquinas-boltzmann-restritas}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

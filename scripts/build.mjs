@@ -174,6 +174,8 @@ export function webFiles() {
     ['hopfield-statistics-lab.js', 'hopfield-statistics-lab.js'],
     ['boltzmann-machine.cjs', 'boltzmann-machine.js'],
     ['boltzmann-machine-lab.js', 'boltzmann-machine-lab.js'],
+    ['restricted-boltzmann.cjs', 'restricted-boltzmann.js'],
+    ['restricted-boltzmann-lab.js', 'restricted-boltzmann-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
