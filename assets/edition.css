@@ -319,6 +319,9 @@
   .hopfield-setup { padding:16px }
   .hopfield-summary { grid-template-columns:minmax(0,1fr) }
 }
+@media(max-width:360px) {
+  .regularities-bench .fluctuations-controls { grid-template-columns:minmax(0,1fr) }
+}
 @media print {
   [data-entropy-interactive],[data-variational-interactive],[data-phase-interactive],[data-liouville-interactive],[data-microcanonical-interactive],[data-canonical-interactive],[data-partition-interactive],[data-gibbs-inference-interactive],[data-ising-interactive],[data-monte-carlo-interactive],[data-information-interactive],[data-learning-interactive],[data-xor-interactive],[data-ad-interactive] { display:none !important }
   .topbar,.skip,.downloads,.contents,.occupancy-interactive,[data-bayes-interactive],[data-fluctuations-interactive],[data-regularities-interactive],.unit-nav { display:none !important }

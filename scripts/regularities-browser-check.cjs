@@ -31,12 +31,12 @@ function audit() {
   };
 }
 
-async function setControls(bench, N, prior, epsilon, scale) {
+async function setControls(bench, N, prior, epsilon, scale, preparation = 'mixture') {
   return bench.evaluate((node, inputs) => {
     for (const [id, value] of Object.entries(inputs)) {
       node.querySelector('#regularities-' + id).value = String(value);
     }
-    node.querySelector('#regularities-prior').dispatchEvent(new Event('input', { bubbles: true }));
+    node.querySelector('#regularities-preparation').dispatchEvent(new Event('change', { bubbles: true }));
     const annotation = node => node.querySelector('annotation')?.textContent;
     return {
       cdfPath: node.querySelector('.regularities-cdf').getAttribute('d'),
@@ -48,11 +48,14 @@ async function setControls(bench, N, prior, epsilon, scale) {
       table: [...node.querySelectorAll('tbody tr')].map(row => [...row.cells].map(annotation)),
       outside: !node.querySelector('[data-regularities-outside]').hidden,
       priorAnnounced: node.querySelector('#regularities-prior').getAttribute('aria-valuetext'),
+      priorDisabled: node.querySelector('#regularities-prior').disabled,
+      priorHidden: node.querySelector('#regularities-prior').hidden,
+      weightLabelHidden: node.querySelector('[data-regularities-weight-label]').hidden,
       overflow: [...node.querySelectorAll('dl dd, th, td, select, .table-scroll')]
         .filter(node => node.scrollWidth > node.clientWidth + 1)
         .map(node => node.textContent),
     };
-  }, { size: N, prior, epsilon, scale });
+  }, { size: N, prior, epsilon, scale, preparation });
 }
 
 function checkNumber(rendered, symbol, expected) {
@@ -78,8 +81,9 @@ function checkNumber(rendered, symbol, expected) {
   }
 }
 
-function checkState(state, N, prior, epsilon, scale) {
-  const law = prepare(N, prior, epsilon);
+function checkState(state, N, prior, epsilon, scale, preparation = 'mixture') {
+  const law = prepare(N, prior, epsilon, preparation);
+  const parity = preparation === 'even-parity';
   const scaled = scale === 'scaled';
   const lo = scaled ? -4 : 0;
   const hi = scaled ? 4 : 1;
@@ -90,8 +94,12 @@ function checkState(state, N, prior, epsilon, scale) {
   assert.equal(state.bandWidth, scaled ? 0 : 1200 / epsilon);
   assert.equal(state.outside, scaled);
   assert.deepEqual(state.overflow, []);
-  assert.match(state.priorAnnounced, /%/);
-  checkNumber(state.values.tail, 'p_{N,a}(\\varepsilon)', law.toleranceTail);
+  assert.equal(state.priorDisabled, parity);
+  assert.equal(state.priorHidden, parity);
+  assert.equal(state.weightLabelHidden, parity);
+  if (!parity) assert.match(state.priorAnnounced, /%/);
+  const tailSymbol = parity ? 'p_{N,\\mathrm{P}}(\\varepsilon)' : 'p_{N,a}(\\varepsilon)';
+  checkNumber(state.values.tail, tailSymbol, law.toleranceTail);
   checkNumber(state.values.variance, scaled ? '\\operatorname{Var}(Z_N)' : '\\operatorname{Var}(R_N)',
     scaled ? law.varianceScaled : law.varianceFraction);
   checkNumber(state.values.chebyshev, 'B_{\\mathrm{Ch}}', law.chebyshev);
@@ -122,7 +130,7 @@ function checkState(state, N, prior, epsilon, scale) {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   const results = [];
   try {
-    for (const width of [1440, 375]) {
+    for (const width of [1440, 375, 320]) {
       const context = await browser.newContext({ viewport: { width, height: 960 } });
       await context.route(/^https?:/, route => route.abort());
       const page = await context.newPage();
@@ -136,7 +144,7 @@ function checkState(state, N, prior, epsilon, scale) {
       assert.equal(info.pageOverflow, false);
       assert.equal(info.unresolvedMath, 0);
       assert.ok(info.mathml >= 250);
-      assert.equal(info.bodyFont, width === 375 ? '18px' : '19px');
+      assert.equal(info.bodyFont, width <= 375 ? '18px' : '19px');
       assert.equal(info.proofsUsingBodyFont, true);
       assert.deepEqual(info.brokenAnchors, []);
       assert.deepEqual(info.duplicateIds, []);
@@ -153,6 +161,11 @@ function checkState(state, N, prior, epsilon, scale) {
                 states++;
               }
             }
+            for (const epsilon of [4, 8, 16]) {
+              const state = await setControls(bench, N, 7, epsilon, scale, 'even-parity');
+              checkState(state, N, 7, epsilon, scale, 'even-parity');
+              states++;
+            }
           }
         }
         await bench.locator('summary').click();
@@ -165,6 +178,17 @@ function checkState(state, N, prior, epsilon, scale) {
           await bench.screenshot({ path: path.join(output, `${name}-${width}.png`) });
         }
         await bench.locator('#regularities-prior').press('ArrowLeft');
+        assert.equal(await bench.locator('#regularities-prior').inputValue(), '7');
+        assert.equal(await bench.locator('#regularities-prior').getAttribute('aria-valuetext'), '87,5%');
+        const preparation = bench.getByRole('combobox', { name: 'Preparação', exact: true });
+        await preparation.press('End');
+        assert.equal(await preparation.inputValue(), 'even-parity');
+        assert.equal(await bench.locator('#regularities-prior').isVisible(), false);
+        assert.equal(await bench.locator('#regularities-prior').isDisabled(), true);
+        await bench.screenshot({ path: path.join(output, `paridade-${width}.png`) });
+        await preparation.press('Home');
+        assert.equal(await preparation.inputValue(), 'mixture');
+        assert.equal(await bench.locator('#regularities-prior').isVisible(), true);
         assert.equal(await bench.locator('#regularities-prior').inputValue(), '7');
         assert.equal(await bench.locator('#regularities-prior').getAttribute('aria-valuetext'), '87,5%');
         await bench.locator('#regularities-scale').selectOption('fraction');

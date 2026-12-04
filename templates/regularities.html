@@ -2,7 +2,9 @@
 <div class="fluctuations-controls">
 <label for="regularities-size">Número de partículas</label>
 <select id="regularities-size"><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select>
-<label class="weight-label" for="regularities-prior">Peso da preparação compartilhada <span data-regularities-prior></span></label>
+<label for="regularities-preparation">Preparação</label>
+<select id="regularities-preparation"><option value="mixture">Mistura</option><option value="even-parity">Contagem par</option></select>
+<label class="weight-label" for="regularities-prior" data-regularities-weight-label>Peso da preparação compartilhada <span data-regularities-prior></span></label>
 <input id="regularities-prior" type="range" min="0" max="8" step="1" value="0">
 <label for="regularities-scale">Escala do gráfico</label>
 <select id="regularities-scale"><option value="fraction">Fração à esquerda</option><option value="scaled">Desvio ampliado</option></select>

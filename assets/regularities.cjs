@@ -1,4 +1,4 @@
-/* Lei exata para uma mistura das duas preparações da caixa. */
+/* Leis exatas para a mistura e a contagem par da caixa. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(require('./occupancy.cjs').fraction);
@@ -14,9 +14,16 @@
   const epsilonDenominators = Object.freeze([4, 8, 16]);
   const scaledLimit = 4;
 
-  function prepare(N, priorStep, epsilonDenominator) {
+  function prepare(N, priorStep, epsilonDenominator, preparation = 'mixture') {
     if (!Number.isInteger(N) || N < 2 || N > 256) {
       throw new RangeError('N deve ser inteiro entre 2 e 256.');
+    }
+    if (preparation !== 'mixture' && preparation !== 'even-parity') {
+      throw new RangeError('Preparação desconhecida.');
+    }
+    const parity = preparation === 'even-parity';
+    if (parity && N < 3) {
+      throw new RangeError('A comparação por paridade exige pelo menos três partículas.');
     }
     if (!Number.isInteger(priorStep) || priorStep < 0 || priorStep > 8) {
       throw new RangeError('O peso compartilhado deve estar entre 0 e 8 oitavos.');
@@ -25,9 +32,9 @@
       throw new RangeError('A tolerância deve ser 1/4, 1/8 ou 1/16.');
     }
     const size = BigInt(N);
-    const step = BigInt(priorStep);
-    const independentFactor = 8n - step;
-    const total = 8n * (1n << size);
+    const step = parity ? 0n : BigInt(priorStep);
+    const independentFactor = parity ? 1n : 8n - step;
+    const total = parity ? 1n << (size - 1n) : 8n * (1n << size);
     const sharedWeight = step * (1n << (size - 1n));
     const sqrtN = Math.sqrt(N);
     let binomial = 1n;
@@ -37,7 +44,8 @@
     const points = [];
     for (let k = 0; k <= N; k++) {
       const endpointWeight = k === 0 || k === N ? sharedWeight : 0n;
-      const weight = independentFactor * binomial + endpointWeight;
+      const binomialWeight = parity && k % 2 !== 0 ? 0n : independentFactor * binomial;
+      const weight = binomialWeight + endpointWeight;
       cumulative += weight;
       const centered = 2 * k - N;
       if (Math.abs(centered) * epsilonDenominator >= 2 * N) toleranceWeight += weight;
@@ -51,7 +59,7 @@
     const varianceFraction = fraction(varianceNumerator, 32n * size);
     const chebyshevNumerator = varianceNumerator * BigInt(epsilonDenominator) ** 2n;
     const chebyshevDenominator = 32n * size;
-    const prior = priorStep / 8;
+    const prior = Number(step) / 8;
     const independentBound = 2 * Math.exp(-2 * N / epsilonDenominator ** 2);
     return Object.freeze({
       N, total, points: Object.freeze(points),
@@ -62,7 +70,7 @@
       varianceScaled: fraction(varianceNumerator, 8n),
       chebyshev: chebyshevNumerator >= chebyshevDenominator
         ? one : fraction(chebyshevNumerator, chebyshevDenominator),
-      exponential: Math.min(1, prior + (1 - prior) * independentBound),
+      exponential: Math.min(1, parity ? 2 * independentBound : prior + (1 - prior) * independentBound),
     });
   }
 

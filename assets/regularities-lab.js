@@ -6,7 +6,9 @@
 
   const at = selector => bench.querySelector(selector);
   const size = at('#regularities-size');
+  const preparation = at('#regularities-preparation');
   const prior = at('#regularities-prior');
+  const weightLabel = at('[data-regularities-weight-label]');
   const scale = at('#regularities-scale');
   const epsilon = at('#regularities-epsilon');
   const plot = at('[data-regularities-chart]');
@@ -146,11 +148,18 @@
   function render() {
     const view = scale.value;
     const scaled = view === 'scaled';
-    const result = model.prepare(Number(size.value), Number(prior.value), Number(epsilon.value));
-    math(at('[data-regularities-prior]'), `a=${exactTex(result.prior)}`);
+    const parity = preparation.value === 'even-parity';
+    const result = model.prepare(Number(size.value), Number(prior.value), Number(epsilon.value), preparation.value);
+    weightLabel.hidden = parity;
+    prior.hidden = parity;
+    prior.disabled = parity;
+    if (!parity) {
+      math(at('[data-regularities-prior]'), `a=${exactTex(result.prior)}`);
+      prior.setAttribute('aria-valuetext', percent.format(asNumber(result.prior)));
+    }
     math(at('[data-regularities-epsilon]'), `\\varepsilon=${exactTex(result.tolerance)}`);
-    prior.setAttribute('aria-valuetext', percent.format(asNumber(result.prior)));
-    math(valueCells.tail, readoutTex(result.toleranceTail, 'p_{N,a}(\\varepsilon)'));
+    const tailSymbol = parity ? 'p_{N,\\mathrm{P}}(\\varepsilon)' : 'p_{N,a}(\\varepsilon)';
+    math(valueCells.tail, readoutTex(result.toleranceTail, tailSymbol));
     math(valueCells.variance, scaled
       ? readoutTex(result.varianceScaled, '\\operatorname{Var}(Z_N)')
       : readoutTex(result.varianceFraction, '\\operatorname{Var}(R_N)'));
@@ -170,7 +179,7 @@
     math(span, label);
     axisY.append(span);
   }
-  for (const select of [size, scale, epsilon]) select.addEventListener('change', render);
+  for (const select of [size, preparation, scale, epsilon]) select.addEventListener('change', render);
   prior.addEventListener('input', render);
   render();
   at('[data-regularities-interactive]').hidden = false;

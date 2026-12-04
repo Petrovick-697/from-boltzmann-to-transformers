@@ -50,6 +50,46 @@ test('regularidades: variâncias calculadas da lei conferem a fórmula em todo o
   }
 });
 
+test('regularidades: contagem par confere com enumeração independente das sequências', () => {
+  for (let N = 3; N <= 10; N++) {
+    const counts = Array(N + 1).fill(0n);
+    for (let i = 0; i < 2 ** N; i++) {
+      const k = [...i.toString(2)].filter(bit => bit === '1').length;
+      if (k % 2 === 0) counts[k] += 1n;
+    }
+    for (const d of [4, 8, 16]) {
+      const law = prepare(N, 8, d, 'even-parity');
+      assert.deepEqual(law.points.map(point => point.weight), counts);
+      const lower = Math.floor(N * (0.5 - 1 / d));
+      const upper = Math.ceil(N * (0.5 + 1 / d));
+      const tail = counts.slice(0, lower + 1).concat(counts.slice(upper));
+      equalsFraction(law.toleranceTail, tail.reduce((a, b) => a + b, 0n), law.total);
+      const independent = prepare(N, 0, d).toleranceTail;
+      assert.ok(numeric(law.toleranceTail) <= 2 * numeric(independent));
+    }
+  }
+});
+
+test('regularidades: a lei de contagem par conserva a média e a variância', () => {
+  for (let N = 3; N <= 256; N++) {
+    const law = prepare(N, 0, 4, 'even-parity');
+    assert.equal(law.total, 1n << BigInt(N - 1));
+    assert.equal(law.points.at(-1).cumulative, law.total);
+    let centeredFirst = 0n;
+    let centeredSecond = 0n;
+    for (const { count, weight } of law.points) {
+      const centered = BigInt(2 * count - N);
+      centeredFirst += centered * weight;
+      centeredSecond += centered ** 2n * weight;
+    }
+    assert.equal(centeredFirst, 0n);
+    equalsFraction(law.varianceFraction, centeredSecond, 4n * BigInt(N) ** 2n * law.total);
+    equalsFraction(law.varianceScaled, centeredSecond, BigInt(N) * law.total);
+    assert.equal(law.exponential, Math.min(1, 4 * Math.exp(-N / 8)));
+    assert.ok(numeric(law.toleranceTail) <= law.exponential + 1e-14);
+  }
+});
+
 test('regularidades: as duas cotas cobrem as caudas e preservam o piso compartilhado', () => {
   for (const N of [4, 8, 16, 32, 64, 128, 256]) {
     for (const d of [4, 8, 16]) {
@@ -120,6 +160,8 @@ test('regularidades: entradas inválidas são recusadas antes da construção', 
   for (const d of [0, 3, 64, '4', null]) {
     assert.throws(() => prepare(16, 0, d), RangeError);
   }
+  assert.throws(() => prepare(16, 0, 4, 'invalid'), RangeError);
+  assert.throws(() => prepare(2, 0, 4, 'even-parity'), RangeError);
   assert.throws(() => cumulativeAt(prepare(16, 0, 4), 'invalid', 0), RangeError);
   assert.throws(() => normalCdf(4.1), RangeError);
 });
