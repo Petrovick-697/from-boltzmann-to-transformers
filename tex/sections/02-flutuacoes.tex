@@ -412,14 +412,14 @@ densidade em relação ao comprimento.
 \textbf{Uma lei pode combinar um átomo e uma parte com densidade.}
 Com probabilidade \(\alpha\in(0,1)\), registre zero. Com
 probabilidade \(1-\alpha\), sorteie um valor uniforme em \([0,1]\).
-Somar as duas contribuições dá
+Somar as duas contribuições dá os valores abaixo.
 \[
-F_X(t)=
-\begin{cases}
-0, & t<0,\\
-\alpha+(1-\alpha)t, & 0\leq t<1,\\
-1, & t\geq1.
-\end{cases}
+\begin{array}{c|c}
+t & F_X(t)\\ \hline
+t<0 & 0\\
+0\leq t<1 & \alpha+(1-\alpha)t\\
+t\geq1 & 1
+\end{array}
 \]
 O salto em zero tem altura \(\alpha\). A inclinação em \((0,1)\)
 é \(1-\alpha\), e fora de \([0,1]\) a função é constante. Integrar

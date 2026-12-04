@@ -66,6 +66,10 @@ convenções microcanônicas.
   Oito cliques locais conferiram a ligação de ida e volta entre
   os capítulos 4 e 5 e os destinos para paridade, divergência
   relativa e entropia microcanônica.
+- A primeira execução do GitHub Actions encontrou uma diferença
+  em 320 px no navegador Linux. A função de distribuição da lei
+  mista do capítulo 3 foi recomposta em duas colunas para manter
+  os mesmos valores dentro da largura disponível.
 
 ## Fechamento do primeiro lote
 
