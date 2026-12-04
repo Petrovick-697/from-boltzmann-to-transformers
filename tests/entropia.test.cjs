@@ -55,6 +55,20 @@ test('entropia: a aproximação assintótica respeita as cotas uniformes e os ex
   }
 });
 
+test('entropia: a diferença de altura recupera a massa na preparação ajustada à ocupação', () => {
+  for (const N of sizes) {
+    const rows = profile(N);
+    assert.equal(rows[0].matchedMass, 1);
+    assert.equal(rows[N].matchedMass, 1);
+    for (const { k, fraction, multiplicity, matchedMass } of rows) {
+      const binomialMass = Number(multiplicity) * fraction ** k * (1 - fraction) ** (N - k);
+      assert.ok(Math.abs(matchedMass - binomialMass) < 2e-14);
+    }
+  }
+  assert.ok(Math.abs(profile(4)[2].matchedMass - 3 / 8) < 2e-15);
+  assert.ok(profile(16)[8].matchedMass < profile(4)[2].matchedMass);
+});
+
 test('entropia: aceita as fronteiras do simplex e rejeita entradas inválidas', () => {
   for (const q of [NaN, Infinity, -0.01, 1.01, '0.5', null]) {
     assert.throws(() => binaryEntropy(q), RangeError);

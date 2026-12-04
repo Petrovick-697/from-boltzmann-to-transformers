@@ -23,8 +23,24 @@
     window.katex.render(source, node, { throwOnError: true, strict: 'error', trust: false });
   }
 
-  function natsTex(value) {
+  function approximateTex(value) {
     return value === 0 ? '0' : '\\approx ' + rounded.format(value).replace(',', '{,}');
+  }
+
+  function matchedMassTex(row) {
+    const expression = '\\mathbb{P}_q(K=k)';
+    if (row.k === 0 || row.k === N) return expression + '=1';
+    // No centro de caixas pequenas, a probabilidade diádica cabe como fração exata.
+    if (2 * row.k === N && N <= 8) {
+      let numerator = row.multiplicity;
+      let denominator = 1n << BigInt(N);
+      while (numerator % 2n === 0n) {
+        numerator /= 2n;
+        denominator /= 2n;
+      }
+      return expression + '=\\dfrac{' + numerator + '}{' + denominator + '}';
+    }
+    return expression + approximateTex(row.matchedMass);
   }
 
   function svg(name, attributes) {
@@ -104,15 +120,17 @@
     count.setAttribute('aria-valuetext', row.k + ' de ' + N + ' à esquerda');
     math(at('[data-entropy-selection]'), 'k=' + row.k);
     math(values.fraction, 'q=\\dfrac{' + row.k + '}{' + N + '}');
-    math(values.finite, natsTex(row.logPerParticle));
-    math(values.limit, natsTex(row.entropy));
-    math(values.gap, natsTex(row.gap));
+    math(values.finite, approximateTex(row.logPerParticle));
+    math(values.limit, approximateTex(row.entropy));
+    math(values.gap, approximateTex(row.gap));
+    math(values.mass, matchedMassTex(row));
     showMultiplicity(row.multiplicity);
   }
 
   const formulas = {
     finite: '\\dfrac{\\ln W_N(k)}{N}',
     limit: 'h(q)',
+    bias: 'p=q=\\dfrac{k}{N}',
     count: 'W_N(k)',
   };
   for (const node of bench.querySelectorAll('[data-entropy-formula]')) {

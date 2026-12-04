@@ -42,6 +42,9 @@ async function measure(bench, k) {
       finite: read('finite'),
       limit: read('limit'),
       gap: read('gap'),
+      mass: read('mass'),
+      massOverflow: [...node.querySelectorAll('[data-entropy-value="mass"], [data-entropy-formula="bias"]')]
+        .some(item => item.scrollWidth > item.clientWidth + 1),
       max: Number(input.max),
       announced: input.getAttribute('aria-valuetext'),
       count: [...number.querySelectorAll('annotation')].map(child => child.textContent).join(''),
@@ -60,6 +63,7 @@ function checkReadout(readout, N, row) {
   assert.equal(readout.count, String(row.multiplicity));
   assert.equal(readout.countLabel, readout.count);
   assert.equal(readout.countOverflow, false);
+  assert.equal(readout.massOverflow, false);
   const yOf = value => 260 * (1 - value / verticalLimit);
   assert.deepEqual(readout.marker, [600 * row.fraction, yOf(row.logPerParticle)]);
   assert.equal(readout.gapEnd, yOf(row.entropy));
@@ -72,6 +76,19 @@ function checkReadout(readout, N, row) {
     assert.ok(label.startsWith('\\approx '));
     const approximate = Number(label.slice('\\approx '.length).replace('{,}', '.'));
     assert.ok(Math.abs(approximate - expected) <= 0.00000501, label);
+  }
+  const expression = '\\mathbb{P}_q(K=k)';
+  if (row.k === 0 || row.k === N) {
+    assert.equal(readout.mass, expression + '=1');
+  } else if (N === 4 && row.k === 2) {
+    assert.equal(readout.mass, expression + '=\\dfrac{3}{8}');
+  } else if (N === 8 && row.k === 4) {
+    assert.equal(readout.mass, expression + '=\\dfrac{35}{128}');
+  } else {
+    const approximatePrefix = expression + '\\approx ';
+    assert.ok(readout.mass.startsWith(approximatePrefix));
+    const approximate = Number(readout.mass.slice(approximatePrefix.length).replace('{,}', '.'));
+    assert.ok(Math.abs(approximate - row.matchedMass) <= 0.00000501, readout.mass);
   }
 }
 

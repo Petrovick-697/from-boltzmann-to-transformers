@@ -29,8 +29,10 @@
       // Somente o logaritmo é aproximado. A contagem fica em BigInt.
       const logPerParticle = Math.log(Number(multiplicity)) / N;
       const entropy = binaryEntropy(fraction);
+      const gap = entropy - logPerParticle;
       rows.push(Object.freeze({
-        k, fraction, multiplicity, logPerParticle, entropy, gap: entropy - logPerParticle,
+        k, fraction, multiplicity, logPerParticle, entropy, gap,
+        matchedMass: Math.exp(-N * gap),
       }));
       if (k < N) multiplicity = multiplicity * BigInt(N - k) / BigInt(k + 1);
     }

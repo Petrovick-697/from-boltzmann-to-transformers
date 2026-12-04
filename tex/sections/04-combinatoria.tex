@@ -12,10 +12,11 @@ os rótulos das partículas entre os dois lados.
 
 Essa pergunta de contagem pode ser respondida antes de escolher
 uma preparação. Para convertê-la numa previsão probabilística,
-precisamos atribuir pesos às configurações. A distinção vai nos
-permitir identificar duas grandezas: o logaritmo da multiplicidade
-de uma ocupação e a entropia de uma distribuição de probabilidade.
-Veremos quando elas coincidem e o que cada uma descreve.
+precisamos atribuir pesos às configurações. O logaritmo da
+multiplicidade descreve o tamanho da classe que produz uma leitura.
+A entropia da lei descreve como os pesos se distribuem. A preparação
+de contagem par permite confrontar os dois cálculos com a mesma
+leitura.
 
 \subsection{O que uma medida de ocupação distingue?}
 \label{sec:configuracoes-microscopicas}
@@ -31,8 +32,11 @@ sequências, permitindo que vários rótulos ocupem a mesma região.
 Essas sequências são os microestados \emph{do modelo de ocupação}.
 Um microestado mecânico clássico incluiria as posições e os
 momentos das partículas.
-Restrições de volume, exclusão ou energia poderiam alterar o
-conjunto de sequências admissíveis.
+Fixamos todas as sequências como o espaço do registro. Uma preparação
+pode usar apenas parte dele. Por exemplo, a preparação compartilhada
+atribui peso zero às sequências com partículas em lados diferentes.
+Uma restrição física de exclusão também pode levar a escolher outro
+espaço de registro. É preciso declarar qual conjunto estamos contando.
 
 Para medir a ocupação, definimos
 \[
@@ -176,10 +180,14 @@ O fator \(W\) é o mesmo para todas as escolhas de \(\mathbf p\).
 O produto dos pesos muda. Quando os \(p_j\) valem
 \(\frac1m\), o peso comum é \(m^{-N}\) e as maiores
 multiplicidades correspondem às maiores massas de probabilidade.
-Se \(0<p<\frac{1}{N+1}\), a ocupação mais provável no caso
-binário é \(k=0\). De fato, o quociente entre as massas em
-\(k+1\) e \(k\) é \(\frac{N-k}{k+1}\frac{p}{1-p}\), no máximo
-\(\frac{Np}{1-p}<1\). A multiplicidade continua máxima no centro.
+Para \(0<p<1\), o quociente entre as massas em \(k+1\) e \(k\) é
+\(\frac{N-k}{k+1}\frac{p}{1-p}\). Ele é maior que um exatamente
+quando \(k+1<(N+1)p\). Assim, se \((N+1)p\) não for inteiro,
+a única contagem mais provável é \(\lfloor(N+1)p\rfloor\).
+Se \((N+1)p\) for inteiro, as contagens \((N+1)p-1\) e
+\((N+1)p\) empatam. Em particular, para \(p<1/(N+1)\) a massa
+máxima fica em \(k=0\), enquanto a multiplicidade é máxima
+nas contagens centrais.
 
 A hipótese de independência também importa. Sob a preparação
 compartilhada dos capítulos anteriores, cada partícula tem
@@ -287,6 +295,23 @@ desvios de até \(N\varepsilon\) na contagem \(K\).
 À medida que \(N\) cresce, a faixa aceita cada vez mais
 contagens, mesmo quando a massa de uma delas tende a zero.
 
+\phantomsection
+\label{sec:massa-central-paridade}
+\textbf{Uma massa pontual que a normal não resolve.}
+No \href{regularidades.pdf#sec:tcl-paridade}{limite central da caixa
+de contagem par}, a distribuição acumulada do desvio padronizado
+converge para a mesma normal da preparação independente.
+Considere, porém, a massa em \(K=N/2\) para \(N\) par. Se
+\(N=4j+2\), a contagem central é ímpar e tem massa zero sob a
+paridade. Se \(N=4j\), ela é par. Como a lei é a independente
+condicionada à paridade e esse evento tem peso \(1/2\), a massa
+central dobra. Nessa subsequência, ela equivale a
+\(2\sqrt{2/(\pi N)}\). A multiplicidade
+\(\binom{N}{N/2}\) é a mesma no espaço do registro. O limite
+normal controla a massa de intervalos fixos na escala ampliada.
+O cálculo combinatório resolve uma só contagem, que fica em um
+ponto da malha discreta.
+
 \subsection{O logaritmo da multiplicidade}
 \label{sec:entropia-combinatoria}
 
@@ -329,19 +354,25 @@ pois \(n_j=Nq_j\) e \(\sum_j n_j=N\). A razão dos fatores
 de raiz quadrada fornece o denominador. Cada erro relativo
 tende a zero, e o número de fatores é fixo.
 
-A versão com prefator exige que os fatoriais do denominador
-também estejam no regime assintótico. Para incluir ocupações
-com regiões vazias ou com poucas partículas, vamos obter
-um limite uniforme diretamente da contagem.
+A versão com prefator exige que cada \(n_j\) tenda a infinito.
+Uma fração \(q_j\) pode tender a zero e ainda satisfazer essa
+condição. Já na ocupação \((N-1,1)\), temos \(W=N\) exatamente.
+Aplicar a aproximação ao denominador inteiro, inclusive a \(1!\),
+daria uma razão que tende a \(e/\sqrt{2\pi}\) em relação a \(N\).
+Quando uma contagem fica pequena, podemos manter seu fatorial
+exato. Para controlar apenas a escala do logaritmo, vamos obter
+uma cota válida para toda ocupação.
 
 \begin{proposition}[Limites finitos para o logaritmo da multiplicidade]
 \phantomsection
 \label{prop:entropia-finita}
-Para uma ocupação com \(N\geq1\) em \(m\) regiões, escreva
+Para uma ocupação com \(N\geq1\) em \(m\) regiões, seja \(s\)
+o número de regiões ocupadas. Escreva
 \(D_N=H(\mathbf q)-\frac{\ln W(\mathbf n)}{N}\). Então
 \[
-0\leq D_N\leq\frac{(m-1)\ln(N+1)}{N}.
+0\leq D_N\leq\frac1N\ln\binom{N+s-1}{s-1}.
 \]
+Em particular, \(D_N\leq (s-1)\ln(N+1)/N\).
 \end{proposition}
 
 \begin{proof}
@@ -376,10 +407,17 @@ no máximo um. Para \(b_j=n_j\), temos \(c_j=1\).
 Assim, \(\mathbf n\) é uma ocupação de probabilidade máxima
 na lei escolhida para a prova.
 
-Há no máximo \((N+1)^{m-1}\) ocupações, pois as primeiras
-\(m-1\) contagens determinam a última. A maior probabilidade
-é pelo menos o inverso desse número. Aplicar o logaritmo
-à identidade inicial dá o limite superior para a diferença.
+Só têm peso positivo as ocupações nas \(s\) regiões com \(q_j>0\).
+Para contá-las, alinhe \(N\) marcas e \(s-1\) separadores.
+O número de marcas entre separadores dá a ocupação de cada região.
+Separadores adjacentes permitem uma região vazia, assim como um
+separador nas pontas. Escolher as posições dos separadores dá
+\(\binom{N+s-1}{s-1}\) ocupações, incluindo \(s=1\), quando
+há uma única. Esse número é no máximo \((N+1)^{s-1}\),
+pois as primeiras \(s-1\) contagens determinam a última.
+A maior probabilidade é pelo menos o inverso do número
+de ocupações com peso. Aplicar o logaritmo à identidade inicial
+dá a cota de \(D_N\).
 \end{proof}
 
 Com \(m\) fixo, a cota tende a zero, inclusive quando
@@ -392,7 +430,8 @@ cresce, então
 \]
 Aqui a continuidade de \(H\) na fronteira vem da
 convenção para a parcela nula. Quando \(m\) também cresce,
-é preciso controlar novamente a cota, que depende de \(m\).
+é o crescimento do número \(s\) de regiões ocupadas que
+entra na cota.
 
 Na caixa binária, escreva \(q=\frac{k}{N}\) e
 \[
@@ -405,20 +444,85 @@ descreve a escala limite, enquanto a contagem finita dá
 e \(k=N\), há uma única configuração e os dois valores
 são exatamente zero.
 
+\phantomsection
+\label{sec:taxa-cauda-contagem}
+\textbf{Do logaritmo da multiplicidade à taxa da cauda.}
+Para escolhas independentes com pesos comuns \(\mathbf p\), suponha
+que \(p_j>0\) nos índices com \(q_j>0\). Dividir a massa de uma ocupação sob
+\(\mathbf p\) pela massa sob \(\mathbf q\) cancela \(W(\mathbf n)\).
+Tomando logaritmos, obtemos
+\[
+\begin{aligned}
+D(\mathbf q\Vert\mathbf p)
+  &=\sum_{j:q_j>0}q_j\ln\frac{q_j}{p_j},\\
+-\frac{\ln\Prob_{\mathbf p}(\mathbf K=\mathbf n)}{N}
+  &=D_N+D(\mathbf q\Vert\mathbf p).
+\end{aligned}
+\]
+Se \(p_j=0\) com \(q_j>0\), a massa é zero e adotamos
+\(-\ln0=+\infty\). Quando a massa é positiva,
+\(D(\mathbf q\Vert\mathbf p)\geq0\):
+aplique \(-\ln x\geq1-x\) a \(p_j/q_j\), multiplique por
+\(q_j\), e some nos índices ocupados. A soma dos \(p_j\)
+nesses índices é no máximo um. A expressão é a
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergência relativa}.
+O termo \(D_N\) é a correção de contagem que já limitamos.
+
+Voltemos à caixa equilibrada e à cauda superior
+\(K/N\geq r\), com \(r=1/2+\varepsilon\) e
+\(0<\varepsilon\leq1/2\) fixo. Nesse caso,
+\(D(\mathbf q\Vert\mathbf p)=\ln2-h(q)\).
+A função \(h\) decresce à direita de \(1/2\), pois
+\(h'(q)=\ln((1-q)/q)<0\) no interior dessa metade.
+O menor valor de \(\ln2-h(q)\) na cauda fica na primeira contagem
+\(k_N=\lceil Nr\rceil\). Escreva \(q_N=k_N/N\) e
+\(L_N=\ln2-h(q_N)\). A massa de \(k_N\) sozinha dá
+uma cota inferior, usando \(0\leq D_N\leq\ln(N+1)/N\).
+Somar a cota superior para cada uma das até \(N+1\)
+contagens dá o outro lado:
+\[
+\begin{gathered}
+p_N=\Prob_{1/2}(K/N\geq r),\\
+\frac{e^{-N L_N}}{N+1}\leq p_N
+\leq (N+1)e^{-N L_N}.
+\end{gathered}
+\]
+Depois de tomar \(-\ln p_N/N\), o erro em relação a
+\(L_N\) é no máximo \(\ln(N+1)/N\). Como \(q_N\to r\),
+segue que
+\[
+\lim_{N\to\infty}-\frac{\ln p_N}{N}=\ln2-h(r).
+\]
+Para a cauda bilateral, as duas partes são disjuntas e têm
+a mesma massa, então o fator dois desaparece na escala
+logarítmica por partícula. A contagem recupera o expoente
+exato para uma tolerância fixa, no regime da
+\href{regularidades.pdf#prop:concentracao}{cota de concentração}.
+
 \hypertarget{lab-entropia}{\textbf{Bancada web: da contagem finita à curva de entropia.}
 Escolha \(N\) e percorra as ocupações \(k\). No eixo horizontal
 está \(q=\frac{k}{N}\). Os pontos dão
 \(\frac{1}{N}\ln W_N(k)\) e a curva tracejada dá \(h(q)\),
-ambos em nats por partícula. O segmento vertical marca a
-diferença na ocupação escolhida. Compare as extremidades com
-o centro e aumente \(N\). A bancada calcula \(W_N(k)\)
-como inteiro exato, e aproxima os logaritmos numericamente.}
+ambos em nats por partícula.
+O segmento vertical mede a diferença \(D_N\).
+A probabilidade da contagem selecionada usa uma preparação
+independente cujo viés é ajustado a \(p=q\).}
+
+Na preparação ajustada, a identidade
+\(D_N=-\ln\Prob_q(K=k)/N\) vem da prova acima.
+Se \(k=0\) ou \(k=N\), a contagem escolhida tem
+probabilidade um e o segmento tem altura zero. Para
+\(N=4\) e \(k=2\), a massa vale \(3/8\).
+A bancada calcula \(W_N(k)\) como inteiro exato e
+aproxima os logaritmos numericamente.
 
 No corte central \(q=\frac12\), a diferença é
 \(\ln 2-\frac{\ln 6}{4}\approx0{,}24521\) para \(N=4\)
 e \(\ln 2-\frac{\ln(12870)}{16}\approx0{,}10173\) para \(N=16\).
 Nos dois casos, comparamos a mesma composição em caixas de
-tamanhos diferentes.
+tamanhos diferentes. A diferença por partícula diminui,
+enquanto a probabilidade da contagem exatamente central
+também diminui. O fator \(1/N\) separa as duas leituras.
 
 \subsection{Entropia de uma lei finita}
 \label{sec:lei-entropia}
@@ -652,10 +756,10 @@ obtemos
 H(X)\leq H(M)+\E\ln W(M),
 \]
 com igualdade exatamente quando toda classe de peso
-positivo tem lei condicional uniforme. A multiplicidade
-mede a incerteza máxima compatível com aquela leitura.
-Para conhecer a incerteza efetiva, precisamos da lei
-condicional.
+positivo tem lei condicional uniforme. É o logaritmo
+da multiplicidade que dá a entropia máxima compatível
+com a leitura. Para conhecer a entropia efetiva,
+precisamos da lei condicional.
 
 Aplicando o máximo finito às frações \(\mathbf q\) em \(m\) regiões,
 obtemos \(H(\mathbf q)\leq\ln m\). Para que \(\mathbf q\) seja exatamente
@@ -728,6 +832,29 @@ duas configurações de peso positivo, cada qual com peso
 somar as entropias individuais superestima a do registro.
 É a mesma escolha que determina todos os lados.
 
+\phantomsection
+\label{sec:entropia-paridade}
+\textbf{Um bit a menos, com as mesmas leis dos pares.}
+Na \href{introducao.pdf#sec:paridade-ocupacao}{preparação de contagem
+par}, qualquer subfamília própria de \(k\) lados é uniforme e
+tem entropia \(k\ln2\). O registro inteiro é uniforme sobre
+\(2^{N-1}\) sequências. Sua entropia é \((N-1)\ln2\), um bit
+a menos que na lei independente. Para \(N\geq3\), a diferença
+passa despercebida em qualquer par de lados.
+
+Em ambas as preparações, cada classe de contagem de peso
+positivo tem lei condicional uniforme. Logo
+\(H(X)-\E\ln W_N(K)=H(K)\). Como \(K\) assume no máximo \(N+1\)
+valores, \(0\leq H(K)\leq\ln(N+1)\). Dividir a identidade
+por \(N\) dá
+\[
+\frac{\E\ln W_N(K)}{N}\longrightarrow\ln2
+\]
+nas duas preparações. O déficit de um bit e a incerteza
+sobre \(K\) se tornam desprezíveis por partícula, embora
+as leis finitas atribuam massas diferentes a contagens
+individuais.
+
 \subsection{Contagem, informação e entropia termodinâmica}
 \label{sec:sentidos-entropia}
 
@@ -756,6 +883,11 @@ uniforme em uma única classe \(M=m\), então
 \[
 k_{\mathrm B}H(X)=k_{\mathrm B}\ln W(m)=S_{\mathrm B}(m).
 \]
+Na classe \(K=1\) com duas partículas, podemos dar às
+duas configurações os pesos \(3/4\) e \(1/4\). A ocupação
+e sua multiplicidade ficam fixas. O valor de \(S_{\mathrm B}\)
+continua sendo \(k_{\mathrm B}\ln2\), enquanto o máximo
+estrito da entropia dá \(k_{\mathrm B}H(X)<k_{\mathrm B}\ln2\).
 Se a lei abrange mais de uma classe e é uniforme dentro
 de cada uma delas, a regra de agrupamento dá
 \[
@@ -780,7 +912,10 @@ representa a preparação de equilíbrio
 registros de lados de partículas rotuladas. Esses
 registros captam a contribuição de uma descrição limitada
 da ocupação espacial. A energia e os demais graus de
-liberdade de um gás não entram naquela contagem.
+liberdade de um gás não entram naquela contagem. No
+\href{microcanonico.pdf#sec:entropias-microcanonicas}{ensemble microcanônico},
+a energia restringe a região acessível, e as convenções de
+volume e de superfície precisam ser distinguidas.
 
 Uma grande multiplicidade torna uma classe provável quando
 os pesos microscópicos são equiprováveis. A contagem então
