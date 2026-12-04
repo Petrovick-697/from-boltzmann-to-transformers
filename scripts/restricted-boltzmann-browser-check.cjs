@@ -48,7 +48,8 @@ async function check(browser, url, width) {
       const [popup] = await Promise.all([page.waitForEvent('popup'), reference.click()]);
       await popup.locator('[id="prop:gradiente-maquina-boltzmann"]').waitFor({ state: 'attached' });
       await popup.close();
-      await page.getByRole('navigation', { name: 'Percurso' }).getByRole('link').click();
+      await page.getByRole('navigation', { name: 'Percurso' })
+        .getByRole('link', { name: 'Máquinas de Boltzmann', exact: true }).click();
       await page.locator('[id="sec:maquinas-boltzmann"]').waitFor();
       await page.getByRole('navigation', { name: 'Percurso' })
         .getByRole('link', { name: 'Máquinas de Boltzmann restritas' }).click();

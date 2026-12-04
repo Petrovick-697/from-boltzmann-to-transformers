@@ -49,7 +49,8 @@ async function check(browser, url, width) {
       const [popup] = await Promise.all([page.waitForEvent('popup'), reference.click()]);
       await popup.locator('[id="sec:hessiana-covariancia"]').waitFor({ state: 'attached' });
       await popup.close();
-      const previous = page.getByRole('navigation', { name: 'Percurso' }).getByRole('link');
+      const previous = page.getByRole('navigation', { name: 'Percurso' })
+        .getByRole('link', { name: 'A mecânica estatística das redes de Hopfield', exact: true });
       await previous.click();
       await page.locator('[id="sec:hopfield-estatistica"]').waitFor();
       await page.getByRole('navigation', { name: 'Percurso' })
