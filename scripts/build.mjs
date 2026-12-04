@@ -182,6 +182,8 @@ export function webFiles() {
     ['continuous-hopfield-lab.js', 'continuous-hopfield-lab.js'],
     ['attention-memory.cjs', 'attention-memory.js'],
     ['attention-memory-lab.js', 'attention-memory-lab.js'],
+    ['attention-scale.cjs', 'attention-scale.js'],
+    ['attention-scale-lab.js', 'attention-scale-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

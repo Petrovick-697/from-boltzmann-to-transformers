@@ -1,0 +1,484 @@
+\section{O mecanismo de atenção}
+\label{sec:mecanismo-atencao}
+
+Em \emph{a margem do rio} e \emph{a margem do erro},
+a palavra \textit{margem} pode começar com o mesmo
+vetor. Para produzir uma representação que reflita
+cada uso, as outras posições precisam contribuir
+para esse vetor. O mecanismo construído no capítulo
+anterior fornece uma operação para isso. A posição
+de \textit{margem} emite uma consulta, e as demais
+posições oferecem registros cuja contribuição depende
+dessa consulta.
+
+A \href{memoria-atencao.pdf#eq:leitura-atencao}{leitura
+por uma consulta} já transforma compatibilidades em
+uma média. Aqui queremos uma saída para cada posição,
+com parâmetros compartilhados entre posições.
+Precisamos escolher como obter os vetores a partir
+dos símbolos, calcular todas as médias e transmitir
+as derivadas aos parâmetros que determinam tanto
+os pesos quanto os conteúdos.
+
+\subsection{Dos símbolos aos vetores}
+\label{sec:embeddings-mecanismo-atencao}
+
+Considere uma sequência de índices \(t_1,\ldots,t_n\)
+em um vocabulário de \(L\) símbolos. Um índice
+identifica um símbolo. Para que ele participe de
+produtos internos e combinações lineares, usamos
+uma tabela aprendida \(E\in\R^{L\times d_x}\),
+com um vetor por símbolo. Se \(e_t\in\R^L\)
+é o vetor canônico do índice \(t\), o
+\textit{embedding} na posição \(i\) é
+\[
+x_i=E^{\mathsf T}e_{t_i}\in\R^{d_x}.
+\]
+Multiplicar pelo vetor canônico seleciona uma
+linha da tabela. Na implementação basta buscar
+essa linha. Nos cálculos, \(x_i\) é uma coluna
+e \(X\in\R^{n\times d_x}\) tem linhas \(x_i^{\mathsf T}\).
+Uma ocorrência repetida do mesmo símbolo usa a
+mesma linha antes de receber informação do contexto.
+As transformações de atenção entram justamente
+depois dessa representação inicial. A mesma
+construção aceita também vetores que já passaram
+por camadas anteriores.
+
+\subsection{Projeções aprendidas, atenção cruzada e autoatenção}
+\label{sec:projecoes-mecanismo-atencao}
+
+Suponha que as \(n\) posições de \(X\) consultem
+\(m\) registros em \(Y\in\R^{m\times d_y}\), com
+linhas \(y_j^{\mathsf T}\) e \(m,n\geq1\). Nas
+\href{memoria-atencao.pdf#sec:projecoes-atencao}{projeções
+do capítulo anterior}, a mesma entrada pode
+fornecer uma chave para comparar e um valor
+para transmitir. Aplicamos essas projeções
+linha por linha, com matrizes aprendidas
+\(W_Q,W_K,W_V\). Para cada par de posições,
+\[
+\begin{aligned}
+q_i&=W_Q^{\mathsf T}x_i\in\R^{d_k},\\
+k_j&=W_K^{\mathsf T}y_j\in\R^{d_k},\\
+v_j&=W_V^{\mathsf T}y_j\in\R^{d_v}.
+\end{aligned}
+\]
+Consultas e chaves têm a mesma dimensão para
+que seu produto interno esteja definido. A
+dimensão do conteúdo \(d_v\) pode ser diferente.
+Uma mesma posição pode, desse modo, ser
+reconhecida por algumas coordenadas e contribuir
+com informações situadas em outras.
+
+Na atenção cruzada, \(X\) e \(Y\) vêm de contextos
+distintos. Uma posição que está sendo traduzida
+pode consultar registros da frase de origem.
+Na autoatenção, \(Y=X\) e \(m=n\). Cada posição
+emite uma consulta e também fornece uma chave
+e um valor. As projeções de consulta, chave e
+valor continuam livres para aprender funções
+diferentes sobre a mesma sequência. A distinção
+entre os dois casos está na origem das entradas,
+como nas aplicações descritas por
+\citet[seção 3.2.3]{vaswani-atencao}.
+
+\subsection{De uma leitura à operação matricial}
+\label{sec:matriz-mecanismo-atencao}
+
+Fixemos \(\beta>0\). Para a posição \(i\),
+formamos as compatibilidades escaladas
+\(s_{ij}=\beta q_i^{\mathsf T}k_j\).
+Aplicar o
+\href{memoria-atencao.pdf#eq:pesos-atencao}{peso de Gibbs}
+aos \(m\) registros produz
+\[
+\begin{aligned}
+a_{ij}&=\frac{e^{s_{ij}}}{\sum_{\ell=1}^m e^{s_{i\ell}}},\\
+o_i&=\sum_{j=1}^m a_{ij}v_j .
+\end{aligned}
+\]
+O denominador é calculado separadamente para
+cada consulta. Ela recebe, assim, sua própria
+distribuição sobre os registros. Na atenção por produto
+interno escalado de \citet[seção 3.2.1]{vaswani-atencao},
+escolhe-se \(\beta=1/\sqrt{d_k}\). Primeiro
+montaremos a operação para qualquer \(\beta\).
+
+Empilhemos os vetores \(q_i^{\mathsf T}\),
+\(k_j^{\mathsf T}\) e \(v_j^{\mathsf T}\)
+como linhas de \(Q,K,V\). Então
+\(Q=XW_Q\), \(K=YW_K\) e \(V=YW_V\).
+O elemento \(ij\) do produto \(QK^{\mathsf T}\)
+é \(q_i^{\mathsf T}k_j\). Aplicar a softmax
+por linha conserva exatamente os denominadores
+da expressão vetorial e fornece a matriz \(A\)
+dos pesos. A linha \(i\) de \(AV\) é
+\(\sum_j a_{ij}v_j^{\mathsf T}\). Portanto,
+para a matriz \(O\) das respostas, obtemos
+
+\phantomsection
+\label{eq:matriz-mecanismo-atencao}
+\[
+\begin{aligned}
+S&=\beta QK^{\mathsf T},\\
+A&=\operatorname{softmax}_{\mathrm{linha}}(S),\\
+O&=AV.
+\end{aligned}
+\]
+O produto final contrai o índice dos registros.
+Assim o número de linhas da saída vem das consultas
+e o de colunas vem dos valores. As dimensões
+são consequência de qual índice cada operação soma.
+
+\begin{center}
+\begin{tabular}{lc}
+Objeto & Dimensão\\
+\hline
+\(X,\ Y\) & \(n\times d_x,\ m\times d_y\)\\
+\(W_Q\) & \(d_x\times d_k\)\\
+\(W_K,\ W_V\) & \(d_y\times d_k,\ d_y\times d_v\)\\
+\(Q,\ K\) & \(n\times d_k,\ m\times d_k\)\\
+\(V\) & \(m\times d_v\)\\
+\(S,\ A\) & \(n\times m\)\\
+\(O\) & \(n\times d_v\)
+\end{tabular}
+\end{center}
+
+\subsection{Por que dividir pela raiz da dimensão}
+\label{sec:variancia-mecanismo-atencao}
+
+A \href{memoria-atencao.pdf#sec:escala-atencao}{escala
+dos escores} muda a concentração dos pesos.
+Para entender o que ocorre ao aumentar \(d_k\),
+consideremos \(q,k\in\R^{d_k}\) aleatórios.
+Suponhamos que todas as componentes sejam
+independentes, centradas e de variância unitária.
+Em cada coordenada, o produto \(q_\ell k_\ell\)
+tem esperança zero. Seu segundo momento é
+\(\E[q_\ell^2]\E[k_\ell^2]=1\).
+Os produtos de índices distintos são
+independentes, de modo que suas covariâncias
+se anulam ao calcular a variância da soma.
+Obtemos
+
+\phantomsection
+\label{eq:variancia-mecanismo-atencao}
+\[
+\begin{aligned}
+\E[q^{\mathsf T}k]&=0,\\
+\Var(q^{\mathsf T}k)&=d_k,\\
+\Var\!\left(\frac{q^{\mathsf T}k}{\sqrt{d_k}}\right)&=1.
+\end{aligned}
+\]
+O fator \(\sqrt{d_k}\) é o desvio-padrão
+do produto escalar nesse modelo. A divisão
+controla a escala típica antes que o
+escore entre em uma exponencial. É a
+motivação probabilística dada por
+\citet[seção 3.2.1]{vaswani-atencao}.
+
+Com vetores centrados independentes, mas
+com matrizes de covariância \(\Sigma_q\)
+e \(\Sigma_k\), o cálculo muda. Condicionar
+a \(q\) dá
+\(\E[(q^{\mathsf T}k)^2\mid q]=q^{\mathsf T}\Sigma_k q\).
+Tomando a esperança e escrevendo o quadrático
+coordenada a coordenada, resulta
+\(\Var(q^{\mathsf T}k)=\operatorname{tr}(\Sigma_k\Sigma_q)\).
+Os \(d_k\) termos aparecem no caso isotrópico
+unitário. Projeções aprendidas podem gerar
+correlações, variâncias desiguais e dependência
+entre consultas e chaves. Na autoatenção, duas
+projeções da mesma posição partilham a entrada.
+O cálculo fornece uma escala de referência
+sob hipóteses explícitas.
+
+\subsection{Um teste exato da concentração dos pesos}
+\label{sec:exemplo-escala-mecanismo-atencao}
+
+Fixemos uma consulta com coordenadas em
+\(\{-1,+1\}\) e sorteemos duas chaves com
+coordenadas independentes e equiprováveis
+nos mesmos sinais. Se \(D=q^{\mathsf T}k_1-q^{\mathsf T}k_2\),
+então \(D\) tem a lei de uma soma de \(2d_k\)
+sinais independentes. Multiplicar por uma
+coordenada fixa da consulta e trocar o sinal
+dos termos da segunda chave preservam essa lei.
+Se \(B\) conta os sinais positivos da soma,
+\(D=2B-2d_k\) com \(B\) binomial de parâmetros
+\(2d_k\) e \(1/2\). A variância do desnível
+entre os escores \(\beta D\) é \(2\beta^2d_k\).
+
+Para duas chaves, a maior massa da softmax
+é \((1+e^{-\beta|D|})^{-1}\). Ela é pelo menos
+\(0{,}99\) quando \(\beta|D|\geq\ln99\).
+Podemos calcular a probabilidade desse evento
+somando as massas binomiais que satisfazem
+o limiar. Seja \(\mathcal B\) o conjunto dos
+inteiros \(b\) de \(0\) a \(2d_k\) com
+\(\beta\lvert 2b-2d_k\rvert\geq\ln99\).
+A probabilidade procurada é
+
+\phantomsection
+\label{eq:saturacao-mecanismo-atencao}
+\[
+\begin{aligned}
+&\Prob(\max(a_1,a_2)\geq 0{,}99)\\
+&\quad=\frac{1}{2^{2d_k}}\sum_{b\in\mathcal B}\binom{2d_k}{b}.
+\end{aligned}
+\]
+A fórmula recupera a contagem
+\href{entropia.pdf#prop:coeficientes-ocupacao}{por
+multiplicidades}. Para \(\beta=1\) e
+\(\beta=1/\sqrt{d_k}\), ela fornece
+
+\begin{center}
+\begin{tabular}{rcc}
+\(d_k\) & Sem escala & Com escala\\
+\hline
+\(4\) & \(\simeq 7{,}0313\,\%\) & \(0\)\\
+\(16\) & \(\simeq 37{,}7086\,\%\) & \(\simeq 0{,}0535\,\%\)\\
+\(64\) & \(\simeq 65{,}8701\,\%\) & \(\simeq 0{,}0996\,\%\)
+\end{tabular}
+\end{center}
+
+\hypertarget{lab-escala-atencao}{\textbf{Bancada web.}
+Varie \(d_k\) mantendo o modelo de duas chaves.
+As barras comparam a probabilidade de uma das
+chaves receber ao menos \(99\,\%\) do peso,
+com e sem a divisão por \(\sqrt{d_k}\).
+Para \(d_k=64\), observe como o desnível
+dos escores pode ultrapassar \(\ln99\) com
+frequências muito diferentes. Os valores vêm
+da contagem binomial. Como as diferenças
+entre escores são discretas, a frequência
+escalada pode oscilar quando o limiar
+passa de um valor inteiro admissível a outro.}
+
+\subsection{Por que combinar várias cabeças}
+\label{sec:cabecas-mecanismo-atencao}
+
+Em uma cabeça, a posição \(i\) usa o mesmo
+coeficiente \(a_{ij}\) em todas as coordenadas
+de \(v_j\). Isso é apropriado quando recuperar
+um registro significa reunir todas as suas
+coordenadas na mesma proporção. Uma posição
+pode, porém, precisar de dois tipos de
+informação cuja melhor fonte seja diferente.
+
+Tomemos dois registros, com conteúdos
+\(v_j=(r_j,w_j)^{\mathsf T}\). Queremos ler
+predominantemente \(r_1\) e \(w_2\), mantendo
+uma contribuição menor dos outros termos.
+A resposta teria componentes
+\[
+\begin{aligned}
+o_r&=\tfrac34 r_1+\tfrac14 r_2,\\
+o_w&=\tfrac14 w_1+\tfrac34 w_2 .
+\end{aligned}
+\]
+Duas cabeças escalares realizam isso.
+Na primeira, uma projeção de valor extrai \(r_j\)
+e os escores \((\ln3,0)\) fornecem pesos
+\((3/4,1/4)\). Na segunda, a projeção extrai
+\(w_j\) e os escores são \((0,\ln3)\).
+Se cada registro carrega também seu vetor
+canônico em \(\R^2\), as duas projeções de
+chave podem usar apenas essas coordenadas para
+produzir os escores com uma consulta escalar
+igual a um. Concatenar as respostas fornece
+as duas componentes desejadas.
+
+Para localizar a restrição de uma única cabeça,
+fixemos a consulta e as chaves, deixando
+variar os conteúdos \(v_1,v_2\) livremente.
+Mesmo com um mapa linear comum \(M\in\R^{2\times2}\)
+nos valores e na saída, a leitura tem a forma
+\(a_1Mv_1+a_2Mv_2\). Para coincidir com a
+regra desejada para todos os conteúdos,
+\(a_1M\) e \(a_2M\) teriam de ser,
+respectivamente, as matrizes diagonais
+\(\operatorname{diag}(3/4,1/4)\) e
+\(\operatorname{diag}(1/4,3/4)\).
+Essas matrizes não são proporcionais.
+O exemplo isola o efeito de ter duas leis
+de leitura quando a seleção é fixada
+independentemente do conteúdo transmitido.
+
+Em geral, a cabeça \(h\) aprende suas próprias
+projeções de \(X,Y\), produz
+\(Q_h,K_h,V_h\) e calcula sua matriz de
+pesos \(A_h\). Se as \(H\) cabeças
+têm dimensão de chaves \(d_k\) e de valores
+\(d_v\) por cabeça, cada uma devolve
+\(O_h=A_hV_h\in\R^{n\times d_v}\).
+A concatenação tem \(H d_v\) colunas.
+Com \(W_O\in\R^{H d_v\times d_o}\),
+a saída final tem dimensão \(n\times d_o\)
+e é dada por
+
+\phantomsection
+\label{eq:cabecas-mecanismo-atencao}
+\[
+\operatorname{Concat}(O_1,\ldots,O_H)W_O.
+\]
+Essa construção, proposta por
+\citet[seção 3.2.2]{vaswani-atencao}, permite
+usar a mesma posição como consulta em
+vários espaços de comparação. A projeção
+final aprende como recombinar essas leituras.
+
+\subsection{A Jacobiana da softmax}
+\label{sec:jacobiana-mecanismo-atencao}
+
+Para derivar uma linha da atenção, tomemos
+os escores já escalados como um vetor coluna
+\(s\in\R^m\) e escrevamos \(a=\operatorname{softmax}(s)\).
+A derivada da exponencial no numerador
+contribui apenas quando \(j=\ell\), e o
+normalizador varia com todo \(s_\ell\).
+A regra do quociente fornece
+
+\phantomsection
+\label{eq:jacobiana-mecanismo-atencao}
+\[
+\begin{aligned}
+\frac{\partial a_j}{\partial s_\ell}
+   &=a_j(\delta_{j\ell}-a_\ell),\\
+J(a)&=\operatorname{diag}(a)-aa^{\mathsf T}.
+\end{aligned}
+\]
+Se um índice \(I\) tem lei \(a\), o vetor
+canônico \(e_I\in\R^m\) tem esperança \(a\)
+e segundo momento \(\operatorname{diag}(a)\).
+Logo \(J(a)\in\R^{m\times m}\) é a covariância
+de \(e_I\). Ela é simétrica semidefinida positiva.
+A direção constante tem variância zero
+e pertence ao núcleo, em acordo com a
+invariância da softmax por translação
+dos escores. No limite em que um índice
+concentra toda a massa, \(J(a)\) tende
+a zero. Isso torna a seleção localmente
+pouco sensível a perturbações nos escores.
+
+Para uma consulta com chaves e valores
+fixos, o diferencial da saída coluna
+é \(\beta V^{\mathsf T}J(a)K\,dq\).
+A matriz tem dimensão \(d_v\times d_k\).
+Ao expandir \(J(a)\), recuperamos a
+\href{memoria-atencao.pdf#eq:jacobiana-atencao}{covariância
+cruzada da leitura}. Aqui a covariância
+entre índices aparece como a etapa
+intermediária da diferenciação.
+
+\subsection{Derivadas para uma perda escalar}
+\label{sec:derivadas-mecanismo-atencao}
+
+Seja \(\mathcal L(O)\) uma perda diferenciável.
+Denotemos por \(G_M\) a matriz das derivadas
+da perda em relação aos elementos de \(M\),
+com a mesma forma de \(M\).
+No produto \(O=AV\), a identidade
+\(dO=(dA)V+A\,dV\) dá
+\[
+\begin{aligned}
+G_A&=G_O V^{\mathsf T},\\
+G_V&=A^{\mathsf T}G_O.
+\end{aligned}
+\]
+Por exemplo, a derivada na componente \(b\)
+do valor \(v_j\) soma \((G_O)_{ib}a_{ij}\)
+sobre todas as consultas que leem o valor \(j\).
+Para passar dos pesos aos escores, cada linha
+de \(G_A\) é multiplicada, à direita,
+por \(J(a_i)\), onde \(a_i\) é a coluna
+dos pesos daquela linha. Isso produz
+\(G_S\in\R^{n\times m}\).
+Na prática, para uma coluna \(g\in\R^m\),
+\[
+J(a)g=a\odot\bigl[g-(a^{\mathsf T}g)\mathbf{1}\bigr],
+\]
+em que \(\odot\) é o produto componente
+a componente e \(\mathbf{1}\in\R^m\)
+tem todas as componentes iguais a um.
+A aplicação da Jacobiana a uma linha
+usa um único produto interno, sem
+materializar a matriz \(m\times m\).
+
+Ao diferenciar \(S=\beta QK^{\mathsf T}\),
+com \(\beta\) fixo, obtemos
+
+\phantomsection
+\label{eq:gradientes-mecanismo-atencao}
+\[
+\begin{aligned}
+G_Q&=\beta G_S K,\\
+G_K&=\beta G_S^{\mathsf T} Q.
+\end{aligned}
+\]
+As duas fórmulas seguem de
+\(dS=\beta[(dQ)K^{\mathsf T}+Q(dK)^{\mathsf T}]\),
+recolhendo os coeficientes de cada variação.
+Uma chave recebe contribuições de várias
+consultas, do mesmo modo que um valor.
+
+Por fim, a
+\href{redes-neurais.pdf#sec:backpropagation}{regra
+da cadeia} dá \(G_{W_Q}=X^{\mathsf T}G_Q\),
+\(G_{W_K}=Y^{\mathsf T}G_K\) e
+\(G_{W_V}=Y^{\mathsf T}G_V\).
+Na autoatenção, \(Y=X\) e as três contribuições
+para o estado de entrada se somam.
+\[
+\begin{aligned}
+G_X
+&=G_Q W_Q^{\mathsf T}+G_K W_K^{\mathsf T}\\
+&\quad+G_V W_V^{\mathsf T}.
+\end{aligned}
+\]
+Assim, a perda pode alterar a representação
+de uma posição porque ela emitiu uma consulta,
+porque sua chave orientou outras escolhas ou
+porque seu conteúdo foi lido por outras posições.
+
+\subsection{Custo da operação densa}
+\label{sec:custo-mecanismo-atencao}
+
+Uma cabeça computa \(nm\) produtos internos
+de dimensão \(d_k\). A leitura dos valores
+requer, para cada uma das \(n\) respostas,
+uma soma de \(m\) termos em cada uma das
+\(d_v\) coordenadas. Com multiplicações
+matriciais usuais e incluindo a softmax por
+linha, o custo aritmético desses passos é
+\(\Theta(nm(d_k+d_v))\). O retorno pelas
+matrizes \(Q,K,V\) envolve produtos das mesmas
+ordens, pois aplicar a Jacobiana da softmax
+custa \(\Theta(m)\) por linha.
+Para formar antes as projeções, somam-se
+custos proporcionais a \(n d_x d_k\)
+e \(m d_y(d_k+d_v)\).
+Com várias cabeças, somam-se os custos das
+cabeças e da projeção de saída, que tem
+ordem \(nH d_v d_o\).
+
+Guardar a matriz de escores ou de pesos
+inteira ocupa \(\Theta(nm)\) entradas,
+além dos vetores projetados. A soma que
+define cada resposta também pode ser
+calculada por linhas, descartando os pesos
+já usados numa avaliação direta. Isso
+reduz o espaço dedicado aos pesos e
+conserva o número de pares consultados.
+Em autoatenção, \(m=n\) e a tabela de
+compatibilidades tem \(n^2\) entradas.
+
+A matriz de atenção dá uma leitura a cada
+posição e permite aprender como combinar
+fontes. Resta determinar como essa operação
+distingue ordens diferentes para os mesmos
+elementos, ou como podemos restringir
+quais pares participam de uma leitura.
+Essas duas perguntas levam à estrutura
+posicional e às máscaras do próximo capítulo.

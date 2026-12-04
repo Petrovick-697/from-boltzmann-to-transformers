@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma leitura por atenção transforma uma consulta em uma
+média de valores. Para processar sequências, construímos
+consultas, chaves e valores a partir de vetores aprendidos e
+reunimos as leituras em uma operação matricial. A variância
+dos produtos internos motiva a escala usual. Diferentes
+cabeças permitem combinar informações de posições distintas,
+e a Jacobiana da softmax determina como o gradiente retorna
+pelos escores.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{24}
+\input{sections/24-mecanismo-atencao}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

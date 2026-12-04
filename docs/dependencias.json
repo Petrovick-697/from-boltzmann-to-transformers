@@ -239,7 +239,15 @@
     {"from": "memoria-atencao.html#sec:projecoes-atencao", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica"},
     {"from": "memoria-atencao.html#eq:jacobiana-atencao", "to": "hopfield-continuo.html#eq:jacobiana-hopfield-continuo", "kind": "generalização"},
     {"from": "memoria-atencao.html#sec:limites-equivalencia-atencao", "to": "hopfield-continuo.html#sec:duas-memorias-hopfield-continuo", "kind": "lógica"},
-    {"from": "memoria-atencao.html#lab-memoria-atencao", "to": "memoria-atencao.html#eq:duas-chaves-atencao", "kind": "aplicação"}
+    {"from": "memoria-atencao.html#lab-memoria-atencao", "to": "memoria-atencao.html#eq:duas-chaves-atencao", "kind": "aplicação"},
+    {"from": "mecanismo-atencao.html#sec:mecanismo-atencao", "to": "memoria-atencao.html#eq:leitura-atencao", "kind": "generalização"},
+    {"from": "mecanismo-atencao.html#sec:projecoes-mecanismo-atencao", "to": "memoria-atencao.html#sec:projecoes-atencao", "kind": "aplicação"},
+    {"from": "mecanismo-atencao.html#sec:matriz-mecanismo-atencao", "to": "memoria-atencao.html#eq:pesos-atencao", "kind": "lógica"},
+    {"from": "mecanismo-atencao.html#sec:variancia-mecanismo-atencao", "to": "memoria-atencao.html#sec:escala-atencao", "kind": "aprofundamento"},
+    {"from": "mecanismo-atencao.html#sec:exemplo-escala-mecanismo-atencao", "to": "combinatoria.html#prop:coeficientes-ocupacao", "kind": "aplicação"},
+    {"from": "mecanismo-atencao.html#lab-escala-atencao", "to": "mecanismo-atencao.html#eq:saturacao-mecanismo-atencao", "kind": "aplicação"},
+    {"from": "mecanismo-atencao.html#sec:jacobiana-mecanismo-atencao", "to": "memoria-atencao.html#eq:jacobiana-atencao", "kind": "lógica"},
+    {"from": "mecanismo-atencao.html#sec:derivadas-mecanismo-atencao", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica"}
   ],
   "pending": []
 }

@@ -193,5 +193,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 24 · Memória associativa e atenção', entry: 'sec:memoria-atencao',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'hopfield-continuo.html', previousLabel: 'Redes de Hopfield contínuas modernas',
+    next: 'mecanismo-atencao.html', nextLabel: 'O mecanismo de atenção',
+  }),
+  Object.freeze({
+    id: 'mecanismo-atencao', source: 'mecanismo-atencao.tex',
+    html: 'mecanismo-atencao.html', pdf: 'mecanismo-atencao.pdf',
+    scripts: Object.freeze(['entropy.js', 'attention-scale.js', 'attention-scale-lab.js']),
+    label: 'Capítulo 25 · Mecanismo de atenção', entry: 'sec:mecanismo-atencao',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'memoria-atencao.html', previousLabel: 'A equivalência entre memória associativa e atenção',
   }),
 ]);

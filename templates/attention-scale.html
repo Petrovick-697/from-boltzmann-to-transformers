@@ -1,0 +1,39 @@
+<div data-attention-scale-interactive hidden>
+<div class="fluctuations-controls boltzmann-controls">
+<label class="weight-label" for="attention-scale-dimension">Dimensão das chaves <span data-scale-dimension aria-hidden="true"></span></label>
+<input id="attention-scale-dimension" type="range" min="1" max="128" step="1" value="64">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 380 155" role="img" aria-labelledby="attention-scale-title" aria-describedby="attention-scale-description">
+<title id="attention-scale-title">Probabilidade de um dos pesos da atenção atingir pelo menos noventa e nove por cento</title>
+<desc id="attention-scale-description" data-scale-description></desc>
+<path class="microcanonical-axes" d="M112 15V115H350 M112 115V121 M171.5 115V121 M231 115V121 M290.5 115V121 M350 115V121"></path>
+<g class="microcanonical-labels">
+<text x="52" y="43">Sem escala</text>
+<text x="52" y="88">Com escala</text>
+<text x="112" y="142">0</text>
+<text x="171.5" y="142">25</text>
+<text x="231" y="142">50</text>
+<text x="290.5" y="142">75</text>
+<text x="350" y="142">100</text>
+</g>
+<rect class="chart-bar" x="112" y="24" height="27" data-scale-bar-unscaled></rect>
+<rect class="chart-bar" x="112" y="69" height="27" data-scale-bar-scaled></rect>
+<circle class="boltzmann-point" cy="37.5" r="4" data-scale-point-unscaled></circle>
+<circle class="boltzmann-point" cy="82.5" r="4" data-scale-point-scaled></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>Probabilidade de \(\max(a_1,a_2)\geq 0{,}99\), em porcentagem</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Probabilidade sem escala</dt><dd data-scale-prob-unscaled></dd></div>
+<div><dt>Probabilidade com escala</dt><dd data-scale-prob-scaled></dd></div>
+<div><dt>Variância do desnível sem escala</dt><dd data-scale-var-unscaled></dd></div>
+<div><dt>Variância do desnível com escala</dt><dd data-scale-var-scaled></dd></div>
+</dl>
+</div>
+</div>
