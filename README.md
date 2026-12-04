@@ -25,6 +25,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 17 · Redes neurais como objetos matemáticos | [LaTeX](tex/sections/16-redes-neurais.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/redes-neurais.html) |
 | 18 · Das interações de Ising às redes de Hopfield | [LaTeX](tex/sections/17-hopfield.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/hopfield.html) |
 | 19 · A mecânica estatística das redes de Hopfield | [LaTeX](tex/sections/18-hopfield-estatistica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/hopfield-estatistica.html) |
+| 20 · Máquinas de Boltzmann | [LaTeX](tex/sections/19-maquinas-boltzmann.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/maquinas-boltzmann.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

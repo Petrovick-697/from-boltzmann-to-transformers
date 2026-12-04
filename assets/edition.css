@@ -289,6 +289,15 @@
 .chapter .hopfield-results p { margin:0 0 8px }
 .chapter .hopfield-results h3 { margin:0 0 10px; font-size:16px }
 .chapter .hopfield-summary p:last-child { margin-bottom:0 }
+.boltzmann-controls { grid-template-columns:minmax(0,1fr) max-content }
+.boltzmann-controls button { justify-self:start }
+.boltzmann-curve { fill:none; stroke:var(--accent); stroke-width:2; vector-effect:non-scaling-stroke }
+.boltzmann-point { fill:var(--accent); stroke:var(--paper); stroke-width:1.5; vector-effect:non-scaling-stroke }
+.fluctuations-plot.boltzmann-plot { padding-inline:16px }
+.boltzmann-plot .plot-legend { justify-content:center }
+.boltzmann-plot .plot-legend > span { display:block }
+.boltzmann-plot .legend-mean { margin-right:4px; vertical-align:middle }
+[data-bm-interactive] .fluctuations-results:has(> [hidden]) { padding:0; border:0 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
   .chapter .citation { white-space:normal }
@@ -330,5 +339,5 @@
   .hero h1 { font-size:40px }
   .chapter h2 { break-after:avoid }
   .chapter p { orphans:3; widows:3 }
-  [data-hopfield-interactive],[data-hopfield-statistics] { display:none !important }
+  [data-hopfield-interactive],[data-hopfield-statistics],[data-bm-interactive] { display:none !important }
 }

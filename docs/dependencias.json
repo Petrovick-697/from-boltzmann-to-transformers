@@ -188,7 +188,20 @@
     { "from": "hopfield-estatistica.html#eq:campo-medio-p-fixo-hopfield", "to": "combinatoria.html#sec:entropia-combinatoria", "kind": "lógica" },
     { "from": "hopfield-estatistica.html#sec:fases-hopfield-estatistica", "to": "hopfield-estatistica.html#eq:ags-hopfield", "kind": "lógica" },
     { "from": "hopfield-estatistica.html#sec:frustracao-hopfield-estatistica", "to": "ising.html#sec:frustracao-ising", "kind": "aplicação" },
-    { "from": "hopfield-estatistica.html#sec:limites-hopfield-quadratica", "to": "hopfield-estatistica.html#sec:misturas-espurias-hopfield", "kind": "aplicação" }
+    { "from": "hopfield-estatistica.html#sec:limites-hopfield-quadratica", "to": "hopfield-estatistica.html#sec:misturas-espurias-hopfield", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#sec:maquinas-boltzmann", "to": "hopfield-estatistica.html#sec:gibbs-hopfield-estatistica", "kind": "motivação" },
+    { "from": "maquinas-boltzmann.html#sec:neuronio-estocastico-boltzmann", "to": "hopfield.html#sec:convergencia-hopfield", "kind": "generalização" },
+    { "from": "maquinas-boltzmann.html#sec:marginal-boltzmann", "to": "canonico.html#sec:funcao-particao", "kind": "lógica" },
+    { "from": "maquinas-boltzmann.html#sec:marginal-boltzmann", "to": "probabilidade.html#sec:conjuntas", "kind": "lógica" },
+    { "from": "maquinas-boltzmann.html#sec:marginal-boltzmann", "to": "particao.html#sec:conteudo-particao", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#sec:verossimilhanca-boltzmann", "to": "aprendizagem.html#sec:verossimilhanca", "kind": "lógica" },
+    { "from": "maquinas-boltzmann.html#sec:verossimilhanca-boltzmann", "to": "principios-variacionais.html#def:divergencia-kl", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#sec:curvatura-maquina-boltzmann", "to": "particao.html#sec:hessiana-covariancia", "kind": "lógica" },
+    { "from": "maquinas-boltzmann.html#sec:exemplo-maquina-boltzmann", "to": "aprendizagem.html#sec:identificabilidade", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#lab-maquina-boltzmann", "to": "maquinas-boltzmann.html#eq:fases-exemplo-boltzmann", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#sec:amostragem-maquina-boltzmann", "to": "monte-carlo.html#sec:amostragem-gibbs", "kind": "lógica" },
+    { "from": "maquinas-boltzmann.html#sec:amostragem-maquina-boltzmann", "to": "monte-carlo.html#prop:convergencia-markov", "kind": "aplicação" },
+    { "from": "maquinas-boltzmann.html#sec:estimacao-maquina-boltzmann", "to": "regularidades.html#sec:correlacoes", "kind": "aplicação" }
   ],
   "pending": []
 }

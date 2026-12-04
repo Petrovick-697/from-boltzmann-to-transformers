@@ -172,6 +172,8 @@ export function webFiles() {
     ['hopfield.cjs', 'hopfield.js'], ['hopfield-lab.js', 'hopfield-lab.js'],
     ['hopfield-statistics.cjs', 'hopfield-statistics.js'],
     ['hopfield-statistics-lab.js', 'hopfield-statistics-lab.js'],
+    ['boltzmann-machine.cjs', 'boltzmann-machine.js'],
+    ['boltzmann-machine-lab.js', 'boltzmann-machine-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

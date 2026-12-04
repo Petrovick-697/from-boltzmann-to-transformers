@@ -24,6 +24,7 @@ local presentation = {
   ['\\setcounter{section}{16}'] = true,
   ['\\setcounter{section}{17}'] = true,
   ['\\setcounter{section}{18}'] = true,
+  ['\\setcounter{section}{19}'] = true,
   ['\\phantomsection'] = true,
 }
 -- A auditoria raw_tex não expande \input. Este capítulo é auditado à parte
@@ -48,6 +49,7 @@ local audited_inputs = {
   ['\\input{sections/16-redes-neurais}'] = true,
   ['\\input{sections/17-hopfield}'] = true,
   ['\\input{sections/18-hopfield-estatistica}'] = true,
+  ['\\input{sections/19-maquinas-boltzmann}'] = true,
 }
 function Div(el)
   local labs = {
@@ -61,7 +63,8 @@ function Div(el)
     ['lab-monte-carlo'] = 'ising-monte-carlo', ['lab-informacao'] = 'information',
     ['lab-aprendizagem'] = 'learning', ['lab-xor'] = 'neural-xor',
     ['lab-diferenciacao'] = 'neural-differentiation', ['lab-hopfield'] = 'hopfield',
-    ['lab-sinal-ruido-hopfield'] = 'hopfield-statistics'
+    ['lab-sinal-ruido-hopfield'] = 'hopfield-statistics',
+    ['lab-maquina-boltzmann'] = 'boltzmann-machine'
   }
   if labs[el.identifier] then
     local kind = labs[el.identifier]

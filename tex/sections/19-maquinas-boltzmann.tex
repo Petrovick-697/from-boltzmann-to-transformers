@@ -1,0 +1,542 @@
+\section{Máquinas de Boltzmann}
+\label{sec:maquinas-boltzmann}
+
+Suponha que dois sensores binários, considerados separadamente,
+registrem os sinais \(+1\) e \(-1\) com a mesma frequência.
+Juntos, porém, eles concordam em três quartos das observações.
+Uma rede que recupera o padrão \((+1,+1)\) a partir de uma pista
+parcial resolve um problema de memória. Para descrever esses
+dados, precisamos também atribuir probabilidade a \((-1,-1)\)
+e aos dois casos de discordância. Que interações produziriam
+essa distribuição?
+
+A energia já organizava os estados de uma rede de Hopfield
+em \href{hopfield-estatistica.pdf#sec:gibbs-hopfield-estatistica}{uma
+distribuição de equilíbrio}. Agora os pesos da energia são
+parâmetros a estimar. Dada uma configuração observável, pode
+haver várias maneiras de completá-la com estados internos da
+rede. A probabilidade da observação terá de somar as
+contribuições de todos esses estados. A regra de aprendizagem de
+\citet{ackley-boltzmann} nasce da comparação entre a média com
+as observações fixadas e a média sobre a rede inteira.
+
+\subsection{Da recuperação determinística ao neurônio estocástico}
+\label{sec:neuronio-estocastico-boltzmann}
+
+Na \href{hopfield.pdf#sec:convergencia-hopfield}{dinâmica assíncrona
+de Hopfield}, pesos simétricos e uma regra que preserva o
+sinal em caso de empate fazem a energia decrescer a cada
+mudança efetiva. Quando as atualizações visitam todos os
+sítios, a rede chega a um estado estável por inversões de
+um sinal. O ponto de chegada pode depender da pista inicial.
+Para calcular as probabilidades a partir da energia,
+precisamos de uma dinâmica que também possa sair desses
+mínimos locais.
+
+Sejam \(d\) unidades com sinais
+\(s=(s_1,\ldots,s_d)\in\{-1,+1\}^{d}\).
+Os campos \(b_i\) e pesos simétricos \(W_{ij}=W_{ji}\), com
+\(W_{ii}=0\), são finitos. Cada ligação aparece uma vez em
+
+\phantomsection
+\label{eq:energia-maquina-boltzmann}
+\[
+E_\theta(s)
+= -\sum_i b_i s_i-\sum_{i<j}W_{ij}s_i s_j .
+\]
+O vetor \(\theta\) contém um parâmetro por campo e por ligação
+presente. Admitimos ligações ausentes fixadas em zero.
+Escrevemos \(E_\theta(s)=-\theta^\top\phi(s)\), em que
+\(\phi(s)\) reúne os sinais e os produtos correspondentes.
+Se \(s_{-i}\) denota todos os sinais exceto \(s_i\), o campo local
+\(f_i(s_{-i})=b_i+\sum_{j\ne i}W_{ij}s_j\)
+determina a diferença
+\[
+\begin{aligned}
+&E_\theta(+1,s_{-i})-E_\theta(-1,s_{-i})\\
+&\qquad=-2 f_i(s_{-i}).
+\end{aligned}
+\]
+
+Fixemos a escala inversa \(\beta>0\), em unidades que tornam
+\(\beta E_\theta\) adimensional. Dadas as demais unidades,
+atribuímos aos dois valores do sítio \(i\) pesos locais
+proporcionais a \(e^{-\beta E_\theta}\). Os termos de energia
+independentes de \(s_i\) cancelam na razão. A atualização fica
+
+\phantomsection
+\label{eq:condicional-local-boltzmann}
+\[
+\begin{aligned}
+&\Prob_\theta(s_i=+1\mid s_{-i})\\
+&\qquad= \frac{1}{1+\exp(-2\beta f_i)} .
+\end{aligned}
+\]
+Ela favorece o sinal de \(f_i\), mas qualquer um dos dois
+sinais é sorteado com probabilidade positiva para \(\beta\)
+finito. Portanto, uma trajetória pode subir a energia.
+Quando \(\beta\to\infty\), a regra recupera a
+\href{hopfield.pdf#eq:atualizacao-hopfield}{decisão determinística}
+nos campos não nulos. No empate, a atualização estocástica
+sorteia os dois sinais com igual probabilidade. No limite
+\(\beta\downarrow0\), os dois pesos locais se igualam.
+Na rede como modelo estatístico, \(\beta\) controla a escala
+dos pesos, cujos efeitos dependem dos produtos \(\beta b_i\)
+e \(\beta W_{ij}\). Vamos mantê-lo fixo durante a aprendizagem.
+
+\subsection{A lei de Gibbs e as unidades ocultas}
+\label{sec:marginal-boltzmann}
+
+A \href{canonico.pdf#sec:funcao-particao}{normalização canônica}
+define a lei \(p_\theta\) da configuração completa por
+
+\phantomsection
+\label{eq:gibbs-maquina-boltzmann}
+\[
+\begin{aligned}
+p_\theta(s)&=\frac{\exp[-\beta E_\theta(s)]}{Z_\theta},\\
+Z_\theta&=\sum_s \exp[-\beta E_\theta(s)] .
+\end{aligned}
+\]
+Condicionar essa lei a \(s_{-i}\) deixa exatamente os dois
+termos usados para obter a
+\hyperref[eq:condicional-local-boltzmann]{probabilidade da atualização}.
+A \hyperref[sec:amostragem-maquina-boltzmann]{dinâmica que sorteia
+uma unidade por vez} preserva essa mesma lei. Podemos
+especificar o modelo por sua energia e depois escolher um
+procedimento que o amostre.
+
+Separemos as unidades em \(d_v\geq1\) visíveis e \(d_h\geq0\)
+ocultas, \(s=(v,h)\) e \(d=d_v+d_h\). Os dados trazem valores
+de \(V\), como os dois sinais registrados pelos sensores.
+O vetor \(H\) descreve estados internos do modelo. Para
+obter a \href{probabilidade.pdf#sec:conjuntas}{lei marginal}
+dos dados, somamos o peso de cada forma de completar a
+observação. Denotemos por \(Z_\theta(v)\) a soma com \(v\)
+fixado.
+
+\phantomsection
+\label{eq:marginal-maquina-boltzmann}
+\[
+\begin{aligned}
+Z_\theta(v)&=\sum_h e^{-\beta E_\theta(v,h)},\\
+p_\theta(v)&=\frac{Z_\theta(v)}{Z_\theta},\\
+p_\theta(h\mid v)&=\frac{e^{-\beta E_\theta(v,h)}}{Z_\theta(v)} .
+\end{aligned}
+\]
+Fixar \(V=v\) muda o normalizador das unidades que ainda
+podem variar. Ligações entre unidades ocultas podem
+mantê-las dependentes mesmo depois de observar todo \(V\).
+
+É útil escrever \(F_\theta(v)=-\beta^{-1}\ln Z_\theta(v)\),
+a energia livre efetiva da configuração visível. Então
+\(p_\theta(v)=e^{-\beta F_\theta(v)}/Z_\theta\).
+O sinal e a escala vêm da relação entre
+\href{particao.pdf#sec:conteudo-particao}{energia livre e
+função de partição}. Para \(m_v=\min_h E_\theta(v,h)\),
+a soma contém pelo menos um termo \(e^{-\beta m_v}\)
+e cada termo vale no máximo \(e^{-\beta m_v}\). Logo
+\[
+m_v-\frac{d_h\ln 2}{\beta}\leq F_\theta(v)\leq m_v .
+\]
+Quanto mais estados ocultos têm energia próxima de \(m_v\),
+maior seu peso acumulado. Selecionar apenas o estado oculto
+de energia mínima perderia essa contribuição a \(\beta\)
+finito.
+
+\subsection{Função de partição e log-verossimilhança}
+\label{sec:verossimilhanca-boltzmann}
+
+Para observações independentes \(v^{(1)},\dots,v^{(n)}\)
+sob o modelo, seja \(q(v)\) a sua frequência relativa.
+A \href{aprendizagem.pdf#sec:verossimilhanca}{log-verossimilhança}
+por observação fica
+
+\phantomsection
+\label{eq:verossimilhanca-boltzmann}
+\[
+\begin{aligned}
+\ell(\theta)&=\sum_v q(v)\ln p_\theta(v)\\
+&=\sum_v q(v)\ln Z_\theta(v)-\ln Z_\theta .
+\end{aligned}
+\]
+Mantemos \(q\) fixo ao variar \(\theta\). Rearranjar a
+\href{principios-variacionais.pdf#def:divergencia-kl}{divergência
+de Kullback--Leibler} dá
+\(\ell(\theta)=-H(q)-D(q\Vert p_\theta)\), com
+\(H(q)=-\sum_v q(v)\ln q(v)\) e contribuição nula onde
+\(q(v)=0\). Portanto, maximizar \(\ell\) ajusta as
+probabilidades visíveis na direção \(D(q\Vert p_\theta)\).
+Um bom ajuste visível ainda pode ser compatível com
+diferentes leis para as unidades ocultas.
+
+\subsection{A regra de aprendizagem e suas duas fases}
+\label{sec:gradiente-maquina-boltzmann}
+
+\begin{proposition}[Gradiente da log-verossimilhança visível]
+\phantomsection
+\label{prop:gradiente-maquina-boltzmann}
+Seja \(q_\theta^+(v,h)=q(v)p_\theta(h\mid v)\).
+Para a \hyperref[eq:energia-maquina-boltzmann]{energia linear
+nos parâmetros}, vale
+
+\phantomsection
+\label{eq:gradiente-maquina-boltzmann}
+\[
+\nabla_\theta\ell
+=\beta\bigl(\E_{q_\theta^+}\phi-\E_{p_\theta}\phi\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+As somas sobre configurações são finitas e seus
+normalizadores são positivos. Para a soma com \(v\)
+fixado, derivar o peso de \(h\) multiplica-o por
+\(\beta\phi(v,h)\). Dividir os pesos pela própria
+soma produz as probabilidades \(p_\theta(h\mid v)\).
+Logo
+\[
+\begin{aligned}
+&\nabla_\theta\ln Z_\theta(v)\\
+&\quad=\beta\sum_h p_\theta(h\mid v)\phi(v,h)\\
+&\quad=\beta\,\E_\theta[\phi(V,H)\mid V=v] .
+\end{aligned}
+\]
+Na soma livre, pela mesma operação,
+\(\nabla_\theta\ln Z_\theta=\beta\,\E_{p_\theta}\phi\).
+Substituindo essas duas identidades na
+\hyperref[eq:verossimilhanca-boltzmann]{log-verossimilhança}, o primeiro termo é
+a média condicional ponderada por \(q(v)\).
+O segundo é comum a qualquer observação e a soma das
+frequências \(q(v)\) vale um.
+\end{proof}
+
+Na \textit{fase positiva}, uma observação fixa \(v\), as
+ocultas variam segundo \(p_\theta(h\mid v)\) e repete-se a
+média para os valores observados de \(v\). Na
+\textit{fase negativa}, a configuração completa varia
+segundo \(p_\theta(v,h)\). Os nomes vêm dos sinais dos
+dois termos na derivada. O artigo original enuncia a
+regra com unidades \(0/1\), para as quais o produto
+mede a ocorrência conjunta de dois estados ativos
+\citep[eqs.~9--10 e apêndice]{ackley-boltzmann}. Com
+sinais \(\pm1\) e um peso independente por ligação, a
+derivada em \(W_{ij}\) toma a forma
+
+\phantomsection
+\label{eq:correlacoes-maquina-boltzmann}
+\[
+\frac{\partial\ell}{\partial W_{ij}}
+=\beta\bigl(\E_{q_\theta^+}[s_i s_j]-\E_{p_\theta}[s_i s_j]\bigr).
+\]
+Para \(b_i\), troca-se o produto por \(s_i\).
+São momentos de primeira e segunda ordem, com os
+produtos sem centragem. Aumentar \(W_{ij}\) favorece
+configurações com \(s_i s_j=+1\). O gradiente indica
+esse aumento quando a concordância for mais frequente
+na fase fixada que na rede livre. Para um par visível,
+a fase positiva usa diretamente as frequências dos
+dados. Para um par que envolve uma unidade oculta, ela
+usa frequências inferidas pelo modelo atual.
+
+Se todas as unidades forem observadas, \(Z_\theta(v)\)
+contém um único termo para cada \(v=s\). A derivada de
+\(\ln p_\theta(s)\) é então
+\(\beta(\phi(s)-\E_{p_\theta}\phi)\), e a fase positiva
+é a média empírica de \(\phi(s)\).
+Em ambos os casos, a subida por gradiente usa
+\(\theta\gets\theta+\eta\nabla_\theta\ell\).
+Se o gradiente exato é não nulo, o termo de primeira
+ordem na variação de \(\ell\) é
+\(\eta\|\nabla_\theta\ell\|^2>0\), suficiente para
+garantir aumento para \(\eta>0\) pequeno.
+
+\subsection{Covariâncias e curvatura da aprendizagem}
+\label{sec:curvatura-maquina-boltzmann}
+
+A \href{particao.pdf#sec:hessiana-covariancia}{identidade da
+hessiana do log-normalizador} aplica-se às somas
+fixada e livre, ambas com suporte independente de \(\theta\).
+Por exemplo, se \(P\) for uma dessas duas leis de Gibbs, então
+\(\partial_{\theta_j}P(s)=\beta P(s)(\phi_j(s)-\E_P\phi_j)\)
+no seu suporte. Multiplicar por \(\phi_i(s)\) e somar dá
+\(\partial_{\theta_j}\E_P\phi_i=\beta\operatorname{Cov}_P(\phi_i,\phi_j)\).
+Aplicando esse cálculo ao
+\hyperref[eq:gradiente-maquina-boltzmann]{gradiente da
+log-verossimilhança}, com \(q\) fixo, obtemos
+
+\phantomsection
+\label{eq:hessiana-maquina-boltzmann}
+\[
+\begin{aligned}
+\nabla_\theta^2\ell
+=\beta^2\Bigl(
+&\sum_v q(v)\operatorname{Cov}_\theta(\phi\mid V=v)\\
+&-\operatorname{Cov}_{p_\theta}(\phi)
+\Bigr).
+\end{aligned}
+\]
+A covariância condicional é nula para estados
+completamente observados. Nesse caso a log-verossimilhança
+é côncava, pois a matriz de covariância livre é
+semidefinida positiva. Com unidades ocultas, a diferença
+de covariâncias pode ter direções de curvatura positiva.
+Podemos verificar isso com a própria distribuição dos
+dois sensores.
+
+\subsection{Duas unidades visíveis e uma oculta}
+\label{sec:exemplo-maquina-boltzmann}
+
+Tomemos um sinal oculto \(h\) que interage com os dois
+visíveis \(v_1,v_2\) com o mesmo peso \(w\), sem campos
+nem ligação direta entre os visíveis. Medimos o peso
+na escala adimensional \(u=\beta w\). A energia é
+\[
+E_w(v_1,v_2,h)=-wh(v_1+v_2).
+\]
+Se os visíveis discordam, \(v_1+v_2=0\) e os dois
+sinais ocultos têm o mesmo peso. Se concordam, a soma
+dos pesos ocultos é \(2\cosh(2u)\).
+Há duas configurações visíveis de cada tipo, de modo
+que \(Z=4(1+\cosh(2u))\). Usando \(r=\tanh u\)
+e \(1+\cosh(2u)=2\cosh^2 u\), obtemos a
+probabilidade de concordância
+
+\phantomsection
+\label{eq:alinhamento-maquina-boltzmann}
+\[
+A(u)=\frac{\cosh(2u)}{1+\cosh(2u)}
+=\frac{1+r^2}{2}.
+\]
+A simetria sob inversão de todos os sinais dá
+\(\E V_1=\E V_2=0\). Como \(V_1V_2\) vale \(+1\) na
+concordância e \(-1\) na discordância, sua média é
+\(2A-1=r^2\). Assim uma unidade oculta comum é
+suficiente para correlacionar duas visíveis.
+
+Agora dê a cada configuração concordante frequência
+\(a/2\) nos dados e a cada discordante frequência
+\((1-a)/2\), com \(0\leq a\leq1\). O objetivo é
+\[
+\begin{aligned}
+\ell(u)&=a\ln\frac{A(u)}2\\
+&\quad+(1-a)\ln\frac{1-A(u)}2.
+\end{aligned}
+\]
+Para o parâmetro adimensional \(u\), a estatística
+da regra de aprendizagem é \(\phi=H(V_1+V_2)\).
+Dado \(v\),
+\(\E[H\mid v]=\tanh(u(v_1+v_2))\). O produto com
+\(v_1+v_2\) vale em média \(2\tanh(2u)\) em cada
+caso concordante e zero na discordância. Na fase
+livre, a frequência de concordância é \(A(u)\).
+Por isso
+
+\phantomsection
+\label{eq:fases-exemplo-boltzmann}
+\[
+\begin{aligned}
+M_+ &= 2a\tanh(2u),\\
+M_- &= 2A(u)\tanh(2u)=2r,\\
+\ell'(u)&=M_+-M_-.
+\end{aligned}
+\]
+O mesmo \(M_-\) resulta de derivar \(\ln Z\) em \(u\).
+Para \(a=3/4\) e \(u=(\ln 3)/2\), temos \(r=1/2\).
+Então \(A=5/8\), \(M_+=6/5\), \(M_-=1\) e
+\(\ell'(u)=1/5\). Aumentar \(u\) um pouco eleva a
+probabilidade de concordância e melhora o ajuste.
+
+Na inicialização \(u=0\), porém, ambas as fases dão
+zero para qualquer \(a\), embora \(A(0)=1/2\).
+Para \(a>1/2\), \(\ell''(0)=4a-2>0\), deixando
+esse ponto estacionário em um mínimo local.
+Como função de \(A\in[1/2,1)\), a derivada do objetivo
+é \((a-A)/(A(1-A))\). Se \(1/2<a<1\),
+o máximo ocorre em \(A=a\), atingido por
+\(r=\pm\sqrt{2a-1}\). Os pesos opostos trocam apenas
+os nomes dos estados \(h=+1\) e \(h=-1\), um caso de
+\href{aprendizagem.pdf#sec:identificabilidade}{não
+identificabilidade pela lei visível}. Para \(a\leq1/2\),
+o melhor ajuste neste modelo é \(r=0\). Para \(a=1\),
+há um supremo quando \(\lvert u\rvert\to\infty\),
+sem máximo finito.
+
+Como \(\ell(0)=-\ln 4\), podemos representar
+a altura em relação ao ponto de partida em função
+de \(r\) por
+\[
+\begin{aligned}
+\ell(u)-\ell(0)
+&=a\ln(1+r^2)\\
+&\quad+(1-a)\ln(1-r^2).
+\end{aligned}
+\]
+
+\hypertarget{lab-maquina-boltzmann}{\textbf{Bancada web.}
+Escolha a frequência de concordância dos dados \(a\)
+e varie \(r=\tanh u\). A curva mostra
+\(\ell(u)-\ell(0)\) em uma escala vertical ajustada
+a cada escolha de \(a\). O gradiente é calculado em
+relação a \(u\). Para \(a=3/4\), compare \(r=1/2\) com
+\(r=0\). Na origem o gradiente zera, mas os dados
+concordam em \(3/4\) das observações e o modelo em
+apenas \(1/2\). Em \(r=\pm 1/\sqrt 2\), o modelo
+também produz \(3/4\) e as duas fases voltam a
+coincidir. Para estimar \(M_-\) por sorteio, a
+cadeia parte de \((+1,+1,+1)\), e a média usa um
+estado após cada uma de \(128\) atualizações de um
+sítio, sem descarte inicial. A fase positiva fica
+exata. Compare a derivada estimada com a exata
+após cada sorteio.}
+
+\subsection{Amostragem de Gibbs nas fases fixada e livre}
+\label{sec:amostragem-maquina-boltzmann}
+
+Em vez de somar todos os estados de uma máquina maior,
+podemos estimar as
+\hyperref[eq:gradiente-maquina-boltzmann]{médias do gradiente}
+por amostragem. Na fase livre,
+escolha um índice \(i\) uniformemente entre os \(d\)
+sítios e sorteie seu novo sinal pela
+\hyperref[eq:condicional-local-boltzmann]{probabilidade
+condicional local}. Esta é a
+\href{monte-carlo.pdf#sec:amostragem-gibbs}{amostragem de Gibbs
+por uma coordenada} no espaço das configurações.
+Para estados \(s,s'\) distintos que diferem apenas
+em \(i\), a probabilidade de transição \(K_\theta(s,s')\)
+satisfaz
+
+\phantomsection
+\label{eq:balanco-maquina-boltzmann}
+\[
+\begin{aligned}
+&p_\theta(s)K_\theta(s,s')\\
+&\quad=\frac{p_\theta(s_{-i})}{d}\,
+ p_\theta(s_i\mid s_{-i})p_\theta(s_i'\mid s_{-i}) .
+\end{aligned}
+\]
+Trocar \(s\) e \(s'\) preserva o lado direito.
+Para estados que diferem em mais de um sítio, a
+transição direta é impossível nos dois sentidos.
+Assim vale o
+\href{monte-carlo.pdf#sec:balanco-detalhado}{balanço
+detalhado}, que implica estacionariedade de \(p_\theta\).
+Com parâmetros e \(\beta\) finitos, cada inversão de
+sinal tem probabilidade positiva e há probabilidade
+positiva de permanecer em qualquer estado. Irredutibilidade
+e aperiodicidade permitem aplicar o
+\href{monte-carlo.pdf#prop:convergencia-markov}{teorema de
+convergência para cadeias finitas}.
+
+Na fase positiva aplicada a \(v\), escolhemos os sítios
+somente entre os ocultos e usamos os campos gerados
+pelos outros ocultos e pelo \(v\) fixado. O mesmo
+balanço detalhado, agora no espaço oculto, dá a lei
+estacionária \(p_\theta(h\mid v)\). Se não há unidades
+ocultas, a média condicionada já está determinada por
+\(v\). Fixar as visíveis preserva a distribuição
+condicional apropriada a cada observação.
+
+\subsection{Recozimento simulado e barreiras de energia}
+\label{sec:recozimento-maquina-boltzmann}
+
+Quando muitos caminhos entre regiões de baixa energia
+passam por estados de energia maior, a cadeia pode demorar
+a deixar a região inicial. No recozimento simulado,
+aumentamos \(\beta\) ao longo do tempo para explorar a
+energia a princípio com mais facilidade e depois
+concentrar a busca nas configurações de menor energia
+\citep{kirkpatrick-recozimento}. Cada valor de \(\beta\)
+tem sua própria lei estacionária. Uma sequência de
+núcleos com \(\beta_t\) variável produz uma cadeia não
+homogênea, cuja lei no instante \(t\) depende também
+dos passos anteriores.
+
+Considere dois sinais com energia
+\(E(s_1,s_2)=-J s_1s_2-b(s_1+s_2)\) e \(0<b<J\).
+O estado \((-1,-1)\) tem energia \(-J+2b\), acima de
+\(-J-2b\) em \((+1,+1)\). Qualquer primeira inversão
+a partir de \((-1,-1)\) leva a energia \(J\).
+A barreira por atualizações de um sítio é, portanto,
+\(\Delta=2(J-b)>0\). A probabilidade de sair em um
+passo com escala \(\beta_t\), dado que ainda estamos
+em \((-1,-1)\), é
+\[
+p_t=\frac{1}{1+e^{\beta_t\Delta}} .
+\]
+Em \(\beta\) fixo, o tempo médio até a primeira saída
+é \(1+e^{\beta\Delta}\) passos. Em um resfriamento
+\(\beta_t=c\ln(t+1)\), para \(t\geq1\) e \(c\Delta>1\),
+temos \(p_t\leq(t+1)^{-c\Delta}\), com soma finita.
+A probabilidade de jamais sair desse mínimo local
+é \(\prod_{t\geq1}(1-p_t)>0\). De fato,
+\(-\ln(1-p_t)\leq 2p_t\) para \(p_t\leq 1/2\),
+e a série dos logaritmos converge.
+Mesmo um resfriamento que leva \(\beta_t\) ao infinito
+pode, portanto, falhar em alcançar o mínimo global.
+
+Localizar configurações de menor energia é um problema
+sobre estados, para parâmetros dados. A aprendizagem
+ajusta parâmetros a partir das médias de duas leis
+na mesma escala \(\beta\) finita. Se usarmos uma
+etapa de aquecimento para preparar cadeias, ainda
+precisamos obter amostras representativas na escala
+em que avaliamos a verossimilhança.
+
+\subsection{Estimadores do gradiente e limites de custo}
+\label{sec:estimacao-maquina-boltzmann}
+
+Mantenha \(\theta\) fixo durante a estimação. Para
+cada \(v\) observado, seja \(\widehat m_v\) a média
+da estatística \(\phi(v,H)\) ao longo de uma cadeia
+fixada em \(v\). Seja \(\widehat m_{\rm livre}\) a
+média da mesma estatística ao longo de uma cadeia
+livre. O estimador correspondente à regra exata é
+
+\phantomsection
+\label{eq:estimador-maquina-boltzmann}
+\[
+\widehat g=\beta\Bigl(\sum_v q(v)\widehat m_v-\widehat m_{\rm livre}\Bigr).
+\]
+Se cada estado utilizado tem a marginal estacionária
+apropriada, a linearidade da esperança faz
+\(\E[\widehat g]=\nabla_\theta\ell\). A dependência
+entre passos consecutivos entra na variância.
+Para uma coordenada de uma média ao longo de
+\(m\) passos estacionários, com autocovariância
+\(\gamma(k)\), a
+\href{regularidades.pdf#sec:correlacoes}{identidade para
+médias correlacionadas} dá
+\[
+\begin{aligned}
+\Var(\widehat m)
+&=\frac{\gamma(0)}{m} \\
+&\quad+\frac{2}{m^2}\sum_{k=1}^{m-1}(m-k)\gamma(k).
+\end{aligned}
+\]
+Uma cadeia que permanece muito tempo em uma região
+pode gerar muitas amostras semelhantes, com pouco
+ganho de precisão em relação a sorteios independentes.
+Além disso, se a inicialização está longe do
+equilíbrio, uma média sobre poucos passos carrega
+viés que essa fórmula de variância estacionária
+não mede. Ajustar \(\theta\) enquanto se amostra
+também move a lei-alvo. A prova de convergência para
+parâmetros fixos, por si só, não controla esses erros.
+
+A enumeração direta da soma livre visita \(2^{d_v+d_h}\)
+estados. Para cada \(v\), a soma fixada visita \(2^{d_h}\).
+Uma atualização estocástica calcula apenas o campo
+local, mas converter esse custo menor por passo em
+uma estimativa precisa depende do tempo que a cadeia
+leva para explorar sua distribuição. A
+\hyperref[sec:recozimento-maquina-boltzmann]{barreira de dois sinais}
+já mostra como esse tempo pode crescer com \(\beta\Delta\).
+
+Uma fonte particular de custo é ter de simular as
+ocultas em conjunto para cada \(v\). No próximo
+capítulo vamos investigar quais restrições às
+ligações permitem sortear as ocultas separadamente
+uma vez conhecido \(v\), e quanto dessa simplificação
+chega à fase livre.

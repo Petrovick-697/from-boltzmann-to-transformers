@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Uma máquina de Boltzmann usa a energia de uma rede para atribuir
+probabilidades às configurações observáveis. Derivamos sua regra de
+aprendizagem diferenciando a log-verossimilhança marginal. Surgem
+duas médias de equilíbrio, uma com as observações fixadas e outra
+com a rede livre. Um modelo de três neurônios permite calculá-las
+exatamente e investigar o efeito das unidades ocultas sobre a
+distribuição, a otimização dos pesos e o custo da amostragem.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{19}
+\input{sections/19-maquinas-boltzmann}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

@@ -148,5 +148,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 19 · Mecânica estatística de Hopfield', entry: 'sec:hopfield-estatistica',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'hopfield.html', previousLabel: 'Das interações de Ising às redes de Hopfield',
+    next: 'maquinas-boltzmann.html', nextLabel: 'Máquinas de Boltzmann',
+  }),
+  Object.freeze({
+    id: 'maquinas-boltzmann', source: 'maquinas-boltzmann.tex',
+    html: 'maquinas-boltzmann.html', pdf: 'maquinas-boltzmann.pdf',
+    scripts: Object.freeze(['boltzmann-machine.js', 'boltzmann-machine-lab.js']),
+    label: 'Capítulo 20 · Máquinas de Boltzmann', entry: 'sec:maquinas-boltzmann',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'hopfield-estatistica.html', previousLabel: 'A mecânica estatística das redes de Hopfield',
   }),
 ]);

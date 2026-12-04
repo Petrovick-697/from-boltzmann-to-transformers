@@ -1,0 +1,52 @@
+<div data-bm-interactive hidden>
+<div class="fluctuations-controls boltzmann-controls">
+<label for="bm-data">Concordância nos dados</label>
+<select id="bm-data">
+<option value="0.25">25%</option>
+<option value="0.5">50%</option>
+<option value="0.75" selected>75%</option>
+<option value="1">100%</option>
+</select>
+<label class="weight-label" for="bm-coupling">Acoplamento <span data-bm-coupling aria-hidden="true"></span></label>
+<input id="bm-coupling" type="range" min="-0.9" max="0.9" step="0.05" value="0.5">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 209" role="img" aria-labelledby="bm-chart-title">
+<title id="bm-chart-title">Variação da log-verossimilhança em função do acoplamento</title>
+<path class="microcanonical-axes" d="M56 19V169H337 M196.5 169V174 M337 169V174"></path>
+<path class="microcanonical-axes" data-bm-axis-ticks></path>
+<line class="chart-mean" x1="56" x2="337" data-bm-reference></line>
+<g class="microcanonical-labels" data-bm-axis-labels></g>
+<g class="microcanonical-labels">
+<text x="56" y="195">−0,9</text>
+<text x="196.5" y="195">0</text>
+<text x="337" y="195">0,9</text>
+</g>
+<path class="boltzmann-curve" data-bm-curve></path>
+<circle class="boltzmann-point" r="4" data-bm-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>\(\ell(u)-\ell(0)\) em função de \(r\)</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Valor de referência em \(u=0\)</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Concordância no modelo</dt><dd data-bm-alignment></dd></div>
+<div><dt>Derivada da log-verossimilhança</dt><dd data-bm-gradient></dd></div>
+<div><dt>Fase positiva</dt><dd data-bm-positive></dd></div>
+<div><dt>Fase negativa</dt><dd data-bm-negative></dd></div>
+</dl>
+</div>
+<div class="fluctuations-controls hopfield-setup boltzmann-controls">
+<button type="button" data-bm-sample>Estimar a fase livre por sorteio</button>
+</div>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl data-bm-estimates hidden>
+<div><dt>Fase livre estimada em 128 passos</dt><dd data-bm-estimated-negative></dd></div>
+<div><dt>Derivada estimada</dt><dd data-bm-estimated-gradient></dd></div>
+</dl>
+</div>
+</div>
