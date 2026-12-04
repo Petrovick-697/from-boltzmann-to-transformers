@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Na rede de Hopfield, a energia soma os quadrados das
+sobreposições com as memórias. Mudar a função aplicada a
+cada sobreposição muda o peso que uma memória próxima
+recebe na decisão de cada sinal. Derivamos essa decisão por
+diferenças finitas, demonstramos uma escala polinomial de
+armazenamento e construímos uma condição de recuperação
+uniforme para a energia exponencial. Um exemplo finito
+permite comparar as três regras sobre a mesma pista.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{21}
+\input{sections/21-memorias-associativas-densas}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

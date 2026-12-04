@@ -27,6 +27,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 19 · A mecânica estatística das redes de Hopfield | [LaTeX](tex/sections/18-hopfield-estatistica.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/hopfield-estatistica.html) |
 | 20 · Máquinas de Boltzmann | [LaTeX](tex/sections/19-maquinas-boltzmann.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/maquinas-boltzmann.html) |
 | 21 · Máquinas de Boltzmann restritas | [LaTeX](tex/sections/20-maquinas-boltzmann-restritas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/maquinas-boltzmann-restritas.html) |
+| 22 · Memórias associativas densas | [LaTeX](tex/sections/21-memorias-associativas-densas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/memorias-associativas-densas.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

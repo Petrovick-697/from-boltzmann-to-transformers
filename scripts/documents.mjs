@@ -166,5 +166,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 21 · Máquinas de Boltzmann restritas', entry: 'sec:maquinas-boltzmann-restritas',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'maquinas-boltzmann.html', previousLabel: 'Máquinas de Boltzmann',
+    next: 'memorias-associativas-densas.html', nextLabel: 'Memórias associativas densas',
+  }),
+  Object.freeze({
+    id: 'memorias-associativas-densas', source: 'memorias-associativas-densas.tex',
+    html: 'memorias-associativas-densas.html', pdf: 'memorias-associativas-densas.pdf',
+    scripts: Object.freeze(['dense-memory.js', 'dense-memory-lab.js']),
+    label: 'Capítulo 22 · Memórias associativas densas', entry: 'sec:memorias-associativas-densas',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'maquinas-boltzmann-restritas.html', previousLabel: 'Máquinas de Boltzmann restritas',
   }),
 ]);

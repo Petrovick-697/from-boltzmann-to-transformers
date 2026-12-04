@@ -1,0 +1,480 @@
+\section{Memórias associativas densas}
+\label{sec:memorias-associativas-densas}
+
+Uma pista pode estar muito perto de uma memória e
+ainda assim receber de várias outras instruções
+contrárias sobre um sinal. Na rede quadrática de
+Hopfield, o campo local soma essas instruções com
+pesos lineares nas
+\href{hopfield-estatistica.pdf#sec:sobreposicoes-hopfield-estatistica}{sobreposições}.
+Um conjunto de coincidências parciais pode, portanto,
+prevalecer sobre a memória que melhor combina com a
+pista. É a interferência que já encontramos ao contar
+os erros da \href{hopfield-estatistica.pdf#sec:sinal-ruido-hopfield}{primeira
+atualização}.
+
+Podemos alterar a forma como a energia recompensa
+uma sobreposição grande. \citet{krotov-hopfield-dam}
+propõem aplicar uma função mais acentuada a cada
+uma delas. Para entender a consequência dessa escolha,
+vamos comparar as energias que resultam de atribuir os
+dois sinais possíveis a um único sítio. Esse cálculo
+expõe as contribuições de todas as memórias e permite
+perguntar quando o sinal da mais próxima prevalece.
+
+\subsection{Da energia quadrática à energia por sobreposições}
+\label{sec:energia-densa}
+
+Sejam \(\xi^1,\ldots,\xi^P\in\{-1,+1\}^N\) as memórias
+e \(s\in\{-1,+1\}^N\) o estado. A sobreposição normalizada
+e a distância de Hamming se relacionam por
+
+\phantomsection
+\label{eq:sobreposicao-densa}
+\[
+\begin{aligned}
+m_\mu(s)&=\frac1N\sum_{j=1}^N \xi_j^\mu s_j\\
+&=1-\frac{2}{N}d_{\mathrm H}(\xi^\mu,s).
+\end{aligned}
+\]
+A \href{hopfield.pdf#eq:energia-sobreposicoes-hopfield}{energia
+quadrática de Hopfield} é \(-\tfrac N2\sum_\mu m_\mu(s)^2\)
+a menos de uma constante. A extensão que vamos examinar é
+
+\phantomsection
+\label{eq:energia-densa}
+\[
+E_F(s)=-N\sum_{\mu=1}^P F(m_\mu(s)),
+\]
+com \(F\) definida em \([-1,1]\). O fator \(N\) recupera
+a normalização de Hopfield quando \(F(x)=x^2/2\).
+As comparações de energia são invariantes sob
+multiplicação por uma constante positiva.
+
+Tomemos \(F_p(x)=x^p/p\), com \(p\geq2\) par.
+Expandir a potência exibe os produtos de ordem superior.
+\[
+\begin{aligned}
+&E_{F_p}(s)\\
+&\quad=-\frac{1}{pN^{p-1}}\sum_{\mu=1}^P
+\sum_{i_1,\ldots,i_p}
+\prod_{\ell=1}^p(\xi_{i_\ell}^\mu s_{i_\ell}).
+\end{aligned}
+\]
+Cada índice interno percorre os \(N\) sítios. Quando
+todos os índices são distintos, há um produto de
+\(p\) sinais do estado. Índices repetidos podem reduzir
+o grau, pois \(s_i^2=1\). O tensor subjacente é uma
+soma de produtos externos \((\xi^\mu)^{\otimes p}\).
+Sua escrita com \(N^p\) entradas ordenadas ilustra a
+dimensão do espaço de produtos, com simetrias e
+dependências entre coeficientes. O número de entradas
+do tensor, por si só, não mede quantos padrões a
+dinâmica consegue recuperar.
+
+\subsection{A atualização exata de um sítio}
+\label{sec:campo-denso}
+
+Escrevamos \(s^{i,+}\) e \(s^{i,-}\) para os estados
+obtidos fixando o sítio \(i\) nos dois sinais. A
+sobreposição sem o termo desse sítio é
+\(a_\mu^{(i)}=N^{-1}\sum_{j\neq i}\xi_j^\mu s_j\).
+Com \(\delta=1/N\), as duas sobreposições completas são
+\(a_\mu^{(i)}+\delta\xi_i^\mu\) e
+\(a_\mu^{(i)}-\delta\xi_i^\mu\). Substituí-las em
+\hyperref[eq:energia-densa]{\(E_F\)} dá o campo
+
+\phantomsection
+\label{eq:campo-denso}
+\[
+\begin{aligned}
+h_i^F(s)&=\frac{E_F(s^{i,-})-E_F(s^{i,+})}{2}\\
+&=\sum_{\mu=1}^P \xi_i^\mu\,\Psi_{F,N}(a_\mu^{(i)}),\\
+\Psi_{F,N}(a)&=\frac{F(a+\delta)-F(a-\delta)}{2\delta}.
+\end{aligned}
+\]
+O sinal de \(h_i^F\) escolhe o estado de menor energia.
+Se o campo for zero, mantemos o sinal atual.
+Para \(F(x)=x^2/2\), temos \(\Psi_{F,N}(a)=a\), e
+resulta o \href{hopfield.pdf#eq:campo-hopfield}{campo de
+Hopfield} com a diagonal sináptica excluída.
+
+Atualizar um sítio por vez diminui estritamente \(E_F\)
+a cada inversão efetiva. Como o espaço de estados é
+finito, só pode ocorrer um número finito de inversões.
+Uma ordem que visite todos os sítios repetidamente
+termina em um estado estável sob inversões de um
+sinal, pelo mesmo argumento da
+\href{hopfield.pdf#sec:convergencia-hopfield}{dinâmica
+assíncrona clássica}. A atualização simultânea
+\(T_F\) avalia todos os campos no mesmo estado inicial.
+Vamos usá-la para testar a recuperação em um passo.
+A prova de descida da energia é específica da
+atualização de um sítio.
+
+\subsection{Potências, ativações e peso da melhor coincidência}
+\label{sec:potencias-densas}
+
+Quando \(F\) é diferenciável com derivada contínua,
+\(\Psi_{F,N}(a)\) é a média de \(F'\) no intervalo
+\([a-\delta,a+\delta]\). Para \(F_p\), essa derivada
+é \(a^{p-1}\). Por exemplo, no caso \(p=4\),
+\(\Psi_{F_4,N}(a)=a^3+a\delta^2\).
+Para \(0<b<a\), a razão entre as contribuições suaves
+de \(b\) e \(a\) é \((b/a)^{p-1}\), que cai quando
+a potência cresce. A diferença finita continua
+sendo a regra exata. Em particular, o erro de
+aproximar cada termo pela derivada precisa ser
+controlado antes de somar muitas memórias.
+
+O papel de \(F'\) também esclarece a relação com
+funções de ativação. Para a energia de potência
+retificada \(F(x)=(\max\{x,0\})^p/p\), a derivada
+é \((\max\{x,0\})^{p-1}\). Projetar a entrada sobre
+cada memória, aplicar essa função e somar os
+resultados com os sinais \(\xi_i^\mu\) tem a forma
+de uma camada de ativações seguida de uma combinação
+linear. O caso \(p=2\) produz uma ativação ReLU.
+A derivação de \citet[seção~5]{krotov-hopfield-dam}
+explicita essa ligação para uma leitura classificatória
+no limite de uma pequena variação dos sinais de saída.
+Na memória discreta com inversões de sinais, a
+\hyperref[eq:campo-denso]{diferença finita} determina a
+decisão.
+
+Potências menores permitem que várias sobreposições
+moderadas influenciem juntas o resultado. Potências
+maiores concentram a contribuição em coincidências
+mais altas, desde que o número de concorrentes não
+compense a redução de seus pesos. Nos experimentos
+de classificação de dígitos de \citet[seção~4,
+figura~2]{krotov-hopfield-dam}, o primeiro regime
+aparece em memórias aprendidas que se parecem com
+partes de dígitos. No segundo, algumas memórias se
+parecem com dígitos inteiros, usados como protótipos.
+A razão \((b/a)^{p-1}\) explica o mecanismo de
+ponderação. A forma das memórias aprendidas depende
+também dos dados e do problema de treinamento.
+
+\subsection{Condições para a escala polinomial}
+\label{sec:capacidade-polinomial-densa}
+
+Para reconstruir \(\xi^\nu\), o campo em cada sítio
+precisa ter o mesmo sinal que \(\xi_i^\nu\). Nessa
+comparação, a contribuição da própria memória é de
+ordem um quando a pista tem uma sobreposição positiva
+macroscópica. Se uma memória concorrente é sorteada
+independentemente, sua sobreposição parcial tem
+escala \(N^{-1/2}\). O campo quadrático transmite
+essa escala diretamente. A potência \(p\) transforma
+a contribuição típica em ordem \(N^{-(p-1)/2}\).
+Com \(P-1\) concorrentes centradas e independentes,
+a variância do ruído fica limitada por uma constante
+vezes \(P/N^{p-1}\). A estabilidade simultânea de muitas
+decisões requer controlar também as caudas.
+
+\begin{proposition}[Recuperação polinomial de pistas pré-selecionadas]
+\phantomsection
+\label{prop:capacidade-polinomial-densa}
+Fixemos \(p\geq2\) par e \(0\leq\rho<1/2\).
+As entradas das \(P\) memórias são sinais equiprováveis
+e mutuamente independentes. Para cada \(\nu\), seja
+\(s^\nu\) uma pista obtida apenas de \(\xi^\nu\) e de
+aleatoriedade independente das memórias, com
+\(d_{\mathrm H}(s^\nu,\xi^\nu)\leq\rho N\).
+Existe \(c_{p,\rho}>0\) tal que, se
+\(P\leq c_{p,\rho}N^{p-1}/\ln N\), a probabilidade de
+\(T_{F_p}(s^\nu)=\xi^\nu\) para todos os \(\nu\)
+tende a um quando \(N\to\infty\).
+\end{proposition}
+
+\begin{proof}
+Fixemos \(\nu,i\) e condicionemos a \(\xi^\nu,s^\nu\).
+Se \(r=1-2\rho>0\), a sobreposição parcial da própria
+memória é pelo menos \(r-\delta\). A média de
+\(x^{p-1}\) usada em \(\Psi_{F_p,N}\) é então pelo menos
+\((r/2)^{p-1}\) para \(N\) suficientemente grande.
+Denotemos metade desse valor por \(b>0\).
+
+Escrevamos \(A_\mu=a_\mu^{(i)}\) para uma concorrente
+e \(\varepsilon_\mu=\xi_i^\nu\xi_i^\mu\).
+A contribuição para o campo multiplicado por
+\(\xi_i^\nu\) é
+\(X_\mu=\varepsilon_\mu\Psi_{F_p,N}(A_\mu)\).
+O sinal \(\varepsilon_\mu\) é uniforme e independente
+de \(A_\mu\), que só contém os outros sítios.
+Os \(X_\mu\) são independentes em \(\mu\neq\nu\).
+Pela média da derivada,
+\(\lvert\Psi_{F_p,N}(A_\mu)\rvert\leq(\lvert A_\mu\rvert+\delta)^{p-1}\).
+Na expansão do momento de ordem \(2p-2\) de
+\(N A_\mu\), sobrevivem somente termos em que cada
+índice aparece um número par de vezes. Há no máximo
+\(p-1\) índices distintos por termo sobrevivente.
+Como \(p\) está fixo, isso dá
+\(\E\lvert A_\mu\rvert^{2p-2}=O(N^{-(p-1)})\) e
+\(\E X_\mu^2\leq C_p N^{-(p-1)}\), para uma constante
+\(C_p\).
+
+Para controlar coincidências concorrentes raras,
+usamos \(\Prob(\lvert A_\mu\rvert>x)\leq 2e^{-Nx^2/2}\).
+Essa cota resulta de
+\(\cosh t\leq e^{t^2/2}\) para a função geradora
+de cada sinal e da
+\href{hopfield-estatistica.pdf#sec:capacidade-hopfield}{cota
+exponencial} para a soma. Ponhamos
+\(r_N=\sqrt{(4p+4)\ln N/N}\) e
+\(Y_\mu=X_\mu\mathbf 1_{\{\lvert A_\mu\rvert\leq r_N\}}\).
+A probabilidade de algum truncamento nos
+\(NP(P-1)\) termos examinados é no máximo
+\(2NP(P-1)N^{-2p-2}\), que tende a zero.
+O truncamento depende apenas de \(A_\mu\) e
+preserva a simetria dos sinais.
+
+Temos \(\lvert Y_\mu\rvert\leq(r_N+\delta)^{p-1}\).
+Tomemos \(t=(p+2)\ln N/b\). Para \(N\) grande,
+\(\lvert tY_\mu\rvert\leq1\). Como
+\(\cosh z\leq1+z^2\) para \(\lvert z\rvert\leq1\),
+segue que \(\E e^{\pm tY_\mu}\leq e^{t^2\E Y_\mu^2}\).
+Multiplicar essas cotas e aplicar Markov
+às duas caudas dá
+\[
+\begin{aligned}
+&\Prob\bigl(\bigl|\textstyle\sum_{\mu\ne\nu} Y_\mu\bigr|\geq b\bigr)\\
+&\quad\leq 2\exp\bigl(-tb+C_p t^2 P N^{-(p-1)}\bigr).
+\end{aligned}
+\]
+Escolher \(c_{p,\rho}\) de modo que
+\(C_p c_{p,\rho}(p+2)^2/b^2\leq1\) torna essa
+probabilidade no máximo \(2N^{-(p+1)}\).
+A união sobre os \(NP\) campos ainda tende a zero.
+Fora desses eventos e dos truncamentos, a contribuição
+alvo é pelo menos \(2b\) e o módulo do ruído é menor
+que \(b\). Logo todos os campos escolhem os sinais
+dos padrões correspondentes.
+\end{proof}
+
+Com \(\rho=0\), obtemos a estabilidade de todos
+os padrões armazenados. Para \(\rho>0\), o enunciado
+garante uma pista por memória escolhida nas condições
+acima. Uma garantia para todas as pistas de uma bola
+de Hamming exigiria controlar conjuntamente um número
+exponencial de estados. A ordem \(N/\ln N\), quando
+\(p=2\), coincide com a escala suficiente de
+\href{hopfield-estatistica.pdf#sec:capacidade-hopfield}{estabilidade
+exata clássica}. Para \(p>2\), a ordem suficiente
+cresce superlinearmente. O cálculo de
+\citet[seção~2]{krotov-hopfield-dam} motiva essa
+escala a partir dos campos. \citet[teorema~1.2]{demircigil-dam}
+demonstram resultados de escala polinomial para a
+dinâmica tensorial que especificam. A prova acima
+usa diretamente a diferença finita da energia
+escolhida, com \(p\) fixo e sem estimar uma carga crítica.
+
+\subsection{Peso exponencial e recuperação uniforme}
+\label{sec:capacidade-exponencial-densa}
+
+Para a energia exponencial, é conveniente usar a
+sobreposição bruta \(u_\mu=Nm_\mu\), que cresce
+com \(N\).
+Tomemos \(F_N(m)=\exp(\lambda Nm)\), com
+\(\lambda>0\) fixo. O campo exato tem um fator comum
+positivo \(N\sinh\lambda\). Escrevendo
+\(u_\mu^{(i)}=Na_\mu^{(i)}\) e dividindo pelo fator,
+obtemos a soma de contribuições
+
+\phantomsection
+\label{eq:campo-exponencial-denso}
+\[
+\sum_{\mu=1}^P \xi_i^\mu
+          \exp\bigl(\lambda u_\mu^{(i)}\bigr).
+\]
+A razão entre os pesos de duas memórias é agora a
+exponencial da diferença de suas sobreposições brutas.
+Assim uma separação de ordem \(N\) pode compensar a
+soma de um número exponencial de concorrentes.
+Usar \(\exp(\lambda m)\) com \(\lambda\) fixo daria
+razões limitadas por \(e^{2\lambda}\), uma escala
+diferente.
+
+Se \(P\geq2\), o campo escolhe \(\xi_i^\nu\)
+sempre que o peso da memória alvo supera a soma
+dos pesos das demais. Uma condição suficiente para
+isso é
+
+\phantomsection
+\label{eq:margem-exponencial-densa}
+\[
+\begin{aligned}
+u_\nu^{(i)}-\max_{\mu\neq\nu}u_\mu^{(i)}
+&>\frac{\ln(P-1)}{\lambda}.
+\end{aligned}
+\]
+O teste pode ser feito para uma pista qualquer.
+Para transformá-lo numa garantia sobre todas as pistas
+próximas, suponhamos que cada par de memórias distintas
+satisfaça \(N^{-1}\langle\xi^\nu,\xi^\mu\rangle\leq a\),
+com \(0<a<1\). Se \(d_{\mathrm H}(s,\xi^\nu)\leq \rho N\),
+a \href{hopfield.pdf#eq:hamming-hopfield}{relação entre
+distância e produto escalar} e a desigualdade
+triangular dão
+\[
+\begin{aligned}
+&u_\nu(s)-u_\mu(s)\\
+&\quad=2\bigl[d_{\mathrm H}(s,\xi^\mu)-d_{\mathrm H}(s,\xi^\nu)\bigr]\\
+&\quad\geq 2d_{\mathrm H}(\xi^\nu,\xi^\mu)-4\rho N\\
+&\quad\geq N(1-a-4\rho).
+\end{aligned}
+\]
+Excluir o sítio \(i\) pode diminuir essa margem em
+até \(2\). Portanto, se
+\(\lambda[N(1-a-4\rho)-2]>\ln(P-1)\),
+todo campo escolhe o sinal alvo em toda essa bola.
+Uma atualização simultânea recupera o padrão em
+um passo. Na atualização assíncrona, cada correção
+reduz a distância ao alvo, de modo que a trajetória
+permanece na bola e a visita repetida aos sítios
+corrige todos os erros.
+
+\subsection{Uma carga exponencial para padrões aleatórios}
+\label{sec:garantia-aleatoria-densa}
+
+Para memórias binárias uniformes independentes,
+\(\langle\xi^\nu,\xi^\mu\rangle\), com \(\mu\neq\nu\),
+é uma soma de \(N\) sinais independentes.
+Aplicar Markov a sua exponencial e minimizar
+\(\exp(-Nta)\cosh(t)^N\) em \(t>0\) dá o ponto
+\(\tanh t=a\) e a cota \(e^{-NI(a)}\), com
+\[
+\begin{aligned}
+I(a)={}&\frac{1+a}{2}\ln(1+a)\\
+&+\frac{1-a}{2}\ln(1-a).
+\end{aligned}
+\]
+A união sobre \(P(P-1)/2\) pares garante a separação
+necessária com probabilidade tendendo a um se
+\(P=\lfloor e^{\alpha N}\rfloor\) e \(2\alpha<I(a)\).
+Juntando essa cota à margem determinística, obtemos
+uma condição explícita para recuperação uniforme.
+Escolhemos \(0\leq\rho<1/4\), \(0<a<1-4\rho\) e
+
+\phantomsection
+\label{eq:carga-exponencial-densa}
+\[
+\begin{aligned}
+0<\alpha&<I(a)/2,\\
+\alpha&<\lambda(1-a-4\rho).
+\end{aligned}
+\]
+Com essas escolhas, para \(N\) grande a rede recupera
+todos os padrões a partir de qualquer pista a
+distância no máximo \(\rho N\), com probabilidade
+tendendo a um sobre o sorteio das memórias.
+É uma condição suficiente obtida
+comparando a melhor coincidência à soma de todas
+as concorrentes.
+
+No modelo exponencial com \(\lambda=1\) e memórias
+uniformes independentes,
+\citet[teorema~1.3]{demircigil-dam} demonstram
+uma garantia para outro conjunto de pistas. Para
+\(0\leq\rho<1/2\) com \(\rho N\) inteiro, escolhe-se uniformemente
+uma pista na esfera de Hamming de raio \(\rho N\)
+para cada memória. Quando
+\(\alpha<I(1-2\rho)/2\), recuperam-se todas as
+memórias a partir das respectivas pistas em uma
+única atualização simultânea, com probabilidade
+tendendo a um sobre memórias e pistas.
+Para \(\rho=0\), a condição se torna
+\(\alpha<(\ln 2)/2\) para a estabilidade de todos
+os padrões. Comparar os expoentes exige levar em
+conta a escolha das pistas. Nossa cota uniforme
+controla a bola inteira e a cota do artigo usa
+uma pista sorteada por memória.
+
+\subsection{Nove sinais, quatro memórias e uma pista}
+\label{sec:exemplo-denso}
+
+Tomemos \(N=9\) e a memória alvo \(\xi^1\) com
+todos os sinais positivos. As três concorrentes
+têm sinais negativos nos sítios \(\{1,2,3\}\),
+\(\{1,4,5\}\) e \(\{1,6,7\}\), respectivamente.
+A pista tem somente o primeiro sinal negativo.
+Ao excluir o primeiro sítio, a sobreposição bruta
+é \(8\) para a memória alvo e \(4\) para cada
+concorrente. Portanto o campo quadrático em \(i=1\)
+vale \((8-3\cdot4)/9<0\), mantendo o erro.
+
+Para a quarta potência, em unidades de \(N^{-3}\)
+as contribuições têm módulo \(u^3+u\). O campo
+fica proporcional a \(520-3\cdot68=316>0\),
+corrigindo o sinal. Com energia exponencial e
+\(\lambda=1/2\), a decisão tem o sinal de
+\(e^4-3e^2>0\).
+
+Em qualquer outro sítio, a memória alvo tem
+sobreposição bruta parcial \(6\). Nos sítios
+em que uma concorrente quer introduzir um
+novo sinal negativo, ela tem a mesma
+sobreposição \(6\) e cancela a contribuição
+do alvo. As duas restantes têm sobreposição
+\(4\) e favorecem o sinal positivo. Nos demais
+sítios, todas favorecem o sinal positivo.
+Logo a rede quadrática estaciona na pista,
+e as outras duas recuperam a memória em
+uma atualização simultânea.
+
+\begin{center}
+\begin{tabular}{lcc}
+Energia & \(T_F(s)_1\) & \(d_{\mathrm H}(T_F(s),\xi^1)\)\\
+\hline
+Quadrática & \(-1\) & \(1\)\\
+Quarta potência & \(+1\) & \(0\)\\
+Exponencial & \(+1\) & \(0\)
+\end{tabular}
+\end{center}
+
+\hypertarget{lab-memoria-densa}{\textbf{Bancada web.}
+Escolha a energia e o sítio \(i\). As barras mostram a
+contribuição com sinal de cada memória ao campo, dividida
+pela soma dos módulos das contribuições nesse sítio.
+Uma barra à direita favorece \(+1\), e uma à esquerda
+favorece \(-1\). Compare a soma no primeiro sítio entre
+as energias quadrática e de quarta potência. Em seguida
+selecione o segundo sítio para ver as contribuições da
+memória alvo e da primeira concorrente se cancelarem.}
+
+\subsection{O que muda na comparação com Hopfield}
+\label{sec:comparacao-densa}
+
+No modelo quadrático, o campo é a soma linear
+de sinais armazenados com pesos dados pelas
+sobreposições parciais. A potência superior
+muda a relação entre o sinal da memória alvo e
+as flutuações das concorrentes. A exponencial
+muda ainda a escala de separação que basta
+para a decisão, pois traduz uma diferença de
+sobreposição bruta em uma razão de pesos.
+Os resultados de capacidade dependem dessa
+reescrita, da distribuição das memórias,
+do tipo de pista e do critério de recuperação.
+O exemplo de nove sinais mostra uma decisão finita
+calculável. As duas escalas de capacidade resultam
+de hipóteses e limites em \(N\).
+
+Uma implementação direta armazena os \(PN\) sinais
+das memórias. Depois de calcular as \(P\) sobreposições,
+podemos obter cada sobreposição parcial retirando um
+único termo. Assim uma atualização simultânea exige
+\(O(PN)\) operações para os potenciais aqui estudados,
+sem montar o tensor. A carga exponencial conta padrões
+recuperáveis num modelo que os retém explicitamente.
+
+Ainda podemos dividir o campo exponencial pela
+soma positiva dos pesos sem alterar seu sinal.
+Obtemos uma média dos sinais armazenados no sítio,
+com pesos proporcionais às exponenciais das
+sobreposições parciais. Essa normalização retoma
+a \href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{função
+log-sum-exp}. Ela será o ponto de partida para
+perguntar como construir uma dinâmica de memória
+em um espaço contínuo.

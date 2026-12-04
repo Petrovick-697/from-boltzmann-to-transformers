@@ -1,0 +1,45 @@
+<div data-dense-interactive hidden>
+<div class="fluctuations-controls boltzmann-controls">
+<label for="dense-potential">Energia</label>
+<select id="dense-potential">
+<option value="quadratic" selected>Quadrática</option>
+<option value="quartic">Quarta potência</option>
+<option value="exponential">Exponencial</option>
+</select>
+<label class="weight-label" for="dense-site">Sítio observado <span data-dense-site aria-hidden="true"></span></label>
+<input id="dense-site" type="range" min="1" max="9" step="1" value="1">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 211" role="img" aria-labelledby="dense-chart-title" aria-describedby="dense-chart-values">
+<title id="dense-chart-title">Contribuições normalizadas das quatro memórias ao campo</title>
+<desc id="dense-chart-values" data-dense-description></desc>
+<path class="microcanonical-axes" d="M180 30V174 M60 174H300 M60 174V179 M300 174V179"></path>
+<g class="microcanonical-labels">
+<text x="45" y="23">Memória</text>
+<text x="36" y="54">1</text>
+<text x="36" y="89">2</text>
+<text x="36" y="124">3</text>
+<text x="36" y="159">4</text>
+<text x="60" y="202">−1</text>
+<text x="180" y="202">0</text>
+<text x="300" y="202">+1</text>
+</g>
+<rect class="chart-bar" y="35" height="26" data-dense-bar></rect>
+<rect class="chart-bar" y="70" height="26" data-dense-bar></rect>
+<rect class="chart-bar" y="105" height="26" data-dense-bar></rect>
+<rect class="chart-bar" y="140" height="26" data-dense-bar></rect>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>Contribuições com sinal ao campo do sítio \(i\)</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Soma das contribuições normalizadas</dt><dd data-dense-field></dd></div>
+<div><dt>Sinal escolhido no sítio</dt><dd data-dense-decision></dd></div>
+<div><dt>Distância ao alvo após um passo simultâneo</dt><dd data-dense-distance></dd></div>
+</dl>
+</div>
+</div>

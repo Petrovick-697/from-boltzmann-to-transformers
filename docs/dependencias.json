@@ -213,7 +213,15 @@
     { "from": "maquinas-boltzmann-restritas.html#sec:divergencia-contrastiva-rbm", "to": "principios-variacionais.html#def:divergencia-kl", "kind": "aplicação" },
     { "from": "maquinas-boltzmann-restritas.html#sec:exemplo-cd-rbm", "to": "flutuacoes.html#def:esperanca-condicional", "kind": "lógica" },
     { "from": "maquinas-boltzmann-restritas.html#lab-divergencia-contrastiva", "to": "maquinas-boltzmann-restritas.html#eq:vies-cd-rbm", "kind": "aplicação" },
-    { "from": "maquinas-boltzmann-restritas.html#sec:limites-rbm", "to": "maquinas-boltzmann.html#eq:hessiana-maquina-boltzmann", "kind": "aplicação" }
+    { "from": "maquinas-boltzmann-restritas.html#sec:limites-rbm", "to": "maquinas-boltzmann.html#eq:hessiana-maquina-boltzmann", "kind": "aplicação" },
+    { "from": "memorias-associativas-densas.html#sec:memorias-associativas-densas", "to": "hopfield-estatistica.html#sec:sinal-ruido-hopfield", "kind": "motivação" },
+    { "from": "memorias-associativas-densas.html#sec:energia-densa", "to": "hopfield.html#eq:energia-sobreposicoes-hopfield", "kind": "lógica" },
+    { "from": "memorias-associativas-densas.html#sec:campo-denso", "to": "hopfield.html#eq:campo-hopfield", "kind": "lógica" },
+    { "from": "memorias-associativas-densas.html#sec:campo-denso", "to": "hopfield.html#sec:convergencia-hopfield", "kind": "aplicação" },
+    { "from": "memorias-associativas-densas.html#sec:capacidade-polinomial-densa", "to": "hopfield-estatistica.html#sec:capacidade-hopfield", "kind": "aplicação" },
+    { "from": "memorias-associativas-densas.html#sec:capacidade-exponencial-densa", "to": "hopfield.html#eq:hamming-hopfield", "kind": "lógica" },
+    { "from": "memorias-associativas-densas.html#lab-memoria-densa", "to": "memorias-associativas-densas.html#eq:campo-denso", "kind": "aplicação" },
+    { "from": "memorias-associativas-densas.html#sec:comparacao-densa", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "aplicação" }
   ],
   "pending": []
 }
