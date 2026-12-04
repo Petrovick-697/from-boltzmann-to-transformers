@@ -29,7 +29,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 21 · Máquinas de Boltzmann restritas | [LaTeX](tex/sections/20-maquinas-boltzmann-restritas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/maquinas-boltzmann-restritas.html) |
 | 22 · Memórias associativas densas | [LaTeX](tex/sections/21-memorias-associativas-densas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/memorias-associativas-densas.html) |
 | 23 · Redes de Hopfield contínuas modernas | [LaTeX](tex/sections/22-hopfield-continuo.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/hopfield-continuo.html) |
-| 24 · A equivalência entre memória associativa e atenção | [LaTeX](tex/sections/23-memoria-atencao.tex) | Página e PDF disponíveis na compilação local; publicação pendente |
+| 24 · A equivalência entre memória associativa e atenção | [LaTeX](tex/sections/23-memoria-atencao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/memoria-atencao.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 
