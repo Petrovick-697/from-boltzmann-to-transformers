@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{4 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A leitura de uma memória associativa pondera vetores por
+compatibilidades com uma consulta. Separar os vetores usados
+na comparação daqueles devolvidos pela leitura produz a
+atenção por chaves e valores. Derivamos os pesos pela
+regularização entrópica e identificamos a atualização de
+Hopfield quando as chaves e os valores coincidem.
+A Jacobiana passa de uma covariância a uma covariância
+cruzada quando os valores são independentes. Exemplos
+exibem um ciclo de período dois e o aumento da energia
+das chaves, delimitando a transferência das garantias
+de descida e convergência.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{23}
+\input{sections/23-memoria-atencao}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

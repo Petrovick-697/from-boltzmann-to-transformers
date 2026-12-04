@@ -228,7 +228,18 @@
     { "from": "hopfield-continuo.html#sec:variacional-hopfield-continuo", "to": "principios-variacionais.html#prop:principio-variacional-gibbs", "kind": "aplicação" },
     { "from": "hopfield-continuo.html#sec:variacional-hopfield-continuo", "to": "principios-variacionais.html#def:divergencia-kl", "kind": "lógica" },
     { "from": "hopfield-continuo.html#sec:capacidade-hopfield-continuo", "to": "memorias-associativas-densas.html#sec:garantia-aleatoria-densa", "kind": "aplicação" },
-    { "from": "hopfield-continuo.html#lab-hopfield-continuo", "to": "hopfield-continuo.html#eq:duas-memorias-hopfield-continuo", "kind": "aplicação" }
+    { "from": "hopfield-continuo.html#lab-hopfield-continuo", "to": "hopfield-continuo.html#eq:duas-memorias-hopfield-continuo", "kind": "aplicação" },
+    {"from": "memoria-atencao.html#sec:memoria-atencao", "to": "hopfield-continuo.html#eq:mapa-hopfield-continuo", "kind": "motivação"},
+    {"from": "memoria-atencao.html#sec:consultas-chaves-valores", "to": "hopfield-continuo.html#sec:energia-hopfield-continuo", "kind": "generalização"},
+    {"from": "memoria-atencao.html#sec:variacional-atencao", "to": "principios-variacionais.html#sec:log-sum-exp-variacional", "kind": "lógica"},
+    {"from": "memoria-atencao.html#prop:softmax-atencao", "to": "principios-variacionais.html#prop:desigualdade-gibbs", "kind": "lógica"},
+    {"from": "memoria-atencao.html#sec:referencia-atencao", "to": "hopfield-continuo.html#eq:energia-hopfield-continuo", "kind": "aplicação"},
+    {"from": "memoria-atencao.html#eq:equivalencia-hopfield-atencao", "to": "hopfield-continuo.html#eq:mapa-hopfield-continuo", "kind": "lógica"},
+    {"from": "memoria-atencao.html#sec:equivalencia-hopfield-atencao", "to": "hopfield-continuo.html#prop:descida-hopfield-continuo", "kind": "aplicação"},
+    {"from": "memoria-atencao.html#sec:projecoes-atencao", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica"},
+    {"from": "memoria-atencao.html#eq:jacobiana-atencao", "to": "hopfield-continuo.html#eq:jacobiana-hopfield-continuo", "kind": "generalização"},
+    {"from": "memoria-atencao.html#sec:limites-equivalencia-atencao", "to": "hopfield-continuo.html#sec:duas-memorias-hopfield-continuo", "kind": "lógica"},
+    {"from": "memoria-atencao.html#lab-memoria-atencao", "to": "memoria-atencao.html#eq:duas-chaves-atencao", "kind": "aplicação"}
   ],
   "pending": []
 }

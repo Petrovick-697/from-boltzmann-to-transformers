@@ -1,0 +1,457 @@
+\section{A equivalência entre memória associativa e atenção}
+\label{sec:memoria-atencao}
+
+Na \href{hopfield-continuo.pdf#eq:mapa-hopfield-continuo}{atualização
+de Hopfield contínua}, as memórias desempenham duas funções:
+seu produto interno com a pista determina um peso, e os mesmos
+vetores são somados com esses pesos para produzir o próximo
+estado. Uma consulta a um registro pode exigir outra resposta.
+Ao procurar uma medição pela configuração em que foi feita,
+por exemplo, queremos devolver o resultado da medição. O vetor
+usado para localizar o registro e o conteúdo que desejamos
+recuperar passam a ter funções distintas.
+
+A atenção por produto interno conserva os pesos de Gibbs e
+permite essa separação. A identificação com Hopfield é exata
+quando as chaves e os valores são as próprias memórias.
+Separá-los preserva a fórmula de uma média diferenciável,
+mas exige reexaminar as propriedades da dinâmica.
+
+\subsection{Consultas, chaves e valores}
+\label{sec:consultas-chaves-valores}
+
+Considere \(P\geq1\) registros. O registro \(i\) contém uma
+chave \(k_i\in\R^{d_k}\) e um valor \(v_i\in\R^{d_v}\).
+A consulta \(q\in\R^{d_k}\) pertence ao espaço das chaves;
+a resposta pertencerá ao espaço dos valores. Todos esses
+vetores são finitos e reais. Escolhemos o escore
+\(s_i(q)=\langle q,k_i\rangle\) para medir compatibilidade.
+Essa é uma escolha de modelo. Se as chaves tiverem a mesma
+norma, ordenar os escores equivale a ordenar as distâncias
+à consulta, como na
+\href{hopfield-continuo.pdf#sec:energia-hopfield-continuo}{construção
+vetorial da energia}. Com normas diferentes, uma chave mais
+longa pode obter maior escore sem ser a mais próxima.
+
+Escolher apenas o maior escore descarta as demais
+compatibilidades e introduz uma descontinuidade quando
+dois registros trocam de ordem. Para permitir uma seleção
+suave, fixamos \(\beta>0\) e definimos
+
+\phantomsection
+\label{eq:pesos-atencao}
+\[
+\alpha_i(q)=
+\frac{e^{\beta\langle q,k_i\rangle}}
+     {\sum_{j=1}^P e^{\beta\langle q,k_j\rangle}}.
+\]
+São pesos de Gibbs nos índices dos registros, com energias
+efetivas \(-s_i(q)\). Há massa estritamente positiva em cada
+índice, e a soma das massas é um. A consulta altera a lei
+com que lemos o registro, enquanto o valor especifica o que
+esse registro fornece à resposta.
+
+\subsection{A atenção como uma esperança}
+\label{sec:esperanca-atencao}
+
+Se \(I\) é um índice com lei \(\alpha(q)\), a leitura média é
+
+\phantomsection
+\label{eq:leitura-atencao}
+\[
+\begin{aligned}
+A_\beta(q;K,V)&=\E_{\alpha(q)}[v_I]\\
+             &=\sum_{i=1}^P\alpha_i(q)v_i.
+\end{aligned}
+\]
+A expressão define a atenção por produto interno, na forma
+vetorial usada por \citet[seção 3.2]{vaswani-atencao}.
+Adotamos matrizes \(K\in\R^{P\times d_k}\) e
+\(V\in\R^{P\times d_v}\), com \(k_i^{\mathsf T}\) e
+\(v_i^{\mathsf T}\) nas respectivas linhas. Com a consulta
+e os pesos escritos como colunas,
+\[
+\begin{aligned}
+\alpha(q)&=\operatorname{softmax}(\beta Kq),\\
+A_\beta(q;K,V)&=V^{\mathsf T}\alpha(q).
+\end{aligned}
+\]
+O vetor de pesos tem dimensão \(P\), e a resposta tem
+dimensão \(d_v\). Nada exige que \(d_v=d_k\).
+
+Para \(K,V\) fixos, a resposta é uma combinação convexa dos
+valores. Em particular, se todos os valores coincidem, a
+resposta é constante, embora os pesos ainda possam variar
+com a consulta. Também é possível que leis distintas nos
+índices produzam a mesma média. Os pesos descrevem a
+seleção dos registros; a média retém apenas a combinação
+que os valores permitem distinguir. Essa interpretação
+probabilística, por si só, não estabelece que os pesos
+sejam probabilidades posteriores de causas verdadeiras.
+
+\subsection{A escolha dos pesos por regularização entrópica}
+\label{sec:variacional-atencao}
+
+Uma distribuição \(p\) nos registros pode ser julgada pela
+compatibilidade média \(\sum_i p_i s_i(q)\). Maximizar
+apenas essa quantidade concentra toda a massa em índices
+de escore máximo. Para controlar a concentração, somamos
+a entropia \(h(p)=-\sum_i p_i\ln p_i\), com
+\(0\ln0=0\), já
+\href{entropia.pdf#def:entropia-finita}{definida para leis finitas}.
+O problema passa a ser
+
+\phantomsection
+\label{eq:objetivo-atencao}
+\[
+\max_{p\in\Delta_P}
+\left\{\sum_i p_i s_i(q)+\frac{h(p)}\beta\right\},
+\]
+onde \(\Delta_P=\{p\in\R^P:p_i\geq0,\ \sum_i p_i=1\}\).
+O coeficiente \(1/\beta\) determina quanto a dispersão dos
+pesos participa da escolha. A entropia é uma regularização
+específica; regularizações diferentes podem selecionar
+leis diferentes. A fórmula softmax será consequência
+desse problema, uma vez feita a escolha entrópica.
+
+\begin{proposition}[Caracterização variacional dos pesos]
+\phantomsection
+\label{prop:softmax-atencao}
+Para \(s\in\R^P\) e \(\beta>0\), o problema
+\hyperref[eq:objetivo-atencao]{regularizado pela entropia}
+tem único maximizador
+\(\alpha_i=e^{\beta s_i}/\sum_j e^{\beta s_j}\).
+Seu valor máximo é
+\(\beta^{-1}\ln\sum_i e^{\beta s_i}\).
+\end{proposition}
+
+\begin{proof}
+Retomamos a
+\href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{dualidade
+entre entropia e log-sum-exp}, agora na escala \(\beta\).
+Se \(Z=\sum_i e^{\beta s_i}\), então
+\(\ln\alpha_i=\beta s_i-\ln Z\). Substituir na
+divergência dá, para todo \(p\in\Delta_P\),
+\[
+\begin{aligned}
+&\frac{\ln Z}\beta-\sum_i p_i s_i-\frac{h(p)}\beta\\
+&\qquad=\frac1\beta D(p\Vert\alpha).
+\end{aligned}
+\]
+Como \(\alpha\) é estritamente positiva, a divergência é
+finita até na fronteira do simplex. Pela
+\href{principios-variacionais.pdf#prop:desigualdade-gibbs}{desigualdade
+de Gibbs}, o lado direito é não negativo e se anula
+precisamente em \(p=\alpha\).
+\end{proof}
+
+O mesmo maximizador pode ser encontrado por um
+\href{variacional.pdf#prop:lagrange-afim}{multiplicador para o vínculo afim}:
+num máximo interior, a derivada em \(p_i\) fornece
+\(s_i-\beta^{-1}(\ln p_i+1)=\lambda\).
+Resolver essa igualdade e normalizar produz a softmax.
+A identidade de divergência também justifica que o
+maximizador encontrado é global e exclui máximos na
+fronteira, sem pressupor que o ponto ótimo seja interior.
+
+\subsection{Uma distribuição de referência nos registros}
+\label{sec:referencia-atencao}
+
+A entropia simples trata os registros de maneira uniforme
+antes da consulta. Se cada registro deve ter um peso de
+referência \(\pi_i>0\), com \(\sum_i\pi_i=1\), podemos
+maximizar
+\[
+\sum_i p_i s_i(q)-\beta^{-1}D(p\Vert\pi).
+\]
+A mesma substituição na divergência fornece
+\[
+\begin{aligned}
+\alpha_i^\pi(q)
+ &=\frac{\pi_i e^{\beta s_i(q)}}
+         {\sum_j\pi_j e^{\beta s_j(q)}},\\
+\max_p\{\cdots\}
+ &=\beta^{-1}\ln\sum_i\pi_i e^{\beta s_i(q)}.
+\end{aligned}
+\]
+Para \(\pi_i=1/P\), o objetivo difere do
+\hyperref[eq:objetivo-atencao]{objetivo entrópico}
+pela constante \(-\ln P/\beta\), e os pesos coincidem.
+É a normalização usada no
+\href{hopfield-continuo.pdf#eq:energia-hopfield-continuo}{potencial
+de Hopfield contínuo}. A lei depende da lista de registros:
+duplicar uma chave e seu valor duplica sua contribuição
+ao normalizador. Uma medida de referência permite
+especificar se essa multiplicidade deve contar como massa.
+
+\subsection{A identificação exata com Hopfield}
+\label{sec:equivalencia-hopfield-atencao}
+
+Tomemos \(d_k=d_v=d\), \(q=x\) e
+\(k_i=v_i=\xi^i\), onde \(\xi^i\) são as memórias
+do \href{hopfield-continuo.pdf#sec:hopfield-continuo}{modelo
+contínuo}. A substituição nas fórmulas dá
+
+\phantomsection
+\label{eq:equivalencia-hopfield-atencao}
+\[
+A_\beta(x;K,K)=\sum_i\alpha_i(x)\xi^i=T_\beta(x).
+\]
+É a mesma aplicação, com o mesmo parâmetro \(\beta\).
+Por isso, repetir essa leitura, mantendo as memórias
+fixas, reproduz a dinâmica de Hopfield. A
+\href{hopfield-continuo.pdf#prop:descida-hopfield-continuo}{cota
+de queda de energia} e os
+\href{hopfield-continuo.pdf#sec:estabilidade-hopfield-continuo}{critérios
+de contração} aplicam-se com suas hipóteses originais.
+Uma única leitura, porém, é apenas um passo da dinâmica;
+recuperar uma memória específica ainda exige as condições
+de \href{hopfield-continuo.pdf#sec:bacias-hopfield-continuo}{separação
+e controle da pista}.
+
+Também podemos fazer a leitura de um estado de Hopfield
+por uma transformação afim dos valores. Se
+\(v_i=Lk_i+c\), com \(L:\R^{d_k}\to\R^{d_v}\), então
+\[
+\begin{aligned}
+T_\beta(q)&=\sum_i\alpha_i(q)k_i,\\
+A_\beta(q;K,V)&=L\,T_\beta(q)+c.
+\end{aligned}
+\]
+A soma unitária dos pesos justifica o termo \(c\).
+Essa expressão separa uma atualização no espaço das
+chaves de uma leitura no espaço dos valores.
+\citet[seção 2 e apêndice A.4]{ramsauer-hopfield}
+fazem essa passagem com projeções aprendidas. A saída
+projetada pode ter outra dimensão; mesmo quando as
+dimensões coincidem, realimentá-la como consulta produz
+em geral outra dinâmica.
+
+\subsection{Projeções aprendidas e o espaço da energia}
+\label{sec:projecoes-atencao}
+
+Seja \(y_i\in\R^m\) o vetor que representa o registro
+original e \(r\in\R^n\) a entrada da consulta.
+Escolhemos matrizes
+\(B\in\R^{d_k\times n}\),
+\(C_K\in\R^{d_k\times m}\) e
+\(C_V\in\R^{d_v\times m}\), e fazemos
+\[
+\begin{aligned}
+q&=Br,\\
+k_i&=C_Ky_i,\qquad v_i=C_Vy_i.
+\end{aligned}
+\]
+As compatibilidades são
+\(\langle Br,C_Ky_i\rangle
+=r^{\mathsf T}B^{\mathsf T}C_Ky_i\).
+Aprender as matrizes pode, portanto, modificar o que
+conta como semelhança e qual conteúdo é transmitido.
+O procedimento de aprendizagem é um problema de
+\href{aprendizagem.pdf#sec:perda-risco}{escolha de parâmetros
+por uma função de perda}; a derivação dos pesos não
+determina os parâmetros que serão aprendidos.
+
+Para perceber a restrição imposta por uma interpretação
+energética, mantenhamos as matrizes e os registros fixos.
+Defina
+\[
+\Phi(r)=\frac1\beta\ln\!\left(
+\frac1P\sum_i e^{\beta\langle Br,k_i\rangle}\right).
+\]
+Pela \href{redes-neurais.pdf#sec:backpropagation}{regra da cadeia},
+\[
+\nabla_r\Phi(r)=\sum_i\alpha_i(Br)B^{\mathsf T}k_i.
+\]
+Assim, uma escolha suficiente para obter novamente a
+dinâmica de Hopfield em \(\R^n\) é
+\(d_v=n\) e \(v_i=B^{\mathsf T}k_i\).
+Uma amarração matricial suficiente é
+\(C_V=B^{\mathsf T}C_K\).
+As memórias nesse espaço são
+\(B^{\mathsf T}k_i\), e a energia é
+\(\|r\|^2/2-\Phi(r)\). Projeções \(C_V\) independentes
+não precisam satisfazer essa relação. Uma energia para
+a consulta em um espaço não se transfere à saída em
+outro espaço apenas porque ambas usam os mesmos pesos.
+
+\subsection{Da covariância à covariância cruzada}
+\label{sec:jacobiana-atencao}
+
+O efeito de separar chaves e valores aparece na derivada
+da leitura. Escreva
+\(\bar k(q)=\sum_i\alpha_i(q)k_i\) e
+\(\bar v(q)=A_\beta(q;K,V)\). Derivar o quociente que
+define \(\alpha_i\) dá
+\[
+\nabla_q\alpha_i=\beta\alpha_i(k_i-\bar k).
+\]
+Multiplicar cada variação de peso por seu valor produz
+
+\phantomsection
+\label{eq:jacobiana-atencao}
+\[
+DA_\beta(q)
+ =\beta\sum_i\alpha_i
+       (v_i-\bar v)(k_i-\bar k)^{\mathsf T}.
+\]
+É uma covariância cruzada de dimensão \(d_v\times d_k\).
+Quando \(v_i=k_i\), recuperamos a
+\href{hopfield-continuo.pdf#eq:jacobiana-hopfield-continuo}{covariância
+simétrica semidefinida positiva}. Em geral, a matriz
+pode até ser retangular. Se for quadrada, pode deixar
+de ser simétrica e de representar a Hessiana de um
+potencial escalar.
+
+Por exemplo, em duas dimensões tome
+\(k_\pm=\pm(1,0)\) e \(v_\pm=\pm(0,1)\).
+Para \(q=(q_1,q_2)\),
+\[
+\begin{aligned}
+A_\beta(q)&=(0,\tanh(\beta q_1)),\\
+DA_\beta(q)&=
+\begin{pmatrix}
+0&0\\
+\beta[1-\tanh^2(\beta q_1)]&0
+\end{pmatrix}.
+\end{aligned}
+\]
+As derivadas mistas de um potencial duas vezes
+continuamente diferenciável teriam de coincidir.
+A matriz acima não satisfaz essa condição em nenhum
+ponto finito. Portanto essa atenção não é o gradiente
+de um potencial escalar euclidiano, como era a média
+das próprias chaves. Essa obstrução não exclui toda
+função de Lyapunov possível para uma dinâmica particular.
+
+\subsection{Ciclos e aumento da energia de referência}
+\label{sec:limites-equivalencia-atencao}
+
+Mesmo em uma dimensão, valores independentes podem
+mudar a convergência. Tome \(k_\pm=\pm1\), mas associe
+\(v_+=-1\) e \(v_-=1\). A leitura é
+\(A_\beta(q)=-\tanh(\beta q)\).
+Para \(\beta>1\), existe \(s_*>0\) que satisfaz
+\(s_*=\tanh(\beta s_*)\), conforme a
+\href{hopfield-continuo.pdf#sec:duas-memorias-hopfield-continuo}{análise
+das duas memórias opostas}. Logo
+\[
+A_\beta(s_*)=-s_*,\qquad A_\beta(-s_*)=s_*.
+\]
+Realimentar a saída dá um ciclo de período dois.
+Uma função que diminuísse estritamente em toda
+atualização não estacionária teria de diminuir ao
+percorrer o ciclo e, ao mesmo tempo, retornar a seu
+valor inicial. Portanto tal garantia não pode valer
+para essa dinâmica. A energia simétrica das chaves
+tem o mesmo valor nos dois estados do ciclo.
+
+A própria monotonicidade dessa energia pode falhar
+para outra escolha de valores. Mantenha \(k_\pm=\pm1\),
+escolha \(\beta=2\) e ponha \(v_-=v_+=2\).
+A consulta \(q=0\) devolve \(2\), mas a energia
+de referência das chaves é
+\[
+E_K(q)=\frac{q^2}{2}-\frac12\ln\cosh(2q).
+\]
+Vale \(E_K(0)=0\) e
+\(E_K(2)=2-\tfrac12\ln\cosh4>0\), pois
+\(\cosh4<e^4\). A leitura aumenta essa energia.
+O primeiro exemplo refuta a convergência universal
+de estados; o segundo refuta a transferência da
+monotonicidade de \(E_K\) para valores arbitrários.
+
+\subsection{Escala dos escores e temperatura efetiva}
+\label{sec:escala-atencao}
+
+A distribuição dos pesos depende dos produtos
+\(\beta\langle q,k_i\rangle\). Somar a todos os
+escores uma constante conserva os pesos, porque o
+mesmo fator exponencial cancela no numerador e no
+denominador. Essa invariância também permite calcular
+a softmax subtraindo o maior escore antes de
+exponenciar. Reescalar as chaves por \(c>0\)
+e \(\beta\) por \(1/c\) conserva a lei nos índices,
+mantendo a consulta e os valores fixos.
+
+Para vetores fixos e \(\beta\downarrow0\), os pesos
+tendem a \(1/P\) e a resposta tende à média dos
+valores. Com a referência \(\pi\), o limite é
+\(\sum_i\pi_i v_i\).
+Para \(\beta\to\infty\), seja \(M(q)\)
+o conjunto de índices que maximizam o escore.
+Dividir as exponenciais pelo maior termo mostra que
+\[
+A_\beta(q;K,V)\longrightarrow
+\frac1{|M(q)|}\sum_{i\in M(q)}v_i.
+\]
+O empate mantém uma média dos registros maximais.
+Um peso de referência não uniforme mudaria essa média
+para a média ponderada por \(\pi\) restrita a \(M(q)\).
+
+Na atenção escalada de \citet[seção 3.2.1]{vaswani-atencao},
+usa-se \(\beta=1/\sqrt{d_k}\). A identidade com
+Hopfield aceita esse valor, mas não o seleciona.
+A motivação pela variância dos produtos internos
+requer hipóteses sobre as componentes das consultas
+e chaves. O parâmetro \(1/\beta\) controla a
+concentração de uma lei de registros e não possui,
+por essa definição, unidades de temperatura física.
+
+\subsection{Uma leitura calculável e sua realimentação}
+\label{sec:exemplo-atencao}
+
+Para explorar separadamente as três funções dos vetores,
+escolhemos chaves \(k_\pm=\pm\kappa\), com \(\kappa>0\),
+e valores \(v_\pm=b\pm a\). A álgebra das duas
+exponenciais fornece
+
+\phantomsection
+\label{eq:duas-chaves-atencao}
+\[
+\begin{aligned}
+\alpha_+(q)&=\frac{1+\tanh(\beta\kappa q)}2,\\
+A_\beta(q)&=b+a\tanh(\beta\kappa q),\\
+E_K(q)&=\frac{q^2}2
+ -\frac1\beta\ln\cosh(\beta\kappa q).
+\end{aligned}
+\]
+Os parâmetros \(a,b\) mudam a leitura sem alterar os
+pesos. A atualização de Hopfield correspondente às
+chaves exige \(a=\kappa\) e \(b=0\). Com
+\(\beta=2\), \(\kappa=1\) e \(q_0=1/4\), a
+seleção dá \(\alpha_+(q_0)\simeq0{,}7311\).
+Associar valores opostos inverte a resposta sem
+mudar essa probabilidade.
+
+\begin{center}
+\begin{tabular}{ccc}
+\((a,b)\) & \(q_0\) & \(A_\beta(q_0)\)\\
+\hline
+\((1,0)\) & \(1/4\) & \(\simeq0{,}4621\)\\
+\((-1,0)\) & \(1/4\) & \(\simeq-0{,}4621\)\\
+\((0,2)\) & \(0\) & \(2\)
+\end{tabular}
+\end{center}
+
+\hypertarget{lab-memoria-atencao}{\textbf{Bancada web.}
+Varie a consulta, a escala das chaves e os dois
+parâmetros dos valores. Compare os pesos na consulta
+inicial com a leitura que resulta. A curva mostra
+\(A_\beta(q)\); a diagonal permite acompanhar a
+realimentação \(q_{t+1}=A_\beta(q_t)\), com chaves
+e valores fixos. Os exemplos predefinidos reproduzem
+a tabela. No caso de valores trocados, aumente o número
+de passos e observe a alternância dos estados. Na saída
+constante, compare \(E_K(q_1)\) com \(E_K(q_0)\).
+O eixo e os passos descrevem uma iteração matemática;
+não representam o avanço entre camadas de um Transformer.}
+
+A média diferenciável já resolve uma consulta a
+registros com conteúdos vetoriais. Processar uma
+sequência exige ainda escolher como gerar consultas,
+chaves e valores para vários elementos e como combinar
+essas leituras. A construção matricial da atenção
+começa por essas escolhas, conservando as dimensões
+e as hipóteses que a leitura de uma consulta tornou
+explícitas.

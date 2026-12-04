@@ -1,0 +1,53 @@
+<div data-attention-memory hidden>
+<div class="attention-presets monte-carlo-actions" role="group" aria-label="Exemplos de chaves e valores">
+<button type="button" data-attention-preset="tied">Hopfield</button>
+<button type="button" data-attention-preset="swapped">Valores trocados</button>
+<button type="button" data-attention-preset="constant">Saída constante</button>
+</div>
+<div class="fluctuations-controls boltzmann-controls">
+<label class="weight-label" for="attention-query">Consulta inicial <span data-attention-query aria-hidden="true"></span></label>
+<input id="attention-query" type="range" min="-2" max="2" step="0.05" value="0.25">
+<label class="weight-label" for="attention-key">Escala das chaves <span data-attention-key aria-hidden="true"></span></label>
+<input id="attention-key" type="range" min="0.5" max="2" step="0.25" value="1">
+<label class="weight-label" for="attention-beta">Temperatura inversa <span data-attention-beta aria-hidden="true"></span></label>
+<input id="attention-beta" type="range" min="0.5" max="3" step="0.05" value="2">
+<label class="weight-label" for="attention-contrast">Contraste dos valores <span data-attention-contrast aria-hidden="true"></span></label>
+<input id="attention-contrast" type="range" min="-2" max="2" step="0.25" value="1">
+<label class="weight-label" for="attention-center">Centro dos valores <span data-attention-center aria-hidden="true"></span></label>
+<input id="attention-center" type="range" min="-2" max="2" step="0.25" value="0">
+<label class="weight-label" for="attention-steps">Número de passos <span data-attention-steps aria-hidden="true"></span></label>
+<input id="attention-steps" type="range" min="0" max="24" step="1" value="1">
+</div>
+<figure class="fluctuations-plot boltzmann-plot">
+<div class="microcanonical-chart hopfield-chart">
+<svg viewBox="0 0 360 272" role="img" aria-labelledby="attention-chart-title" aria-describedby="attention-chart-state">
+<title id="attention-chart-title">Leitura por atenção, diagonal e trajetória da realimentação</title>
+<desc id="attention-chart-state" data-attention-description></desc>
+<path class="microcanonical-axes" d="M68 36V228H324 M63 36H68 M63 132H68 M63 228H68 M196 228V233 M324 228V233"></path>
+<path class="chart-mean" d="M68 228L324 36"></path>
+<g class="microcanonical-labels">
+<text x="40" y="42">4</text><text x="40" y="138">0</text><text x="32" y="234">−4</text>
+<text x="60" y="253">−4</text><text x="192" y="253">0</text><text x="320" y="253">4</text>
+<text x="190" y="270">q</text><text x="70" y="20">A(q)</text>
+</g>
+<path class="boltzmann-curve" data-attention-curve></path>
+<path class="chart-before" data-attention-path></path>
+<circle class="boltzmann-point" r="4" data-attention-point></circle>
+</svg>
+</div>
+<figcaption class="plot-legend hopfield-key">
+<span><i class="hopfield-cyclic-key" aria-hidden="true"></i> Leitura A(q)</span>
+<span><i class="legend-mean" aria-hidden="true"></i> Diagonal</span>
+<span><i class="continuous-path-key" aria-hidden="true"></i> Realimentação</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Chaves e valores</dt><dd data-attention-records></dd></div>
+<div><dt>Peso da chave positiva na consulta inicial</dt><dd data-attention-weight></dd></div>
+<div><dt>Primeira leitura</dt><dd data-attention-first></dd></div>
+<div><dt>Estado após os passos escolhidos</dt><dd data-attention-state></dd></div>
+<div><dt>Variação da energia das chaves</dt><dd data-attention-change></dd></div>
+</dl>
+</div>
+</div>

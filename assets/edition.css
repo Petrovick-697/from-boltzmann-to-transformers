@@ -298,6 +298,7 @@
 .boltzmann-plot .plot-legend > span { display:block }
 .boltzmann-plot .legend-mean { margin-right:4px; vertical-align:middle }
 .boltzmann-plot .continuous-path-key { height:0; border-top:2px solid var(--muted) }
+.attention-presets { display:flex; flex-wrap:wrap; gap:8px; padding:16px 22px 0 }
 [data-bm-interactive] .fluctuations-results:has(> [hidden]) { padding:0; border:0 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }

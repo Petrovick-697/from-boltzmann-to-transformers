@@ -29,6 +29,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 21 · Máquinas de Boltzmann restritas | [LaTeX](tex/sections/20-maquinas-boltzmann-restritas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/maquinas-boltzmann-restritas.html) |
 | 22 · Memórias associativas densas | [LaTeX](tex/sections/21-memorias-associativas-densas.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/memorias-associativas-densas.html) |
 | 23 · Redes de Hopfield contínuas modernas | [LaTeX](tex/sections/22-hopfield-continuo.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/hopfield-continuo.html) |
+| 24 · A equivalência entre memória associativa e atenção | [LaTeX](tex/sections/23-memoria-atencao.tex) | Página e PDF disponíveis na compilação local; publicação pendente |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 
@@ -79,3 +80,7 @@ conferências da edição. [Auditoria dos capítulos 1 a 5](docs/revisoes/2026-1
 ## Atualizações
 
 Edite o capítulo e suas referências em uma branch. Rode a compilação e os testes antes de propor a mudança. Ao integrar uma revisão à `main`, o GitHub Actions compila uma edição limpa, executa os testes e entrega ao GitHub Pages somente `dist/`. O manifesto identifica os arquivos daquela compilação.
+
+## Retomada no Mac
+
+A instalação local e o ponto de continuação estão documentados em [Retomada no Mac](docs/RETOMADA-MAC.md). O comando `sh scripts/mac.sh run build` usa as versões fixadas dos compiladores desta instalação. Execute `sh scripts/mac.sh test`, `sh scripts/mac.sh run check` e `sh scripts/mac.sh run test:browser` para as verificações. O teste matemático limita a descoberta a `tests/`, evitando executar arquivos de ferramentas baixadas em `tmp/`.

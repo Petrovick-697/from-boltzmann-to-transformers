@@ -181,12 +181,14 @@ function checkState(state, N, prior, epsilon, scale, preparation = 'mixture') {
         assert.equal(await bench.locator('#regularities-prior').inputValue(), '7');
         assert.equal(await bench.locator('#regularities-prior').getAttribute('aria-valuetext'), '87,5%');
         const preparation = bench.getByRole('combobox', { name: 'Preparação', exact: true });
-        await preparation.press('End');
+        // Seleção pelo nome também funciona no seletor nativo do macOS.
+        await preparation.press('c');
         assert.equal(await preparation.inputValue(), 'even-parity');
         assert.equal(await bench.locator('#regularities-prior').isVisible(), false);
         assert.equal(await bench.locator('#regularities-prior').isDisabled(), true);
         await bench.screenshot({ path: path.join(output, `paridade-${width}.png`) });
-        await preparation.press('Home');
+        // Restaurar sem depender do intervalo nativo da busca por prefixo.
+        await preparation.selectOption('mixture');
         assert.equal(await preparation.inputValue(), 'mixture');
         assert.equal(await bench.locator('#regularities-prior').isVisible(), true);
         assert.equal(await bench.locator('#regularities-prior').inputValue(), '7');

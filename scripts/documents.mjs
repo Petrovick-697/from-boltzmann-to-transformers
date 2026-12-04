@@ -184,5 +184,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 23 · Redes de Hopfield contínuas modernas', entry: 'sec:hopfield-continuo',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'memorias-associativas-densas.html', previousLabel: 'Memórias associativas densas',
+    next: 'memoria-atencao.html', nextLabel: 'A equivalência entre memória associativa e atenção',
+  }),
+  Object.freeze({
+    id: 'memoria-atencao', source: 'memoria-atencao.tex',
+    html: 'memoria-atencao.html', pdf: 'memoria-atencao.pdf',
+    scripts: Object.freeze(['continuous-hopfield.js', 'attention-memory.js', 'attention-memory-lab.js']),
+    label: 'Capítulo 24 · Memória associativa e atenção', entry: 'sec:memoria-atencao',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'hopfield-continuo.html', previousLabel: 'Redes de Hopfield contínuas modernas',
   }),
 ]);
