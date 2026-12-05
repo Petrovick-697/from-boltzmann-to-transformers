@@ -15,14 +15,16 @@ as duas equações. Elas descrevem preparações diferentes.
 O que mais podemos dizer se também fixarmos um critério
 para escolher a lei?
 
-Nosso primeiro critério será a distância a uma lei de referência.
-A \href{entropia.pdf#def:entropia-finita}{entropia de uma lei discreta}
-fornece um critério que dispensa uma lei de referência.
-Nos dois casos, o problema variacional
-consiste em comparar valores de uma função enquanto variamos
-seu argumento apenas entre os pontos admissíveis. Antes de extremos e
-multiplicadores, precisamos saber como medir uma variação e
-como a função se comporta ao longo dela.
+Uma possibilidade é partir de uma lei de referência \(r\) e
+escolher, entre as leis admissíveis, aquela que menos se afasta
+dela. Outra é usar a
+\href{entropia.pdf#def:entropia-finita}{entropia dos resultados
+registrados} para escolher a lei que conserva a maior incerteza
+sobre a leitura. Os resultados que decidimos distinguir fazem
+parte dessa segunda escolha. As duas regras podem dar leis
+diferentes com a mesma média. Para descobrir quando isso
+acontece, precisamos descrever as variações admissíveis e
+entender como cada critério reage a elas.
 
 \subsection{Vetores, produtos internos e normas}
 \label{sec:vetores-variacional}
@@ -100,11 +102,29 @@ de matriz positiva semidefinida. Para um vetor aleatório
 v^\top\Sigma v=\Var(v^\top X).
 \]
 Se \(\sum_i X_i=1\) em toda realização, o lado direito
-é zero para o vetor não nulo de todas as entradas iguais
-a um. A direção degenerada revela uma restrição sobre as
-flutuações. Em um problema de minimização, interessa
-saber em quais direções o objetivo apresenta curvatura
-e se essas direções são admissíveis.
+é zero para o vetor \(\mathbf{1}\) de todas as entradas
+iguais a um. A variância detecta a direção em que a
+combinação linear é constante. No sorteio de um índice
+\(I\) com lei \(p\), podemos tomar \(X=e_I\), o vetor
+canônico associado ao resultado. Temos \(\E[X]=p\),
+pois cada coordenada é um indicador, e
+\(\E[XX^\top]=\operatorname{diag}(p)\), pois apenas uma
+coordenada pode valer um por sorteio.
+
+\phantomsection
+\label{eq:covariancia-indicadores-variacional}
+\[
+\Sigma=\operatorname{diag}(p)-pp^\top .
+\]
+Essa mesma matriz mede como os pesos de uma leitura por
+atenção respondem a mudanças de seus escores. Ela reaparece
+como a
+\href{mecanismo-atencao.pdf#eq:jacobiana-mecanismo-atencao}{Jacobiana
+da softmax}. A direção das constantes tem variância nula
+e corresponde à mesma mudança em todos os escores.
+Ao estudar um objetivo
+de minimização, interessa saber quais direções apresentam
+curvatura e quais podem ser percorridas.
 
 \subsection{Convexidade ao longo de segmentos}
 \label{sec:convexidade-variacional}
@@ -141,10 +161,13 @@ para \(z=(1-t)x+ty\), temos a identidade
 \]
 Ela mostra, em qualquer segmento não degenerado, que
 o valor no interior fica estritamente abaixo da corda.
-Assim \(F\) é estritamente convexa. A função \(Q_A\)
-obedece à mesma identidade com \(Q_A(x-y)\) no lugar
-de \(\frac12\|x-y\|^2\), por bilinearidade. Isso liga
-o sinal da forma quadrática à convexidade.
+Assim \(F\) é estritamente convexa. Para \(Q_A\), os
+termos em \(Q_A(x)\) e \(Q_A(y)\) que sobram ao
+subtrair \(Q_A(z)\) têm coeficiente \(t(1-t)\).
+O termo cruzado tem coeficiente \(-2t(1-t)\) e
+completa \(t(1-t)Q_A(x-y)\). O sinal da forma
+quadrática na direção \(x-y\) controla, portanto,
+a posição do gráfico em relação à corda.
 
 É possível reconhecer a mesma propriedade para uma
 função que não seja quadrática? Se podemos diferenciá-la,
@@ -191,12 +214,22 @@ ponto é suficiente para convexidade estrita.
 \end{proposition}
 
 \begin{proof}
-Na desigualdade da corda, subtraia \(f(x)\), divida por
-\(t>0\) e faça \(t\downarrow0\). A derivada direcional
-dá a desigualdade do enunciado. Reciprocamente, escreva
-\(z=(1-t)x+ty\) e use a desigualdade com base em \(z\)
-e destinos \(x\) e \(y\). Multiplique por \(1-t\) e
-\(t\) e some. O termo linear se anula porque
+Se \(f\) é convexa, escreva \(g(t)=f(x+t(y-x))\) no
+segmento. Queremos comparar a inclinação a um passo
+\(0<t\leq1\) com a inclinação até o outro extremo.
+A desigualdade da corda, após subtrair \(g(0)\) e
+dividir por \(t\), dá
+\[
+\frac{g(t)-g(0)}{t}\leq g(1)-g(0).
+\]
+Quando \(t\downarrow0\), o lado esquerdo é a derivada
+direcional. Isso dá a desigualdade do enunciado.
+
+Para a recíproca, queremos comparar \(f(z)\) com a média
+dos valores nos extremos, onde \(z=(1-t)x+ty\). Usemos
+a cota tangente com base em \(z\) e destinos \(x\) e \(y\).
+Ponderar as duas cotas pelos mesmos pesos que formam
+\(z\) cancela o termo linear, pois
 \((1-t)(x-z)+t(y-z)=0\). Resta a desigualdade da corda.
 
 Com duas derivadas, se \(f\) é convexa, sua restrição a
@@ -279,11 +312,18 @@ Para uma variável \(X\) com lei finita, a conclusão é
 derivada é \(1/x^2\). Para uma quantidade positiva
 com flutuações, temos \(-\ln\E[X]\leq\E[-\ln X]\),
 com igualdade apenas quando \(X\) é constante com
-probabilidade um. Inserir a média dentro do logaritmo
-produz, assim, uma desigualdade com sentido determinado.
-Os capítulos 2 e 3 de \citet{boyd-vandenberghe-convex}
-desenvolvem esses critérios e a versão de Jensen para
-distribuições mais gerais.
+probabilidade um. Esse controle da ordem entre
+logaritmo e média volta no cálculo do
+\href{hopfield-estatistica.pdf#sec:gibbs-hopfield-estatistica}{potencial
+log-partição com padrões aleatórios}, onde importa decidir
+quando fazer a média sobre os padrões. Na teoria da
+informação, a
+\href{informacao.pdf#prop:soma-logaritmica}{desigualdade da
+soma logarítmica} usa a mesma proposição com a função
+\(t\ln t\), para comparar distribuições antes e depois
+de agrupar resultados. A seção 3.1 de
+\citet{boyd-vandenberghe-convex} desenvolve os critérios de
+convexidade e a extensão de Jensen para outras leis.
 
 \subsection{O que muda quando há restrições?}
 \label{sec:otimizacao-restrita}
@@ -321,8 +361,11 @@ quadrática, \(\nabla F(x)=x-r\), e essa condição
 diz que o resíduo \(x_\star-r\) é ortogonal ao conjunto
 das variações que preservam \(Ax=b\). Na fronteira
 definida por desigualdades, um dos sentidos pode
-deixar de ser admissível. Nesse caso, a derivada
-em uma direção admissível precisa apenas ser não negativa.
+deixar de ser admissível. Na caixa, se \(p_2=0\),
+um passo na direção \((1,-2,1)\) pode ser admissível
+enquanto o passo oposto faria \(p_2<0\).
+Assim a derivada em uma direção admissível precisa
+ser não negativa, podendo ser estritamente positiva.
 
 \subsection{Multiplicadores de Lagrange}
 \label{sec:lagrange-variacional}
@@ -374,11 +417,14 @@ A função
 para o gradiente. Derivar em \(\lambda\) recupera a
 restrição. Quando as linhas de \(A\) são independentes,
 \(A^\top\lambda\) determina \(\lambda\) unicamente.
-Uma equação redundante pode deixar indeterminado o
-multiplicador sem alterar o ponto ótimo.
+Se repetimos a equação \(a^\top x=b\), as duas cópias
+definem a mesma restrição e a lagrangiana envolve
+somente \(\lambda_1+\lambda_2\). A decomposição do
+multiplicador passa a ser indeterminada.
 
 Para igualdades não lineares \(c(x)=0\), com \(c\)
-continuamente diferenciável, usa-se \(Dc(x_\star)\)
+continuamente diferenciável perto de \(x_\star\),
+usa-se \(Dc(x_\star)\)
 no papel de \(A\), desde que tenha posto igual ao
 número de equações. De fato, o teorema da função implícita
 permite resolver localmente as igualdades em um bloco de
@@ -390,10 +436,19 @@ Eles o esgotam, pois a derivada de \(c\) em \(w\) é invertível
 e, portanto, \(v_z\) determina \(v_w\) unicamente no núcleo.
 Logo todo vetor do núcleo é a velocidade de uma das curvas
 admissíveis parametrizadas por \(z\). Derivar \(f\) nessas
-curvas dá a ortogonalidade, uma condição necessária. Por exemplo,
-sob \(x^2=0\) o ponto \(x=0\) é o único admissível para
-\(f(x)=x\), mas a derivada da restrição é zero e nenhuma
-escolha de multiplicador cancela \(f'(0)=1\).
+curvas dá a ortogonalidade. Pelo mesmo argumento de
+espaços ortogonais, temos a condição necessária
+\(\nabla f(x_\star)+Dc(x_\star)^\top\lambda=0\).
+O passo para a suficiência na prova afim usava que
+\(y-x_\star\) pertence ao núcleo para todo ponto
+admissível. Em uma restrição curva, o núcleo descreve
+as velocidades locais. Por exemplo, sobre a circunferência
+unitária, o gradiente de \(f(x)=x_1\) é normal em
+\((1,0)\), onde \(f\) tem seu maior valor. O posto também
+é decisivo. Sob \(x^2=0\), o ponto \(x=0\) é o único
+admissível para \(f(x)=x\). A derivada da restrição é
+zero, e nenhuma escolha de multiplicador cancela
+\(f'(0)=1\).
 
 \subsection{Existência e unicidade de extremos}
 \label{sec:existencia-variacional}
@@ -413,8 +468,10 @@ quando \(x\in C\) e \(\|x\|\to\infty\), fixe qualquer
 \(f(x)\leq f(x_0)\) é fechado, não vazio e limitado
 pela coercividade. O mínimo nesse conjunto é global
 em \(C\) porque os pontos que ficaram fora têm valor
-maior. É o que ocorre com \(\frac12\|x-r\|^2\)
-em um subespaço afim não vazio. A função \(e^x\), em
+maior. A distância quadrática é coerciva porque
+\(\|x-r\|\geq\|x\|-\|r\|\), com \(r\) fixo. Isso
+garante a existência da projeção em um subespaço afim
+não vazio. A função \(e^x\), em
 \(\R\), ilustra a dificuldade sem essa hipótese.
 Ela é contínua e estritamente convexa e tem ínfimo
 zero sem atingi-lo.
@@ -453,6 +510,9 @@ Voltemos a \(K\in\{0,1,2\}\) e fixemos \(u\in[0,2]\).
 Geometricamente, as duas equações iniciais definem uma
 reta. A lei ainda deve pertencer ao triângulo \(\Delta_3\).
 Com \(t=p_2\), a interseção é o segmento
+
+\phantomsection
+\label{eq:corte-simplex-variacional}
 \[
 \begin{gathered}
 p(t)=(1-u+t,\ u-2t,\ t),\\
@@ -491,32 +551,131 @@ e maior que \(u-1\) para \(u<5/3\). Logo, para
 \(1/3<u<5/3\), a solução tem os três pesos positivos.
 Abaixo de \(1/3\), temos \(t_\star=0\).
 Acima de \(5/3\), temos \(t_\star=u-1\) e \(p_0=0\).
+Denotemos a lei de menor distância por \(p_\star=p(t_\star)\).
 Nos dois limiares o mínimo da reta coincide com um
 ponto da fronteira. Para \(u=\frac14\), por exemplo,
 \(t_0=-\frac1{24}\), que violaria \(p_2\geq0\).
 O ponto admissível mais próximo é
 \((\frac34,\frac14,0)\).
 
-\hypertarget{lab-variacional}{\textbf{Bancada web: o corte do simplex.}
-Cada vértice do triângulo representa uma lei concentrada
-em uma das três leituras. Mude a média \(u\) para deslocar
-o segmento admissível. A marca de referência é a lei
-uniforme, e a outra marca é a lei de menor distância a
-ela sobre o segmento. Comece em \(u=1\) e diminua a média
-até \(u=\frac14\). Observe que a marca do mínimo passa
-a acompanhar a borda onde \(p_2=0\). Entre \(1/3\) e
-\(5/3\), a projeção sobre a reta já pertence ao interior
-do triângulo.}
+O resultado aproveita a curvatura constante de \(G_u\).
+A derivada à direita no mínimo de borda, para \(u=1/4\),
+vale \(1/4\). Esse valor positivo mede o custo inicial
+de introduzir \(p_2\) pelo único sentido admissível.
+A mesma variação pode ter efeito diferente se nosso
+critério for a entropia.
 
-Podemos escolher a entropia em vez da distância. Para
-uma média admissível, a interseção de \(\Delta_d\) com
-a equação de média permanece compacta e convexa. Como
-\(-H\) é contínua e estritamente convexa, seu mínimo
-existe e é único. Essa conclusão vale inclusive quando
-a restrição força pesos nulos e não podemos derivar o
-objetivo em todas as coordenadas. Existência e unicidade
-resolvem uma parte do problema. Para calcular a lei,
-ainda precisamos explorar a forma do objetivo.
+\subsection{Dois critérios no mesmo corte}
+\label{sec:criterios-corte-variacional}
+
+O corte é compacto e convexo sempre que a média for
+admissível. Como \(-H\) é contínua e estritamente convexa,
+o mínimo é único mesmo quando a restrição força
+pesos nulos. Para localizar esse mínimo na caixa, tomemos
+\(0<u<2\) e estudemos \(\phi_u(t)=-H(p(t))\) no
+interior do segmento, onde todos os pesos são positivos.
+Ao derivar \(p_i\ln p_i\), os termos constantes de
+\(1+\ln p_i\) se cancelam porque os pesos somam um.
+Mantendo explícito o vetor de variação \((1,-2,1)\),
+obtemos
+\[
+\begin{aligned}
+\phi_u'(t)&=\ln p_0-2\ln p_1+\ln p_2,\\
+\phi_u''(t)&=\frac1{p_0}+\frac4{p_1}+\frac1{p_2}.
+\end{aligned}
+\]
+No extremo inferior do corte, ao menos um dentre
+\(p_0\) e \(p_2\) tende a zero, enquanto \(p_1\) fica
+positivo. A derivada tende a \(-\infty\).
+No extremo superior, \(p_1\) tende a zero com
+\(p_0,p_2>0\) no limite, e a derivada tende a
+\(+\infty\). A curvatura positiva garante um único
+zero entre os extremos. Introduzir um peso ausente
+no extremo inferior aumenta inicialmente a entropia.
+Essa inclinação explica por que a máxima entropia
+seleciona três pesos positivos para toda média
+interior, mesmo quando a distância é minimizada
+numa face.
+
+A condição \(\phi_u'(t)=0\) equivale a \(p_0p_2=p_1^2\).
+Inserindo \(p(t)\), chegamos à equação
+\(3t^2-(1+3u)t+u^2=0\). Para identificar a raiz
+no corte, observemos que \(p_0p_2-p_1^2\) é
+negativo na ponta inferior e positivo na superior.
+O polinômio da equação é o negativo dessa diferença
+e tem coeficiente quadrático positivo. A raiz no
+corte é a menor. Racionalizando sua expressão,
+obtemos a lei \(p_H(u)=p(t_H)\) com
+
+\phantomsection
+\label{eq:entropia-corte-variacional}
+\[
+t_H=\frac{2u^2}{1+3u+\sqrt{1+6u-3u^2}}.
+\]
+Essa forma evita subtrair números quase iguais para
+\(u\) pequeno. Nos extremos \(u=0\) e \(u=2\),
+ambos os critérios escolhem o único ponto admissível.
+Para \(u=1/4\), o peso de \(K=2\) na lei de máxima
+entropia é \((7-\sqrt{37})/24\simeq0{,}0382\).
+Perto de \(u=2\) ocorre o caso refletido, com a
+troca dos papéis de \(p_0\) e \(p_2\).
+
+O desenho usa um triângulo equilátero para que a
+distância do gráfico seja proporcional à distância
+entre os pesos. Se \(a_i\) são os vértices centrados,
+com norma \(R\), temos \(a_i^\top a_j=-R^2/2\)
+para \(i\ne j\). Uma variação \(v\) dos pesos tem
+soma zero. Logo \(\sum_{i<j}v_iv_j=-\|v\|^2/2\)
+e \(\|\sum_i v_i a_i\|^2=3R^2\|v\|^2/2\).
+Em particular, podemos ler a projeção euclidiana
+no triângulo sem mudar seu significado.
+
+\hypertarget{lab-variacional}{\textbf{Bancada web.}
+Compare as duas escolhas no mesmo segmento de média
+fixa. Em \(u=1\), ambas coincidem na lei uniforme
+das três leituras. Antes de baixar a média para
+\(u=1/4\), preveja qual marcador continuará no
+interior do triângulo. Acompanhe o peso de \(K=2\)
+no gráfico e confira os valores das duas leis.
+O controle varia a média prescrita de um problema
+geométrico, sem simular o movimento das partículas.}
+
+\hypertarget{resultados-corte-variacional}{
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+Média \(u\) & \(p_{\star,2}\) & \(p_{H,2}\)\\
+\hline
+\(0\) & \(0\) & \(0\)\\
+\(1/4\) & \(0\) & \(\tfrac{7-\sqrt{37}}{24}\)\\
+\(1\) & \(1/3\) & \(1/3\)\\
+\(2\) & \(1\) & \(1\)
+\end{tabular}
+\end{center}
+}
+
+Essa comparação maximiza a entropia entre as leis
+das leituras de \(K\). Se a escolha for feita entre
+as leis dos microestados, devemos contar quantos
+deles correspondem a cada leitura. Se há \(m_i\)
+microestados no grupo \(i\), com massa total \(p_i\),
+podemos aplicar Jensen à função côncava \(-z\ln z\)
+desses \(m_i\) pesos. Sua contribuição é máxima quando
+todos os pesos são iguais à média \(p_i/m_i\). Somando
+essa contribuição sobre os grupos, obtemos
+
+\phantomsection
+\label{eq:entropia-multiplicidades-variacional}
+\[
+H_{\mathrm{micro}}=H(p)+\sum_i p_i\ln m_i .
+\]
+Assim, para \(u=1\) na caixa de duas partículas
+rotuladas, a lei uniforme dos quatro microestados
+já satisfaz a média e induz \((1/4,1/2,1/4)\).
+A lei uniforme das três leituras continua ótima
+para \(H(p)\). Essa mesma diferença aparece
+entre o peso de um microestado e o de um nível
+na \href{canonico.pdf#sec:degenerescencia-canonica}{contagem
+da degenerescência canônica}.
 
 \subsection{Da lagrangiana ao problema dual}
 \label{sec:dualidade-variacional}
@@ -524,6 +683,11 @@ ainda precisamos explorar a forma do objetivo.
 A lagrangiana também permite testar um candidato a
 mínimo por meio de uma cota. Suponha que o problema
 seja minimizar \(f(x)\) sob \(x\in C\) e \(Ax=b\).
+Se permitirmos temporariamente pontos com \(Ax\ne b\),
+o menor valor pode diminuir. Acrescentar
+\(\langle\lambda,Ax-b\rangle\) ajusta essa comparação
+pelos desvios da restrição, enquanto preserva
+o valor nos pontos admissíveis.
 Chamemos \(v_\star\) o ínfimo sobre os pontos admissíveis
 e suponhamos que esse conjunto seja não vazio. Para
 cada multiplicador, ponha
@@ -575,12 +739,68 @@ coincide com o valor mínimo \(\gamma^2/(2\|a\|^2)\).
 Se variarmos \(b\) com \(a\) e \(r\) fixos, a derivada
 desse valor em \(b\) é \(-\lambda_\star\). Neste exemplo,
 o multiplicador mede como o melhor valor muda quando
-alteramos a igualdade.
+alteramos a igualdade. O sinal vem da escolha
+\(\lambda(\langle a,x\rangle-b)\) na lagrangiana.
+
+Voltemos à máxima entropia no corte da caixa.
+Em \(0<u<2\), a igualdade \(p_0p_2=p_1^2\)
+nos diz que os pesos ótimos estão em progressão
+geométrica, com razão \(p_1/p_0\).
+Escrever essa razão como \(e^{-\beta}\) permite
+tratar também a média que a lei produz quando
+variamos \(\beta\). Denotemos por \(q^\beta\)
+a lei obtida ao normalizar esses pesos.
+\[
+\begin{aligned}
+q_i^\beta&=\frac{e^{-\beta i}}{Z(\beta)},\\
+Z(\beta)&=1+e^{-\beta}+e^{-2\beta}.
+\end{aligned}
+\]
+Mantenhamos \(p\) no simplex e coloquemos somente
+a restrição de média na lagrangiana
+\(\mathcal L(p,\beta)=-H(p)+\beta(\sum_i i p_i-u)\).
+Como \(\ln q_i^\beta=-\beta i-\ln Z(\beta)\),
+obtemos, para todo \(p\) no simplex,
+\[
+\begin{aligned}
+&\mathcal L(p,\beta)+\ln Z(\beta)+\beta u\\
+&\qquad=\sum_{i:p_i>0}p_i\ln\!\frac{p_i}{q_i^\beta}.
+\end{aligned}
+\]
+A soma é não negativa pela
+\hyperref[prop:jensen-variacional]{desigualdade de Jensen}
+aplicada a \(-\ln\), com pesos \(p_i\) e argumentos
+\(q_i^\beta/p_i\). Ela é ao menos
+\(-\ln\sum_{i:p_i>0}q_i^\beta\geq0\) e se anula
+em \(p=q^\beta\). Portanto o menor valor da
+lagrangiana no simplex é
+
+\phantomsection
+\label{eq:dual-entropia-corte-variacional}
+\[
+g(\beta)=-\ln Z(\beta)-\beta u.
+\]
+Para uma média interior, a razão que extraímos de
+\(p_H(u)\) já fornece um \(\beta\) que torna
+\(q^\beta\) admissível. A cota certifica esse
+mínimo. Considere agora \(u=0\). A única lei
+admissível é \((1,0,0)\), de valor ótimo zero.
+Para cada \(\beta\) finito, \(g(\beta)<0\)
+porque \(Z(\beta)>1\). Quando \(\beta\to+\infty\),
+\(Z(\beta)\to1\) e \(g(\beta)\to0\).
+Os valores primal e dual coincidem. A lei que
+atinge o mínimo existe, e o supremo dual é
+aproximado por multiplicadores divergentes.
+A simetria \(i\mapsto 2-i\) dá o caso \(u=2\),
+com \(\beta\to-\infty\). Na
+\href{principios-variacionais.pdf#sec:construcao-jaynes}{dedução
+para níveis de energia}, essa distinção reaparece
+quando a energia média chega ao extremo do espectro.
 
 Na caixa, conhecíamos de antemão os resultados possíveis
 e o que cada leitura registrava. Em um sistema mecânico,
-precisaremos construir esse conjunto a partir das
-coordenadas e dos momentos das partículas. Só então
-poderemos perguntar quais restrições nas distribuições
-vêm da preparação e quais são mantidas pela própria
-evolução microscópica.
+o \href{mecanica.pdf#sec:espaco-fases}{espaço de fases}
+organiza as coordenadas e os momentos que identificam
+cada estado. Só então podemos perguntar quais restrições
+nas distribuições vêm da preparação e quais são mantidas
+pela própria evolução microscópica.

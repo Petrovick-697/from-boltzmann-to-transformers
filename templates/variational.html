@@ -6,11 +6,12 @@
 </div>
 <figure class="fluctuations-plot variational-plot">
 <div class="variational-chart">
-<svg viewBox="0 0 360 324" role="img" aria-label="Triângulo das leis de probabilidade, com segmento de média fixa e ponto de menor distância à lei uniforme">
+<svg viewBox="0 0 360 324" role="img" aria-label="Triângulo das leis de probabilidade com segmento de média fixa e marcas para a lei uniforme, a menor distância e a máxima entropia">
 <polygon data-variational-simplex></polygon>
 <line data-variational-slice></line>
 <circle r="9" data-variational-reference></circle>
 <circle r="5" data-variational-minimum></circle>
+<rect x="-5.25" y="-5.25" width="10.5" height="10.5" data-variational-entropy-marker></rect>
 </svg>
 <span data-variational-vertex="0" aria-hidden="true"></span>
 <span data-variational-vertex="1" aria-hidden="true"></span>
@@ -19,12 +20,14 @@
 <figcaption class="plot-legend">
 <span><i class="variational-slice-key" aria-hidden="true"></i> Segmento admissível</span>
 <span><i class="variational-reference-key" aria-hidden="true"></i> Lei de referência</span>
-<span><i class="variational-minimum-key" aria-hidden="true"></i> Mínimo</span>
+<span><i class="variational-minimum-key" aria-hidden="true"></i> Menor distância</span>
+<span><i class="variational-entropy-key" aria-hidden="true"></i> Maior entropia</span>
 </figcaption>
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
 <dl>
 <div><dt>Lei de menor distância</dt><dd data-variational-law></dd></div>
+<div><dt>Lei de máxima entropia</dt><dd data-variational-entropy-law></dd></div>
 <div><dt>Distância até a referência</dt><dd data-variational-distance></dd></div>
 </dl>
 </div>

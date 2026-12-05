@@ -29,6 +29,7 @@ async function explore(bench) {
     const input = node.querySelector('input');
     const line = node.querySelector('[data-variational-slice]');
     const marker = node.querySelector('[data-variational-minimum]');
+    const entropy = node.querySelector('[data-variational-entropy-marker]');
     const center = node.querySelector('[data-variational-reference]');
     const coordinates = (element, names) => names.map(name => Number(element.getAttribute(name)));
     const annotation = key => node.querySelector('[data-variational-' + key + '] annotation').textContent;
@@ -36,12 +37,15 @@ async function explore(bench) {
       const mean = index / 20;
       input.value = String(mean);
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      const translation = entropy.transform.baseVal.getItem(0).matrix;
       return {
         mean,
         law: annotation('law'),
+        entropyLaw: annotation('entropy-law'),
         distance: annotation('distance'),
         line: coordinates(line, ['x1', 'y1', 'x2', 'y2']),
         marker: coordinates(marker, ['cx', 'cy']),
+        entropyMarker: [translation.e, translation.f],
         center: coordinates(center, ['cx', 'cy']),
       };
     });
@@ -49,16 +53,22 @@ async function explore(bench) {
 }
 
 function checkStates(states) {
-  for (const { mean, law, distance, line: [x1, y1, x2, y2], marker: [x, y] } of states) {
+  for (const { mean, law, entropyLaw, distance, line: [x1, y1, x2, y2], marker, entropyMarker } of states) {
     assert.match(law, /^p_\\star\\approx\(/);
+    assert.match(entropyLaw, /^p_H\\approx\(/);
     assert.match(distance, /\\approx|=0$/);
-    // O marcador precisa permanecer entre as pontas do segmento admissível.
-    const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
-    const dot = (x - x1) * (x - x2) + (y - y1) * (y - y2);
-    assert.ok(Math.abs(cross) < 1e-8 && dot < 1e-8, 'Marcador fora do corte, média ' + mean);
+    // O SVG arredonda as coordenadas das transformações.
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    for (const [x, y] of [marker, entropyMarker]) {
+      const cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1);
+      const dot = (x - x1) * (x - x2) + (y - y1) * (y - y2);
+      assert.ok(Math.abs(cross) <= 1e-4 * length && dot < 1e-4, 'Marcador fora do corte, média ' + mean);
+    }
   }
   assert.equal(states[0].law, 'p_\\star\\approx(1,\\,0,\\,0)');
   assert.equal(states[5].law, 'p_\\star\\approx(0{,}75,\\,0{,}25,\\,0)');
+  assert.equal(states[5].entropyLaw, 'p_H\\approx(0{,}788,\\,0{,}174,\\,0{,}038)');
+  assert.notDeepEqual(states[5].entropyMarker, states[5].marker);
   assert.equal(states[35].law, 'p_\\star\\approx(0,\\,0{,}25,\\,0{,}75)');
   assert.equal(states[40].law, 'p_\\star\\approx(0,\\,0,\\,1)');
   assert.deepEqual(states[20].marker, states[20].center);
@@ -124,6 +134,7 @@ async function main() {
       await page.goto(url);
       assert.equal(await page.locator('[data-variational-interactive]').isVisible(), false);
       assert.equal(await page.locator('#lab-variacional .occupancy-caption').isVisible(), true);
+      assert.equal(await page.locator('#resultados-corte-variacional table').isVisible(), true);
       assert.ok(await page.locator('article .math .katex-mathml').count() > 0);
       assert.equal(await page.locator('.downloads a[href="' + chapter.pdf + '"]').count(), 1);
     } finally {

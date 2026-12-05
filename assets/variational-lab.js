@@ -36,7 +36,7 @@
 
   function update() {
     const u = Number(mean.value);
-    const { start, end, minimum, distance } = model.slice(u);
+    const { start, end, minimum, maximumEntropy, distance } = model.slice(u);
     const [x1, y1] = point(start);
     const [x2, y2] = point(end);
     const line = at('[data-variational-slice]');
@@ -44,10 +44,16 @@
       line.setAttribute(name, String(value));
     }
     moveCircle(at('[data-variational-minimum]'), point(minimum));
+    const [entropyX, entropyY] = point(maximumEntropy);
+    at('[data-variational-entropy-marker]').setAttribute(
+      'transform', 'translate(' + entropyX + ' ' + entropyY + ') rotate(45)',
+    );
     mean.setAttribute('aria-valuetext', format.format(u));
     math(at('[data-variational-mean]'), 'u=' + texNumber(u));
     math(at('[data-variational-law]'),
       'p_\\star\\approx(' + minimum.map(texNumber).join(',\\,') + ')');
+    math(at('[data-variational-entropy-law]'),
+      'p_H\\approx(' + maximumEntropy.map(texNumber).join(',\\,') + ')');
     math(at('[data-variational-distance]'),
       '\\|p_\\star-r\\|' + (distance === 0 ? '=0' : '\\approx ' + texNumber(distance)));
   }
