@@ -299,6 +299,13 @@
 .boltzmann-plot .legend-mean { margin-right:4px; vertical-align:middle }
 .boltzmann-plot .continuous-path-key { height:0; border-top:2px solid var(--muted) }
 .attention-presets { display:flex; flex-wrap:wrap; gap:8px; padding:16px 22px 0 }
+.position-symmetry-controls,.position-symmetry-matrices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.position-symmetry-matrices table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:16px; text-align:center }
+.position-symmetry-matrices caption { margin-bottom:8px; text-align:left; font-size:15px; color:var(--muted) }
+.position-symmetry-matrices th,.position-symmetry-matrices td { border:1px solid var(--line); height:40px; padding:2px }
+.position-symmetry-matrices th { background:var(--soft); font-weight:600 }
+.position-symmetry-matrices td { background:color-mix(in srgb,var(--accent) var(--position-weight),var(--paper)) }
+.chapter .position-symmetry-bench [data-position-comparison] { margin:12px 0 0; font-size:16px }
 [data-bm-interactive] .fluctuations-results:has(> [hidden]) { padding:0; border:0 }
 @media(max-width:560px) {
   .chapter { margin-top:36px }
@@ -329,6 +336,10 @@
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
   .hopfield-setup { padding:16px }
   .hopfield-summary { grid-template-columns:minmax(0,1fr) }
+  .position-symmetry-controls,.position-symmetry-matrices { grid-template-columns:minmax(0,1fr); gap:14px }
+  .fluctuations-plot.position-symmetry-plot { padding-inline:16px }
+  #saidas-simetrias-posicoes table { width:100%; font-size:14px }
+  #saidas-simetrias-posicoes :is(th,td) { padding-inline:4px }
 }
 @media(max-width:360px) {
   .regularities-bench .fluctuations-controls { grid-template-columns:minmax(0,1fr) }
@@ -343,4 +354,5 @@
   .chapter p { orphans:3; widows:3 }
   [data-hopfield-interactive],[data-hopfield-statistics],[data-bm-interactive],[data-rbm-interactive] { display:none !important }
   [data-dense-interactive],[data-continuous-hopfield],[data-attention-scale-interactive] { display:none !important }
+  [data-position-symmetry-interactive] { display:none !important }
 }

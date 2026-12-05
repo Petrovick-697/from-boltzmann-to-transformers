@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{5 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A autoatenção com projeções compartilhadas transporta suas
+respostas quando as entradas são permutadas. Uma sequência
+exige distinguir operações que essa simetria identifica.
+Derivamos a equivariância da autoatenção, examinamos como
+codificações absolutas e relativas introduzem a ordem e
+obtemos o deslocamento relativo das rotações do RoPE.
+A máscara causal restringe a leitura ao prefixo e permite
+perguntar quais permutações preservam as conexões permitidas.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{25}
+\input{sections/25-simetrias-posicoes}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

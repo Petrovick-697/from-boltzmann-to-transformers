@@ -1,0 +1,45 @@
+<div data-position-symmetry-interactive hidden>
+<div class="hopfield-setup position-symmetry-controls">
+<div>
+<label for="position-symmetry-order">Ordem dos símbolos</label>
+<select id="position-symmetry-order">
+<option value="012">A, B, C</option>
+<option value="021">A, C, B</option>
+<option value="102">B, A, C</option>
+<option value="120">B, C, A</option>
+<option value="201">C, A, B</option>
+<option value="210" selected>C, B, A</option>
+</select>
+</div>
+<div>
+<label for="position-symmetry-mode">Máscara</label>
+<select id="position-symmetry-mode">
+<option value="none">Ausente</option>
+<option value="fixed" selected>Causal fixa</option>
+<option value="transported">Causal transportada</option>
+</select>
+</div>
+</div>
+<figure class="fluctuations-plot position-symmetry-plot">
+<div class="position-symmetry-matrices">
+<table data-position-original>
+<caption>Pesos na ordem original</caption>
+<thead></thead>
+<tbody></tbody>
+</table>
+<table data-position-reordered>
+<caption>Pesos após a permutação</caption>
+<thead></thead>
+<tbody></tbody>
+</table>
+</div>
+<figcaption class="plot-legend">Linhas são consultas. Colunas são chaves. A cor indica a magnitude do peso.</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Saída recalculada</dt><dd data-position-output></dd></div>
+<div><dt>Saída original permutada</dt><dd data-position-permuted></dd></div>
+</dl>
+<p data-position-comparison></p>
+</div>
+</div>

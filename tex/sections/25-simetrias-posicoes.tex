@@ -1,0 +1,557 @@
+\section{Simetrias, posições e estrutura sequencial}
+\label{sec:simetrias-posicoes}
+
+Em \emph{João ajuda Maria} e \emph{Maria ajuda João},
+o verbo ocupa a mesma posição. Os nomes trocam de lugar,
+e com eles mudam os papéis de quem ajuda e de quem recebe
+a ajuda. Queremos saber se a resposta da autoatenção na
+posição de \emph{ajuda} pode registrar essa mudança.
+
+Na \href{mecanismo-atencao.pdf#eq:matriz-mecanismo-atencao}{forma
+matricial da atenção}, cada linha recebe uma média dos
+valores. Cada peso depende da consulta dessa linha e de
+uma chave. Antes de fornecer a ordem ao modelo, convém
+perguntar o que a própria operação faz quando rearranjamos
+as linhas. A resposta vai separar duas escolhas de
+modelagem. A primeira informa onde os elementos estão.
+A segunda determina quais elementos uma posição pode ler.
+
+\subsection{Permutações dos elementos de uma sequência}
+\label{sec:permutacoes-posicoes}
+
+Escrevamos \(X\in\R^{n\times d_x}\) para uma sequência
+de \(n\) vetores, com \(x_i^{\mathsf T}\) na linha \(i\).
+Uma permutação \(\pi\) é uma bijeção de
+\(\{1,\ldots,n\}\) em si mesmo. Adotamos a convenção
+de que o elemento originalmente em \(j\) passa
+para \(\pi(j)\). A linha \(i\) da nova sequência,
+portanto, vem de \(\pi^{-1}(i)\). As \(n!\) permutações
+formam o grupo \(S_n\) sob composição. No exemplo
+inicial, a troca \(\pi=(1\;3)\) conserva a linha
+do meio e muda os nomes que a rodeiam.
+
+\subsection{Invariância e equivariância}
+\label{sec:invariancia-equivariancia-posicoes}
+
+Uma função \(G\) é invariante sob as permutações
+quando \(G(\pi X)=G(X)\) para toda entrada e toda
+\(\pi\). A média dos vetores de uma sequência
+tem essa propriedade, pois a soma percorre os
+mesmos termos em outra ordem.
+
+Quando \(F\) produz uma linha de saída para cada
+linha de entrada, podemos exigir que a saída siga
+o mesmo rearranjo. A condição de equivariância é
+\(F(\pi X)=\pi F(X)\). Ela diz que calcular e
+rearranjar comutam. Por exemplo, aplicar a mesma
+função \(f\) separadamente a todas as linhas é
+equivariante. Cada vetor \(f(x_j)\) acompanha
+\(x_j\), mesmo que seu deslocamento altere a
+matriz de saída. Uma média sobre as linhas
+depois de \(F\) dá, então, uma função invariante.
+
+\subsection{Matrizes de permutação}
+\label{sec:matrizes-permutacao-posicoes}
+
+Podemos representar essa ação pela matriz
+\(P=P_\pi\in\R^{n\times n}\), dada por
+\(P_{ij}=\mathbf{1}_{\{i=\pi(j)\}}\).
+Suas colunas são os vetores canônicos
+reordenados. Logo \(P^{\mathsf T}P=I\) e
+\(P^{\mathsf T}=P_{\pi^{-1}}\). O produto
+\(PX\) realiza a permutação das linhas.
+Uma matriz \(S\in\R^{n\times n}\) de escores
+indexa pares de posições, de modo que a mesma
+troca age nos dois índices. Temos
+\[
+(P S P^{\mathsf T})_{ij}
+=S_{\pi^{-1}(i),\pi^{-1}(j)}.
+\]
+O produto à direita por \(P^{\mathsf T}\)
+reordena as colunas, isto é, o índice das chaves.
+
+\subsection{Equivariância da autoatenção}
+\label{sec:equivariancia-autoatencao-posicoes}
+
+Consideremos projeções compartilhadas e nenhuma
+informação de posição ou máscara. Sejam
+\(Q=XW_Q\), \(K=XW_K\) e \(V=XW_V\).
+Com \(\beta=1/\sqrt{d_k}\), os escores são
+\(S=\beta QK^{\mathsf T}\). Denotemos por
+\(\mathcal S\) a softmax aplicada às linhas.
+A resposta de uma cabeça é \(F(X)=\mathcal S(S)V\).
+
+A entrada \(PX\) produz as projeções \(PQ,PK,PV\).
+Assim, seus escores são
+\(\beta(PQ)(PK)^{\mathsf T}=P S P^{\mathsf T}\).
+Para entender o efeito sobre a softmax, fixemos
+\(a=\pi^{-1}(i)\) e \(b=\pi^{-1}(j)\).
+A entrada \(ij\) dos novos pesos vale
+\[
+\begin{aligned}
+\mathcal S(P S P^{\mathsf T})_{ij}
+&=\frac{\exp(S_{ab})}
+  {\sum_{\ell=1}^{n}\exp(S_{a,\pi^{-1}(\ell)})}\\
+&=\frac{\exp(S_{ab})}{\sum_{k=1}^{n}\exp(S_{ak})}.
+\end{aligned}
+\]
+O segundo denominador apenas renomeia os índices
+da soma. Portanto,
+\(\mathcal S(P S P^{\mathsf T})
+=P\mathcal S(S)P^{\mathsf T}\).
+O último passo cancela a permutação das colunas
+dos pesos com a das linhas dos valores.
+
+\phantomsection
+\label{eq:equivariancia-autoatencao-posicoes}
+\[
+F(PX)
+=P\mathcal S(S)P^{\mathsf T}PV
+=P F(X).
+\]
+A mesma conclusão vale para
+\href{mecanismo-atencao.pdf#eq:cabecas-mecanismo-atencao}{várias
+cabeças}. Cada cabeça é equivariante, e a
+concatenação e a projeção de saída agem sobre
+as coordenadas de cada linha. Empilhar operações
+equivariantes preserva a propriedade, pois
+\(G(F(PX))=G(PF(X))=PG(F(X))\).
+
+\subsection{O que a simetria torna indistinguível}
+\label{sec:limites-posicoes}
+
+Se \(\pi\) fixa uma posição \(i\), pela
+equivariância temos \(F(PX)_i=F(X)_i\).
+As duas frases iniciais, com os mesmos vetores
+de entrada para cada palavra e sem outras fontes
+de ordem, têm a mesma resposta na posição de
+\emph{ajuda}. Uma leitura que recebe somente essa
+resposta desconhece qual nome veio primeiro.
+O mesmo argumento vale para o vetor de uma
+posição de leitura dedicada que permanece fixa
+enquanto permutamos todo o restante.
+
+A matriz inteira ainda carrega a ordenação
+das próprias linhas. Uma operação posterior que
+selecione índices específicos já usa essa estrutura.
+A limitação demonstrada recai sobre o que uma
+posição fixa pode recuperar por essa regra de
+atenção. Para mudar isso, precisamos dar à regra
+alguma informação que diferencie as posições.
+
+\subsection{Codificação posicional absoluta}
+\label{sec:posicoes-absolutas}
+
+A cada posição \(i\) associemos
+\(p_i\in\R^{d_x}\) e entreguemos às projeções
+o vetor \(x_i+p_i\). Denotemos por \(E\)
+a matriz com linhas \(p_i^{\mathsf T}\).
+Na troca de símbolos em posições fixas,
+a nova entrada da atenção é \(PX+E\).
+Aplicar uma permutação ao par completo
+de conteúdo e posição produz \(PX+PE\).
+Temos \(F(PX+PE)=P F(X+E)\), pela
+equivariância já demonstrada. Para a troca
+apenas de conteúdo, o mesmo argumento
+se aplica às permutações que preservam \(E\).
+O efeito efetivo de \(E\) também depende
+das projeções. Elas podem ignorar as
+coordenadas em que a posição foi inscrita.
+
+Um exemplo mostra como a ordem se torna
+visível. Em três posições, tomemos
+\(x_i=(c_i,0)^{\mathsf T}\) e
+\(p_i=(0,\eta_i)^{\mathsf T}\), com
+\((\eta_1,\eta_2,\eta_3)=(1,2,0)\).
+Uma cabeça escalar pode projetar a segunda
+coordenada para consulta e chave e a primeira
+para valor. No centro, os escores são
+\((2,4,0)\) e a resposta é
+\[
+o_2=\frac{e^2 c_1+e^4 c_2+c_3}{e^2+e^4+1}.
+\]
+Trocar \(c_1\) e \(c_3\) com as posições fixas
+altera \(o_2\) quando \(c_1\ne c_3\).
+Uma tabela de posições aprendida pode fornecer
+os \(p_i\) para os índices que contém.
+Uma fórmula permite calculá-los em outros
+índices e investigar como os vetores mudam
+quando deslocamos a posição.
+
+\subsection{A construção senoidal}
+\label{sec:posicoes-senoidais}
+
+Busquemos uma representação em que avançar \(h\)
+posições seja uma transformação linear que dependa
+somente de \(h\). Em um plano, podemos representar
+a posição \(i\) pela fase de um vetor unitário.
+Se a fase cresce \(\omega\) radianos a cada
+posição, avançar \(h\) posições gira o vetor por
+\(h\omega\). Repetimos a construção em vários
+planos para representar variações em diferentes
+escalas de deslocamento.
+
+Para \(d_x=2m\), reunamos \(m\) pares
+\(u_r(i)\) no vetor \(p_i\), com
+\(r=0,\ldots,m-1\). Usamos a escolha de
+frequências de \citet[seção 3.5]{vaswani-atencao},
+com o cosseno na primeira coordenada do par.
+\[
+\begin{aligned}
+u_r(i)&=
+\begin{pmatrix}
+\cos(\omega_r i)\\
+\sin(\omega_r i)
+\end{pmatrix},\\
+\omega_r&=10000^{-2r/d_x}.
+\end{aligned}
+\]
+A primeira frequência vale \(1\).
+Entre dois pares sucessivos, a frequência
+é multiplicada por \(10000^{-2/d_x}\).
+Assim, frequências menores fazem a mesma
+rotação ao longo de intervalos maiores.
+
+Definamos a rotação
+\[
+R(\theta)=
+\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}.
+\]
+As fórmulas de adição de seno e cosseno dão
+\(u_r(i+h)=R(h\omega_r)u_r(i)\).
+O ângulo entre dois vetores de um mesmo par
+determina seu produto interno. Somando sobre
+os planos, obtemos
+
+\phantomsection
+\label{eq:senoidais-posicoes}
+\[
+\begin{aligned}
+p_i^{\mathsf T}p_j
+&=\sum_{r=0}^{m-1}\cos\!\bigl(\omega_r(j-i)\bigr),\\
+\lVert p_i\rVert^2&=m .
+\end{aligned}
+\]
+O produto interno puro é par em \(j-i\).
+O par seno--cosseno admite a rotação orientada,
+embora esse produto particular retenha apenas
+o cosseno da diferença. Na atenção com
+\(x_i+p_i\), os escores também contêm
+termos mistos de conteúdo e posição e as
+projeções podem combinar os pares. Esses
+escores em geral dependem de \(i\) e \(j\)
+separadamente. A fórmula senoidal estende a
+codificação a qualquer índice inteiro.
+O desempenho em comprimentos extrapolados
+depende do que o modelo aprendeu a fazer
+com esses vetores.
+
+\subsection{Representações posicionais relativas}
+\label{sec:posicoes-relativas}
+
+Para ler a palavra imediatamente anterior,
+o par \((i,j)\) precisa carregar a mesma
+informação sempre que \(j=i-1\).
+Podemos tornar explícito esse requisito usando
+o deslocamento orientado \(\delta=j-i\).
+Um viés finito \(b_\delta\) acrescentado
+ao escore produz
+\[
+s_{ij}=\beta q_i^{\mathsf T}k_j+b_{j-i}.
+\]
+Com \(b_{-1}>b_{+1}\), por exemplo, o viés
+favorece o vizinho anterior sobre o seguinte
+quando seus escores de conteúdo coincidem.
+A regra é a mesma após mudar simultaneamente
+a origem dos índices das duas posições.
+
+Em vez de um escalar, podemos associar a cada
+deslocamento um vetor que interaja com a
+consulta. Na construção de
+\citet[seções 3.1 e 3.2]{shaw-posicoes},
+um inteiro \(L\geq 0\) limita o deslocamento
+por meio de \(c(\delta)=\max(-L,\min(L,\delta))\).
+Os vetores \(r_{c(\delta)}^K\in\R^{d_k}\)
+e \(r_{c(\delta)}^V\in\R^{d_v}\) entram,
+respectivamente, no escore e na resposta.
+\[
+\begin{aligned}
+s_{ij}
+  &=\beta q_i^{\mathsf T}(k_j+r^K_{c(j-i)}),\\
+o_i
+  &=\sum_{j=1}^{n} a_{ij}(v_j+r^V_{c(j-i)}).
+\end{aligned}
+\]
+Os \(a_{ij}\) vêm da softmax dos novos escores.
+O termo com \(r^K\) permite que consultas
+diferentes respondam de formas distintas ao
+mesmo deslocamento. O termo com \(r^V\)
+leva informação sobre o par à saída.
+O truncamento limita a tabela a \(2L+1\)
+entradas por tipo de vetor e reúne, de cada
+lado, os deslocamentos que atingem o limite.
+
+\subsection{RoPE e a posição relativa por rotações}
+\label{sec:rope-posicoes}
+
+Outra maneira de fazer o escore depender
+do deslocamento é mudar a orientação da
+consulta e da chave preservando suas normas.
+Essa é a construção do RoPE
+(\emph{Rotary Position Embedding}) de
+\citet[seção 3.2]{su-roformer}. Para
+\(d_k=2m_k\), escolhamos uma frequência
+\(\omega_r=10000^{-2r/d_k}\) por par
+de coordenadas, com \(0\leq r<m_k\).
+Em cada plano, a posição \(t\) age
+por \(R(t\omega_r)\). Escrevamos
+\[
+R_t=\operatorname{diag}
+ \bigl(R(t\omega_0),\ldots,R(t\omega_{m_k-1})\bigr).
+\]
+A composição de duas rotações no mesmo
+plano soma os ângulos. Logo
+\(R_a R_b=R_{a+b}\) e \(R_t^{\mathsf T}=R_{-t}\).
+Ao transformar as consultas em \(R_i q_i\)
+e as chaves em \(R_j k_j\), o produto interno
+fica
+
+\phantomsection
+\label{eq:rope-relativo-posicoes}
+\[
+\begin{aligned}
+(R_i q_i)^{\mathsf T}(R_j k_j)
+&=q_i^{\mathsf T}R_i^{\mathsf T}R_j k_j\\
+&=q_i^{\mathsf T}R_{j-i} k_j.
+\end{aligned}
+\]
+O escore é esse produto multiplicado por
+\(\beta\). A dependência explícita de posição
+vem de \(j-i\), embora cada rotação seja
+calculada a partir de um único índice.
+Os valores \(v_j\) são usados diretamente.
+
+Para ver o efeito do sinal do deslocamento,
+tomemos um único par e escrevamos
+\(\phi=\omega_r(j-i)\).
+\[
+\begin{aligned}
+q^{\mathsf T}R(\phi)k
+={}& (q_1 k_1+q_2 k_2)\cos\phi\\
+ &+(q_2 k_1-q_1 k_2)\sin\phi .
+\end{aligned}
+\]
+Com \(q=(1,0)^{\mathsf T}\) e
+\(k=(0,1)^{\mathsf T}\), obtemos
+\(-\sin\phi\), que distingue os sinais de
+\(\phi\) quando o seno é diferente de zero.
+Com \(q=k=(1,0)^{\mathsf T}\), obtemos
+\(\cos\phi\), que oscila com a distância.
+A estrutura rotacional permite distinguir
+deslocamentos e mantém
+\(\lvert q_i^{\mathsf T}R_{j-i}k_j\rvert
+\leq\lVert q_i\rVert\lVert k_j\rVert\).
+Para proibir a leitura de certas chaves,
+precisamos de uma condição sobre os pares
+que de fato entram na softmax.
+
+\subsection{Máscaras como restrições do suporte}
+\label{sec:mascaras-posicoes}
+
+Seja \(J_i\subseteq\{1,\ldots,n\}\)
+o conjunto de chaves permitidas para \(i\).
+Uma máscara aditiva \(M\) vale \(0\) para
+\(j\in J_i\) e \(-\infty\) para \(j\notin J_i\).
+Para escores reais e \(J_i\) não vazio,
+a aplicação da softmax a \(S+M\) dá
+
+\phantomsection
+\label{eq:softmax-mascarada-posicoes}
+\[
+a^M_{ij}=
+\begin{cases}
+\dfrac{\exp(s_{ij})}
+ {\sum_{\ell\in J_i}\exp(s_{i\ell})},
+ & j\in J_i,\\[5pt]
+0, & j\notin J_i .
+\end{cases}
+\]
+Cada linha continua sendo uma distribuição.
+Calcular primeiro os pesos da atenção
+completa e fazê-los zero nos pares
+proibidos deixaria na linha apenas a massa
+que ela atribuía a \(J_i\). A renormalização
+nessa região recupera a fórmula mascarada.
+
+Para avaliar as exponenciais de modo
+estável, podemos subtrair
+\(\max_{\ell\in J_i}s_{i\ell}\) dos escores
+permitidos. Quando \(J_i=\varnothing\),
+todos os termos da fórmula com \(S+M\)
+têm exponencial zero e o normalizador é zero.
+É preciso excluir essa consulta do cálculo
+ou definir uma saída por convenção, por
+exemplo um vetor nulo. Essa convenção
+adicional pode ser necessária ao combinar
+a máscara causal com uma máscara de
+preenchimento em sequências de tamanhos distintos.
+
+\subsection{Atenção causal}
+\label{sec:causal-posicoes}
+
+Para uma previsão feita na posição \(i\)
+a partir de entradas disponíveis até \(i\),
+escolhemos \(J_i=\{1,\ldots,i\}\).
+A matriz de pares permitidos é triangular
+inferior com diagonal, na convenção em que
+linhas são consultas e colunas são chaves.
+Para \(n=3\), o indicador de permissão é
+\[
+\bigl(\mathbf{1}_{\{j\leq i\}}\bigr)_{ij}
+=
+\begin{pmatrix}
+1&0&0\\
+1&1&0\\
+1&1&1
+\end{pmatrix}.
+\]
+A resposta \(o_i\) depende da consulta
+formada em \(i\) e das chaves e valores
+até \(i\). Duas entradas com o mesmo
+prefixo até \(i\) produzem, portanto,
+a mesma resposta nessa posição.
+Se as representações de entrada de uma
+camada dependem somente de seus prefixos,
+cada \(j\leq i\) traz informação apenas
+de índices até \(j\) e, em particular,
+até \(i\). Por indução, empilhar camadas
+com essa máscara e operações que agem
+separadamente em cada linha preserva
+a dependência exclusiva do prefixo.
+
+Na predição do próximo símbolo,
+a saída da posição \(i\) é usada para
+predizer o símbolo de \(i+1\).
+A inclusão da diagonal permite usar
+o próprio símbolo de \(i\).
+Durante o treinamento, mesmo quando
+a sequência inteira está disponível
+para calcular as respostas em conjunto,
+a máscara mantém cada previsão restrita
+ao prefixo disponível. A autoatenção
+do decodificador em
+\citet[seção 3.2.3]{vaswani-atencao}
+emprega essa restrição.
+
+\subsection{Interação entre máscaras e simetrias}
+\label{sec:simetrias-mascaras-posicoes}
+
+Voltemos ao caso das projeções sem posição
+e escrevamos \(F_M\) para a atenção com
+máscara \(M\). Ao mover as entradas por \(P\),
+podemos mover também as conexões. A
+máscara transformada é \(PMP^{\mathsf T}\),
+onde esse símbolo denota reindexar as
+entradas, inclusive as que valem \(-\infty\).
+As chaves permitidas da nova linha \(i\)
+são \(\pi(J_{\pi^{-1}(i)})\).
+Reindexar essa soma na softmax mascarada
+dá os mesmos pesos com as linhas e colunas
+permutadas. Como os valores se tornam \(PV\),
+segue que
+
+\phantomsection
+\label{eq:equivariancia-mascara-posicoes}
+\[
+F_{PMP^{\mathsf T}}(PX)=P F_M(X).
+\]
+
+Se mantivermos a máscara fixa, essa
+identidade garante a equivariância
+para \(P\) com \(PMP^{\mathsf T}=M\).
+Esse conjunto de permutações, chamado
+de estabilizador de \(M\), é um
+subgrupo de \(S_n\). Na máscara causal,
+a linha \(i\) tem exatamente \(i\)
+conexões permitidas. Reordenar colunas
+preserva a contagem de cada linha. Se
+a máscara continuar igual, a nova
+linha \(i\) deve vir de uma linha
+com a mesma contagem, isto é, dela
+própria. Assim, somente a identidade
+preserva a máscara causal fixa. Uma
+mudança no suporte altera a matriz de
+pesos, pois os escores finitos têm pesos
+positivos em todos os pares permitidos.
+As saídas ainda podem coincidir em casos
+degenerados, como quando todos os valores
+são iguais. A prova sobre a máscara
+estabelece uma propriedade das conexões.
+
+Mudar a origem dos índices em um mesmo
+conjunto de posições preserva \(j-i\) e
+a condição \(j\leq i\). Por isso, tanto
+um termo relativo quanto a máscara causal
+conservam seus efeitos sob essa mudança de
+rótulos. A permutação de símbolos em
+posições fixas, por sua vez, pode modificar
+os deslocamentos entre conteúdos e quais
+deles são acessíveis a cada consulta.
+
+Façamos a comparação em três posições
+com símbolos \(A,B,C\) de valores
+\(0,3,9\). Para fixar os escores, usemos
+os três vetores canônicos como conteúdo,
+\(W_Q=I_3\), \(W_K=\sqrt{3}\ln(2)I_3\)
+e \(W_V=(0,3,9)^{\mathsf T}\).
+Com \(d_k=3\), temos
+\(s_{ij}=\ln 2\) se \(i=j\) e \(s_{ij}=0\)
+caso contrário, em qualquer ordem desses
+três símbolos. A exponencial dá massa
+\(2\) à diagonal e \(1\) aos demais
+pares, antes da restrição e da normalização.
+Na ordem \(A,B,C\), o vetor causal de
+saídas é \(O=(0,2,21/4)^{\mathsf T}\).
+Se invertermos os símbolos, o rearranjo
+esperado para uma operação equivariante é
+\(P O=(21/4,2,0)^{\mathsf T}\).
+
+\hypertarget{lab-simetrias-posicoes}{\textbf{Bancada web.}
+Troque a ordem dos símbolos e compare os
+pesos das duas matrizes. Procure o que muda
+quando apenas os símbolos se deslocam e
+quando as conexões da máscara se deslocam
+com eles. O teste de equivariância compara
+a saída recalculada com a mesma permutação
+da saída original.}
+
+Para a inversão \(A,B,C\mapsto C,B,A\),
+a comparação exata é a seguinte.
+As saídas estão na ordem \(C,B,A\).
+
+\hypertarget{saidas-simetrias-posicoes}{
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+Máscara & Recalculada & Permutada\\
+\hline
+Ausente & \((\tfrac{21}{4},\tfrac{15}{4},3)\) & \((\tfrac{21}{4},\tfrac{15}{4},3)\)\\
+Causal fixa & \((9,5,3)\) & \((\tfrac{21}{4},2,0)\)\\
+Causal transportada & \((\tfrac{21}{4},2,0)\) & \((\tfrac{21}{4},2,0)\)
+\end{tabular}
+\end{center}
+}
+
+A primeira linha da atenção causal fixa lê,
+na inversão, somente o símbolo \(C\), de
+valor \(9\). Se transportamos as conexões,
+esse símbolo conserva o acesso aos três
+valores que tinha antes da troca e sua
+saída continua \(21/4\).
+Essa distinção entre mover o conteúdo e
+mover a estrutura explica como uma leitura
+pode respeitar o prefixo ou usar a posição
+relativa. O próximo capítulo examinará como
+essas leituras entram na arquitetura completa.

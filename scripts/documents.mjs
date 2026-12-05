@@ -202,5 +202,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 25 · Mecanismo de atenção', entry: 'sec:mecanismo-atencao',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'memoria-atencao.html', previousLabel: 'A equivalência entre memória associativa e atenção',
+    next: 'simetrias-posicoes.html', nextLabel: 'Simetrias, posições e estrutura sequencial',
+  }),
+  Object.freeze({
+    id: 'simetrias-posicoes', source: 'simetrias-posicoes.tex',
+    html: 'simetrias-posicoes.html', pdf: 'simetrias-posicoes.pdf',
+    scripts: Object.freeze(['position-symmetry.js', 'position-symmetry-lab.js']),
+    label: 'Capítulo 26 · Simetrias, posições e estrutura sequencial', entry: 'sec:simetrias-posicoes',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'mecanismo-atencao.html', previousLabel: 'O mecanismo de atenção',
   }),
 ]);

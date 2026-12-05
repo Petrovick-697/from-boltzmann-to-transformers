@@ -247,7 +247,15 @@
     {"from": "mecanismo-atencao.html#sec:exemplo-escala-mecanismo-atencao", "to": "combinatoria.html#prop:coeficientes-ocupacao", "kind": "aplicação"},
     {"from": "mecanismo-atencao.html#lab-escala-atencao", "to": "mecanismo-atencao.html#eq:saturacao-mecanismo-atencao", "kind": "aplicação"},
     {"from": "mecanismo-atencao.html#sec:jacobiana-mecanismo-atencao", "to": "memoria-atencao.html#eq:jacobiana-atencao", "kind": "lógica"},
-    {"from": "mecanismo-atencao.html#sec:derivadas-mecanismo-atencao", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica"}
+    {"from": "mecanismo-atencao.html#sec:derivadas-mecanismo-atencao", "to": "redes-neurais.html#sec:backpropagation", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#sec:simetrias-posicoes", "to": "mecanismo-atencao.html#eq:matriz-mecanismo-atencao", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#sec:equivariancia-autoatencao-posicoes", "to": "mecanismo-atencao.html#eq:cabecas-mecanismo-atencao", "kind": "aprofundamento"},
+    {"from": "simetrias-posicoes.html#sec:limites-posicoes", "to": "simetrias-posicoes.html#eq:equivariancia-autoatencao-posicoes", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#sec:posicoes-absolutas", "to": "simetrias-posicoes.html#sec:limites-posicoes", "kind": "motivação"},
+    {"from": "simetrias-posicoes.html#sec:rope-posicoes", "to": "simetrias-posicoes.html#sec:posicoes-senoidais", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#sec:causal-posicoes", "to": "simetrias-posicoes.html#eq:softmax-mascarada-posicoes", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#sec:simetrias-mascaras-posicoes", "to": "simetrias-posicoes.html#sec:matrizes-permutacao-posicoes", "kind": "lógica"},
+    {"from": "simetrias-posicoes.html#lab-simetrias-posicoes", "to": "simetrias-posicoes.html#eq:equivariancia-mascara-posicoes", "kind": "aplicação"}
   ],
   "pending": []
 }
