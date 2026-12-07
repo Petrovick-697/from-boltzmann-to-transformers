@@ -195,15 +195,20 @@
 .plot-legend .liouville-legend-partition { height:0; border-top:2px dashed var(--ink) }
 .liouville-chart [data-phase-axis="q"] { right:0; top:43% }
 .liouville-chart [data-phase-axis="p"] { left:54%; top:4% }
+.microcanonical-controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.microcanonical-controls > div { display:grid; gap:4px }
 .microcanonical-chart { max-width:640px; margin:0 auto }
 .microcanonical-chart svg { display:block; width:100%; height:auto }
+.microcanonical-axis-caption { text-align:center; font-size:15px }
 .microcanonical-axes,.microcanonical-mean,[data-microcanonical-profile] { fill:none; vector-effect:non-scaling-stroke }
 .microcanonical-axes { stroke:var(--line); stroke-width:1 }
 .microcanonical-mean { stroke:var(--ink); stroke-width:1.5; stroke-dasharray:5 4 }
 [data-microcanonical-profile] { stroke:var(--accent); stroke-width:2.2 }
 [data-microcanonical-mode-dot] { fill:var(--accent); stroke:var(--paper); stroke-width:1; vector-effect:non-scaling-stroke }
 .microcanonical-labels { fill:var(--muted); font-size:18px; text-anchor:middle }
-[data-microcanonical-count] { display:block; white-space:nowrap }
+[data-microcanonical-count-a],[data-microcanonical-count-b] { display:block; white-space:nowrap }
+[data-microcanonical-spread] { fill:var(--accent-soft) }
+.microcanonical-legend-spread { background:var(--accent-soft) }
 .canonical-finite rect { fill:var(--accent-soft); stroke:var(--accent); vector-effect:non-scaling-stroke }
 .canonical-limit rect { fill:none; stroke:var(--ink); stroke-dasharray:4 3; vector-effect:non-scaling-stroke }
 .canonical-limit-key { border:1px dashed var(--ink) }
@@ -345,7 +350,7 @@
   .fluctuations-plot { padding:20px 24px }
   .phase-comparison { grid-template-columns:minmax(0,1fr); gap:16px }
   .plot-legend { font-size:14px }
-  .monte-carlo-controls,.monte-carlo-visual,.neural-controls { grid-template-columns:minmax(0,1fr) }
+  .monte-carlo-controls,.monte-carlo-visual,.microcanonical-controls,.neural-controls { grid-template-columns:minmax(0,1fr) }
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }
   .hopfield-setup { padding:16px }
   .hopfield-summary { grid-template-columns:minmax(0,1fr) }

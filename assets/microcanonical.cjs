@@ -1,4 +1,4 @@
-/* Partilha microcanônica entre dois gases ideais com N_B = 3 N_A. */
+/* Partilha microcanônica entre dois gases ideais. */
 (function (root, factory) {
   const model = factory();
   if (typeof module === 'object' && module.exports) module.exports = model;
@@ -7,12 +7,16 @@
   'use strict';
   const min = 1;
   const max = 32;
+  const maxB = 3 * max;
 
-  function frame(particlesA) {
+  function frame(particlesA, countB) {
     if (!Number.isInteger(particlesA) || particlesA < min || particlesA > max) {
       throw new RangeError('O número de partículas de A deve estar no intervalo da bancada.');
     }
-    const particlesB = 3 * particlesA;
+    const particlesB = countB === undefined ? 3 * particlesA : countB;
+    if (!Number.isInteger(particlesB) || particlesB < min || particlesB > maxB) {
+      throw new RangeError('O número de partículas de B deve estar no intervalo da bancada.');
+    }
     const a = 3 * particlesA / 2;
     const b = 3 * particlesB / 2;
     const mode = (a - 1) / (a + b - 2);
@@ -32,5 +36,5 @@
     return Object.freeze({ particlesA, particlesB, mode, mean, variance, profile });
   }
 
-  return Object.freeze({ min, max, frame });
+  return Object.freeze({ min, max, maxB, frame });
 });

@@ -1,13 +1,20 @@
 <div data-microcanonical-interactive hidden>
-<div class="fluctuations-controls">
-<label for="microcanonical-particles">Partículas do gás A <span data-microcanonical-count aria-hidden="true"></span></label>
+<div class="fluctuations-controls microcanonical-controls">
+<div>
+<label for="microcanonical-particles">Partículas do gás A <span data-microcanonical-count-a aria-hidden="true"></span></label>
 <input type="range" id="microcanonical-particles" min="1" max="32" value="1">
+</div>
+<div>
+<label for="microcanonical-particles-b">Partículas do gás B <span data-microcanonical-count-b aria-hidden="true"></span></label>
+<input type="range" id="microcanonical-particles-b" min="1" max="96" value="3">
+</div>
 </div>
 <figure class="fluctuations-plot">
 <div class="microcanonical-chart">
-<svg viewBox="0 0 420 182" role="img" aria-label="Densidade relativa da fração de energia do gás A, com marcadores de moda e média">
+<svg viewBox="0 0 420 182" role="img" aria-label="Densidade relativa da fração de energia do gás A. A faixa marca um desvio padrão de cada lado da média.">
+<rect y="16" height="130" data-microcanonical-spread></rect>
 <path class="microcanonical-axes" d="M28 16V146H402 M28 16H402 M28 146v6 M121.5 146v6 M215 146v6 M308.5 146v6 M402 146v6"></path>
-<line x1="121.5" x2="121.5" y1="16" y2="146" class="microcanonical-mean"></line>
+<line y1="16" y2="146" class="microcanonical-mean" data-microcanonical-mean-line></line>
 <path data-microcanonical-profile></path>
 <circle data-microcanonical-mode-dot cy="16" r="5"></circle>
 <g class="microcanonical-labels">
@@ -20,16 +27,18 @@
 <text x="402" y="172">1</text>
 </g>
 </svg>
+<div class="microcanonical-axis-caption" data-microcanonical-variable></div>
 </div>
 <figcaption class="plot-legend">
 <span><i class="entropy-legend-point" aria-hidden="true"></i> Moda</span>
 <span><i class="legend-mean" aria-hidden="true"></i> Média</span>
+<span><i class="microcanonical-legend-spread" aria-hidden="true"></i> Um desvio padrão de cada lado</span>
 </figcaption>
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
 <dl>
 <div><dt>Partículas dos dois gases</dt><dd data-microcanonical-particles-actual></dd></div>
-<div><dt>Fração mais provável</dt><dd data-microcanonical-mode></dd></div>
+<div><dt>Moda da densidade</dt><dd data-microcanonical-mode></dd></div>
 <div><dt>Fração média</dt><dd data-microcanonical-mean></dd></div>
 <div><dt>Variância da fração</dt><dd data-microcanonical-variance></dd></div>
 </dl>
