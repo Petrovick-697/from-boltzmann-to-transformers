@@ -5,8 +5,12 @@
 <input id="phase-time" type="range" min="0" value="0">
 </div>
 <figure class="fluctuations-plot phase-plot">
+<div class="phase-comparison">
+<div>
+<p class="phase-view-label">Na medição</p>
 <div class="phase-chart">
-<svg viewBox="-2.25 -2.25 4.5 4.5" role="img" aria-label="Plano de fases do oscilador com uma trajetória circular e o contorno da densidade gaussiana">
+<svg viewBox="-2.25 -2.25 4.5 4.5" role="img" aria-label="Plano no instante da medição. O semiplano de posição positiva está sombreado.">
+<rect x="0" y="-2.25" width="2.25" height="4.5" data-phase-event></rect>
 <path data-phase-axes d="M-2.1 0H2.1 M0-2.1V2.1"></path>
 <circle data-phase-orbit cx="0" cy="0"></circle>
 <ellipse data-phase-contour></ellipse>
@@ -17,7 +21,30 @@
 <span data-phase-axis="q" aria-hidden="true"></span>
 <span data-phase-axis="p" aria-hidden="true"></span>
 </div>
+</div>
+<div>
+<p class="phase-view-label">Na preparação</p>
+<div class="phase-chart">
+<svg viewBox="-2.25 -2.25 4.5 4.5" role="img" aria-label="Plano de estados iniciais. O sombreado acompanha os estados que terminam à direita no instante selecionado.">
+<defs>
+<clipPath id="phase-preimage-window"><rect x="-2.25" y="-2.25" width="4.5" height="4.5"></rect></clipPath>
+</defs>
+<g clip-path="url(#phase-preimage-window)">
+<g data-phase-preimage>
+<rect x="0" y="-4" width="4" height="8" data-phase-event></rect>
+<path d="M0-4V4" data-phase-event-boundary></path>
+</g>
+</g>
+<path data-phase-axes d="M-2.1 0H2.1 M0-2.1V2.1"></path>
+<ellipse data-phase-initial></ellipse>
+</svg>
+<span data-phase-axis="q0" aria-hidden="true"></span>
+<span data-phase-axis="p0" aria-hidden="true"></span>
+</div>
+</div>
+</div>
 <figcaption class="plot-legend">
+<span><i class="phase-legend-event" aria-hidden="true"></i> Região do evento</span>
 <span><i class="legend-mean" aria-hidden="true"></i> Contorno inicial</span>
 <span><i class="phase-legend-density" aria-hidden="true"></i> Contorno transportado</span>
 <span><i class="phase-legend-state" aria-hidden="true"></i> Estado marcado</span>
@@ -26,11 +53,12 @@
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
 <dl>
+<div><dt>Probabilidade à direita</dt><dd data-phase-right-probability></dd></div>
 <div><dt>Estado marcado</dt><dd data-phase-point></dd></div>
 <div><dt>Centro da distribuição</dt><dd data-phase-center></dd></div>
 <div><dt>Energia do estado marcado</dt><dd data-phase-energy></dd></div>
 <div><dt>Variância da posição</dt><dd data-phase-variance></dd></div>
-<div class="phase-covariance"><dt>Covariância de posição e momento</dt><dd data-phase-covariance></dd></div>
+<div><dt>Covariância de posição e momento</dt><dd data-phase-covariance></dd></div>
 </dl>
 </div>
 </div>

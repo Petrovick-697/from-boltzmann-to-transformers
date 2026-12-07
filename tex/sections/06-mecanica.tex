@@ -51,7 +51,7 @@ Como a derivada de \(\dot q^2+\omega^2q^2\) é zero ao
 longo de qualquer solução, a diferença teria
 \(q=\dot q=0\) em todos os instantes. O primeiro dado
 fixa o termo em cosseno, e o segundo fixa o termo
-em seno \citep[seções 21-2 a 21-4]{feynman-oscilador}.
+em seno \citep[seção 21-2]{feynman-oscilador}.
 
 O \emph{estado mecânico} reúne as informações que,
 fixados o modelo e o instante de partida, determinam
@@ -101,8 +101,9 @@ Para a forma cinética acima, \(p=M(q)v\). A
 positividade de \(M(q)\) garante a inversão
 \(v=M(q)^{-1}p\) em cada configuração. Na mola,
 \(p=m\dot q\). No pêndulo, encontramos
-\(p_\theta=m\ell^2\dot\theta\), o momento angular
-em torno do suporte no plano do movimento. O produto
+\(p_\theta=m\ell^2\dot\theta\), a componente do momento
+angular em torno do suporte ao longo do eixo perpendicular
+ao plano, orientado pelo aumento de \(\theta\). O produto
 \(p_i v_i\) tem unidade de energia, mesmo quando
 \(q_i\) é um ângulo.
 
@@ -139,6 +140,26 @@ periódico, então o espaço inteiro requer a identificação
 de \(\theta\) e \(\theta+2\pi\) para o mesmo momento.
 As contas em coordenadas locais continuam válidas.
 
+A troca de coordenadas feita acima altera também
+os eixos usados para medir volume no espaço de fases.
+Na transformação de \((\tilde q,\tilde p)\) para
+\((q,p)\), vale \(p=(Dq)^{-\top}\tilde p\).
+A derivada tem forma triangular em blocos, pois
+\(q\) depende só de \(\tilde q\). Seus dois blocos
+diagonais são \(Dq\) e \((Dq)^{-\top}\).
+Assim, o fator que amplia o volume em um bloco
+é compensado pelo do outro.
+
+\phantomsection
+\label{eq:volume-canonico-carta}
+\[
+\det(Dq)\det\bigl((Dq)^{-\top}\bigr)=1.
+\]
+É por isso que \(dq\,dp\) representa o mesmo volume
+quando trocamos de carta por essa regra. Ele fornece
+uma referência comum para medir o tamanho de uma
+região antes e depois de a dinâmica deslocá-la.
+
 Uma trajetória em \(\Gamma\) é uma curva \(t\mapsto
 (q(t),p(t))\). Projetando-a sobre as coordenadas \(q\),
 vemos apenas o movimento no espaço das configurações.
@@ -170,8 +191,12 @@ dá a integral de \(L_q\cdot\eta+L_v\cdot\dot\eta\),
 com as derivadas de \(L\) avaliadas na trajetória.
 A regularidade \(C^2\) de \(L\) e da curva de base,
 em um intervalo compacto, permite derivar sob a
-integral. Integrar o
-segundo termo por partes dá
+integral. Queremos reunir os termos que multiplicam
+o mesmo deslocamento \(\eta\). A integração por
+partes transfere a derivada de \(\eta\) para \(L_v\).
+O termo de bordo \([L_v\cdot\eta]_{t_0}^{t_1}\)
+se anula porque os extremos da curva foram fixados.
+A primeira variação nula fica
 \[
 \int_{t_0}^{t_1}\left(L_q-\frac{dL_v}{dt}\right)
 \cdot\eta\,dt=0 .
@@ -191,8 +216,11 @@ Queremos reescrever também a evolução de \(q_i\)
 usando apenas o estado \((q,p)\).
 
 Se \(p=L_v(q,v,t)\) admite inversa diferenciável
-no domínio considerado, usamos \(v=v(q,p,t)\)
-no lado direito da definição
+no domínio considerado, podemos expressar \(v\)
+como \(v(q,p,t)\). Substituir essa expressão em
+\(L\) faria a regra da cadeia produzir um termo
+\(L_v\cdot dv\). Como \(L_v=p\), o produto \(p\cdot v\)
+fornece o termo que permite cancelá-lo. Definimos
 \[
 H(q,p,t)=p\cdot v-L(q,v,t).
 \]
@@ -203,10 +231,20 @@ teorema da função inversa. No caso \(L=T-V\) acima,
 a inversa em \(v\) existe em toda a carta e
 \(H=\frac12p^\top M(q)^{-1}p+V(q,t)\).
 Como \(p=M(q)v\), esse valor é \(T+V\) expresso
-nas novas variáveis.
+nas novas variáveis. Para essa lagrangiana, também
+podemos recuperar \(H\) maximizando
+\(p\cdot v-L(q,v,t)\) sobre as velocidades, com
+\(q,p,t\) fixos. A condição de máximo é
+\(p-L_v=0\), e a Hessiana \(-M(q)\) é negativa
+definida. Pelo
+\href{variacional.pdf#prop:criterios-variacionais}{critério de
+curvatura}, o valor no ponto estacionário é o
+máximo global único.
 
-O termo \(p\cdot v\) aparece para cancelar a
-diferenciação indireta de \(v(q,p,t)\). De fato,
+O cancelamento fica explícito no diferencial.
+
+\phantomsection
+\label{eq:diferencial-hamiltoniano}
 \[
 \begin{aligned}
 dH={}&v\cdot dp-L_q\cdot dq-L_t\,dt\\
@@ -272,14 +310,13 @@ aberta do espaço de fases em coordenadas canônicas.
 Então \(J\nabla H\) é de classe \(C^1\) e é
 localmente lipschitziano. O teorema de existência e
 unicidade de equações diferenciais ordinárias dá uma
-solução local para cada estado inicial. Para um
-tempo \(t\), escreva
+solução em um intervalo maximal \(I(z_0)\) que contém
+zero. Para um tempo \(t\), o mapa só é definido em
+\(D_t=\{z_0:t\in I(z_0)\}\).
 \[
 \Phi_t(z_0)=z(t)\quad\text{com}\quad z(0)=z_0 .
 \]
-A aplicação vale para os estados iniciais cujas soluções
-existem até \(t\). A família dessas aplicações é o
-\emph{fluxo hamiltoniano}.
+A família dessas aplicações é o \emph{fluxo hamiltoniano}.
 
 Como a equação é autônoma, deslocar a origem do tempo
 preserva a equação. Assim, a curva \(u\mapsto z(s+u)\)
@@ -288,12 +325,14 @@ A unicidade implica, onde as aplicações estão definidas,
 \[
 \Phi_{t+s}=\Phi_t\circ\Phi_s,\qquad \Phi_0=\mathrm{id}.
 \]
-Em particular, \(\Phi_{-t}\) inverte \(\Phi_t\) entre
-seu domínio e sua imagem. A dependência diferenciável
-em relação ao estado inicial, para campos de classe
-\(C^1\), torna essas aplicações difeomorfismos entre
-os domínios abertos correspondentes
-\citep[capítulos 2 e 6]{teschl-edo}.
+Partindo de um estado em \(D_t\), a curva que chega a
+\(\Phi_t(z_0)\) pode ser percorrida de volta. Partindo
+de um estado em \(D_{-t}\), seguir a trajetória para
+trás produz, pelo mesmo argumento, um ponto de \(D_t\).
+Logo \(\Phi_t:D_t\to D_{-t}\) é invertida por
+\(\Phi_{-t}\). Os domínios são abertos, e ambas as
+aplicações são de classe \(C^1\) no estado inicial
+\citep[seções 2.4 e 6.2]{teschl-edo}.
 Quando uma solução existe para todos os tempos,
 podemos aplicar a regra sem interromper a trajetória.
 A existência local por si só não garante isso.
@@ -346,6 +385,15 @@ Para a classe \(L=T-V\) desenvolvida aqui, \(H\)
 externamente e dependente do tempo pode dar
 \(\partial H/\partial t\ne0\).
 
+Conservar \(H\) restringe a trajetória a um nível.
+Esse nível pode se estender ao infinito. Por exemplo,
+para o hamiltoniano adimensional \(H(q,p)=q^2p\),
+a equação \(\dot q=q^2\) dá
+\(q(t)=q_0/(1-q_0t)\) quando \(q_0>0\).
+A trajetória escapa para infinito em tempo finito
+ao longo de um nível de \(H\). Na mola, a rotação
+explícita assegura a existência para todos os tempos.
+
 Na mola, definamos a escala de energia
 \(E_a=\frac12 m\omega^2a^2\), com unidade de energia.
 Então
@@ -372,7 +420,7 @@ preparação forneça uma medida de probabilidade
 borelianos como eventos. É um
 \href{probabilidade.pdf#def:espaco-probabilidade}{espaço de probabilidade}
 em que os resultados são estados iniciais.
-Em coordenadas numa região de \(\R^{2d}\), se a
+Em coordenadas canônicas numa região de \(\R^{2d}\), se a
 medida tem densidade \(\rho_0\) com respeito ao
 volume \(dz=dq\,dp\), então
 \[
@@ -384,8 +432,12 @@ volume \(dz=dq\,dp\), então
 A probabilidade pertence à região \(B\). O valor da
 densidade tem unidade de inverso do volume de fases
 e quantifica massa por unidade desse volume.
-Ao mudar as escalas de \(q\) e \(p\), muda também a
-densidade numérica que representa a mesma lei.
+No oscilador, \(dq\,dp=m\omega a^2\,dQ\,dP\).
+A densidade com respeito a \(dQ\,dP\) é
+\(m\omega a^2\) vezes a densidade com respeito
+a \(dq\,dp\), avaliada no ponto correspondente.
+O fator compensa a mudança da unidade de volume
+na integral de probabilidade.
 
 A existência de uma densidade é uma hipótese sobre
 a preparação. Um estado inicial conhecido exatamente
@@ -394,7 +446,10 @@ dá uma medida pontual. Ela atribui massa um a um
 uma preparação de energia conhecida exatamente
 também pode distribuir probabilidade sobre uma
 curva de área zero. Ambas são leis de probabilidade
-mesmo sem densidade em relação ao volume do plano.
+singulares em relação ao volume do plano. A
+\href{microcanonico.pdf#sec:superficies-energia}{passagem
+de uma faixa de energias à energia exata} tratará
+da escolha de uma lei sobre essa superfície.
 
 Para construir um exemplo com densidade, usemos
 as coordenadas adimensionais \((Q,P)\) e uma
@@ -409,6 +464,18 @@ gaussianas unidimensionais,
 Seu máximo está em \((1,0)\). Os níveis de densidade
 são elipses, pois o expoente depende de uma soma
 ponderada de quadrados em torno desse centro.
+O contorno que usaremos é \(4(Q-1)^2+16P^2=4\).
+Nas coordenadas normais padrão \(X=2(Q-1)\) e
+\(Y=4P\), seu interior é o disco \(X^2+Y^2<4\).
+A densidade conjunta nesse plano é
+\((2\pi)^{-1}e^{-(X^2+Y^2)/2}\). Em coordenadas
+polares, a integral angular cancela \(2\pi\)
+e o fator de área \(r\) dá a massa
+\[
+\int_0^2 r e^{-r^2/2}\,dr=1-e^{-2}.
+\]
+A figura acompanha esse contorno, que encerra
+cerca de \(86{,}5\%\) da probabilidade total.
 A lei da preparação atribui pesos aos estados
 iniciais. A equação de Hamilton dirá para onde
 cada um deles se move.
@@ -451,19 +518,23 @@ dos estados aos quais ela é aplicada.
 \subsection{Evolução temporal de uma distribuição}
 \label{sec:transporte-fases}
 
-Fixe um tempo \(t\) para o qual o fluxo esteja
-definido sobre os estados iniciais com
-probabilidade um. Para saber se o estado final
+Fixe um tempo \(t\) com \(\mu_0(D_t)=1\).
+Para saber se o estado final
 pertence a \(B\), podemos perguntar quais estados
 iniciais chegam a \(B\). Se \(Z_0\) tem lei \(\mu_0\)
 e \(Z_t=\Phi_t(Z_0)\), sua lei é
+
+\phantomsection
+\label{eq:medida-imagem-fases}
 \[
 \begin{aligned}
 \mu_t(B)&=\Prob(Z_t\in B)\\
         &=\mu_0\bigl(\Phi_t^{-1}(B)\bigr).
 \end{aligned}
 \]
-Aqui \(\Phi_t^{-1}(B)\) é a preimagem de \(B\).
+Aqui \(\Phi_t^{-1}(B)\) é a preimagem de \(B\) em
+\(D_t\). No fluxo autônomo, ela também pode ser
+escrita \(\Phi_{-t}(B\cap D_{-t})\).
 É a construção da
 \href{flutuacoes.pdf#def:lei}{medida imagem},
 agora de um espaço de fases em si mesmo. Escrevemos
@@ -478,12 +549,22 @@ começa nos indicadores dos eventos e passa a funções
 simples. A convergência monótona estende a identidade
 às partes positiva e negativa de um observável integrável.
 Assim, podemos calcular a leitura média acompanhando
-os estados iniciais até o instante desejado.
+os estados iniciais até o instante desejado. Nesse
+transporte, cada estado inicial determina um estado
+final. Na
+\href{monte-carlo.pdf#sec:dinamicas-amostragem}{comparação
+com uma dinâmica estocástica}, um estado inicial
+determina uma lei de possíveis estados finais.
 
-Se \(\mu_0\) tem densidade e \(\Phi_t\) é um
-difeomorfismo entre o domínio aberto do fluxo e
-sua imagem, a regra de transporte dá a densidade
-na imagem por mudança de variáveis
+Se \(\mu_0\) tem densidade, a lei final é calculada
+integrando \(\rho_0\) na preimagem de cada região.
+Ao usar a coordenada final \(z=\Phi_t(z_0)\) como
+variável de integração, cada região em \(z\) recebe
+o fator de volume do mapa de volta a \(z_0\).
+A densidade em \(D_{-t}\) é, portanto,
+
+\phantomsection
+\label{eq:transporte-densidade-fases}
 \[
 \begin{aligned}
 \rho_t(z)
@@ -491,15 +572,14 @@ na imagem por mudança de variáveis
       \left|\det D\Phi_{-t}(z)\right| .
 \end{aligned}
 \]
-De fato, \(\mu_t(B)\) é a integral de \(\rho_0\)
-na preimagem de \(B\). Ao mudar a variável inicial
-para \(z=\Phi_t(z_0)\), aparece o determinante da
-derivada da aplicação inversa.
-Fora da imagem, a densidade é zero. O mesmo pedaço
-de probabilidade que inicialmente ocupava uma região
-passa a ocupar a imagem dessa região. O fator
-jacobiano distingue essa massa da densidade medida
-por unidade de volume.
+Fora de \(D_{-t}\), podemos tomar a densidade como
+zero. Para interpretar o fator jacobiano, imagine
+um mapa no plano que leve \(z_0\) a \(2z_0\).
+A área de cada região quadruplica. A densidade
+transportada passa a ser \(\rho_0(z/2)/4\),
+preservando a massa de cada região que foi ampliada.
+Para a mecânica, queremos saber qual mudança de
+volume é permitida pelas equações do movimento.
 
 No oscilador, \(R_\tau\) tem determinante
 \(c^2+s^2=1\), de modo que a densidade final em
@@ -555,41 +635,81 @@ direita. O produto entre os desvios de posição e
 momento, tomado em média, registra essa inclinação.
 Assim, a dinâmica cria correlação entre as duas
 coordenadas de uma preparação inicialmente independente.
-Na \href{mecanica.html#lab-fases}{bancada interativa}, podemos
-acompanhar a inclinação e o sinal da covariância durante toda
-a rotação.
+Na \hyperlink{lab-fases}{bancada interativa}, podemos acompanhar
+a inclinação e o sinal da covariância durante toda a rotação.
 
 Podemos voltar à leitura usada na caixa e perguntar
 qual é a probabilidade de a partícula estar à direita.
-Seja \(F\) a função de distribuição da normal padrão.
-No início, \(2(Q_0-1)\) tem essa lei, então
-\(\Prob(Q_0>0)=F(2)\), pela simetria da normal.
-Um quarto de período depois, \(Q_{\pi/2}=P_0\) está
-centrada em zero, e a probabilidade é \(\frac12\).
-Após meio período, \(Q_\pi=-Q_0\), e a probabilidade
-é \(F(-2)\). Assim, uma leitura binária pode mudar
-substancialmente mesmo quando a lei da energia
-permanece a mesma. Os dois observáveis consultam
-aspectos diferentes da mesma distribuição de estados.
+No plano final, o evento ocupa o semiplano \(Q>0\).
+Para encontrar sua preimagem, basta substituir
+a primeira linha da rotação. Em coordenadas iniciais,
+o semiplano que devemos integrar é
 
-\hypertarget{lab-fases}{\textbf{Bancada web: uma trajetória e uma distribuição.}
-Avance o tempo como fração de um período
-\(T=2\pi/\omega\). O ponto destacado parte de
-\((Q,P)=(\frac32,0)\) e percorre o círculo de
-energia \(H/E_a=\frac94\). A elipse colorida
-acompanha o contorno que no início satisfaz
-\(4(Q-1)^2+16P^2=4\); sua marca central é a média
-do par \((Q,P)\). A gaussiana se estende além desse
-contorno. Compare a largura horizontal da elipse
-no início e depois de um quarto de período. Em um
-oitavo de período, observe a inclinação da elipse
-e o sinal da covariância. O ponto marcado mantém
-a mesma energia durante toda a volta.}
+\phantomsection
+\label{eq:preimagem-posicao-fases}
+\[
+B_0(\tau)=\{(Q_0,P_0):cQ_0+sP_0>0\}.
+\]
+O limite do semiplano gira em relação à preparação
+inicial. Em \(\tau=\pi/2\), por exemplo, os estados
+que terminam à direita são os que começaram com
+momento positivo. Podemos integrar a densidade inicial
+sobre \(B_0(\tau)\) ou a densidade transportada
+sobre o semiplano \(Q>0\).
 
-Para prever a lei em outro instante, usamos a lei inicial
-e a imagem de seus estados pelo fluxo. O oscilador tornou
-essa operação visível porque o fluxo é uma rotação. Resta
-uma pergunta para a mecânica estatística de sistemas mais
-gerais. O que acontece com o volume de uma região durante
-um fluxo hamiltoniano, e em que condições uma distribuição
-permanece a mesma enquanto os estados se movem?
+Para calcular a probabilidade em qualquer fase,
+escrevamos \(\sigma_\tau=\sqrt{\Var(Q_\tau)}\).
+Como \(Q_\tau=cQ_0+sP_0\), o desvio padronizado
+\((Q_\tau-c)/\sigma_\tau\) é uma projeção unitária
+do par \((X,Y)\) de normais padrão independentes.
+De fato, os coeficientes são \(c/(2\sigma_\tau)\)
+e \(s/(4\sigma_\tau)\), cujos quadrados somam um.
+A densidade conjunta de \(X,Y\) depende só de
+\(X^2+Y^2\). Uma rotação que alinha a direção da
+projeção a um eixo conserva essa lei e mostra
+que a projeção tem distribuição normal padrão.
+Denotando sua função de distribuição por \(F\)
+e usando sua simetria, obtemos
+
+\phantomsection
+\label{eq:probabilidade-posicao-fases}
+\[
+\Prob(Q_\tau>0)=F\bigl(c/\sigma_\tau\bigr).
+\]
+A probabilidade cai de aproximadamente \(97{,}7\%\)
+para \(2{,}3\%\) entre o início e o meio do período.
+As duas leituras, posição e energia, consultam aspectos
+diferentes da mesma distribuição de estados.
+
+\hypertarget{resultados-posicao-fases}{
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\(\tau\) & Condição inicial & Probabilidade\\
+\hline
+\(0\) & \(Q_0>0\) & \(F(2)\)\\
+\(\pi/2\) & \(P_0>0\) & \(1/2\)\\
+\(\pi\) & \(Q_0<0\) & \(F(-2)\)
+\end{tabular}
+\end{center}
+}
+
+\hypertarget{lab-fases}{\textbf{Bancada web.}
+Avance em frações de \(T=2\pi/\omega\). O ponto marcado
+parte de \((\frac32,0)\) com \(H/E_a=\frac94\).
+A elipse colorida encerra a fração \(1-e^{-2}\)
+da probabilidade. O sombreado mostra \(Q>0\) na
+medição e sua preimagem na preparação.
+Antes de ir a \(T/4\), preveja a orientação da
+fronteira inicial e a largura horizontal da elipse.
+Em \(T/8\), relacione a inclinação ao sinal da
+covariância.}
+
+O fluxo transporta os estados e suas probabilidades.
+No oscilador, a probabilidade de uma região
+transportada e sua área permanecem constantes,
+enquanto a probabilidade de uma leitura em uma região
+fixa pode variar. O
+\href{liouville.pdf#prop:teorema-liouville}{teorema de Liouville}
+explicará por que um fluxo hamiltoniano preserva volume.
+Ainda teremos de determinar quando a lei de estados
+permanece a mesma durante esse movimento.

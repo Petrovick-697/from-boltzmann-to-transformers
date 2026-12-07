@@ -162,23 +162,28 @@
 .variational-minimum-key { background:var(--accent) }
 .plot-legend .variational-entropy-key { width:9px; height:9px; transform:rotate(45deg); border:1.5px solid var(--ink) }
 .phase-controls button { min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); cursor:pointer }
+.phase-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px }
+.chapter .phase-view-label { margin:0 0 10px; text-align:center; color:var(--muted); font-size:15px }
 .phase-chart { position:relative; max-width:390px; margin:0 auto }
 .phase-chart svg { display:block; width:100%; height:auto }
 .phase-chart [data-phase-axis] { position:absolute; font-size:15px }
-.phase-chart [data-phase-axis="q"] { right:0; top:39% }
-.phase-chart [data-phase-axis="p"] { left:54%; top:0; transform:translateY(-20%) }
+.phase-chart :is([data-phase-axis="q"],[data-phase-axis="q0"]) { right:0; top:39% }
+.phase-chart :is([data-phase-axis="p"],[data-phase-axis="p0"]) { left:54%; top:0; transform:translateY(-20%) }
 .phase-chart svg > * { vector-effect:non-scaling-stroke }
 [data-phase-axes] { stroke:var(--line); stroke-width:1 }
+[data-phase-event] { fill:var(--line); fill-opacity:.55 }
+[data-phase-event-boundary] { fill:none; stroke:var(--muted); stroke-width:1.4; vector-effect:non-scaling-stroke }
 [data-phase-orbit] { fill:none; stroke:var(--line); stroke-width:1.5 }
 [data-phase-contour] { fill:var(--accent-soft); fill-opacity:.8; stroke:var(--accent); stroke-width:1.8 }
 [data-phase-initial] { fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:4 3 }
 [data-phase-state] { fill:var(--ink); stroke:var(--paper); stroke-width:1.2 }
 [data-phase-mean] { fill:var(--paper); stroke:var(--accent); stroke-width:1.5 }
+.phase-legend-event { background:var(--line); opacity:.65 }
 .phase-legend-density { background:var(--accent-soft); border:1px solid var(--accent) }
+#resultados-posicao-fases :is(th,td) { padding-inline:5px }
 .plot-legend .phase-legend-state,.plot-legend .phase-legend-mean { width:8px; height:8px; border-radius:50% }
 .phase-legend-state { background:var(--ink) }
 .phase-legend-mean { background:var(--paper); border:1.5px solid var(--accent) }
-.phase-covariance { grid-column:1 / -1 }
 .liouville-chart { max-width:320px }
 [data-liouville-time] { display:block; white-space:nowrap }
 .liouville-chart text { fill:var(--ink); font-size:.13px; text-anchor:middle }
@@ -333,6 +338,7 @@
   .fluctuations-results dl { grid-template-columns:minmax(0,1fr); gap:22px }
   .fluctuations-results dd,.measurement-observation { font-size:16px }
   .fluctuations-plot { padding:20px 24px }
+  .phase-comparison { grid-template-columns:minmax(0,1fr); gap:16px }
   .plot-legend { font-size:14px }
   .monte-carlo-controls,.monte-carlo-visual,.neural-controls { grid-template-columns:minmax(0,1fr) }
   .fluctuations-chart .probability-axis,.fluctuations-axis { font-size:14px }

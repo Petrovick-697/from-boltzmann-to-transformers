@@ -57,3 +57,13 @@ test('mecânica: o modelo rejeita passos que não pertencem a um período', () =
     assert.throws(() => frame(step), RangeError);
   }
 });
+
+test('mecânica: a massa à direita coincide com os três eventos iniciais dos quartos de período', () => {
+  const atStart = frame(0).rightProbability;
+  const atQuarter = frame(steps / 4).rightProbability;
+  const atHalf = frame(steps / 2).rightProbability;
+  assert.ok(Math.abs(atStart - 0.9772498680518208) < 1e-9);
+  close(atQuarter, 1 / 2);
+  close(atStart + atHalf, 1);
+  close(frame(steps).rightProbability, atStart);
+});

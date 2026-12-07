@@ -29,6 +29,7 @@ async function explore(bench, total) {
   return bench.evaluate((node, total) => {
     const input = node.querySelector('input');
     const contour = node.querySelector('[data-phase-contour]');
+    const preimage = node.querySelector('[data-phase-preimage]');
     const mean = node.querySelector('[data-phase-mean]');
     const marker = node.querySelector('[data-phase-state]');
     const pair = element => ['cx', 'cy'].map(name => Number(element.getAttribute(name)));
@@ -36,6 +37,7 @@ async function explore(bench, total) {
     return Array.from({ length: total + 1 }, (_, index) => {
       input.value = String(index);
       input.dispatchEvent(new Event('input', { bubbles: true }));
+      const { a, b } = preimage.transform.baseVal.getItem(0).matrix;
       return {
         angle: Number(contour.getAttribute('transform').match(/^rotate\(([^ ]+)/)[1]),
         contour: pair(contour),
@@ -45,13 +47,15 @@ async function explore(bench, total) {
         variance: annotation('variance'),
         covariance: annotation('covariance'),
         energy: annotation('energy'),
+        preimageNormal: [a, -b],
+        rightProbability: annotation('right-probability'),
       };
     });
   }, total);
 }
 
 function checkStates(states) {
-  states.forEach(({ angle, contour, mean, state, point, energy, variance }, index) => {
+  states.forEach(({ angle, contour, mean, state, point, energy, variance, preimageNormal }, index) => {
     assert.equal(angle, 360 * index / steps);
     assert.deepEqual(contour, mean);
     assert.ok(Math.abs(Math.hypot(...state) - 3 / 2) < 1e-12);
@@ -59,6 +63,10 @@ function checkStates(states) {
     assert.match(point, /^\(Q,P\)\\approx\(/);
     assert.match(variance, /^\\operatorname\{Var\}\(Q\)\\approx/);
     assert.equal(energy, 'H/E_a=\\frac94');
+    const tau = 2 * Math.PI * index / steps;
+    const [normalQ, normalP] = preimageNormal;
+    assert.ok(Math.abs(normalQ - Math.cos(tau)) < 1e-6);
+    assert.ok(Math.abs(normalP - Math.sin(tau)) < 1e-6);
   });
   const first = states[0];
   const quarter = states[steps / 4];
@@ -68,6 +76,10 @@ function checkStates(states) {
   assert.equal(quarter.variance, '\\operatorname{Var}(Q)\\approx 0{,}0625');
   assert.match(states[steps / 8].covariance, /^\\operatorname\{Cov\}\(Q,P\)\\approx -/);
   assert.equal(quarter.covariance, '\\operatorname{Cov}(Q,P)\\approx 0');
+  const probability = '\\mathbb{P}(Q>0)\\approx ';
+  assert.equal(first.rightProbability, probability + '97{,}725\\,\\%');
+  assert.equal(quarter.rightProbability, probability + '50\\,\\%');
+  assert.equal(states[steps / 2].rightProbability, probability + '2{,}275\\,\\%');
   assert.deepEqual(states.at(-1).state, first.state);
 }
 
@@ -146,6 +158,7 @@ async function main() {
       await page.goto(url);
       assert.equal(await page.locator('[data-phase-interactive]').isVisible(), false);
       assert.equal(await page.locator('#lab-fases .occupancy-caption').isVisible(), true);
+      assert.equal(await page.locator('#resultados-posicao-fases table').isVisible(), true);
       assert.ok(await page.locator('article .math .katex-mathml').count() > 0);
       assert.equal(await page.locator('.downloads a[href="' + chapter.pdf + '"]').count(), 1);
     } finally {

@@ -1,9 +1,11 @@
 /* Solução analítica do oscilador em coordenadas adimensionais. */
 (function (root, factory) {
-  const model = factory();
-  if (typeof module === 'object' && module.exports) module.exports = model;
-  else root.PhaseSpaceLab = model;
-})(globalThis, function () {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./regularities.cjs').normalCdf);
+  } else {
+    root.PhaseSpaceLab = factory(root.Regularities.normalCdf);
+  }
+})(globalThis, function (normalCdf) {
   'use strict';
 
   const steps = 24;
@@ -26,11 +28,15 @@
     const quadrant = (step / quarter) % 4;
     const c = atQuarter ? cosineAtQuarter[quadrant] : Math.cos(tau);
     const s = atQuarter ? sineAtQuarter[quadrant] : Math.sin(tau);
+    const meanQ = initial.meanQ * c;
+    const varianceQ = (initial.sigmaQ * c) ** 2 + (initial.sigmaP * s) ** 2;
     return Object.freeze({
-      mean: Object.freeze([initial.meanQ * c, initial.meanQ * -s]),
+      mean: Object.freeze([meanQ, initial.meanQ * -s]),
       state: Object.freeze([initial.stateQ * c, initial.stateQ * -s]),
-      varianceQ: (initial.sigmaQ * c) ** 2 + (initial.sigmaP * s) ** 2,
+      varianceQ,
       covarianceQP: (initial.sigmaP ** 2 - initial.sigmaQ ** 2) * c * s,
+      // Para esta preparação, o argumento pertence a [-2, 2].
+      rightProbability: normalCdf(meanQ / Math.sqrt(varianceQ)),
     });
   }
 

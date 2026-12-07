@@ -46,7 +46,7 @@ export const documents = Object.freeze([
   }),
   Object.freeze({
     id: 'mecanica', source: 'mecanica.tex', html: 'mecanica.html', pdf: 'mecanica.pdf',
-    scripts: Object.freeze(['phase-space.js', 'phase-space-lab.js']),
+    scripts: Object.freeze(['occupancy.js', 'regularities.js', 'phase-space.js', 'phase-space-lab.js']),
     label: 'Capítulo 7 · Mecânica microscópica', entry: 'sec:mecanica',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'variacional.html', previousLabel: 'Estruturas matemáticas para problemas variacionais',
