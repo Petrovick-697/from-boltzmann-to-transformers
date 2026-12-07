@@ -10,12 +10,13 @@
   const steps = cells * subdivisions;
   const fineEntropy = -Math.log(cells);
 
-  function frame(step) {
-    if (!Number.isInteger(step) || step < 0 || step > steps) {
-      throw new RangeError('O passo deve pertencer ao intervalo de uma volta.');
+  function frame(step, partitionStep = 0) {
+    if (![step, partitionStep].every(value => Number.isInteger(value) && value >= 0 && value <= steps)) {
+      throw new RangeError('As rotações do setor e da partição devem estar entre zero e uma volta.');
     }
-    const cell = Math.floor(step / subdivisions) % cells;
-    const remainder = step % subdivisions;
+    const relativeStep = (step - partitionStep + steps) % steps;
+    const cell = Math.floor(relativeStep / subdivisions);
+    const remainder = relativeStep % subdivisions;
     const weights = Array(cells).fill(0);
     weights[cell] = subdivisions - remainder;
     weights[(cell + 1) % cells] = remainder;

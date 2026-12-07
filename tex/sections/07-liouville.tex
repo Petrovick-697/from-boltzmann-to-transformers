@@ -3,13 +3,13 @@
 
 No \href{mecanica.pdf#sec:transporte-fases}{oscilador do capítulo anterior},
 uma nuvem de estados iniciais gira no espaço de fases.
-Sua região de maior densidade muda de posição, e a
-dispersão em \(q\) pode mudar mesmo com a energia de cada
-trajetória fixa. A rotação permite ver algo mais. A área
-ocupada por uma região transportada permanece a mesma.
-Para descobrir se essa propriedade depende da forma
-circular do movimento, precisamos calcular o que o
-fluxo faz ao volume de uma região arbitrária.
+Uma região que acompanha a nuvem conserva sua área, mas a
+probabilidade medida à direita de \(q=0\) muda ao longo
+da rotação. A área fala de uma região móvel. A probabilidade
+à direita do eixo fala de uma região fixa. Vamos demonstrar
+por que a primeira se conserva para um fluxo hamiltoniano
+geral e investigar que condições permitem que as leituras
+da segunda espécie se estabilizem.
 
 \subsection{A conservação da probabilidade}
 \label{sec:conservacao-probabilidade}
@@ -42,13 +42,12 @@ do semiplano do oscilador}. Para \(B_0=\Gamma\),
 recuperamos a normalização \(\mu_t(\Gamma)=1\).
 
 Se \(\mu_t\) admite densidade \(\rho_t(z)=\rho(t,z)\)
-em relação a \(dz\), essa igualdade conserva a
-integral de \(\rho_t\) sobre \(B_t\). Há duas maneiras
-pelas quais os fatores dessa integral podem variar.
-Uma região pode encolher enquanto sua densidade aumenta,
-ou manter o volume enquanto muda de posição e forma.
-Para distinguir os casos, vamos primeiro medir a
-probabilidade em uma região fixa.
+em relação a \(dz\), o balanço conserva a integral
+\(\int_{B_t}\rho_t\,dz\). Essa igualdade vale inclusive
+para um fluxo que comprime \(B_t\) e aumenta a densidade.
+Para medir o efeito local do campo, faremos agora a
+contagem em uma região fixa. Nela, qualquer mudança de
+probabilidade tem de vir da travessia da fronteira.
 
 \subsection{Equações de continuidade}
 \label{sec:continuidade-fases}
@@ -87,21 +86,24 @@ O balanço em toda região fixa equivale, assim, à
 \partial_t\rho+\nabla_z\cdot(\rho v)=0.
 \]
 
-Também podemos obter a equação sem partir de um elemento
-de fronteira. Para uma função teste \(\psi\in C_c^1(\Gamma)\),
-a lei transportada dá
+Uma preparação concentrada sobre uma órbita pode ter
+probabilidade um e ocupar volume zero. Para descrever
+também esse caso, substituímos a contagem de estados em
+uma região pela média de uma leitura suave de suporte
+compacto \(\psi\in C_c^1(\Gamma)\). A medida imagem
+permite derivar \(\int_\Gamma\psi(\Phi_t(z))\,d\mu_0(z)\)
+pela regra da cadeia. Como \(\nabla_z\psi\cdot v\) é
+limitada, a derivada passa para dentro da integral. Voltando
+a escrever a média em termos de \(\mu_t\), obtemos
 \[
-\int_\Gamma \psi\,d\mu_t
-=\int_\Gamma \psi(\Phi_t(z))\,d\mu_0(z).
+\frac{d}{dt}\int_\Gamma\psi\,d\mu_t
+=\int_\Gamma\nabla_z\psi\cdot v\,d\mu_t .
 \]
-A regra da cadeia do lado direito produz a integral de
-\(\nabla_z\psi\cdot v\) em relação a \(\mu_t\). Para um
-intervalo compacto de tempos, \(v\) é limitado no suporte
-compacto de \(\nabla_z\psi\), o que permite a derivação sob
-a integral. Quando há densidade suave, integrar por partes
-recupera a \hyperref[eq:continuidade-fases]{mesma equação}.
-A identidade com \(\psi\) continua formulada para leis
-sem densidade e para densidades com descontinuidades.
+Essa é a forma fraca em espaço do balanço. Quando
+\(d\mu_t=\rho_t\,dz\) com \(\rho_t\) suave, integramos
+o lado direito por partes. O termo de fronteira é nulo
+pelo suporte compacto de \(\psi\) e recuperamos a
+\hyperref[eq:continuidade-fases]{equação de continuidade}.
 
 \subsection{A derivada ao longo de uma trajetória}
 \label{sec:derivada-trajetoria}
@@ -205,12 +207,27 @@ vale um quando \(i=j\) e zero nos demais casos.
 O colchete é bilinear, troca de sinal quando os
 argumentos são permutados e satisfaz
 \(\{FG,K\}=F\{G,K\}+G\{F,K\}\) pela regra do produto.
-A identidade de Jacobi, para funções \(C^2\), completa
-a estrutura algébrica. Em coordenadas canônicas, ela
-segue ao expandir a soma cíclica de
-\(\{F,\{G,K\}\}\); os termos com a Hessiana de cada
-função se cancelam pelo cruzamento antissimétrico
-dos índices \citep[seção 4.3]{tong-liouville}.
+Para funções \(C^2\), a \emph{identidade de Jacobi} diz que
+\[
+\begin{aligned}
+&\{F,\{G,K\}\}+\{G,\{K,F\}\}\\
+&\quad+\{K,\{F,G\}\}=0 .
+\end{aligned}
+\]
+Para ver o cancelamento, escreva \(X_F=(\nabla_p F,-\nabla_q F)\)
+e defina \(X_G,X_K\) da mesma maneira. Ao derivar o colchete
+interno pela regra do produto, obtemos
+\[
+\begin{aligned}
+\{F,\{G,K\}\}
+&=X_F^{\mathsf T}(D^2 K)X_G\\
+&\quad-X_F^{\mathsf T}(D^2 G)X_K .
+\end{aligned}
+\]
+Na soma cíclica, cada Hessiana aparece duas vezes com sinais
+opostos e com os vetores trocados. A simetria da Hessiana
+garante que a troca deixa o produto escalar com o mesmo
+valor \citep[seção 4.3]{tong-liouville}.
 
 Para um observável \(F\) sem dependência explícita
 do tempo, \(\{F,H\}=0\) em todo o domínio é
@@ -224,11 +241,13 @@ Se \(H\) é autônomo, segue a
 \subsection{Demonstração do teorema de Liouville}
 \label{sec:demonstracao-liouville}
 
-Até aqui, a divergência nula informou como a densidade
-se comporta. Para seguir o volume, fazemos uma segunda
-comparação. Aproximamos o efeito do fluxo sobre os
-deslocamentos em torno de cada ponto por uma aplicação
-linear e calculamos seu fator de ampliação de volume.
+Para medir a mudança de volume, acompanhemos uma pequena
+caixa centrada em \(z\). Em primeira ordem, suas arestas
+são transformadas pela matriz \(D_z\Phi_t(z)\). O módulo
+do determinante dá a razão entre o volume do paralelepípedo
+obtido e o da caixa inicial. Podemos calcular esse fator
+comparando dois instantes próximos, sem resolver as
+trajetórias para todos os estados iniciais.
 
 \begin{proposition}[Teorema de Liouville]
 \phantomsection
@@ -242,33 +261,58 @@ em seu domínio de definição.
 \end{proposition}
 
 \begin{proof}
-Seja \(M_t=D_z\Phi_t(z)\). Como o
+Seja \(M_t=D_z\Phi_t(z)\) e ponha
+\(A_t=D_zX_H(\Phi_t(z))\). Como o
 \href{mecanica.pdf#sec:fluxo-hamiltoniano}{fluxo depende diferenciavelmente do estado inicial},
-derivar a equação integral do fluxo em \(z\) dá a
-equação variacional
+podemos diferenciar \(\Phi_t(z)=z+\int_0^t X_H(\Phi_s(z))\,ds\)
+em relação a \(z\). Pela regra da cadeia, cada aresta
+transportada evolui sob a derivada do campo. Em termos
+da matriz formada por essas arestas, obtemos
 \[
 \begin{gathered}
-\dot M_t=D_zX_H(\Phi_t(z))M_t,\\
+\dot M_t=A_t M_t,\\
 M_0=I.
 \end{gathered}
 \]
-Chamemos \(J_t=\det M_t\). \(M_t\) é inversível
-porque o fluxo tem inversa diferenciável. Pela
-fórmula de Jacobi para o determinante,
-\(\dot J_t=J_t\operatorname{tr}(M_t^{-1}\dot M_t)\).
-Essa fórmula vem da expansão de
-\(\det(I+hB)=1+h\operatorname{tr}(B)+o(h)\),
-aplicada à variação de \(M_t\) depois de fatorar
-\(M_t\). Substituindo a equação de \(M_t\) e usando
-a invariância do traço por conjugação, obtemos
+Chamemos \(J_t=\det M_t\). A equação de \(M_t\) permite
+fatorar a evolução incremental como
+\(M_{t+h}=(I+h A_t+o(h))M_t\). Na expansão do
+determinante da primeira matriz, os termos lineares
+em \(h\) vêm de alterar uma entrada diagonal por vez.
+Os produtos fora da diagonal exigem ao menos duas
+alterações. Portanto
 \[
-\dot J_t
-=J_t\,(\nabla_z\cdot X_H)(\Phi_t(z)).
+\begin{aligned}
+J_{t+h}&=J_t\bigl(1+h\operatorname{tr} A_t+o(h)\bigr),\\
+\dot J_t&=J_t\,(\nabla_z\cdot X_H)(\Phi_t(z)).
+\end{aligned}
 \]
-A divergência calculada na
+A segunda linha é a fórmula de Jacobi para o determinante
+aplicada à matriz do fluxo. A divergência calculada na
 \hyperref[sec:equacao-liouville]{equação de Liouville}
 é zero. Portanto \(J_t=J_0=1\).
 \end{proof}
+
+O cálculo também revela uma propriedade geométrica mais
+forte, a preservação da forma simplética. Para dois
+deslocamentos \(u,w\), a quantidade \(u^{\mathsf T}\Omega w\)
+mede a soma das áreas orientadas de suas projeções nos
+planos canônicos \(q_i,p_i\), com
+\(\Omega=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\).
+Escrevendo \(K_t=D_z^2H(\Phi_t(z))\), temos \(A_t=\Omega K_t\).
+Como \(K_t\) é simétrica e \(\Omega^2=-I\), vale
+\(A_t^{\mathsf T}\Omega+\Omega A_t=0\). Logo
+\[
+\begin{aligned}
+\frac{d}{dt}(M_t^{\mathsf T}\Omega M_t)
+&=M_t^{\mathsf T}(A_t^{\mathsf T}\Omega+\Omega A_t)M_t\\
+&=0 .
+\end{aligned}
+\]
+Assim \(M_t^{\mathsf T}\Omega M_t=\Omega\). Tomar
+determinantes dá \(J_t^2=1\). Como \(J_0=1\) e \(J_t\)
+é contínuo, recuperamos \(J_t=1\) por outro caminho
+\citep[seção 4.4]{tong-liouville}.
 
 O argumento é local e também vale para um Hamiltoniano
 dependente do tempo, desde que \(X_H\) e sua derivada
@@ -305,13 +349,15 @@ A largura da projeção sobre o eixo \(q\) pode crescer.
 O cisalhamento preserva a medida conjunta de
 posição e momento.
 
-Pela mudança de variáveis, qualquer densidade
-inicial integrável é transportada segundo
-\(\rho_t=\rho_0\circ\Phi_{-t}\), quase em toda
-parte, inclusive quando \(\rho_0\) tem saltos.
-Por exemplo, para \(0<\lambda(B)<\infty\), a
-lei uniforme em \(B\) se torna uniforme em
-\(\Phi_t(B)\) com a mesma altura de densidade.
+Em geral, a mudança de variáveis na regra da medida imagem
+fornece \(\rho_t(\Phi_t(z))|\det D_z\Phi_t(z)|=\rho_0(z)\)
+quase em toda parte. É o mesmo balanço que, no exemplo
+de contração, compensa a redução do volume pelo aumento
+da densidade. Pelo teorema de Liouville, o fator de volume
+é um. Assim \(\rho_t=\rho_0\circ\Phi_{-t}\) mesmo quando
+\(\rho_0\) tem saltos. Em particular, a lei uniforme em
+uma região \(B\) de volume positivo e finito se torna
+uniforme em \(\Phi_t(B)\) com a mesma altura de densidade.
 Se \(B\) gira e difere de sua imagem por um
 conjunto de volume positivo, as duas leis
 atribuem probabilidades diferentes a alguma
@@ -321,9 +367,11 @@ uma lei que permanece a mesma.
 \subsection{Distribuições estacionárias}
 \label{sec:estacionariedade}
 
-Uma distribuição transportada tem sempre massa um.
-Para dizer que ela é estacionária, exigimos que a
-probabilidade de \emph{cada} região fixa se mantenha.
+No oscilador, uma região que acompanha a nuvem
+conserva massa e área. Ao cruzar os eixos, a nuvem
+altera a probabilidade nos quadrantes fixos.
+A estacionariedade exige que a probabilidade de
+\emph{cada} região fixa se mantenha.
 
 \begin{definition}[Lei estacionária]
 \phantomsection
@@ -340,7 +388,9 @@ Essa definição inclui leis apoiadas em subconjuntos
 de volume nulo. Se há densidade \(\rho_*\) em relação
 ao volume de fases, o critério é
 \(\rho_*\circ\Phi_{-t}=\rho_*\) quase em toda parte,
-para cada \(t\). Para \(\rho_*\in C^1\), isso equivale
+para cada \(t\).
+
+Para \(\rho_*\in C^1\), isso equivale
 a \(\{\rho_*,H\}=0\). De fato, a igualdade entre
 densidades contínuas que coincidem quase em toda
 parte vale em todo ponto. Sua derivada ao longo do
@@ -365,37 +415,42 @@ com energia, volume e número de partículas fixos.
 Uma preparação em equilíbrio apresenta valores
 macroscópicos estáveis, com flutuações, e sem
 correntes macroscópicas sustentadas de calor ou
-matéria num recipiente em repouso. Uma maneira
-de formular parte desse critério no modelo é
-especificar as leituras \(M(z)\), uma faixa
-de equilíbrio \(B_{\mathrm{eq}}\) e uma lei de
-referência \(\nu\) compatível com as restrições.
-A afirmação de que um estado típico dessa lei tem
-leituras de equilíbrio toma a forma
+matéria num recipiente em repouso. Para traduzir parte
+desse critério em uma pergunta probabilística,
+especificamos as leituras \(M(z)\), a faixa de valores
+de equilíbrio \(B_{\mathrm{eq}}\) e uma lei de referência
+\(\nu\) compatível com as restrições. Escrevemos
+\(\mathcal E=M^{-1}(B_{\mathrm{eq}})\) para a região
+dos microestados que produzem essas leituras.
+A afirmação de que elas são típicas sob \(\nu\) tem
+a forma
+
+\phantomsection
+\label{eq:tipicidade-equilibrio}
 \[
-\nu\bigl(\{z:M(z)\in B_{\mathrm{eq}}\}\bigr)
-\geq 1-\varepsilon .
+\nu(\mathcal E)\geq 1-\varepsilon .
 \]
-A escolha das leituras e da lei, e a estimativa
-de \(\varepsilon\), são problemas físicos e
-probabilísticos próprios. Se \(\nu\) também é
-estacionária, a cota vale em todo instante para
-uma preparação com lei \(\nu\). Isso estabelece
-uma afirmação sobre um instante arbitrário do
-ensemble. A evolução a partir de outra lei inicial
-ainda precisa ser analisada
-\citep{goldstein-lebowitz-boltzmann}.
+Estimar \(\varepsilon\) requer saber que peso a lei
+atribui às configurações compatíveis com cada leitura.
+No \href{microcanonico.pdf#sec:postulado-microcanonico}{ensemble microcanônico},
+veremos como a escolha da referência permite converter
+essa pergunta numa comparação de volumes sob as
+restrições. Se \(\nu\) é estacionária, a cota vale em
+cada instante para a preparação com lei \(\nu\).
+Quanto tempo uma trajetória passa em \(\mathcal E\) e
+como uma preparação distinta chega ali são perguntas
+sobre a dinâmica \citep{goldstein-lebowitz-boltzmann}.
 
 \subsection{Médias temporais e médias de ensemble}
 \label{sec:medias-temporais}
 
 Suponhamos que um instrumento registre a leitura
 \(A(z)\). Repetir a preparação do sistema com lei
-\(\nu\) e observar em um instante dá a \emph{média
+\(\nu\) e observar no instante inicial dá a \emph{média
 de ensemble}. Observar um sistema que parte de
 \(z\) durante um intervalo de duração \(T>0\)
 dá a \emph{média temporal}. Para um observável
-mensurável limitado,
+mensurável \(A\) integrável em relação a \(\nu\),
 \[
 \begin{aligned}
 \langle A\rangle_\nu&=\int A\,d\nu,\\
@@ -409,10 +464,12 @@ dinâmica, portanto a
 \href{regularidades.pdf#prop:lei-fraca-variancia}{lei dos grandes números para amostras independentes}
 tem hipóteses diferentes das deste problema.
 
-Mesmo assim, uma relação exata vale para toda
-\(\nu\) estacionária e todo \(T>0\). Aplicando
-Fubini a um observável limitado e usando a
-invariância de \(\nu\) em cada \(t\),
+Quando \(\nu\) é estacionária, a integral de
+\(\lvert A\circ\Phi_t\rvert\) em relação a \(\nu\)
+vale \(\int |A|\,d\nu\) em cada instante. Em um
+intervalo finito isso garante, por Tonelli, que
+a integral temporal existe para \(\nu\)-quase toda
+preparação. Aplicar Fubini a \(A\) dá
 \[
 \begin{aligned}
 \int\overline A_T\,d\nu
@@ -420,13 +477,27 @@ invariância de \(\nu\) em cada \(t\),
 &=\langle A\rangle_\nu .
 \end{aligned}
 \]
-A igualdade já vale em tempo finito \emph{depois
-de tomar a média sobre as preparações}. Ela permite
-que trajetórias distintas tenham médias temporais
-distintas. Para perguntar se uma única trajetória
-reproduz a média de ensemble, precisamos examinar
-que informações sobre o estado inicial persistem
-ao longo do fluxo.
+A igualdade compara médias \emph{sobre as preparações}.
+Por exemplo, para \(A=\mathbf 1_{\Gamma\setminus\mathcal E}\),
+\(\overline A_T\) é a fração do intervalo \([0,T]\) que
+uma trajetória passa fora da faixa de equilíbrio.
+Se vale a \hyperref[eq:tipicidade-equilibrio]{cota de tipicidade}
+e a preparação tem lei \(\nu\) estacionária, a média dessa
+fração é no máximo \(\varepsilon\).
+
+\phantomsection
+\label{eq:tempo-fora-equilibrio}
+Pela \href{regularidades.pdf#prop:markov}{desigualdade de Markov},
+para qualquer \(\eta>0\),
+\[
+\nu\bigl(\{z:\overline A_T(z)\geq\eta\}\bigr)
+\leq \varepsilon/\eta .
+\]
+A cota vale a qualquer \(T\) sob essa preparação.
+Ela admite trajetórias diferentes com médias diferentes.
+Para saber se uma única trajetória reproduz a média
+de ensemble, precisamos examinar que informações sobre
+o estado inicial persistem ao longo do fluxo.
 
 \subsection{Hipótese ergódica e suas limitações}
 \label{sec:hipotese-ergodica}
@@ -457,9 +528,10 @@ conjuntos. Denotamos por \(\mathcal I\) a
 \begin{proposition}[Média temporal em um fluxo estacionário]
 \phantomsection
 \label{prop:media-ergodica}
-Para um fluxo mensurável definido para todo tempo
-e preservando a probabilidade \(\nu\), a média temporal
-de cada observável mensurável limitado \(A\) satisfaz
+Para um fluxo definido para todo tempo, com
+\((t,z)\mapsto\Phi_t(z)\) mensurável e que preserva
+a probabilidade \(\nu\), a média temporal de cada
+observável \(A\in L^1(\nu)\) satisfaz
 \[
 \overline A_T(z)
 \longrightarrow \E_\nu[A\mid\mathcal I](z)
@@ -467,37 +539,62 @@ de cada observável mensurável limitado \(A\) satisfaz
 \]
 Se o fluxo é ergódico para \(\nu\), o limite é
 \(\langle A\rangle_\nu\). A validade dessa
-igualdade quase em toda parte para cada \(A\)
+igualdade quase em toda parte para cada observável
 limitado também implica ergodicidade.
 \end{proposition}
 
 \begin{proof}
-Escolha uma unidade de tempo e defina
-\(G(z)=\int_0^1 A(\Phi_t(z))\,dt\). Para \(T=N\)
-inteiro, a média temporal é a média de
-\(G,G\circ\Phi_1,\ldots,G\circ\Phi_1^{N-1}\).
-O teorema ergódico pontual de Birkhoff, na forma
-discreta \citep[seção 6.2]{durrett-probability},
-garante a convergência quase em toda parte
-porque \(\Phi_1\) preserva \(\nu\) e \(G\) é
-limitada. Para \(N\leq T<N+1\), o resto tem
-comprimento menor que um e a diferença entre as
-médias é, em módulo, no máximo
-\(2\|A\|_\infty/T\).
+Para usar um teorema sobre iterações sem perder leituras
+entre duas amostras, dividimos o tempo em blocos de duração
+um. Defina \(G(z)=\int_0^1 A(\Phi_t(z))\,dt\), que é
+integrável pelo argumento de Fubini da seção anterior.
+Para \(T=N\) inteiro, a propriedade de fluxo dá
+\[
+\overline A_N(z)=\frac1N\sum_{j=0}^{N-1}G(\Phi_j(z)).
+\]
+O teorema ergódico pontual de Birkhoff na forma discreta
+\citep[seção 6.2]{durrett-probability} dá o limite
+\(L=\E_\nu[G\mid\mathcal I_1]\) quase em toda parte.
+Aqui \(\mathcal I_1\) é a \(\sigma\)-álgebra dos eventos
+invariantes a menos de probabilidade nula sob \(\Phi_1\).
+Para \(A\geq 0\), a integral acumulada cresce com o
+tempo. Se \(N\leq T<N+1\), então
+\[
+\frac{N}{T}\overline A_N
+\leq \overline A_T
+\leq \frac{N+1}{T}\overline A_{N+1}.
+\]
+Os extremos têm o mesmo limite. Para \(A\) de sinal
+qualquer, aplicamos esse argumento às partes positiva
+e negativa, ambas integráveis, e subtraímos os limites.
 
-Mudar o ponto inicial de \(z\) para \(\Phi_s(z)\)
-desloca o intervalo de integração por \(s\).
-Para \(T>|s|\), a diferença entre as duas médias
-é no máximo \(2|s|\|A\|_\infty/T\). Assim, o
-conjunto de convergência e o limite são invariantes
-pelo fluxo contínuo, mesmo quando \(\Phi_1\)
-sozinho tem mais conjuntos invariantes.
-Se \(B\in\mathcal I\), então
-\(\int_B A\circ\Phi_t\,d\nu=\int_B A\,d\nu\)
-para cada \(t\). Integrar no tempo e passar ao
-limite pela
-\href{flutuacoes.pdf#prop:dominada}{convergência dominada}
-dá a identidade que caracteriza a
+Ainda precisamos ver que \(L\) é invariante sob
+\(\Phi_s\) para tempos \(s\) quaisquer. Por Tonelli nos
+intervalos \([-m,m]\) com \(m\) inteiro positivo, quase
+toda trajetória tem \(\lvert A\circ\Phi_t\rvert\)
+integrável em cada intervalo limitado. Para esses pontos
+e \(T+s>0\), deslocar a origem do tempo dá
+\[
+\begin{aligned}
+\overline A_T(\Phi_s(z))
+&=\frac{T+s}{T}\,\overline A_{T+s}(z)\\
+&\quad-\frac1T\int_0^s A(\Phi_t(z))\,dt .
+\end{aligned}
+\]
+A última parcela tende a zero. Em cada ponto onde
+as médias convergem, o limite no ponto deslocado é
+o mesmo. Assim, os conjuntos de nível de \(L\)
+são invariantes a menos de probabilidade nula para
+cada \(s\). Isso torna \(L\) \(\mathcal I\)-mensurável.
+
+Para \(B\in\mathcal I\), também temos \(B\in\mathcal I_1\).
+A definição de \(L\) pelo teorema discreto dá
+\(\int_B L\,d\nu=\int_B G\,d\nu\). Como \(B\) é
+invariante em cada instante, a mudança de variáveis
+dá \(\int_B A\circ\Phi_t\,d\nu=\int_B A\,d\nu\).
+Integrando sobre o bloco unitário, obtemos
+\(\int_B G\,d\nu=\int_B A\,d\nu\).
+Isto caracteriza a
 \href{flutuacoes.pdf#def:esperanca-condicional}{esperança condicional em \(\mathcal I\)}.
 
 Em um fluxo ergódico, todo observável
@@ -508,13 +605,10 @@ zero ou um, de modo que sua lei está concentrada
 em um só valor. A integral do limite determina
 esse valor como \(\langle A\rangle_\nu\).
 Na direção inversa, tome \(A=\mathbf1_B\) para
-\(B\in\mathcal I\). A média já é igual a
-\(\mathbf1_B\) para \(\nu\)-quase todo estado
-inicial, pois Fubini dá
-\(\mathbf1_B(\Phi_t(z))=\mathbf1_B(z)\)
-para quase todo \(t\), para quase todo \(z\).
-Igualá-la à média de ensemble força
-\(\nu(B)\in\{0,1\}\).
+\(B\in\mathcal I\). Seu limite é a própria
+\(\mathbf1_B\), pois ela é \(\mathcal I\)-mensurável.
+Igualá-lo à média de ensemble \(\nu(B)\) quase
+em toda parte força \(\nu(B)\in\{0,1\}\).
 \end{proof}
 
 Uma afirmação ergódica se refere sempre ao par
@@ -526,6 +620,8 @@ valor, algum desses conjuntos tem peso entre zero
 e um. Fixar a energia elimina essa obstrução
 particular. Pode haver outras.
 
+\phantomsection
+\label{ex:ergodicidade-osciladores}
 Consideremos dois osciladores desacoplados em
 coordenadas e tempo adimensionais, com Hamiltoniano
 \(H=I_1+I_2\), onde
@@ -536,8 +632,11 @@ Em coordenadas polares canônicas no sentido de
 \(\theta_i(t)=\theta_i(0)+t\) módulo \(2\pi\).
 O valor absoluto do jacobiano de cada par é um
 para \(I_i>0\).
-Ponha \(h=I_1+I_2\) e \(u=I_1/h\). Como
-\(I_1=hu\) e \(I_2=h(1-u)\), o volume é
+Para ler a partilha de energia mantendo a energia total
+fixa, usamos \(h=I_1+I_2\) e \(u=I_1/h\) para \(h>0\).
+Como \(I_1=hu\) e \(I_2=h(1-u)\), o jacobiano de
+\((h,u)\mapsto(I_1,I_2)\) tem determinante \(-h\).
+O volume é
 \[
 dz=h\,dh\,du\,d\theta_1\,d\theta_2.
 \]
@@ -562,6 +661,22 @@ Para a leitura \(A=u\), a média temporal
 de ensemble é \(1/2\). Temos, na mesma superfície
 de energia, uma distribuição estacionária e uma
 falha concreta da hipótese ergódica.
+
+Fixar também \(u\), com \(0<u<1\), ainda deixa uma
+obstrução neste exemplo. Como as frequências são iguais,
+a diferença \(\theta_1-\theta_2\) se conserva. Para
+a leitura \(A=q_1q_2\), a média ao longo de cada órbita é
+\[
+\lim_{T\to\infty}\overline A_T(z)
+=\sqrt{I_1 I_2}\cos(\theta_1-\theta_2).
+\]
+De fato, ao expandir o produto dos cossenos, o termo
+com a soma das fases oscila com frequência dois e
+tem média nula no limite. Para a preparação com
+ângulos independentes e uniformes, a média de
+ensemble de \(q_1q_2\) é zero, inclusive a \(u\) fixado.
+A órbita conserva a correlação de fase com a qual
+foi preparada.
 
 O resultado ergódico trata de um limite de médias.
 Uma escala de relaxação ou a independência entre
@@ -594,11 +709,16 @@ indicador de um semicírculo e sua cópia evoluída
 retorna a \(1/2\) a cada período, em vez de tender
 a \(1/4\).
 Se houver mistura e a preparação inicial tiver
-densidade limitada \(f_0\) em relação a \(\nu\),
-tomar \(G=f_0\) mostra que
-\(\int A\,d\mu_t\to\langle A\rangle_\nu\).
-É uma forma de relaxação de leituras do ensemble
-sob uma hipótese dinâmica adicional.
+densidade \(f_0\) em relação a \(\nu\), começamos por
+tomar \(G=\min(f_0,M)\). O erro que esse truncamento
+introduz na média de \(A\) é limitado por
+\(\|A\|_\infty\int(f_0-G)\,d\nu\), qualquer que seja \(t\).
+Como esse erro tende a zero quando \(M\to\infty\) e
+\(\int f_0\,d\nu=1\), segue que
+\(\int A\,d\mu_t\to\langle A\rangle_\nu\) para cada
+leitura limitada \(A\). Logo, sob mistura, as leituras
+do ensemble podem relaxar. Veremos a seguir o que
+acontece à densidade completa durante esse processo.
 
 \subsection{Reversibilidade microscópica e irreversibilidade macroscópica}
 \label{sec:reversibilidade}
@@ -638,6 +758,9 @@ invariante de volume finito. Suponha que
 adimensional, e que \(f_0\ln f_0\) seja integrável,
 com \(0\ln 0=0\). Como \(f_t=f_0\circ\Phi_{-t}\),
 a \emph{entropia fina relativa à referência}
+
+\phantomsection
+\label{eq:entropia-fina-liouville}
 \[
 S_{\mathrm{fino}}(t)
 =-k_{\mathrm B}\int f_t\ln f_t\,d\nu
@@ -668,15 +791,36 @@ do funcional convexo na célula é pelo menos
 \(p_i(t)\ln(p_i(t)/\nu(C_i))\). Somar e
 multiplicar por \(-k_{\mathrm B}\) dá
 \(S_{\mathcal P}(t)\geq S_{\mathrm{fino}}(t)\)
-para cada \(t\). A comparação é entre resoluções
-no mesmo instante. Para células de mesmo peso
+para cada \(t\). O caso de igualdade exige
+densidade constante, a menos de conjuntos nulos,
+dentro de cada célula.
+
+\phantomsection
+\label{eq:perda-resolucao-liouville}
+Podemos medir quanto a leitura apaga. Para \(p_i(t)>0\),
+sejam \(\mu_i\) e \(\nu_i\) as leis \(\mu_t\) e \(\nu\)
+condicionadas a \(C_i\). Na célula,
+\(d\mu_i/d\nu_i=f_t\nu(C_i)/p_i(t)\). Separando
+\(\ln f_t\) em \(\ln(p_i(t)/\nu(C_i))\) e
+\(\ln(d\mu_i/d\nu_i)\) na integral em relação a
+\(\mu_t\), obtemos
+\[
+\begin{aligned}
+&\frac{S_{\mathcal P}(t)-S_{\mathrm{fino}}(t)}{k_{\mathrm B}}\\
+&\quad=\sum_{i:p_i(t)>0}p_i(t)D_{\mathrm{KL}}(\mu_i\Vert\nu_i).
+\end{aligned}
+\]
+O termo apagado é a divergência média dentro das
+células. A \href{informacao.pdf#prop:regra-cadeia-kl}{regra da cadeia da divergência}
+retomará essa decomposição quando agrupamos resultados
+discretos. Para células de mesmo peso
 \(1/m\), \(S_{\mathcal P}/k_{\mathrm B}\) é a
 \href{entropia.pdf#def:entropia-finita}{entropia de Shannon}
 dos pesos menos \(\ln m\).
 
-Tomemos o disco unitário de um oscilador de
-frequência angular unitária e sua área
-normalizada como referência. Dividimos o disco
+Tomemos o disco unitário em coordenadas adimensionais
+do oscilador, com frequência angular unitária, e sua
+área normalizada como referência. Dividimos o disco
 em quatro quadrantes \(C_0,\ldots,C_3\) numerados
 no sentido horário desde o semieixo positivo de \(q\),
 com fronteiras de área zero. A lei inicial é
@@ -684,40 +828,56 @@ uniforme em \(C_0\). Em todo instante a densidade
 vale quatro no setor transportado, de área
 \(\pi/4\), e zero fora dele. Portanto
 \(S_{\mathrm{fino}}/k_{\mathrm B}=-\ln 4\).
-Durante o primeiro quarto de período,
+Chamemos \(T=2\pi\) de período. Durante o primeiro quarto,
 \(0\leq t\leq\pi/2\), o ângulo varrido é \(t\).
 As parcelas do setor em \(C_0\) e \(C_1\) têm
 ângulos \(\pi/2-t\) e \(t\). A área de cada
 parcela é proporcional a seu ângulo, então,
 com \(r=2t/\pi\), os pesos são \(1-r\) e \(r\).
+Os outros dois pesos são zero. Em unidades de \(k_{\mathrm B}\),
+a entropia medida é a entropia binária desses dois pesos
+menos \(\ln 4\). A concavidade estrita e a simetria
+em \(r\) e \(1-r\) dão o máximo em \(r=1/2\), isto é,
+em \(t=T/8\).
 
+Também podemos girar a própria partição
+\(\mathcal P_t=(\Phi_t(C_0),\ldots,\Phi_t(C_3))\).
+Cada célula conserva o peso da referência
+\(\nu(\Phi_t(C_i))=\nu(C_i)\) e a massa transportada
+\(\mu_t(\Phi_t(C_i))=\mu_0(C_i)\). Por isso,
+\(S_{\mathcal P_t}(t)=S_{\mathcal P}(0)\).
+No disco, essa leitura registra o setor inteiro
+na primeira célula durante toda a volta.
+
+\phantomsection
+\label{eq:setor-duas-particoes}
 \[
-\begin{array}{c|ccc}
-t & 0 & \pi/4 & \pi/2\\
+\begin{array}{l|ccc}
+t/T & 0 & 1/8 & 1/4\\
 \hline
-p_0 & 1 & 1/2 & 0\\
-p_1 & 0 & 1/2 & 1\\
-S_{\mathcal P}/k_{\mathrm B} & -\ln 4 & -\ln 2 & -\ln 4
+p_0\;(\text{fixa}) & 1 & 1/2 & 0\\
+p_1\;(\text{fixa}) & 0 & 1/2 & 1\\
+S_{\mathcal P}/k_{\mathrm B} & -\ln 4 & -\ln 2 & -\ln 4\\
+S_{\mathcal P_t}/k_{\mathrm B} & -\ln 4 & -\ln 4 & -\ln 4
 \end{array}
 \]
 
 \hypertarget{lab-liouville}{\textbf{Bancada web.}
-Avance a rotação do setor entre o instante inicial e
-uma volta completa. A área azul é a parte do disco
-que a preparação ocupa naquele instante. Os quatro
-pesos são as frações dessa área nos quadrantes fixos.
-Em um oitavo de volta, o setor ocupa dois quadrantes
-em partes iguais. Em um quarto de volta, ele já ocupa
-apenas um quadrante. Compare as duas leituras de
-entropia enquanto a área azul permanece fixa.}
+Avance um oitavo de volta. O setor azul ocupa metade
+de cada uma de duas células da partição fixa. No mesmo
+instante, preveja os quatro pesos se a partição acompanhar
+o setor. Ative a opção e confira os pesos e as duas
+entropias. Volte à partição fixa e avance até um quarto
+de volta para conferir o retorno da entropia medida.}
 
-O aumento seguido de diminuição nasce aqui do
-alinhamento da região móvel com a malha de
-observação. Uma dinâmica aproximada que voltasse
-a substituir \(f_t\) pela reconstrução uniforme
-a cada passo descartaria informação em cada
-substituição. Isso introduziria uma operação
-além da evolução hamiltoniana.
+O aumento seguido de diminuição depende da posição
+da região móvel em relação à partição fixa. Em
+\(t=T/8\), reconstruir a densidade a partir desses
+pesos preencheria dois quadrantes inteiros, embora
+o setor ocupe apenas metade de cada um. Fazer essa
+reconstrução uma vez a cada passo e evoluir a lei
+reconstruída mudaria a própria preparação. Aqui a
+partição apenas registra uma leitura do fluxo exato.
 
 Na descrição de uma única preparação macroscópica,
 uma entropia de Boltzmann é atribuída à região
@@ -741,6 +901,9 @@ iniciais e na descrição macroscópica, enquanto
 as equações microscópicas admitem a trajetória
 revertida \citep{lebowitz-reversibility}.
 
-Resta escolher uma lei de referência para as restrições
-físicas de uma preparação e verificar se suas previsões
-descrevem as leituras macroscópicas de equilíbrio.
+No próximo capítulo, a
+\href{microcanonico.pdf#sec:superficies-energia}{passagem da faixa à superfície de energia}
+construirá uma lei de referência sob a restrição de
+energia exata. Com essa lei, poderemos comparar a
+multiplicidade de diferentes partilhas de energia
+entre dois sistemas em contato térmico.
