@@ -1,7 +1,16 @@
 <div data-gibbs-inference-interactive hidden>
-<div class="fluctuations-controls">
+<div class="fluctuations-controls microcanonical-controls">
+<div>
 <label for="gibbs-inference-particles">Partículas do reservatório <span data-gibbs-inference-count aria-hidden="true"></span></label>
 <input type="range" id="gibbs-inference-particles" min="2" max="64" step="2" value="2">
+</div>
+<div>
+<label for="gibbs-inference-support">Níveis na inferência</label>
+<select id="gibbs-inference-support">
+<option value="all">Três níveis</option>
+<option value="accessible">Acessíveis ao composto</option>
+</select>
+</div>
 </div>
 <figure class="fluctuations-plot">
 <div class="microcanonical-chart">
@@ -20,16 +29,17 @@
 <rect x="189" width="33" data-gibbs-inference-bar="physical"></rect>
 <rect x="306" width="33" data-gibbs-inference-bar="physical"></rect>
 </g>
-<g class="canonical-limit">
+<g class="canonical-approximation">
 <rect x="109" width="33" data-gibbs-inference-bar="inferred"></rect>
 <rect x="226" width="33" data-gibbs-inference-bar="inferred"></rect>
 <rect x="343" width="33" data-gibbs-inference-bar="inferred"></rect>
 </g>
 </svg>
+<div class="microcanonical-axis-caption" data-gibbs-inference-variable></div>
 </div>
 <figcaption class="plot-legend">
 <span><i class="phase-legend-density" aria-hidden="true"></i> Contagem</span>
-<span><i class="canonical-limit-key" aria-hidden="true"></i> Máxima entropia</span>
+<span><i class="canonical-approximation-key" aria-hidden="true"></i> Máxima entropia</span>
 </figcaption>
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
@@ -38,6 +48,7 @@
 <div><dt>Ganho de entropia da lei inferida</dt><dd data-gibbs-inference-gap></dd></div>
 <div><dt>Terceiro nível pela contagem</dt><dd data-gibbs-inference-physical></dd></div>
 <div><dt>Terceiro nível pela máxima entropia</dt><dd data-gibbs-inference-inferred></dd></div>
+<div class="variance-total"><dt>Razão dos pesos</dt><dd data-gibbs-inference-ratio></dd></div>
 </dl>
 </div>
 </div>

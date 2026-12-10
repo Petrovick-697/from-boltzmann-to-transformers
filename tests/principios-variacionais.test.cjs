@@ -27,3 +27,24 @@ test('Jaynes: a média é preservada e o ganho de entropia é a divergência rel
   }
   assert.ok(frame(max).entropyGap < frame(min).entropyGap / 100);
 });
+
+test('Jaynes: fixar o suporte elimina o efeito do corte e conserva o efeito da curvatura', () => {
+  const twoParticles = frame(min, true);
+  assert.deepEqual(twoParticles.inferred, twoParticles.physical);
+  assert.equal(twoParticles.entropyGap, 0);
+  assert.equal(twoParticles.physicalRatio, 0);
+  assert.equal(twoParticles.inferredRatio, 0);
+  assert.equal(frame(min).inferredRatio, 1);
+
+  for (let particles = min + step; particles <= max; particles += step) {
+    const restricted = frame(particles, true);
+    const unrestricted = frame(particles);
+    const a = 3 * particles / 2 - 1;
+    const ratio = (a * (a - 2) / (a - 1) ** 2) ** a;
+    assert.deepEqual(restricted, unrestricted);
+    assert.ok(Math.abs(restricted.physicalRatio - ratio) < 1e-13);
+    assert.ok(restricted.physicalRatio > 0 && restricted.physicalRatio < 1);
+    assert.equal(restricted.inferredRatio, 1);
+    assert.ok(restricted.entropyGap > 0);
+  }
+});

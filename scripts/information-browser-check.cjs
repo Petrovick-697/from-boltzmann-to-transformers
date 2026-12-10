@@ -44,9 +44,9 @@ async function checkInteractive(browser, url, width) {
     );
     assert.deepEqual(wide, []);
     if (width === 320) {
-      const xref = page.locator('a[href="principios-variacionais.html#sec:log-sum-exp-variacional"]');
+      const xref = page.locator('a[href="principios-variacionais.html#eq:conjugado-log-sum-exp"]');
       const [popup] = await Promise.all([page.waitForEvent('popup'), xref.click()]);
-      await popup.locator('[id="sec:log-sum-exp-variacional"]').waitFor({ state: 'attached' });
+      await popup.locator('[id="eq:conjugado-log-sum-exp"]').waitFor({ state: 'attached' });
       await popup.close();
     }
     assert.deepEqual(errors, []);

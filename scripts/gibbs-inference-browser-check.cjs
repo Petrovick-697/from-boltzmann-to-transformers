@@ -14,10 +14,15 @@ async function checkInteractive(browser, url, width) {
     await page.evaluate(() => document.fonts.ready);
     const bench = page.locator('#lab-principios-variacionais');
     const slider = bench.getByRole('slider', { name: 'Partículas do reservatório' });
+    const support = bench.getByRole('combobox', { name: 'Níveis na inferência' });
     const reading = key => bench.locator('[data-gibbs-inference-' + key + '] annotation').textContent();
     const fractions = kind => bench.locator('[data-gibbs-inference-bar="' + kind + '"]').evaluateAll(
       bars => bars.map(bar => Number(bar.getAttribute('height')) / 150)
     );
+    const inferredBar = bench.locator('[data-gibbs-inference-bar="inferred"]').first();
+    assert.notEqual(await inferredBar.evaluate(bar => getComputedStyle(bar).strokeDasharray), 'none');
+    const inferredKey = bench.locator('.canonical-approximation-key');
+    assert.equal(await inferredKey.evaluate(key => getComputedStyle(key).borderTopStyle), 'dashed');
     for (const [key, particles] of [[null, min], ['ArrowRight', min + step], ['End', max], ['Home', min]]) {
       if (key) await slider.press(key);
       const state = frame(particles);
@@ -32,6 +37,24 @@ async function checkInteractive(browser, url, width) {
     assert.equal(await reading('mean'), 'U/\\varepsilon=\\frac15');
     assert.equal(await reading('physical'), 'p_R(2)=0');
     assert.ok((await fractions('inferred'))[2] > 0);
+    assert.equal(await reading('ratio'), 'R(p_R)=0\\qquad R(p_J)=1');
+
+    await support.press('End');
+    assert.equal(await support.inputValue(), 'accessible');
+    assert.deepEqual(await fractions('inferred'), await fractions('physical'));
+    assert.equal(await reading('gap'), '\\Delta S/k_{\\mathrm B}=0');
+    assert.equal(await reading('inferred'), 'p_J(2)=0');
+    assert.equal(await reading('ratio'), 'R(p_R)=0\\qquad R(p_J)=0');
+
+    await slider.press('ArrowRight');
+    const curvedBath = frame(min + step, true);
+    assert.ok(Math.abs((await fractions('inferred'))[2] - curvedBath.inferred[2]) < 1e-12);
+    assert.ok((await fractions('physical'))[2] > 0);
+    assert.notDeepEqual(await fractions('inferred'), await fractions('physical'));
+    assert.ok((await reading('ratio')).endsWith('R(p_J)=1'));
+    await support.press('Home');
+    assert.equal(await support.inputValue(), 'all');
+
     assert.equal(await bench.evaluate(node => node.scrollWidth > node.clientWidth + 1), false);
     const wideEquations = await page.locator('.chapter .math.display .katex-display').evaluateAll(
       nodes => nodes.filter(node => node.scrollWidth > node.clientWidth + 1).length
@@ -53,13 +76,14 @@ async function main() {
   const url = pathToFileURL(path.join(dist, 'principios-variacionais.html')).href;
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_EXECUTABLE || undefined });
   try {
-    for (const width of [320, 1440]) await checkInteractive(browser, url, width);
+    for (const width of [320, 375, 1440]) await checkInteractive(browser, url, width);
     const fallback = await browser.newPage({ javaScriptEnabled: false });
     await fallback.goto(url);
     assert.equal(await fallback.locator('#lab-principios-variacionais .occupancy-caption').isVisible(), true);
+    assert.equal(await fallback.locator('[id="tab:contagem-jaynes"] + .math.display').isVisible(), true);
     assert.equal(await fallback.getByRole('slider').count(), 0);
     assert.ok(await fallback.locator('article .katex-mathml').count() > 0);
-    console.log('Princípios variacionais: gráficos, teclado, diagramação, referência e leitura sem JavaScript conferidos.');
+    console.log('Princípios variacionais: suporte, curvatura, teclado, referência e tabela sem JavaScript conferidos.');
   } finally { await browser.close(); }
 }
 
