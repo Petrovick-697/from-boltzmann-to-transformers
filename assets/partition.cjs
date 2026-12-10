@@ -30,8 +30,11 @@
       }
     }
     const mean = first / partition;
-    const covariance = product / partition - mean * second / partition;
-    return Object.freeze({ mean, covariance });
+    const meanSecond = second / partition;
+    const covariance = product / partition - mean * meanSecond;
+    const varianceFirst = 1 - mean ** 2;
+    const varianceSecond = 1 - meanSecond ** 2;
+    return Object.freeze({ mean, covariance, meanSecond, varianceFirst, varianceSecond });
   }
 
   return Object.freeze({ min, max, step, frame });

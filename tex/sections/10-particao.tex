@@ -8,11 +8,14 @@ Somar esses pesos deu a constante de
 normalização \(Z\). Agora queremos prever
 o que muda entre duas preparações em
 equilíbrio quando variamos a temperatura
-ou aplicamos um campo. Em vez de refazer
-a média de cada observável do início,
-podemos perguntar como a própria soma
-dos pesos responde ao parâmetro que
-os modifica.
+ou aplicamos um campo. Ao derivar
+um peso, recuperamos a leitura que
+está acoplada ao parâmetro. Ao
+derivar a probabilidade, também
+precisamos ajustar o normalizador.
+Esse ajuste explica por que as
+derivadas de \(\ln Z\) contêm
+covariâncias entre as leituras.
 
 \subsection{O conteúdo físico da função de partição}
 \label{sec:conteudo-particao}
@@ -54,6 +57,9 @@ S=k_{\mathrm B}(\beta U+A).
 Segue que a \emph{energia livre de
 Helmholtz} do sistema em contato com
 o reservatório é
+
+\phantomsection
+\label{eq:energia-livre-particao}
 \[
 F(T,V,N)=U-TS=-k_{\mathrm B}T A .
 \]
@@ -71,10 +77,14 @@ fixaremos a convenção de contagem.
 Também podemos identificar a lei
 canônica por uma propriedade de \(F\).
 Para uma densidade normalizada \(q\)
-de energia média e entropia finitas,
+com \(\int |H|q\,d\lambda<\infty\)
+e entropia finita,
 defina \(\mathcal F_T[q]=\int Hq\,d\lambda-TS[q]\),
 com \(S[q]=-k_{\mathrm B}\int q\ln q\,d\lambda\).
 Substituir \(\ln p_\beta\) dá
+
+\phantomsection
+\label{eq:helmholtz-variacional-particao}
 \[
 \mathcal F_T[q]-F
 =k_{\mathrm B}T\int q\ln(q/p_\beta)\,d\lambda .
@@ -88,10 +98,11 @@ De fato, o limite inferior é
 a igualdade exige \(q=p_\beta\)
 quase em toda parte. Para \(T>0\),
 a lei de equilíbrio minimiza a
-energia livre funcional. O termo
-\(TS[q]\) explica de que maneira
-a dispersão dos pesos concorre
-com a energia média.
+energia livre funcional. Essa
+identidade será usada no
+\href{principios-variacionais.pdf#prop:principio-variacional-gibbs}{princípio
+variacional de Gibbs} para comparar
+a lei canônica com outras distribuições.
 
 \subsection{Energia interna média}
 \label{sec:energia-media-particao}
@@ -129,16 +140,20 @@ Em particular,
 Z'(\beta)=-\int H e^{-\beta H}\,d\lambda .
 \]
 Dividir por \(Z(\beta)\) normaliza
-a integral. Assim,
+a integral e dá \(U=-A'\).
+No domínio \(T>0\), também temos
+\(\beta F=-A\). Portanto,
+
+\phantomsection
+\label{eq:energia-media-particao}
 \[
 U(\beta)=-A'(\beta)
 =\partial_\beta(\beta F).
 \]
-Igualar \(U\) a \(\partial_\beta F\)
-daria unidades incorretas. É
-\(\beta F=-A\) que é adimensional
-e cuja derivada em \(\beta\) tem
-unidade de energia.
+A derivada de \(\beta F\), adimensional,
+em relação a \(\beta\), com unidade
+de energia inversa, tem unidade de
+energia.
 
 \subsection{Flutuações da energia}
 \label{sec:flutuacoes-energia-particao}
@@ -208,12 +223,20 @@ O resultado tem unidade de
 energia por kelvin e é não
 negativo para a lei canônica
 com Hamiltoniano e medida fixos.
-A identidade \(\partial_\beta U
-=-\Var_\beta(H)\) diz respeito
-a essa curva de distribuições.
 Se o Hamiltoniano efetivo também
-varia com \(T\), a derivada total
-contém termos dessa variação.
+depender de \(\beta\), escreva
+\(H_\beta\) e mantenha a medida fixa.
+Quando se pode derivar sob a integral,
+a regra do produto dá
+\[
+-\frac{dA}{d\beta}
+=\E_\beta[H_\beta+\beta\,\partial_\beta H_\beta].
+\]
+A expressão contém tanto a média da
+energia quanto um termo explícito de
+variação do Hamiltoniano. A fórmula de
+\(C_V\) acima foi obtida para a família
+com \(H\) fixo.
 
 No exemplo de dois níveis, escreva
 \(x=\beta\varepsilon\). Então
@@ -261,27 +284,35 @@ para a primeira derivada,
 \frac{(-1)^n Z^{(n)}(\beta)}{Z(\beta)}
 =\E_\beta H^n .
 \]
-Para uma leitura \(B\) que não
-depende de \(\beta\), derivamos
-o quociente que a define. Para
-\(B\) limitada, ou sob uma
-dominação que também controle
-\(BH e^{-\beta H}\), o resultado é
+Para saber como uma média muda,
+podemos derivar a densidade já
+normalizada. A derivada de seu
+logaritmo, chamada \emph{escore}
+da família, é
+\[
+\partial_\beta\ln p_\beta=-H-A'=-(H-U).
+\]
+O ajuste de \(A\) centraliza \(-H\)
+e garante que a mudança da densidade
+integre zero. Para um observável
+fixo \(B\), usamos
+\(\partial_\beta p_\beta=p_\beta\partial_\beta\ln p_\beta\).
+Se \(B\) é limitado, ou se a integral
+e sua derivada admitem dominação,
+obtemos
 \[
 \begin{aligned}
 \partial_\beta\E_\beta B
-&=-\E_\beta(BH)+\E_\beta B\,\E_\beta H\\
+&=-\E_\beta[B(H-U)]\\
 &=-\operatorname{Cov}_\beta(B,H).
 \end{aligned}
 \]
-O primeiro termo vem de derivar
-o peso de cada estado. O segundo
-vem de renormalizar os pesos.
-O sinal da covariância decide
-se a leitura média cresce ou
-cai quando \(\beta\) aumenta.
-Colocar \(B=H\) recupera o caso
-da energia interna.
+Podemos subtrair \(\E_\beta B\)
+de \(B\) na segunda linha porque
+\(\E_\beta(H-U)=0\). O sinal da
+covariância determina a inclinação
+da média em \(\beta\). Tomar \(B=H\)
+recupera a derivada da energia interna.
 
 \subsection{Cumulantes da distribuição de energia}
 \label{sec:cumulantes-energia}
@@ -334,9 +365,14 @@ Assim,
 \kappa_3=m_3,\qquad
 \kappa_4=m_4-3m_2^2.
 \]
-O quarto cumulante distingue
-o quarto momento da contribuição
-que já se explica pela variância.
+No limite \(\beta=0\) do exemplo de
+dois níveis, \(Y=\pm\varepsilon/2\)
+com iguais probabilidades. Temos
+\(\kappa_3=0\) pela simetria e
+\(\kappa_4=-\varepsilon^4/8\).
+A quarta ordem distingue essa lei
+da gaussiana de mesma variância,
+cujo logaritmo do gerador é quadrático.
 O logaritmo também organiza a
 composição de sistemas. Quando \(H=H_A+H_B\) com
 partes independentes, os geradores
@@ -405,12 +441,11 @@ leituras acopladas aos parâmetros.
 \subsection{Covariâncias como derivadas de segunda ordem do potencial log-partição}
 \label{sec:hessiana-covariancia}
 
-Denotemos \(m_i=\E_\theta X_i\).
-Para medir quanto a média \(m_i\)
-muda ao alterar \(\theta_j\),
-derivamos o quociente
-\(\partial_i Z/Z\). Pela dominação
-anterior,
+Escreva \(m=\E_\theta X\). Para medir
+quanto \(m_i\) muda ao alterar
+\(\theta_j\), podemos derivar
+\(\partial_i Z/Z\). A dominação
+anterior justifica as derivadas e dá
 \[
 \begin{aligned}
 \partial_j m_i
@@ -422,29 +457,44 @@ anterior,
 O termo conjunto vem de derivar
 o numerador, e o produto das médias
 vem de derivar o normalizador.
-Portanto,
-\[
-\nabla^2 A(\theta)=\operatorname{Cov}_\theta(X).
-\]
-O lado direito é a
-\href{flutuacoes.pdf#prop:matriz-covariancia}{matriz de covariância}
-de \(X\), com a variância de cada
-leitura na diagonal e as covariâncias
-fora dela \citep[proposição 3.1]{wainwright-jordan}.
-Se apenas um parâmetro muda, a
-coluna correspondente da Hessiana
-fornece as variações de primeira
-ordem de todas as médias.
+Denotando a matriz de covariância por
+\(\Sigma_\theta=\operatorname{Cov}_\theta(X)\),
+obtemos
 
-A mesma conta serve para um
-observável \(B\) fixo, que pode
-nem ser uma das coordenadas de
-\(X\). Quando a integral e sua
-derivada têm um majorante adequado,
+\phantomsection
+\label{eq:hessiana-log-particao}
 \[
-\partial_j \E_\theta B=\operatorname{Cov}_\theta(B,X_j).
+\nabla^2 A(\theta)=\Sigma_\theta .
 \]
-Para \(B\) limitada, as hipóteses
+As \href{flutuacoes.pdf#prop:matriz-covariancia}{entradas
+da matriz de covariância} são variâncias
+na diagonal e covariâncias fora dela
+\citep[proposição 3.1]{wainwright-jordan}.
+O diferencial \(Dm(\theta)[\delta\theta]
+=\Sigma_\theta\delta\theta\) reúne as
+variações de todas as médias a primeira
+ordem. Se variamos apenas \(\theta_j\),
+lemos a coluna \(j\).
+
+Também podemos derivar a densidade
+normalizada. Como
+\(\partial_j\ln p_\theta=X_j-m_j\),
+a derivada em \(\theta_j\) repondera
+os estados pelo desvio \(X_j-m_j\).
+Para qualquer observável fixo \(B\)
+com integral e derivada dominadas,
+segue
+
+\phantomsection
+\label{eq:resposta-observavel-particao}
+\[
+\begin{aligned}
+\partial_j \E_\theta B
+&=\E_\theta[B(X_j-m_j)]\\
+&=\operatorname{Cov}_\theta(B,X_j).
+\end{aligned}
+\]
+Para \(B\) limitado, as hipóteses
 sobre \(Z\) já fornecem esse
 majorante. Também vale
 \(\ln \E_\theta e^{t\cdot X}=A(\theta+t)-A(\theta)\)
@@ -454,6 +504,19 @@ mistas de ordem superior de
 \(A\) dão os cumulantes conjuntos,
 pelo mesmo deslocamento de
 parâmetros usado para a energia.
+Para ver a terceira ordem diretamente,
+escreva \(Y_i=X_i-m_i\) e derive
+\((\Sigma_\theta)_{ij}=\E_\theta[Y_iY_j]\).
+As derivadas de \(Y_i\) e \(Y_j\)
+são constantes nos estados. Seus
+termos têm média zero, pois cada
+\(Y_\ell\) é centrado. Só contribui
+a mudança dos pesos por \(Y_k\),
+\[
+\partial_k(\Sigma_\theta)_{ij}
+=\E_\theta[Y_iY_jY_k].
+\]
+Esse é o terceiro cumulante conjunto.
 
 \subsection{Suscetibilidades e relações de flutuação-resposta em equilíbrio}
 \label{sec:suscetibilidades-equilibrio}
@@ -476,6 +539,9 @@ para a energia de acoplamento.
 Pela regra da cadeia, a
 \emph{suscetibilidade estática}
 é
+
+\phantomsection
+\label{eq:suscetibilidade-estatica-particao}
 \[
 \begin{aligned}
 \chi_{ij}
@@ -499,13 +565,10 @@ pois a \(T\) fixa
 \partial_{h_j}\partial_{h_i}F=-\chi_{ij}.
 \end{gathered}
 \]
-A Hessiana de \(F\) em relação
-a esses campos é semidefinida
-negativa. A conclusão é
-consistente com o fato de que
-a função de partição se torna
-convexa em seus parâmetros
-naturais após tomar o logaritmo.
+A Hessiana de \(F\) em relação a
+esses campos é semidefinida negativa,
+pois \(\chi\) é uma matriz de
+covariância multiplicada por \(\beta>0\).
 
 Mais geralmente, com medida fixa,
 uma dependência diferenciável
@@ -522,7 +585,23 @@ condições de troca com a integral,
 O primeiro termo é a alteração
 direta da leitura. O segundo é
 a alteração da distribuição.
-As fórmulas acima com covariância
+Por exemplo, numa armadilha
+harmônica clássica em \(\R\),
+seja \(H_h(x)=a(x-h)^2/2\), com
+\(a>0\) e \(h\) a posição do
+centro. A força conjugada é
+\(B_h=-\partial_h H_h=a(x-h)\).
+Sua média é zero para todo \(h\)
+pela simetria em torno do centro.
+Como \(\Var_h(x)=1/(\beta a)\),
+os dois termos da derivada se
+cancelam, \(-a+\beta\Var_h(B_h)=0\).
+A curvatura da energia livre em
+um controle que entra de forma
+não linear também pode depender
+da alteração direta da leitura.
+
+As fórmulas com covariância
 ordinária valem para observáveis
 clássicos ou para uma descrição
 discreta em uma base comum de
@@ -552,37 +631,57 @@ m_1=\tanh K\,\tanh b,\\
 \operatorname{Cov}(s_1,s_2)=\tanh K\,(1-m_2^2).
 \end{gathered}
 \]
-Derivar a expressão de
-\(m_1\) em \(b\) dá exatamente
-a última linha. A resposta em
-relação a \(h_2\) tem ainda
-o fator \(\beta\).
-Em \(b=0\), ambos os spins têm
-média zero e a diagonal da
-matriz de covariância vale um.
-A entrada fora da diagonal
-mostra como dois sistemas com
-as mesmas marginais podem
-responder diferentemente,
+Como \(s_i^2=1\), as entradas na
+diagonal são \(1-m_i^2\). Derivar
+as duas médias em \(b\) recupera
+a segunda coluna da Hessiana para
+os campos naturais \((\beta h_1,b)\)
+com \(K\) fixo.
+
+\phantomsection
+\label{eq:coluna-spins-particao}
+\[
+\frac{\partial}{\partial b}
+\begin{pmatrix}m_1\\m_2\end{pmatrix}
+=\begin{pmatrix}
+\operatorname{Cov}(s_1,s_2)\\
+\Var(s_2)
+\end{pmatrix}.
+\]
+A derivada física em \(h_2\) inclui
+o fator \(\beta\). Em \(b=0\), as
+marginais são uniformes para qualquer
+\(K\), mas a covariância muda com o
+acoplamento.
+
+\phantomsection
+\label{tab:respostas-spins-particao}
 \[
 \begin{array}{c|ccc}
 K & -1 & 0 & 1\\
 \hline
-m_1 & 0 & 0 & 0\\
-\partial_b m_1 & -\tanh 1 & 0 & \tanh 1 .
+\partial_b m_1 & -\tanh 1 & 0 & \tanh 1\\
+\partial_b m_2 & 1 & 1 & 1
 \end{array}
 \]
+No \href{ising.pdf#sec:magnetizacao-correlacoes}{modelo
+de Ising}, a resposta de cada spin
+a um campo local dá acesso às
+covariâncias entre sítios.
 
 \hypertarget{lab-particao}{\textbf{Bancada web.}
 Varie o acoplamento \(K=\beta J\) e o campo
 \(b=\beta h_2\), a temperatura fixa e com \(h_1=0\).
-A curva mostra \(m_1\) em função de \(b\).
-A tangente no ponto selecionado tem
-inclinação igual à covariância dos spins.
-Compare a inclinação em \(b=0\) para um
-acoplamento positivo, nulo e negativo.
-Depois, fixe um acoplamento não nulo
-e aumente o módulo do campo.}
+A curva e a tangente descrevem a média e
+a resposta do spin observado. Em \(b=0\),
+ajuste \(K=0\) e alterne o spin para
+conferir a \hyperref[tab:respostas-spins-particao]{tabela
+das inclinações}.
+Ao mudar o sinal de \(K\), acompanhe
+a entrada fora da diagonal. Depois,
+aumente \(|b|\) e observe como a
+saturação de \(s_2\) reduz ambas as
+respostas.}
 
 \subsection{Convexidade do potencial log-partição}
 \label{sec:convexidade-log-particao}
@@ -625,6 +724,28 @@ constante. A singularidade da
 Hessiana identifica uma
 redundância nos parâmetros.
 
+Essa mesma curvatura mede a separação
+entre duas leis vizinhas. Para
+\(\theta\) e \(\theta+\delta\) no
+interior, a média de
+\(\ln(p_\theta/p_{\theta+\delta})\)
+sob \(P_\theta\) é
+\[
+\begin{aligned}
+D(P_\theta\Vert P_{\theta+\delta})
+&=A(\theta+\delta)-A(\theta)\\
+&\quad-\delta\cdot m\\
+&=\tfrac12\delta^{\mathsf T}\Sigma_\theta\delta
++o(\|\delta\|^2).
+\end{aligned}
+\]
+O termo linear cancela porque
+\(\nabla A=m\). A forma quadrática
+é a mesma que aparecerá na
+\href{informacao.pdf#prop:kl-local-fisher}{expansão
+local da divergência em termos da
+informação de Fisher}.
+
 Para reaproveitar a estrutura em
 uma soma finita, tome um estado
 por índice \(i\) e vetor de
@@ -649,32 +770,64 @@ os \(u_i\) é redundante,
 pois a normalização cancela
 esse deslocamento. Aqui,
 \(A\) é a função
-\emph{log-sum-exp}.
+\emph{log-sum-exp}. Sua
+\href{principios-variacionais.pdf#sec:log-sum-exp-variacional}{representação
+variacional} liga essa normalização
+à maximização de entropia.
 
 Na atenção por produto escalar
-escalado, uma consulta \(q\)
-atribui escores \(u_i=q\cdot k_i/\sqrt d\)
-a chaves \(k_i\) de dimensão \(d\),
-e os pesos normalizados
-fazem a média dos valores
-\(v_i\) \citep[seção 3.2.1]{vaswani-atencao}.
-Para chaves fixas, a regra
-da cadeia dá
-\(\nabla_q A(u(q))=\sum_i p_i k_i/\sqrt d\).
-A média que aparece como
-gradiente é a das chaves
-escaladas. A leitura de
-atenção usa os valores
-\(\sum_i p_i v_i\), que
-podem ser outros vetores.
+escalado, fixe as chaves
+\(k_i\in\R^d\) e os valores
+\(v_i\in\R^{d_v}\).
+Escreva \(\tilde k_i=k_i/\sqrt d\).
+Uma consulta \(q\) dá escores
+\(u_i=q\cdot\tilde k_i\) e, pela
+softmax, uma lei \(p(q)\) sobre os
+índices \(I\) \citep[seção 3.2.1]{vaswani-atencao}.
+Em \(L(q)=\ln\sum_i e^{q\cdot\tilde k_i}\),
+a consulta é o parâmetro natural
+e a chave escalada é o observável
+acoplado. As identidades anteriores dão
+\[
+\begin{gathered}
+\bar k=\nabla L(q)=\E_q\tilde k_I,\\
+\nabla^2 L(q)=\operatorname{Cov}_q(\tilde k_I).
+\end{gathered}
+\]
+A saída é \(y(q)=\E_q v_I\). Para
+derivar sua componente \(a\)
+em \(q_j\), use a
+\hyperref[eq:resposta-observavel-particao]{resposta de
+um observável} com \(B=(v_I)_a\)
+e \(X_j=(\tilde k_I)_j\). Reunindo
+as entradas,
+
+\phantomsection
+\label{eq:jacobiana-atencao-particao}
+\[
+D_q y
+=\E_q\!\left[(v_I-y)(\tilde k_I-\bar k)^{\mathsf T}\right].
+\]
+Essa covariância cruzada é uma
+matriz \(d_v\times d\). Quando
+\(v_i=\tilde k_i\) para todo \(i\),
+a saída é o gradiente de \(L\)
+e sua jacobiana é a Hessiana.
+No \href{mecanismo-atencao.pdf#sec:jacobiana-mecanismo-atencao}{capítulo
+do mecanismo de atenção}, essa
+derivada será decomposta em
+operações sobre escores, pesos
+e valores.
 
 \subsection{A distribuição de Maxwell--Boltzmann}
 \label{sec:maxwell-boltzmann-particao}
 
 Retomemos um gás clássico em três
-dimensões. Suponha que os
-momentos percorram \(\R^{3N}\)
-e que o Hamiltoniano tenha a forma
+dimensões, com partículas de
+massa \(m>0\), posições em uma
+região \(\Omega_q\) e momentos
+em \(\R^{3N}\). Suponha que
+o Hamiltoniano tenha a forma
 \[
 H(q,p)=\sum_{a=1}^N\frac{|p_a|^2}{2m}+\mathcal V(q).
 \]
@@ -682,13 +835,23 @@ O potencial pode conter
 interações entre as partículas,
 desde que dependa só das posições
 e que \(Z\) seja finito a \(T>0\).
-Usamos a medida de fases produto
-em posições e momentos, a menos
-de uma constante. Integrar as
-posições e os outros momentos
-deixa, para um momento \(p_a\),
-três fatores gaussianos. A
-\href{flutuacoes.pdf#sec:gaussiana}{normalização da gaussiana}
+Sobre \(\Omega_q\times\R^{3N}\),
+com medida proporcional a
+\(dq\,dp\), a integral dos pesos
+é o produto da integral de
+\(e^{-\beta\mathcal V(q)}\) pela
+integral dos pesos cinéticos.
+Ao tomar a marginal dos momentos,
+a primeira integral aparece
+no numerador e no normalizador,
+e se cancela. Os pesos cinéticos
+também fatoram entre componentes,
+de modo que a marginal de \(p_a\)
+tem três fatores gaussianos.
+Uma restrição adicional de momento
+total, por exemplo, mudaria o
+suporte e exigiria outro cálculo.
+A \href{flutuacoes.pdf#sec:gaussiana}{normalização da gaussiana}
 fixa cada um deles. Na variável
 \(v=p_a/m\), o jacobiano da
 mudança de variável é \(m^3\).
@@ -736,41 +899,51 @@ partícula.
 A energia cinética quadrática
 de cada componente contribuiu
 com \(k_{\mathrm B}T/2\). Para
-ver a origem desse valor, seja
-\(x\) o vetor de coordenadas
-clássicas independentes do
-modelo em uma região \(D\).
-Usamos medida proporcional a
-\(dx\) nessas coordenadas,
-\(H\) diferenciável, \(T>0\) e
-um domínio em que se possa aplicar
-integração por partes.
-Suponha integráveis os termos
-abaixo e que o termo de fronteira
-de \(x_i e^{-\beta H}\) na
-direção \(j\) se anule. Em
-\(\R^d\), a última hipótese
-pode ser garantida por
-decaimento suficiente nas
-faces de caixas que crescem
-até cobrir o domínio.
-
-Derive \(x_i e^{-\beta H}\)
-em \(x_j\) e integre,
+ver quando esse valor se mantém,
+use coordenadas clássicas \(x\)
+em uma região \(D\) com medida
+proporcional a \(dx\).
+Tome \(T>0\), \(H\) diferenciável
+e \(Z_x=\int_D e^{-\beta H}\,dx\)
+finito e positivo. Suponha que
+os produtos abaixo sejam integráveis
+e que haja regularidade para
+aplicar o teorema da divergência.
+Ao integrar a derivada de
+\(x_i e^{-\beta H}\) em \(x_j\),
+aparece o fluxo através da fronteira,
 \[
 \begin{aligned}
-0&=\int_D\partial_j(x_i e^{-\beta H})\,dx\\
+\mathcal B_{ij}
+&=\int_{\partial D}x_i e^{-\beta H}n_j\,dS\\
 &=\int_D(\delta_{ij}-\beta x_i\partial_j H)
 e^{-\beta H}\,dx .
 \end{aligned}
 \]
-Dividir pela integral dos
-pesos dá a identidade geral
+\(n_j\) é a componente \(j\)
+da normal unitária exterior.
+Em um domínio ilimitado, toma-se
+o limite do fluxo em domínios
+exaustivos. Dividir por \(Z_x\)
+e isolar a média dá
+
+\phantomsection
+\label{eq:equiparticao-fronteira}
 \[
 \E_\beta[x_i\partial_j H]
-=k_{\mathrm B}T\,\delta_{ij}.
+=k_{\mathrm B}T
+\left(\delta_{ij}-\frac{\mathcal B_{ij}}{Z_x}\right).
 \]
-Se \(x_i\) aparece em \(H\)
+Essa conta usa o volume \(dx\).
+Em coordenadas com fator de
+volume variável, a derivada do
+produto também atua nesse fator.
+Em \(\R^d\), decaimento suficiente
+nas faces de caixas crescentes
+garante \(\mathcal B_{ij}=0\).
+
+Se \(\mathcal B_{ii}=0\) e \(x_i\)
+aparece em \(H\)
 apenas por um termo
 \(a x_i^2/2\), com \(a>0\),
 então \(x_i\partial_i H=a x_i^2\).
@@ -789,25 +962,39 @@ forma positiva definida em
 \(\R^d\) dá as coordenadas
 quadráticas para essa contagem.
 
-A identidade geral também
-mostra como as condições de
-uso afetam a contagem.
 Para um termo isolado
 \(a x_i^4\) com \(a>0\) e
 fronteira nula, o fator é
 quatro na derivada e a
 energia média do termo é
-\(k_{\mathrm B}T/4\). Para
-uma coordenada de posição
-confinada por paredes duras
-com \(H\) constante em
-relação a ela no interior,
-o termo de fronteira é
-diferente de zero. O número
-de graus de liberdade a
-contar é o de coordenadas
-independentes que realmente
-satisfazem as hipóteses.
+\(k_{\mathrm B}T/4\).
+Uma fronteira finita pode
+alterar até a média de um
+termo quadrático. Para
+\(H(x)=a x^2/2\) em \([-L,L]\),
+com \(a,L>0\), as duas
+extremidades dão o mesmo
+sinal ao fluxo, pois \(x\)
+e a normal mudam de sinal
+juntos.
+Com \(Z_L=\int_{-L}^L e^{-\beta a x^2/2}\,dx\),
+\[
+\frac{\E_\beta[a x^2/2]}{k_{\mathrm B}T/2}
+=1-\frac{2L e^{-\beta a L^2/2}}{Z_L}.
+\]
+O termo de fronteira reduz
+a média. À medida que \(L\)
+se torna grande em relação à
+escala térmica \(1/\sqrt{\beta a}\),
+essa correção tende a zero.
+Para uma energia constante
+no mesmo intervalo, o fluxo
+é igual a \(Z_L\) com os
+pesos dessa energia. A
+igualdade então dá
+\(\E_\beta[x\partial_x H]=0\),
+como exige a derivada nula
+no interior.
 
 Um espectro quantizado também
 muda a conclusão física.
@@ -830,3 +1017,11 @@ clássica é recuperada quando
 a escala térmica é grande
 diante do espaçamento entre
 os níveis.
+
+Neste capítulo as médias vieram
+de derivadas de uma lei já
+normalizada. O
+\href{principios-variacionais.pdf#sec:minimizacao-energia-livre}{capítulo
+seguinte} recupera a própria lei
+ao minimizar a energia livre no
+espaço das distribuições.

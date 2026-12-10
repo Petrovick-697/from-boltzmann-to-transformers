@@ -4,10 +4,16 @@
 <input type="range" id="partition-coupling" min="-2" max="2" step="0.25" value="1">
 <label for="partition-field">Campo no segundo spin <span data-partition-field aria-hidden="true"></span></label>
 <input type="range" id="partition-field" min="-2" max="2" step="0.25" value="0">
+<label for="partition-spin">Spin observado</label>
+<select id="partition-spin">
+<option value="first">Primeiro spin</option>
+<option value="second">Segundo spin</option>
+</select>
 </div>
 <figure class="fluctuations-plot">
 <div class="microcanonical-chart">
-<svg viewBox="0 0 420 208" role="img" aria-label="Média do primeiro spin em função do campo no segundo spin, com tangente no campo selecionado">
+<svg viewBox="0 0 420 200" role="img" data-partition-chart>
+<defs><clipPath id="partition-plot-area"><rect x="40" y="16" width="360" height="152"></rect></clipPath></defs>
 <path class="microcanonical-axes" d="M40 16H400 M40 16V168H400 M40 92H400 M220 16V168"></path>
 <g class="microcanonical-labels">
 <text x="22" y="22">1</text>
@@ -18,19 +24,21 @@
 <text x="400" y="190">2</text>
 </g>
 <path data-partition-curve></path>
-<line data-partition-tangent></line>
+<line clip-path="url(#partition-plot-area)" data-partition-tangent></line>
 <circle data-partition-point r="5"></circle>
 </svg>
+<div class="microcanonical-axis-caption" data-partition-variable></div>
 </div>
 <figcaption class="plot-legend">
-<span><i class="partition-curve-key" aria-hidden="true"></i> Média do primeiro spin</span>
+<span><i class="partition-curve-key" aria-hidden="true"></i><span data-partition-curve-label></span></span>
 <span><i class="legend-mean" aria-hidden="true"></i> Tangente</span>
 </figcaption>
 </figure>
 <div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
 <dl>
-<div><dt>Média do primeiro spin</dt><dd data-partition-mean></dd></div>
-<div><dt>Covariância e inclinação da tangente</dt><dd data-partition-covariance></dd></div>
+<div><dt>Média do spin observado</dt><dd data-partition-mean></dd></div>
+<div><dt>Inclinação da tangente</dt><dd data-partition-slope></dd></div>
+<div class="variance-total"><dt>Matriz de covariância dos spins</dt><dd data-partition-matrix></dd></div>
 </dl>
 </div>
 </div>
