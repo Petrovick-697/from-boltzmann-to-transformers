@@ -41,7 +41,7 @@ a medida de referência do composto é
 \(d\lambda_S(z)\,d\lambda_R(y)\).
 As medidas incluem a convenção de contagem de
 cada lado, como na discussão da
-\href{microcanonico.pdf#sec:densidade-estados}{densidade de estados}.
+\href{microcanonico.pdf#eq:densidade-estados-micro}{densidade de estados}.
 Para estados discretos, a medida de contagem
 desempenha a mesma função. A energia é
 \[
@@ -51,8 +51,9 @@ onde \(H_0=H_S(z)+H_R(y)\) e \(J\) é a energia
 da interação. \(H_S\) descreve o sistema com os
 seus parâmetros externos fixos. A interação
 introduz duas questões. Dinamicamente, ela
-permite a troca. Na contagem, ela pode alterar
-o conjunto de pares compatíveis com \(U\).
+\href{microcanonico.pdf#sec:sistema-isolado}{permite a troca}.
+Na contagem, ela pode alterar o conjunto de pares
+compatíveis com \(U\).
 
 \subsection{Hipótese de acoplamento suficientemente fraco}
 \label{sec:acoplamento-fraco}
@@ -99,7 +100,42 @@ estados estão disponíveis. Para um reservatório
 discreto, a inclusão continua válida, e as tiras
 devem ser avaliadas por contagem efetiva.
 
-O critério é para a marginal de equilíbrio.
+O erro relativo para um \(z\) específico pode ser
+grande perto de um limiar. Para controlar a lei
+inteira, comparemos as faixas \(D\) de \(H_{\mathrm{tot}}\)
+e \(D_0\) de \(H_0\) na medida de fases produto \(\lambda\),
+supondo volumes positivos e finitos. Para duas leis
+\(P,Q\), a \emph{distância em variação total}
+\(d_{\mathrm{TV}}(P,Q)\) é o maior módulo de
+\(P(B)-Q(B)\) entre eventos \(B\). Com densidades
+\(p,q\), ela vale \(\frac12\int|p-q|\,d\lambda\),
+pois as partes positiva e negativa de \(p-q\)
+têm a mesma integral.
+
+As densidades uniformes em \(D\) e \(D_0\) só se
+sobrepõem em \(D\cap D_0\). A integral do menor
+dos dois valores é \(\lambda(D\cap D_0)\) dividida
+pelo maior dos volumes das duas faixas. Subtrair
+essa integral de um dá a distância entre as leis
+conjuntas. Um evento do sistema é medido nessa lei
+pelo produto do evento com todo o espaço de fases
+do reservatório. Logo, para as marginais \(P_S\)
+e \(P_{0,S}\),
+
+\phantomsection
+\label{eq:acoplamento-tv-canonico}
+\[
+d_{\mathrm{TV}}(P_S,P_{0,S})
+\le \frac{\lambda(D\mathbin{\triangle}D_0)}{\lambda(D_0)} .
+\]
+A diferença simétrica fica nas duas tiras de \(H_0\)
+de largura \(2\eta\) centradas nas bordas \(U\) e
+\(U+\Delta\). Se a medida dessas tiras é pequena
+em relação à da faixa aditiva, o erro é pequeno
+mesmo que alguns microestados ganhem ou percam
+todo o seu peso.
+
+Essas estimativas são para a lei de equilíbrio.
 No modelo exatamente aditivo, \(H_S\) e \(H_R\)
 são conservados separadamente. Usamos esse
 Hamiltoniano para contar depois de admitir
@@ -125,32 +161,36 @@ A fórmula dá peso zero a um microestado
 do sistema se o reservatório não puder
 completá-lo.
 
-Para uma preparação em energia exata, suponha
-que o reservatório tenha densidade de estados
-regular nos valores acessíveis. A construção
-por \href{microcanonico.pdf#eq:medida-superficie-micro}{limite de faixas}
-dá, quando o normalizador está entre zero e
-infinito,
+Para passar da faixa à energia exata, escreva o peso
+aditivo como
+\[
+w_0(z)=\int_U^{U+\Delta} g_R(u-H_S(z))\,du .
+\]
+Aqui estendemos \(g_R\) por zero fora de seu suporte
+energético e integramos em \(u=H_S(z)+H_R(y)\).
+Assim como na \href{microcanonico.pdf#eq:medida-superficie-micro}{construção por limite de faixas},
+dividimos por \(\Delta\) no numerador e no normalizador.
+Se \(g_R(u-H_S(z))\) é contínua em \(u=U\) para
+\(\lambda_S\)-quase todo \(z\) e tem majorante
+integrável numa vizinhança de \(U\), as médias
+na faixa convergem também em \(L^1(\lambda_S)\).
+Com normalizador limite positivo, resulta
+
+\phantomsection
+\label{eq:marginal-banho-canonico}
 \[
 \begin{aligned}
 dP_U(z)&=\frac{g_R(U-H_S(z))}{A(U)}\,d\lambda_S(z),\\
 A(U)&=\int g_R(U-H_S)\,d\lambda_S .
 \end{aligned}
 \]
-Estendemos \(g_R\) por zero fora do suporte
-energético. A expressão pode ser verificada
-integrando primeiro sobre os estados de \(R\)
-e mudando a variável de energia para
-\(u=H_S(z)+H_R(y)\). Para cada \(u\), a
-densidade conjunta em \(u\) e \(z\) contém
-\(g_R(u-H_S(z))\). Condicionar em \(u=U\)
-normaliza essa função. Por exemplo, o limite de
-faixas em \(U\) vale se \(g_R(u-H_S(z))\)
-é contínua em \(u=U\) para \(\lambda_S\)-quase
-todo \(z\) e tem um majorante integrável em uma
-vizinhança de \(U\). Nesse caso, convergência
-dominada dá a continuidade do normalizador e
-das integrais contra observáveis limitados.
+Cada microestado recebe peso proporcional à densidade
+de estados do banho na energia restante.
+No capítulo anterior, a
+\href{microcanonico.pdf#eq:lei-partilha-micro}{lei da partilha}
+agrupava também os microestados de \(S\) que tinham
+a mesma energia e, por isso, incluía a densidade de
+estados de \(S\).
 
 Em particular, se dois microestados discretos
 têm energias \(E_i,E_j\) e ambos são
@@ -179,12 +219,20 @@ fixa e com resolução suficiente para tratar a
 função como suave. Uma contagem esparsa exige
 trabalhar com as razões discretas diretamente.
 
-Escolha uma energia de referência \(E_\star\)
-do sistema na região que se quer descrever.
-Ponha \(x=H_S(z)-E_\star\) e \(u_\star=U-E_\star\).
-Com \(\Delta f=f(u_\star-x)-f(u_\star)\),
-Com \(f\) de classe \(C^3\) em um intervalo que
-contém \(u_\star\) e \(u_\star-x\), Taylor dá
+Escolha uma energia de referência \(E_\star\) do
+sistema tal que o peso do reservatório em
+\(u_\star=U-E_\star\) seja positivo. Ponha
+\(x=H_S(z)-E_\star\). Se o reservatório cede
+essa energia, a mudança no logaritmo de seu peso,
+na faixa em que \(f\) é continuamente diferenciável, é
+\[
+\Delta f=-\int_0^x f'(u_\star-s)\,ds .
+\]
+A aproximação linear toma a inclinação do
+reservatório como constante durante a transferência.
+Vamos medir o erro dessa aproximação. Se \(f\) é
+de classe \(C^3\) num intervalo que contém o segmento
+entre \(u_\star\) e \(u_\star-x\), Taylor dá
 \[
 \begin{aligned}
 \Delta f
@@ -206,7 +254,7 @@ ser pequena. A comparação \(L\ll U\)
 isoladamente deixa o erro sem controle.
 
 Para interpretar a curvatura, use
-\href{microcanonico.pdf#sec:temperatura-microcanonica}{a temperatura definida pela inclinação da entropia}.
+\href{microcanonico.pdf#eq:temperatura-superficie-micro}{a temperatura definida pela inclinação da entropia}.
 Então \(f'(u)=1/(k_{\mathrm B}T_R(u))\).
 Quando essa relação é regular, com \(T_R\)
 finita e não nula e com inversão local
@@ -222,33 +270,32 @@ no expoente é, portanto,
 \[
 -\frac{x^2}{2k_{\mathrm B}T_\star^2 C_\star}.
 \]
-Ele é adimensional, pois \(k_{\mathrm B}\)
-e \(C_\star\) têm unidade \(\mathrm J/\mathrm K\).
-Para \(C_\star>0\), entregar energia \(x>0\)
-ao sistema desloca o reservatório para um
-valor maior de \(f'\), ao menos localmente.
-No ramo de temperatura positiva, isso descreve
-um resfriamento. Para comparar também ramos de
-temperatura negativa, a variável ordenada no
-critério de \href{microcanonico.pdf#sec:temperatura-microcanonica}{troca térmica} é \(\beta=f'\).
-Com a mesma referência, a curvatura negativa
-reduz o peso do estado de energia mais alta
-em relação à previsão tangente, na ordem
-quadrática. Para \(C_\star<0\), a correção
-quadrática tem sinal oposto. O resto cúbico e os
-termos seguintes medem variações da própria
-curvatura ao longo da transferência.
+O denominador tem unidade de energia ao quadrado.
+Para uma pequena energia \(x>0\) cedida ao sistema,
+a temperatura do banho varia em primeira ordem
+por \(-x/C_\star\). A variação correspondente da
+inclinação \(\beta=f'\) é \(x/(k_{\mathrm B}T_\star^2 C_\star)\).
+Para \(C_\star>0\), a inclinação cresce. A tangente
+então superestima o peso relativo para uma pequena
+transferência em qualquer sentido, como indica o
+termo em \(-x^2\). Para \(C_\star<0\), o termo
+quadrático aumenta o peso relativo. Em ambos os
+casos, \(R_3\) controla o efeito da variação da
+curvatura ao longo do segmento.
 
-Se \(f(u)=N_R s(u/N_R)\) a parâmetros
-intensivos fixos e \(s\) é suave com
-derivadas limitadas no intervalo de interesse,
-\(f''\) é da ordem de \(1/N_R\) e \(f'''\)
-é da ordem de \(1/N_R^2\).
-Para \(x\) fixo, ambos os efeitos diminuem
-com o tamanho. Se a faixa de energias
-do sistema cresce junto com \(N_R\), é
-preciso conferir novamente os produtos
-\(M_2L^2\) e \(M_3L^3\), em unidades fixas.
+Se \(f(u)=N_R s(u/N_R)\) a parâmetros intensivos
+fixos e as derivadas de \(s\) são limitadas no
+intervalo de interesse, \(M_2\) é \(O(N_R^{-1})\)
+e \(M_3\) é \(O(N_R^{-2})\). Em uma escala fixa
+de energia, a largura \(L=o(\sqrt{N_R})\) basta
+para descartar a curvatura. Se \(L\) for da
+ordem de \(\sqrt{N_R}\), o termo quadrático
+pode ficar de ordem um mesmo com \(L/U\to0\)
+a \(U/N_R\) fixo e positivo. A aproximação com
+curvatura ainda tem resto pequeno nesse regime.
+Esse controle vale na janela em que as derivadas
+são limitadas. A probabilidade nas caudas
+também entra na comparação entre leis.
 
 \subsection{Derivação física da distribuição canônica}
 \label{sec:derivacao-gibbs}
@@ -288,16 +335,14 @@ e^{-2\delta}
 \le \frac{p_{\mathrm{exato}}}{p_{\mathrm{can}}}
 \le e^{2\delta}.
 \]
-A mesma comparação vale para as leis
-condicionadas a uma janela com essa cota.
-Para recuperar uma comparação global, denote
-por \(P\) a lei exata e por \(Q\) a canônica.
-A distância em variação total
-\(d_{\mathrm{TV}}(P,Q)\) é o maior módulo de
-\(P(A)-Q(A)\) entre eventos \(A\). Para leis
-com densidades, equivale à metade da integral
-do módulo da diferença, pois suas partes
-positiva e negativa têm a mesma integral.
+A mesma comparação vale ao normalizar cada
+lei dentro de uma janela \(B\) em que a cota
+é uniforme. Denote por \(P\) a lei exata do
+modelo aditivo e por \(Q\) a canônica. Vamos
+calcular quanto a comparação dentro da janela
+informa sobre a
+\hyperref[eq:acoplamento-tv-canonico]{distância em variação total}
+entre as leis completas.
 
 Se a janela \(B\) tem massa positiva nas duas
 leis, \(d_{\mathrm{TV}}(P,P(\cdot\mid B))=P(B^{\mathrm c})\).
@@ -306,22 +351,34 @@ das probabilidades é
 \(P(A\cap B^{\mathrm c})-P(B^{\mathrm c})P(A\mid B)\).
 Seu módulo é no máximo \(P(B^{\mathrm c})\),
 valor atingido em \(A=B^{\mathrm c}\).
-Na janela, a razão de densidades fornece
-\(d_{\mathrm{TV}}(P(\cdot\mid B),Q(\cdot\mid B))
-\le (e^{2\delta}-1)/2\), integrando o módulo
-da diferença e dividindo por dois. Portanto
+Na janela, para \(r\) igual à razão das densidades
+condicionais, a cota acima implica
+\[
+|r-1|\le \tanh(\delta)(r+1).
+\]
+De fato, \(|r-1|/(r+1)\) é máximo nos extremos
+\(e^{-2\delta}\) e \(e^{2\delta}\). Integrar a
+desigualdade em relação à lei canônica condicional
+e dividir por dois limita a distância na janela
+por \(\tanh(\delta)\). Pela desigualdade triangular,
+
+\phantomsection
+\label{eq:controle-janela-canonico}
 \[
 \begin{aligned}
 d_{\mathrm{TV}}(P,Q)
 &\le P(B^{\mathrm c})+Q(B^{\mathrm c})\\
-&\quad+\tfrac12(e^{2\delta}-1).
+&\quad+\tanh(\delta).
 \end{aligned}
 \]
 Esse limite separa a qualidade da expansão
 dentro da janela do peso perdido nas caudas.
 Um corte de energia do reservatório pode dar
 \(P(B^{\mathrm c})=0\) mesmo quando \(Q\)
-atribui peso apreciável fora de \(B\).
+atribui peso apreciável fora de \(B\). O erro
+de substituir \(H_{\mathrm{tot}}\) por \(H_0\)
+é uma contribuição adicional, controlada na
+\hyperref[sec:acoplamento-fraco]{estimativa de acoplamento fraco}.
 
 Para um sistema finito, se todas as suas
 energias se tornam acessíveis, \(\beta_\star\)
@@ -378,21 +435,21 @@ dá
 \end{aligned}
 \]
 A capacidade térmica pela entropia de
-superfície nesse gás é \(k_{\mathrm B}c\).
+superfície nesse gás é \(C_R=k_{\mathrm B}c\).
 Com \(k_{\mathrm B}T_\star=\varepsilon\), a
 correção geral é precisamente \(-j^2/(2c)\).
 A cota vem da série geométrica que
 majora os termos de ordem três em diante
 do logaritmo. Em particular, a correção
 quadrática suprime o peso relativo dos
-estados excitados e tende a zero
-para \(j\) fixo. A lei finita tem um corte
-de energia que o limite exponencial
-deixa de ter. Dependências em potência
-da energia restante também aparecem na
-análise de outros reservatórios de
-capacidade térmica constante
-\citep{campisi-banho-finito}.
+estados excitados e tende a zero para \(j\)
+fixo. A lei finita tem um corte de energia
+em \(j=c\). A potência da energia restante
+também aparece na análise de banhos finitos de
+\citet{campisi-banho-finito}, que usam a temperatura
+definida pelo volume acumulado. Para o gás aqui
+considerado, a capacidade nessa convenção é
+\(k_{\mathrm B}(c+1)\).
 
 \[
 \begin{array}{c|ccc}
@@ -409,18 +466,47 @@ pela sua soma. Com \(N_R=2\), o estado
 limiar de peso nulo. Taylor deve ser
 usado no interior com \(j<c\).
 
+Para testar onde a curvatura melhora a lei,
+chamemos \(Q_1\) e \(Q_2\) as leis obtidas
+normalizando, sobre os três estados, os
+pesos \(e^{-j}\) e \(e^{-j-j^2/(2c)}\),
+respectivamente. A variação total em relação
+à lei exata \(P\) é
+\(\frac12\sum_{j=0}^2|P(j)-Q_k(j)|\) para
+cada aproximação \(k=1,2\).
+Usamos os mesmos três estados nas aproximações
+para observar o erro de extrapolar até o limiar.
+Em \(N_R=2\), por exemplo, \(P(2)=0\) e
+\(Q_2(2)>0\). Nesse caso a melhora numérica
+da aproximação de segunda ordem convive com
+um erro no suporte. A tabela dá as distâncias
+arredondadas para três tamanhos de reservatório.
+
+\phantomsection
+\label{tab:erro-banho-canonico}
+\[
+\begin{array}{c|cc}
+N_R & d_{\mathrm{TV}}(P,Q_1) & d_{\mathrm{TV}}(P,Q_2)\\
+\hline
+2  & 0{,}13476 & 0{,}05166\\
+4  & 0{,}04628 & 0{,}009071\\
+64 & 0{,}002133 & 0{,}00002378
+\end{array}
+\]
+Para \(c\) grande a energia trocada é fixa e
+o erro no logaritmo quadrático é \(O(c^{-2})\).
+Pelo \hyperref[eq:controle-janela-canonico]{controle da normalização},
+a mesma ordem limita a distância entre as leis,
+agora com todos os estados acessíveis.
+
 \hypertarget{lab-canonico}{\textbf{Bancada web.}
-Compare as probabilidades dos três microestados
-usando a contagem exata do reservatório e a lei
-canônica. O eixo horizontal indica \(H_S/\varepsilon\).
-Ao aumentar \(N_R\), aumentamos \(U\)
-na mesma proporção que \(c=3N_R/2-1\).
-Assim, a inclinação em \(U\) fica fixa.
-No menor reservatório, a contagem zera o peso
-do terceiro estado. Observe como as duas leis
-se aproximam à medida que o reservatório
-suporta a mesma troca com menor variação de
-temperatura.}
+Em \(N_R=2\), compare as duas aproximações com
+a contagem exata. Preveja se incluir a curvatura
+vai zerar o peso de \(2\varepsilon\). Depois
+avance para \(N_R=4\) e aumente o tamanho do
+reservatório. Aqui \(U/\varepsilon=c\) mantém
+\(\beta\varepsilon=1\) na referência. Compare
+a distância entre as leis com a tabela.}
 
 \subsection{A temperatura inversa}
 \label{sec:temperatura-inversa-canonica}
@@ -463,9 +549,12 @@ a questão da normalização.
 \subsection{A função de partição}
 \label{sec:funcao-particao}
 
-A soma dos pesos deve ser um. Portanto,
-se \(d\lambda_S\) é a medida de contagem
-ou de fases usada para o sistema,
+O peso de Gibbs determina razões de probabilidade.
+Para obter a lei, dividimos cada peso por sua soma
+ou integral na medida de referência \(d\lambda_S\).
+
+\phantomsection
+\label{eq:lei-canonica}
 \[
 \begin{aligned}
 Z(\beta)&=\int e^{-\beta H_S}\,d\lambda_S,\\
@@ -513,6 +602,9 @@ pois, onde o quociente é finito,
 \[
 \E_\beta e^{tH_S}=\frac{Z(\beta-t)}{Z(\beta)} .
 \]
+Na \href{particao.pdf#sec:derivadas-log-particao}{derivação das relações de flutuação},
+voltaremos a essa razão para identificar os cumulantes
+de ordem superior.
 
 A lei obtida pelo contato também responde
 ao \href{variacional.pdf#sec:simplex-variacional}{problema variacional de média fixada}
@@ -592,10 +684,21 @@ vem da \href{flutuacoes.pdf#sec:gaussiana}{integral gaussiana}.
 O momento tem média zero, variância
 \(m/\beta\), e a energia cinética
 associada tem média \(1/(2\beta)\).
-Um fator constante escolhido na
-medida original em momentos se
-cancela na passagem à densidade
-em relação a \(dp\).
+Um fator constante escolhido na medida
+original se cancela na densidade em relação a \(dp\).
+Para a energia \(K=p^2/(2m)\), cada \(E>0\)
+tem dois valores de \(p\). As duas contribuições
+à densidade têm o mesmo jacobiano em módulo,
+\(\sqrt{m/(2E)}\). Ao somá-las, obtemos
+\[
+\rho_\beta^K(E)=\sqrt{\frac{\beta}{\pi E}}\,e^{-\beta E},
+\qquad E>0 .
+\]
+O fator \(E^{-1/2}\) vem da largura do intervalo
+de momentos correspondente a uma pequena
+faixa de energias. A energia e o momento,
+portanto, têm formas de densidade distintas
+na mesma preparação.
 
 \subsection{Degenerescência dos níveis de energia}
 \label{sec:degenerescencia-canonica}
@@ -619,10 +722,19 @@ de média fixa para as leituras da caixa},
 a mesma contagem acrescenta um termo
 de multiplicidade ao objetivo de entropia
 escrito para a lei dos grupos.
-No caso quântico discreto, podemos
-enumerar uma base ortonormal de
-autoestados de energia. \(d_j\) é
-a dimensão do autoespaço de \(E_j\).
+No caso quântico discreto, seja \(\Pi_j\)
+o projetor sobre o autoespaço de \(E_j\).
+Cada autoestado de uma base ortonormal
+desse espaço recebe o mesmo peso. A
+matriz densidade é
+\[
+\widehat\rho_\beta
+=\sum_j\frac{e^{-\beta E_j}}{Z}\,\Pi_j .
+\]
+O projetor independe da escolha da base
+no autoespaço. Como \(\operatorname{tr}\Pi_j=d_j\),
+a probabilidade do nível recupera a multiplicidade
+da fórmula anterior \citep[seção 1.3]{tong-statphys-micro}.
 Para um nível fundamental de energia
 zero e multiplicidade um e um nível
 excitado de energia \(\varepsilon\) e
@@ -674,18 +786,38 @@ partes separadas. Uma correção
 pequena no normalizador ainda
 permite correlações na lei.
 
-Há outra fonte de correlação quando
-as duas partes compartilham um
-reservatório finito. Mesmo com \(H_A+H_B\),
-o peso exato contém
-\(g_R(U-H_A-H_B)\). A primeira
-correção ao expoente envolve o
-quadrado da soma das duas variações
-de energia. O termo cruzado liga
-as partes pela energia disponível
-no reservatório. É depois de controlar
-essa correção que se recupera o
-produto canônico.
+Um reservatório finito compartilhado também pode
+produzir correlação. Mesmo no modelo aditivo,
+o peso exato é \(g_R(U-H_A-H_B)\).
+Se \(x_A,x_B\) são desvios das energias de
+referência de \(A,B\), o termo quadrático da
+expansão é proporcional a \((x_A+x_B)^2\).
+A parcela mista responde à energia que os
+dois subsistemas precisam retirar do mesmo banho.
+
+Para ver a consequência, tome duas unidades
+com energias \(\varepsilon n_A,\varepsilon n_B\),
+onde \(n_A,n_B\) valem zero ou um. No
+\hyperref[tab:erro-banho-canonico]{banho de gás ideal}, os quatro pesos
+relativos são \(1,w_1,w_1,w_2\), com
+\(W=1+2w_1+w_2\).
+
+\phantomsection
+\label{eq:covariancia-banho-finito}
+Cada ocupação tem média \((w_1+w_2)/W\), e ambas
+valem um com probabilidade \(w_2/W\). Pela
+\href{flutuacoes.pdf#def:covariancia}{definição de covariância},
+\[
+\operatorname{Cov}(n_A,n_B)
+=\frac{w_2-w_1^2}{(1+2w_1+w_2)^2}.
+\]
+Para \(c>2\), a concavidade estrita de
+\(\ln w_j=c\ln(1-j/c)\) dá \(w_2<w_1^2\).
+Em \(c=2\), o corte mantém essa desigualdade
+pois \(w_2=0\). Nesse modelo, excitar uma
+unidade reduz a probabilidade de excitar a
+outra. Na lei canônica, \(w_2=w_1^2\),
+de modo que o efeito desaparece.
 
 \subsection{O ensemble grande canônico}
 \label{sec:grande-canonico}
@@ -714,7 +846,7 @@ Ponha \(x=H_{S,N}-E_\star\) e
 reservatório em relação a esse
 ponto são \(-x\) e \(-n\).
 Na descrição suave de um reservatório
-grande, a
+grande com temperatura finita e não nula, a
 \href{microcanonico.pdf#sec:relacoes-termodinamicas}{relação fundamental}
 a volume fixo dá, para \(f=S_R/k_{\mathrm B}\),
 \[
@@ -725,6 +857,10 @@ Aqui \(\mu\) é o potencial químico
 do reservatório para a espécie
 transferida. Ambas as derivadas
 são tomadas no ponto de referência.
+Em \(\beta=0\), a expansão é escrita
+diretamente com as duas inclinações,
+usando \(-\partial_N f\) como coeficiente
+de \(n\).
 Então a diferença de \(f\), até
 primeira ordem, é
 \[
@@ -772,6 +908,14 @@ onde \(0<\Xi<\infty\). Cada medida
 \(\lambda_{S,N}\) já incorpora a
 contagem do setor, incluindo a
 convenção para partículas idênticas.
+Integrar dentro de cada setor fornece
+\[
+P_{\beta,\mu}(N)=\frac{e^{\beta\mu N}Z_N(\beta)}{\Xi(\beta,\mu)} .
+\]
+Condicionar nesse \(N\) recupera a lei
+canônica do setor, onde \(Z_N>0\). Um fator
+de contagem que depende de \(N\) se cancela
+na lei condicional, mas muda o peso dos setores.
 O reservatório real impõe \(N\le
 N_{\mathrm{tot}}\) e limites de energia.
 A passagem à soma de todos os setores
@@ -838,14 +982,12 @@ leva para amostrá-la, ou de
 quais setores consegue visitar,
 requer informações sobre o
 acoplamento e a dinâmica. O
-\href{liouville.pdf#sec:hipotese-ergodica}{contraexemplo à ergodicidade}
+\href{liouville.pdf#ex:ergodicidade-osciladores}{contraexemplo à ergodicidade}
 mostra como quantidades conservadas
 podem manter separados setores
 com a mesma energia total.
-A função de partição, quando
-existe e o modelo é aplicável,
-permite calcular médias e
-flutuações dessa lei. A
-comparação dessas previsões com
-as leituras do sistema dá
-conteúdo físico à aproximação.
+No \href{particao.pdf#sec:conteudo-particao}{capítulo sobre a função de partição},
+usaremos os pesos de equilíbrio para calcular a energia
+livre e a resposta de observáveis a mudanças de
+temperatura e de campos externos. Essas leituras
+permitem testar a aproximação no sistema descrito.

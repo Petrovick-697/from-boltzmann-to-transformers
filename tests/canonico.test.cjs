@@ -16,16 +16,17 @@ test('canônico: o corte da contagem e os pesos racionais conferem nos primeiros
 
 test('canônico: os pesos relativos respeitam o sinal e a cota do resto de Taylor', () => {
   for (let particles = min; particles <= max; particles += step) {
-    const { capacity, finite, limit } = frame(particles);
-    for (const law of [finite, limit]) {
+    const { capacity, finite, limit, quadratic } = frame(particles);
+    for (const law of [finite, limit, quadratic]) {
       assert.ok(law.every(weight => weight >= 0));
       assert.ok(Math.abs(law.reduce((sum, weight) => sum + weight, 0) - 1) < 1e-14);
     }
     for (const level of [1, 2]) {
       if (level >= capacity) continue;
       const logWeight = Math.log(finite[level] / finite[0]);
-      const quadratic = -level - level ** 2 / (2 * capacity);
-      const remainder = quadratic - logWeight;
+      const quadraticLogWeight = Math.log(quadratic[level] / quadratic[0]);
+      assert.ok(Math.abs(quadraticLogWeight + level + level ** 2 / (2 * capacity)) < 1e-14);
+      const remainder = quadraticLogWeight - logWeight;
       const bound = level ** 3 / (3 * capacity ** 2 * (1 - level / capacity));
       assert.ok(remainder >= 0 && remainder <= bound);
     }
@@ -36,4 +37,22 @@ test('canônico: os pesos relativos respeitam o sinal e a cota do resto de Taylo
   }
   const large = frame(max);
   assert.ok(large.limit.every((weight, i) => Math.abs(weight - large.finite[i]) < 0.003));
+});
+
+test('canônico: o erro em variação total confere com a enumeração dos eventos', () => {
+  for (let particles = min; particles <= max; particles += step) {
+    const state = frame(particles);
+    for (const method of ['limit', 'quadratic']) {
+      const differences = state.finite.map((p, j) => p - state[method][j]);
+      const eventErrors = Array.from({ length: 8 }, (_, event) =>
+        Math.abs(differences.reduce((sum, value, j) => (event & (1 << j)) ? sum + value : sum, 0))
+      );
+      assert.ok(Math.abs(Math.max(...eventErrors) - state.distances[method]) < 1e-14);
+    }
+    assert.ok(state.distances.quadratic < state.distances.limit);
+  }
+  const edge = frame(min);
+  assert.equal(edge.finite[2], 0);
+  assert.ok(edge.quadratic[2] > 0);
+  assert.ok(edge.distances.quadratic >= edge.quadratic[2]);
 });
