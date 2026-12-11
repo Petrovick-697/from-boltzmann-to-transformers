@@ -33,6 +33,7 @@ Este trabalho nasceu no contexto do projeto [Explicações Visuais](https://vxpl
 | 25 · O mecanismo de atenção | [LaTeX](tex/sections/24-mecanismo-atencao.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/mecanismo-atencao.html) |
 | 26 · Simetrias, posições e estrutura sequencial | [LaTeX](tex/sections/25-simetrias-posicoes.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/simetrias-posicoes.html) |
 | 27 · A arquitetura Transformer | [LaTeX](tex/sections/26-arquitetura-transformer.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/arquitetura-transformer.html) |
+| 28 · Aprendizagem de modelos de linguagem | [LaTeX](tex/sections/27-modelos-de-linguagem.tex) | [Página](https://petrovick-697.github.io/from-boltzmann-to-transformers/modelos-de-linguagem.html) |
 
 Cada página contém o PDF correspondente. Os argumentos, as fórmulas e as legendas científicas são editados em LaTeX. O Pandoc lê essa fonte para gerar as páginas com KaTeX, e o Tectonic compila os PDFs diretamente.
 

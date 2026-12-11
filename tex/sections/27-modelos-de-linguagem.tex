@@ -1,0 +1,1072 @@
+\section{Aprendizagem de modelos de linguagem}
+\label{sec:modelos-de-linguagem}
+
+A \href{arquitetura-transformer.pdf#eq:softmax-vocabulario-transformer}{saída do Transformer}
+dá uma lei para o próximo símbolo. Para
+ajustar as suas probabilidades, precisamos
+avaliar sequências inteiras. A regra da
+cadeia permite fazer isso com as mesmas
+leis locais que usaremos para gerar uma
+continuação.
+
+\subsection{Tokenização}
+\label{sec:tokenizacao-linguagem}
+
+Uma palavra, um fragmento de palavra
+e uma pontuação podem ocupar posições
+diferentes na entrada do modelo.
+O \emph{tokenizador} transforma o
+texto em uma lista ordenada de
+identificadores de um vocabulário
+finito \(\mathcal V\). São esses
+identificadores que selecionam as
+\href{arquitetura-transformer.pdf#sec:projecao-saida-transformer}{linhas
+dos embeddings}. Espaços, acentos
+e símbolos de controle seguem
+as convenções do tokenizador.
+
+Uma maneira de formar um
+vocabulário de subpalavras é
+aprender fusões de símbolos
+adjacentes. Na adaptação de
+\emph{byte pair encoding} descrita
+por \citet[seção 3.2]{sennrich-subpalavras},
+contam-se pares no corpus,
+funde-se o par mais frequente e
+recontam-se os pares após a fusão.
+Num exemplo com as cadeias
+\((\mathrm a,\mathrm b,\mathrm a)\)
+e \((\mathrm a,\mathrm b,\mathrm c)\),
+o par \((\mathrm a,\mathrm b)\)
+ocorre duas vezes. Se aprendemos
+essa fusão, a primeira cadeia
+passa a \((\mathrm{ab},\mathrm a)\).
+O vocabulário admite partes
+reutilizáveis sem reservar um
+símbolo para cada palavra.
+
+O modelo atribui probabilidade
+a sequências de tokens. A
+tokenização determina qual
+sequência avaliamos para um
+texto dado. Se \(\mathrm{ab}\)
+e \((\mathrm a,\mathrm b)\)
+decodificam para a mesma
+cadeia, a probabilidade do
+texto decodificado soma as
+massas de todas as sequências
+que decodificam para ele.
+Avaliar a representação
+escolhida por um tokenizador
+fixo é um cálculo diferente.
+
+\subsection{Modelagem probabilística de sequências}
+\label{sec:probabilidade-sequencias-linguagem}
+
+Fixe por enquanto o comprimento
+\(n\). Uma sequência é um ponto
+de \(\mathcal V^n\), e uma lei
+conjunta \(P\) distribui massa
+unitária entre esses pontos.
+Escrever um parâmetro livre
+para cada sequência exigiria
+armazenar \(|\mathcal V|^n\)
+probabilidades com uma
+restrição de normalização.
+Queremos compartilhar a
+representação de prefixos para
+atribuir probabilidades mesmo
+a combinações pouco observadas.
+
+Denote uma realização por
+\(x_{1:n}=(x_1,\ldots,x_n)\)
+e seu prefixo antes de \(t\)
+por \(x_{<t}=(x_1,\ldots,x_{t-1})\).
+Para comprimento variável,
+acrescentaremos ao vocabulário
+um símbolo de fim \(\mathrm{EOS}\).
+Uma sequência completa termina
+na primeira ocorrência desse
+símbolo, cuja probabilidade
+também faz parte da lei.
+
+\subsection{Regra da cadeia para distribuições conjuntas}
+\label{sec:regra-cadeia-linguagem}
+
+A probabilidade de um prefixo
+é a soma das massas de todas
+as suas continuações. Pela
+\href{probabilidade.pdf#def:condicional}{probabilidade
+condicional}, para um prefixo
+de massa positiva temos
+\[
+P(x_t\mid x_{<t})
+=\frac{P(x_{1:t})}{P(x_{<t})}.
+\]
+Para \(t=1\), o prefixo é
+vazio e tem probabilidade um.
+Ao multiplicar as razões,
+cada termo intermediário de
+prefixo aparece no numerador
+e no denominador. Resta
+
+\phantomsection
+\label{eq:regra-cadeia-linguagem}
+\[
+P(x_{1:n})=\prod_{t=1}^{n}P(x_t\mid x_{<t}).
+\]
+Se a sequência tem um
+primeiro prefixo de massa
+zero, o fator que chega a
+ele é zero. Os valores
+convencionados para as
+condicionais posteriores
+podem ser escolhidos como
+leis arbitrárias nesses
+prefixos. O produto continua
+zero. A mesma decomposição,
+quando tomamos o logaritmo
+e depois a média, fornece a
+\href{informacao.pdf#prop:regra-cadeia-entropia}{regra
+da cadeia da entropia}.
+
+\subsection{Fatorização autorregressiva}
+\label{sec:fatorizacao-linguagem}
+
+Podemos inverter a construção
+anterior. Dada uma família
+de leis normalizadas
+\(q_\theta(\cdot\mid c)\),
+uma para cada prefixo \(c\),
+definimos
+
+\phantomsection
+\label{eq:lei-autorregressiva-linguagem}
+\[
+Q_\theta(x_{1:n})
+=\prod_{t=1}^n q_\theta(x_t\mid x_{<t}).
+\]
+A soma sobre \(x_n\), com
+\(x_{<n}\) fixado, elimina
+o último fator porque a
+condicional soma um.
+Somando sucessivamente os
+tokens anteriores, chegamos a
+\(\sum_{x_{1:n}}Q_\theta(x_{1:n})=1\).
+A ordem autorregressiva
+determina quais observações
+entram em cada condicional.
+Cada fator pode depender de
+todo o prefixo. Usar só uma
+janela final de \(K\) tokens
+é uma hipótese adicional
+sobre a informação usada
+pelo modelo.
+
+Um Transformer causal
+compartilha \(\theta\) entre
+as posições. A prova de
+\href{arquitetura-transformer.pdf#prop:prefixo-transformer}{dependência
+do prefixo} justifica empregar
+a distribuição de saída
+de cada linha como um dos
+fatores, com as entradas e
+os alvos alinhados.
+
+\subsection{Predição do próximo token}
+\label{sec:proximo-token-linguagem}
+
+Considere \(x_0=\mathrm{BOS}\),
+um marcador de início.
+Durante o treino, conhecemos
+a sequência inteira. Podemos
+alimentar a pilha com os
+tokens observados até a
+penúltima posição e usar os
+tokens seguintes como alvos.
+
+\phantomsection
+\label{eq:alvos-deslocados-linguagem}
+\[
+\begin{aligned}
+\text{Entrada}&\quad(x_0,x_1,\ldots,x_{n-1}),\\
+\text{Alvo}&\quad(x_1,x_2,\ldots,x_n).
+\end{aligned}
+\]
+A linha \(t\) recebe
+\(x_{t-1}\) e prevê \(x_t\).
+Com a máscara causal,
+ela pode ler os tokens
+observados até \(x_{t-1}\).
+Como a diagonal permite ler
+a própria entrada, alinhar
+cada token consigo mesmo
+daria ao modelo acesso à
+resposta que deveria prever.
+
+Usar o prefixo verdadeiro
+para avaliar os fatores é
+conhecido como \emph{teacher
+forcing}. As posições podem
+ser avaliadas em um único
+passe causal, com uma
+perda para cada alvo válido.
+Em lotes preenchidos com
+símbolos auxiliares, só as
+posições que correspondem a
+alvos reais entram na perda.
+Para sequências com
+marcador de fim, \(\mathrm{EOS}\)
+pode ser um desses alvos.
+
+\subsection{Máxima verossimilhança aplicada a sequências}
+\label{sec:verossimilhanca-linguagem}
+
+Sejam \(N\) sequências de
+treinamento \(x^{(b)}\), de
+comprimentos \(n_b\),
+tratadas como observações
+independentes condicionadas
+ao modelo. A
+\href{aprendizagem.pdf#def:verossimilhanca}{verossimilhança}
+é o produto das probabilidades
+que \(Q_\theta\) atribui
+a essas sequências.
+Usar a fatorização
+autorregressiva e tomar o
+logaritmo converte o produto
+em uma soma sobre as
+posições observadas
+\citep[seção 3.1]{radford-pretreino}.
+
+Com \(M=\sum_b n_b\) alvos
+válidos, maximizar essa
+verossimilhança equivale a
+minimizar
+
+\phantomsection
+\label{eq:perda-media-linguagem}
+\[
+\mathcal L(\theta)=
+-\frac1M\sum_{b=1}^N\sum_{t=1}^{n_b}
+\ln q_\theta(x^{(b)}_t\mid x^{(b)}_{<t}).
+\]
+A divisão por \(M\) fixa
+a unidade em nats por
+token avaliado e é constante
+em \(\theta\). Para um
+texto tratado como uma
+única cadeia, aplica-se
+a fatorização a essa cadeia.
+Na média por token, contribuições
+de sequências mais longas
+recebem peso proporcional
+ao número de seus alvos.
+
+\subsection{Função de perda por entropia cruzada}
+\label{sec:entropia-cruzada-linguagem}
+
+Se \(e_v\) concentra toda
+a massa no símbolo \(v\),
+a \href{informacao.pdf#def:entropia-cruzada}{entropia cruzada}
+\(H(e_v,q)\) é \(-\ln q(v)\).
+Por isso a perda anterior
+também é a média de
+entropias cruzadas entre
+a lei que concentra
+massa no alvo e a lei
+prevista em cada posição.
+
+Podemos agrupar termos com
+o mesmo contexto \(c\).
+Se \(n(c,v)\) conta as
+ocorrências do alvo \(v\)
+após \(c\) e
+\(n_c=\sum_v n(c,v)>0\),
+denote \(\widehat p_c(v)=n(c,v)/n_c\)
+e escreva \(q_c=q_\theta(\cdot\mid c)\).
+Temos
+
+\phantomsection
+\label{eq:decomposicao-perda-linguagem}
+\[
+\begin{aligned}
+\mathcal L(\theta)
+ &=\sum_c \frac{n_c}{M}H(\widehat p_c,q_c),\\
+H(\widehat p_c,q_c)
+ &=H(\widehat p_c)+D(\widehat p_c\Vert q_c).
+\end{aligned}
+\]
+O primeiro termo da segunda
+linha é fixado pelos dados.
+A divergência mede o custo
+de usar a lei prevista.
+Se cada \(q_c\) pode variar
+livremente no simplex, a
+\href{principios-variacionais.pdf#prop:desigualdade-gibbs}{desigualdade de Gibbs}
+dá o mínimo em
+\(q_c=\widehat p_c\).
+Se \(\widehat p_c(v)=0\),
+a escolha correspondente
+na fronteira pode ser
+aproximada em uma softmax
+por logits que tendem a
+\(-\infty\). Num Transformer,
+os contextos compartilham
+parâmetros e a minimização
+ajusta todos eles em conjunto.
+
+Para ver os dois fatores
+de uma sequência no mesmo
+cálculo, tome 30 sequências
+formadas por dois símbolos
+de \(\{\mathrm A,\mathrm B,\mathrm C\}\).
+Cada célula conta o primeiro
+símbolo \(i\) e o segundo \(j\).
+No exemplo, o fim é
+forçado depois dos dois
+símbolos.
+
+\phantomsection
+\label{tab:contagens-linguagem}
+\[
+\begin{array}{c|rrr}
+i\backslash j & \mathrm A & \mathrm B & \mathrm C\\
+\hline
+\mathrm A &12&4&2\\
+\mathrm B &2&6&1\\
+\mathrm C &1&1&1
+\end{array}
+\]
+As somas das linhas, divididas
+por 30, dão \((3/5,3/10,1/10)\)
+na primeira posição. Dado
+\(\mathrm A\), dividimos
+a primeira linha por 18.
+A sequência \(\mathrm{AB}\)
+tem então probabilidade
+\((3/5)(4/18)=2/15\).
+A regra da cadeia recupera
+a frequência conjunta
+\(4/30\) pelo produto dos
+dois fatores estimados.
+
+\subsection{Perplexidade}
+\label{sec:perplexidade-linguagem}
+
+Se \(\overline{\ell}\) é a
+perda média em um conjunto
+especificado de alvos, a
+\emph{perplexidade} é a sua
+exponencial.
+
+\phantomsection
+\label{eq:perplexidade-linguagem}
+\[
+\operatorname{PPL}=\exp(\overline{\ell}).
+\]
+Ela é o inverso da média
+geométrica das probabilidades
+atribuídas aos alvos.
+Uma lei uniforme em \(m\)
+símbolos atribui \(1/m\)
+a cada alvo e tem
+perplexidade \(m\).
+Uma lei geral pode concentrar
+os pesos de maneira diferente
+em cada contexto.
+
+No corpus da tabela, avaliando
+apenas os dois símbolos de
+cada sequência, a perda
+da lei ajustada é
+\[
+\begin{aligned}
+\overline{\ell}&=-\frac1{60}\sum_{i,j} n_{ij}\ln\frac{n_{ij}}{30}\\
+&\approx 0{,}88581 .
+\end{aligned}
+\]
+A perplexidade é cerca
+de \(2{,}42495\).
+Esse cálculo mede o ajuste
+no próprio corpus.
+Incluir o fim determinístico
+acrescentaria perda zero
+e mudaria o denominador
+de 60 para 90.
+Comparar perplexidades exige
+os mesmos dados, a mesma
+tokenização e a mesma
+convenção para os alvos
+avaliados.
+
+\subsection{Backpropagation através do Transformer}
+\label{sec:backpropagation-linguagem}
+
+Para um alvo \(x_t\),
+sejam \(z_{t,v}\) os
+logits da linha \(t\)
+e \(q_t\) sua softmax.
+Separar o normalizador
+do escore observado dá
+\[
+\ell_t=\ln\sum_{v\in\mathcal V}e^{z_{t,v}}
+       -z_{t,x_t}.
+\]
+A derivada da
+\href{principios-variacionais.pdf#eq:log-sum-exp-variacional}{log-sum-exp}
+em relação a \(z_{t,v}\)
+traz a exponencial do
+próprio escore dividida
+pela soma. O termo
+linear subtrai um
+somente na coordenada
+do alvo.
+
+\phantomsection
+\label{eq:gradiente-logits-linguagem}
+\[
+\frac{\partial\ell_t}{\partial z_{t,v}}
+=q_t(v)-\mathbf 1\{v=x_t\}.
+\]
+Com três escores iguais
+e alvo \(\mathrm B\),
+o gradiente é
+\((1/3,-2/3,1/3)\).
+Ao subtraí-lo, um
+passo de descida
+aumenta o escore de
+\(\mathrm B\) e diminui
+os outros dois.
+O vetor tem soma zero,
+em acordo com a
+invariância da softmax
+a um deslocamento
+comum dos escores.
+
+Reúna as representações
+das posições válidas nas
+linhas de \(H\). Para a
+\href{arquitetura-transformer.pdf#eq:logits-transformer}{projeção
+de saída} \(Z=HW_U+\mathbf 1 b_U^{\mathsf T}\),
+seja \(G=\nabla_Z\mathcal L\),
+com linhas \((q_t-e_{x_t})/M\).
+Cada entrada de \(W_U\)
+entra nos logits multiplicada
+por uma coordenada de \(H\).
+Ao somar sobre as posições
+válidas, segue que
+\[
+\begin{aligned}
+\nabla_{W_U}\mathcal L&=H^{\mathsf T}G,\\
+\nabla_{b_U}\mathcal L&=G^{\mathsf T}\mathbf 1,\\
+\nabla_H\mathcal L&=GW_U^{\mathsf T}.
+\end{aligned}
+\]
+O último gradiente
+entra na
+\href{redes-neurais.pdf#sec:backpropagation}{propagação
+reversa} pelos blocos.
+Em uma soma residual,
+o caminho direto e o
+ramo recebem a
+contribuição da soma.
+Em uma cabeça, retome a
+\href{mecanismo-atencao.pdf#eq:matriz-mecanismo-atencao}{soma
+ponderada de valores}
+\(o_i=\sum_{j\in J_i}a_{ij}v_j\),
+onde \(J_i\) é o conjunto
+permitido pela máscara.
+Se \(g_i=\nabla_{o_i}\mathcal L\),
+podemos ver como o escore
+\(s_{ij}\) recebe o sinal
+da perda. Com os valores
+fixos, a derivada de um
+peso da linha em relação
+ao escore é
+\[
+\frac{\partial a_{i\ell}}{\partial s_{ij}}
+=a_{i\ell}(\mathbf 1\{\ell=j\}-a_{ij}).
+\]
+Ao substituir na soma,
+o primeiro termo traz
+\(a_{ij}v_j\) e o segundo,
+\(-a_{ij}o_i\). Assim,
+para \(j\in J_i\),
+
+\phantomsection
+\label{eq:gradiente-atencao-linguagem}
+\[
+\frac{\partial\mathcal L}{\partial s_{ij}}
+=a_{ij}\,g_i^{\mathsf T}(v_j-o_i).
+\]
+O escore de uma chave
+recebe um sinal que depende
+de quão diferente seu valor
+é da média atual na direção
+\(g_i\). A perda tem derivada
+zero em relação ao escore
+de uma chave excluída pela
+máscara, pois esse escore fica
+fora da normalização.
+Os escores propagam o sinal
+para queries e keys. O
+caminho dos valores recebe
+\(a_{ij}g_i\) para cada
+consulta que usa \(v_j\).
+As posições somam
+contribuições às mesmas
+matrizes de projeção.
+Se \(W_U=E^{\mathsf T}\),
+a tabela \(E\) recebe
+tanto a derivada da
+projeção quanto a dos
+embeddings de entrada.
+
+\subsection{Otimizadores SGD, Adam e AdamW}
+\label{sec:otimizadores-linguagem}
+
+No passo \(s\), calcule
+\(g_s\) como a média
+dos gradientes de uma
+amostra de alvos, a
+partir de \(\theta_{s-1}\).
+Se as posições são
+sorteadas uniformemente
+do conjunto de alvos
+válidos a cada passo,
+a média amostral tem
+esperança igual ao
+gradiente da perda
+empírica nesse ponto.
+A descida estocástica
+do gradiente, ou
+SGD, atualiza os
+parâmetros com uma
+taxa \(\eta_s>0\).
+\[
+\theta_s=\theta_{s-1}-\eta_s g_s .
+\]
+A taxa controla a
+magnitude do passo
+em uma direção
+estimada do gradiente.
+
+O Adam guarda duas
+médias móveis,
+iniciadas em zero.
+Com \(0\le\beta_1,\beta_2<1\),
+elas satisfazem
+\[
+\begin{aligned}
+m_s&=\beta_1 m_{s-1}+(1-\beta_1)g_s,\\
+v_s&=\beta_2 v_{s-1}+(1-\beta_2)g_s^{\odot 2}.
+\end{aligned}
+\]
+O quadrado em
+\(g_s^{\odot 2}\)
+é por coordenada.
+Assim \(v_s\) acompanha
+o segundo momento
+bruto dos gradientes.
+Ao desenvolver \(m_s\)
+como soma dos gradientes
+anteriores, os pesos
+somam \(1-\beta_1^s\).
+A mesma conta em
+\(v_s\) dá \(1-\beta_2^s\).
+Corrigir essa perda de
+massa da inicialização
+resulta em
+\[
+\widehat m_s=\frac{m_s}{1-\beta_1^s},\qquad
+\widehat v_s=\frac{v_s}{1-\beta_2^s}.
+\]
+Com \(\varepsilon>0\),
+o passo usa
+\[
+d_s=\frac{\widehat m_s}{\sqrt{\widehat v_s}+\varepsilon},
+\qquad
+\theta_s=\theta_{s-1}-\eta_s d_s.
+\]
+A raiz e a divisão
+são por coordenada.
+O histórico de
+gradientes controla
+a escala do passo
+em cada direção
+coordenada \citep[algoritmo 1]{kingma-adam}.
+
+No AdamW, o decaimento
+dos pesos é aplicado
+fora do cálculo dos
+momentos. Na convenção
+em que \(\lambda\ge0\)
+multiplica a taxa \(\eta_s\),
+escrevemos
+\[
+\theta_s=(1-\eta_s\lambda)\theta_{s-1}
+          -\eta_s d_s .
+\]
+Aqui os momentos
+recebem o gradiente
+da perda de dados.
+Se usarmos uma
+penalidade quadrática
+\(\lambda\|\theta\|^2/2\)
+dentro da perda, o
+termo \(\lambda\theta\)
+também entra em
+\(g_s\) e altera
+os dois momentos
+\citep[algoritmo 2]{loshchilov-adamw}.
+A escolha de quais
+parâmetros recebem
+decaimento faz parte
+da especificação
+do treinamento.
+
+\subsection{Treinamento, validação e generalização}
+\label{sec:generalizacao-linguagem}
+
+A perda de treinamento
+avalia os mesmos alvos
+que orientaram os ajustes.
+Para estimar a qualidade
+em novos dados, precisamos
+avaliar prefixos e alvos
+reservados. Essa
+diferença é a que
+separa
+\href{aprendizagem.pdf#sec:generalizacao-aprendizagem}{risco
+empírico e generalização}.
+Se \(P_{\mathrm{alvo}}\)
+descreve os pares de
+contexto e token
+da aplicação, a
+quantidade de interesse
+é a perda esperada
+\[
+R(\theta)=
+\E_{(C,Y)\sim P_{\mathrm{alvo}}}
+[-\ln q_\theta(Y\mid C)].
+\]
+O conjunto de validação
+ajuda a escolher
+hiperparâmetros ou
+o ponto de parada.
+O conjunto de teste
+permanece separado
+dessas escolhas.
+Separar documentos
+antes de extrair
+janelas evita que
+trechos sobrepostos
+apareçam em ambos
+os conjuntos. Se
+as fusões do
+tokenizador forem
+aprendidas do corpus,
+também fazemos esse
+ajuste só nos
+dados de treino.
+
+A perda em teste
+estima o desempenho
+para dados representados
+por esse conjunto.
+Uma troca de domínio
+pode mudar a frequência
+de contextos e de
+continuações, portanto
+também pode mudar
+o risco. A perplexidade
+é uma medida das
+probabilidades atribuídas
+a alvos observados.
+Na geração, as decisões
+de decodificação alteram
+quais alvos chegam a ser
+efetivamente produzidos.
+
+\subsection{Temperatura de amostragem}
+\label{sec:temperatura-linguagem}
+
+Com o modelo fixado,
+escolher como sortear
+entre os logits pode
+mudar a concentração
+das continuações.
+Para logits finitos
+\(z_v\) num conjunto
+admissível \(S\), use
+uma escala \(\tau>0\).
+
+\phantomsection
+\label{eq:temperatura-linguagem}
+\[
+p_\tau(v)=
+\frac{e^{z_v/\tau}}{\sum_{w\in S}e^{z_w/\tau}},
+\qquad v\in S .
+\]
+Para \(v,w\in S\),
+\(\ln[p_\tau(v)/p_\tau(w)]
+=(z_v-z_w)/\tau\).
+A ordem dos escores
+fica preservada.
+Diminuir \(\tau\) amplia
+as diferenças nas
+razões de probabilidades.
+Subtrair \(\max_{w\in S}z_w\)
+antes de dividir por
+\(\tau\) mantém a maior
+exponencial igual a um.
+
+Essa é a mesma estrutura
+matemática que a
+\href{canonico.pdf#sec:derivacao-gibbs}{distribuição
+de Gibbs}, identificando
+\(-z_v\) com a grandeza
+que recebe peso menor
+quando cresce e \(1/\tau\)
+com o parâmetro conjugado.
+A temperatura termodinâmica
+do ensemble canônico é
+definida pelo contato
+com um reservatório
+e relaciona energia
+física a probabilidade.
+Aqui \(\tau\) é uma
+escala adimensional
+escolhida na decodificação.
+
+A analogia dá uma
+medida da concentração.
+Escreva \(b=1/\tau\) e
+\(A(b)=\ln\sum_{v\in S}e^{b z_v}\).
+As \href{particao.pdf#sec:flutuacoes-energia-particao}{derivadas
+do log-normalizador}
+dão \(A'=\E_b z\) e
+\(A''=\Var_b(z)\).
+A entropia da lei é
+\(H(p_\tau)=A-bA'\).
+Derivar em \(b\) cancela
+os termos \(A'\).
+Como \(db/d\tau=-1/\tau^2\),
+obtemos
+\[
+\frac{d}{d\tau}H(p_\tau)
+=\frac{\Var_{p_\tau}(z)}{\tau^3}.
+\]
+A entropia aumenta
+quando há escores
+distintos em \(S\).
+Quando \(\tau\) cresce
+sem limite, os pesos
+tendem à uniforme
+em \(S\).
+Quando \(\tau\) tende
+a zero pela direita,
+fatorar a maior
+exponencial mostra
+que a massa se
+concentra igualmente
+nos escores máximos.
+Escolher um único
+máximo com uma regra
+de desempate é a
+decodificação gulosa.
+
+\subsection{Amostragem top-k e top-p}
+\label{sec:truncamento-linguagem}
+
+Temperatura altera as razões
+entre os pesos. Podemos
+ainda restringir o sorteio
+às alternativas mais
+prováveis. Ordene o
+suporte por probabilidade
+decrescente, com uma
+regra fixa de desempate.
+A amostragem \emph{top-k}
+retém os primeiros \(k\)
+símbolos, ou todo o
+suporte se houver menos
+que \(k\).
+
+Na amostragem \emph{top-p},
+também chamada de
+amostragem por núcleo,
+escolhemos um limiar
+\(p_0\in(0,1]\).
+Retemos o menor
+prefixo dessa ordem
+cuja massa acumulada
+atinja \(p_0\)
+\citep[seção 3.1]{holtzman-nucleo}.
+Como os primeiros
+\(r\) símbolos têm
+a maior massa entre
+conjuntos de \(r\)
+símbolos, esse corte
+usa a menor
+cardinalidade possível
+para atingir o limiar.
+
+Nas duas regras, se
+\(R\subseteq S\) é
+o conjunto retido e
+\(\mu=p_\tau(R)>0\),
+a lei para o sorteio é
+
+\phantomsection
+\label{eq:lei-truncada-linguagem}
+\[
+\widetilde q(v)=
+\frac{\mathbf 1\{v\in R\}\,p_\tau(v)}{\mu}.
+\]
+Retirar a cauda exige
+renormalizar o que
+resta. A distância
+em variação total
+até \(p_\tau\) é
+\(1-\mu\).
+Dentro de \(R\),
+os pesos aumentam
+em massa total
+\(1-\mu\), e fora
+dele perde-se a
+mesma massa.
+A meia soma dos
+dois desvios dá
+essa distância.
+
+Na primeira posição
+do corpus, podemos
+usar os logits
+\(\ln 6,\ln 3,\ln 1\).
+Em \(\tau=1\),
+\(p_\tau=(6,3,1)/10\).
+Tanto top-k com
+\(k=2\) quanto
+top-p com \(p_0=0{,}8\)
+retêm \(\mathrm A,\mathrm B\)
+e dão os pesos
+\((2/3,1/3,0)\).
+Com \(\tau=1/4\),
+o peso de \(\mathrm A\)
+antes do corte é
+\[
+p_\tau(\mathrm A)
+=\frac{6^4}{6^4+3^4+1}
+\approx 0{,}94049 .
+\]
+O top-p passa a
+reter apenas \(\mathrm A\).
+O top-k conserva dois
+símbolos porque a
+ordem foi preservada.
+Neste exemplo,
+aplicamos a temperatura
+antes de escolher
+o conjunto retido.
+
+\subsection{Distinção entre treinamento e inferência}
+\label{sec:treino-inferencia-linguagem}
+
+No treinamento, os
+prefixos vêm dos
+dados e os gradientes
+alteram \(\theta\)
+para reduzir
+\(\mathcal L\).
+Na inferência os
+parâmetros ficam
+fixos. Podemos então
+avaliar a probabilidade
+de um alvo fornecido
+ou produzir uma
+continuação.
+Na avaliação da
+verossimilhança,
+usamos as condicionais
+do modelo na sequência
+observada. Na geração,
+a lei do sorteio
+pode incluir
+temperatura e corte.
+
+Quando produzimos uma
+continuação, o
+próximo prefixo
+contém o símbolo
+acrescentado pelo
+gerador. Assim uma
+escolha anterior
+pode alterar as
+condicionais de
+todos os passos
+seguintes. A
+\href{arquitetura-transformer.pdf#sec:custo-transformer}{cache
+das chaves e dos valores}
+permite reaproveitar
+o cálculo dos
+tokens anteriores
+se suas posições
+e sua visibilidade
+forem preservadas.
+
+\subsection{Geração autorregressiva}
+\label{sec:geracao-linguagem}
+
+Dado um prefixo
+\(c\), calcule
+a lei de saída,
+aplique a regra de
+amostragem escolhida
+e sorteie um token.
+Para entender o
+sorteio, ordene
+os símbolos em
+uma lista fixa
+\(v_1,\ldots,v_m\)
+e ponha
+
+\phantomsection
+\label{eq:sorteio-linguagem}
+\[
+F_j=\sum_{a=1}^j\widetilde q(v_a\mid c),
+\qquad F_0=0 .
+\]
+Se \(u\) é uniforme
+em \([0,1)\),
+devolvemos \(v_j\)
+quando \(F_{j-1}\le u<F_j\).
+O comprimento
+desse intervalo
+é a probabilidade
+do símbolo.
+Depois de acrescentar
+\(v_j\), calculamos
+a lei seguinte para
+o prefixo ampliado.
+A probabilidade de
+um percurso é o
+produto das
+condicionais da
+regra usada no
+sorteio.
+
+O processo pode
+parar em \(\mathrm{EOS}\)
+ou num horizonte
+de geração especificado.
+Para obter uma lei
+sobre sequências
+finitas usando apenas
+\(\mathrm{EOS}\),
+a probabilidade
+de continuar para
+sempre precisa ser
+zero. Por exemplo,
+se em todo prefixo
+ativo a chance de
+fim é pelo menos
+\(\delta>0\),
+a massa dos percursos
+que sobrevivem a \(t\)
+passos é limitada
+por \((1-\delta)^t\).
+Esse limite segue
+ao condicionar cada
+novo passo à
+sobrevivência do
+anterior.
+
+Voltemos ao corpus
+da \hyperref[tab:contagens-linguagem]{tabela
+de contagens}. A
+bancada usa suas
+frequências como
+pesos do primeiro
+e do segundo token
+e força \(\mathrm{EOS}\)
+no terceiro passo.
+A temperatura
+atua sobre o
+logaritmo dos pesos
+e o corte atua
+sobre a lei
+resultante. A bancada fixa
+\(k=2\) no top-k e
+\(p_0=0{,}8\) no top-p.
+Para reproduzir
+um sorteio,
+escolhemos \(u\)
+explicitamente.
+
+\hypertarget{lab-modelos-de-linguagem}{\textbf{Bancada web.}
+Use temperatura um e avance um token por vez.
+O gráfico compara a lei antes do corte com a lei
+usada no sorteio. Repita a geração com top-p e
+observe que o segundo token pode mudar mesmo
+quando o primeiro coincide. Os valores de \(u\)
+podem ser ajustados antes de cada sorteio. Alterar
+a temperatura ou a regra inicia uma nova sequência.}
+
+Com \(\tau=1\) e
+os valores
+\(u_1=0{,}70\) e
+\(u_2=0{,}90\), nas
+duas regras o
+primeiro token
+é \(\mathrm B\).
+Depois de \(\mathrm B\),
+a lei completa
+tem massa \(8/9\)
+nos símbolos
+\(\mathrm A\) e
+\(\mathrm B\).
+Como \(0{,}90>8/9\),
+ela sorteia \(\mathrm C\).
+Top-p retém
+esses dois símbolos
+e os normaliza
+em \((1/4,3/4,0)\).
+O mesmo valor de
+\(u_2\) agora
+seleciona \(\mathrm B\).
+
+\phantomsection
+\label{tab:percursos-linguagem}
+\[
+\begin{array}{l|ccc}
+\text{Regra} & 1 & 2 & 3\\
+\hline
+\text{Completa} & \mathrm B & \mathrm C & \mathrm{EOS}\\
+\text{Top-p} & \mathrm B & \mathrm B & \mathrm{EOS}
+\end{array}
+\]
+A lei completa
+atribui \(1/30\)
+ao primeiro
+percurso da tabela.
+A lei com top-p
+atribui
+\((1/3)(3/4)=1/4\)
+ao segundo.
+Na lei completa,
+\(\mathrm{BB}\) teria
+probabilidade \(6/30=1/5\).
+O corte altera os
+fatores que entram
+na probabilidade
+conjunta.
+Com esse mecanismo
+e a perda definidos,
+o próximo capítulo
+poderá construir
+um Transformer
+treinável e
+verificar seus
+gradientes.

@@ -223,5 +223,16 @@ export const documents = Object.freeze([
     label: 'Capítulo 27 · A arquitetura Transformer', entry: 'sec:arquitetura-transformer',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'simetrias-posicoes.html', previousLabel: 'Simetrias, posições e estrutura sequencial',
+    next: 'modelos-de-linguagem.html', nextLabel: 'Aprendizagem de modelos de linguagem',
+  }),
+  Object.freeze({
+    id: 'modelos-de-linguagem', source: 'modelos-de-linguagem.tex',
+    html: 'modelos-de-linguagem.html', pdf: 'modelos-de-linguagem.pdf',
+    scripts: Object.freeze([
+      'continuous-hopfield.js', 'attention-memory.js', 'language-model.js', 'language-model-lab.js',
+    ]),
+    label: 'Capítulo 28 · Aprendizagem de modelos de linguagem', entry: 'sec:modelos-de-linguagem',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'arquitetura-transformer.html', previousLabel: 'A arquitetura Transformer',
   }),
 ]);

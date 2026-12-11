@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{11 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A regra da cadeia transforma as distribuições por posição
+em uma lei sobre sequências. A partir dela, derivamos a
+verossimilhança, a entropia cruzada e o sinal que volta pelos
+blocos do Transformer. Um corpus pequeno permite calcular
+a perplexidade e acompanhar a geração passo a passo.
+Na saída, temperatura e truncamento modificam a lei
+usada para sortear o próximo token.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{27}
+\input{sections/27-modelos-de-linguagem}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

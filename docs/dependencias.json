@@ -327,9 +327,22 @@
     {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "particao.html#sec:convexidade-log-particao", "kind": "aplicação"},
     {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "informacao.html#sec:entropia-cruzada", "kind": "lógica"},
     {"from": "arquitetura-transformer.html#prop:prefixo-transformer", "to": "simetrias-posicoes.html#eq:softmax-mascarada-posicoes", "kind": "lógica"},
-    {"from": "arquitetura-transformer.html#lab-arquitetura-transformer", "to": "arquitetura-transformer.html#tab:distancias-transformer", "kind": "aplicação"}
+    {"from": "arquitetura-transformer.html#lab-arquitetura-transformer", "to": "arquitetura-transformer.html#tab:distancias-transformer", "kind": "aplicação"},
+    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "modelos-de-linguagem.html#sec:verossimilhanca-linguagem", "kind": "antecipação"},
+    {"from": "modelos-de-linguagem.html#sec:modelos-de-linguagem", "to": "arquitetura-transformer.html#eq:softmax-vocabulario-transformer", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:regra-cadeia-linguagem", "to": "probabilidade.html#def:condicional", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:fatorizacao-linguagem", "to": "arquitetura-transformer.html#prop:prefixo-transformer", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:verossimilhanca-linguagem", "to": "aprendizagem.html#def:verossimilhanca", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:entropia-cruzada-linguagem", "to": "informacao.html#def:entropia-cruzada", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#eq:decomposicao-perda-linguagem", "to": "principios-variacionais.html#prop:desigualdade-gibbs", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#eq:gradiente-logits-linguagem", "to": "principios-variacionais.html#eq:log-sum-exp-variacional", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:backpropagation-linguagem", "to": "redes-neurais.html#sec:backpropagation", "kind": "aplicação"},
+    {"from": "modelos-de-linguagem.html#eq:gradiente-atencao-linguagem", "to": "mecanismo-atencao.html#eq:matriz-mecanismo-atencao", "kind": "aplicação"},
+    {"from": "modelos-de-linguagem.html#sec:temperatura-linguagem", "to": "canonico.html#sec:derivacao-gibbs", "kind": "lógica"},
+    {"from": "modelos-de-linguagem.html#sec:temperatura-linguagem", "to": "particao.html#sec:flutuacoes-energia-particao", "kind": "aplicação"},
+    {"from": "modelos-de-linguagem.html#lab-modelos-de-linguagem", "to": "modelos-de-linguagem.html#tab:percursos-linguagem", "kind": "aplicação"}
   ],
   "pending": [
-    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "question": "Como as distribuições por posição se combinam para definir a verossimilhança e a geração de sequências no capítulo 28?"}
+    {"from": "modelos-de-linguagem.html#sec:geracao-linguagem", "question": "Como implementar e verificar um Transformer treinável com essa perda e esse procedimento de geração no capítulo 29?"}
   ]
 }

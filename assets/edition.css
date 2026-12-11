@@ -229,9 +229,13 @@
 [data-ising-mean-field] { stroke:var(--ink); stroke-width:1.6; stroke-dasharray:5 4 }
 .plot-legend .ising-chain-key { height:0; border-top:2px solid var(--accent) }
 .plot-legend .ising-mean-field-key { height:0; border-top:2px dashed var(--ink) }
-.monte-carlo-controls label > span { display:block; white-space:nowrap }
-.monte-carlo-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px }
-.monte-carlo-actions button { min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; cursor:pointer }
+.monte-carlo-controls label > span,.language-model-controls label > span { display:block; white-space:nowrap }
+.monte-carlo-actions,.language-model-controls > .language-model-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px }
+.monte-carlo-actions button,.language-model-actions button { min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; cursor:pointer }
+.language-model-controls input { width:100%; min-width:0; margin:0 }
+.language-model-actions button:disabled { opacity:.55; cursor:default }
+.chapter .language-model-status { font-size:15px; margin:12px 0 0 }
+.chapter .language-model-status:empty { margin:0 }
 .monte-carlo-visual { display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr); align-items:center; gap:16px }
 .monte-carlo-visual figcaption,.monte-carlo-count { grid-column:1 / -1 }
 .monte-carlo-lattice-label { color:var(--muted); font-size:14px; text-align:center; margin-top:8px }
