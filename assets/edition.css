@@ -213,7 +213,7 @@
 .canonical-approximation rect { fill:none; stroke:var(--ink); stroke-dasharray:4 3; vector-effect:non-scaling-stroke }
 .canonical-approximation-key { border:1px dashed var(--ink) }
 .canonical-controls > div { display:grid; gap:4px }
-.canonical-distance { grid-column:1 / -1 }
+.canonical-distance,.transformer-logits { grid-column:1 / -1 }
 [data-canonical-count] { display:block; white-space:nowrap }
 .partition-controls { grid-template-columns:minmax(0,1fr) }
 .partition-controls label > span { display:block; white-space:nowrap }

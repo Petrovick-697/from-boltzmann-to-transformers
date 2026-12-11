@@ -315,7 +315,21 @@
     {"from": "simetrias-posicoes.html#sec:rope-posicoes", "to": "simetrias-posicoes.html#sec:posicoes-senoidais", "kind": "lógica"},
     {"from": "simetrias-posicoes.html#sec:causal-posicoes", "to": "simetrias-posicoes.html#eq:softmax-mascarada-posicoes", "kind": "lógica"},
     {"from": "simetrias-posicoes.html#sec:simetrias-mascaras-posicoes", "to": "simetrias-posicoes.html#sec:matrizes-permutacao-posicoes", "kind": "lógica"},
-    {"from": "simetrias-posicoes.html#lab-simetrias-posicoes", "to": "simetrias-posicoes.html#eq:equivariancia-mascara-posicoes", "kind": "aplicação"}
+    {"from": "simetrias-posicoes.html#lab-simetrias-posicoes", "to": "simetrias-posicoes.html#eq:equivariancia-mascara-posicoes", "kind": "aplicação"},
+    {"from": "simetrias-posicoes.html#sec:simetrias-mascaras-posicoes", "to": "arquitetura-transformer.html#sec:bloco-transformer", "kind": "antecipação"},
+    {"from": "arquitetura-transformer.html#sec:arquitetura-transformer", "to": "simetrias-posicoes.html#sec:causal-posicoes", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#sec:atencao-no-bloco-transformer", "to": "mecanismo-atencao.html#eq:matriz-mecanismo-atencao", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#sec:nao-linearidade-transformer", "to": "redes-neurais.html#sec:composicao-afim", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#sec:residuos-transformer", "to": "redes-neurais.html#sec:backpropagation", "kind": "aplicação"},
+    {"from": "arquitetura-transformer.html#sec:bloco-transformer", "to": "mecanismo-atencao.html#eq:cabecas-mecanismo-atencao", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#sec:bloco-transformer", "to": "simetrias-posicoes.html#sec:rope-posicoes", "kind": "aplicação"},
+    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "principios-variacionais.html#eq:log-sum-exp-variacional", "kind": "aplicação"},
+    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "particao.html#sec:convexidade-log-particao", "kind": "aplicação"},
+    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "to": "informacao.html#sec:entropia-cruzada", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#prop:prefixo-transformer", "to": "simetrias-posicoes.html#eq:softmax-mascarada-posicoes", "kind": "lógica"},
+    {"from": "arquitetura-transformer.html#lab-arquitetura-transformer", "to": "arquitetura-transformer.html#tab:distancias-transformer", "kind": "aplicação"}
   ],
-  "pending": []
+  "pending": [
+    {"from": "arquitetura-transformer.html#sec:probabilidades-transformer", "question": "Como as distribuições por posição se combinam para definir a verossimilhança e a geração de sequências no capítulo 28?"}
+  ]
 }

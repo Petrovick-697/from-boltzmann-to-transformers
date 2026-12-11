@@ -31,6 +31,7 @@ local presentation = {
   ['\\setcounter{section}{23}'] = true,
   ['\\setcounter{section}{24}'] = true,
   ['\\setcounter{section}{25}'] = true,
+  ['\\setcounter{section}{26}'] = true,
   ['\\phantomsection'] = true,
 }
 -- A auditoria raw_tex não expande \input. Este capítulo é auditado à parte
@@ -62,6 +63,7 @@ local audited_inputs = {
   ['\\input{sections/23-memoria-atencao}'] = true,
   ['\\input{sections/24-mecanismo-atencao}'] = true,
   ['\\input{sections/25-simetrias-posicoes}'] = true,
+  ['\\input{sections/26-arquitetura-transformer}'] = true,
 }
 function Div(el)
   local labs = {
@@ -82,7 +84,8 @@ function Div(el)
     ['lab-hopfield-continuo'] = 'continuous-hopfield',
     ['lab-memoria-atencao'] = 'attention-memory',
     ['lab-escala-atencao'] = 'attention-scale',
-    ['lab-simetrias-posicoes'] = 'position-symmetry'
+    ['lab-simetrias-posicoes'] = 'position-symmetry',
+    ['lab-arquitetura-transformer'] = 'transformer-architecture'
   }
   if labs[el.identifier] then
     local kind = labs[el.identifier]

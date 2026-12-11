@@ -1,0 +1,974 @@
+\section{A arquitetura Transformer}
+\label{sec:arquitetura-transformer}
+
+A \href{simetrias-posicoes.pdf#sec:causal-posicoes}{máscara causal}
+decide de onde vem a informação em
+uma leitura. Resta decidir o que
+fazer com a leitura antes de
+usá-la em outra camada ou
+predizer um símbolo. Vamos seguir
+esse caminho até uma distribuição
+sobre o vocabulário.
+
+\subsection{A insuficiência da atenção como arquitetura completa}
+\label{sec:atencao-no-bloco-transformer}
+
+Em uma cabeça de atenção, a consulta
+na posição \(i\) atribui pesos
+\(a_{ij}\) aos valores \(v_j\) das
+posições de um conjunto permitido
+\(J_i\). A
+\href{mecanismo-atencao.pdf#eq:matriz-mecanismo-atencao}{leitura matricial}
+reúne as linhas
+\[
+o_i=\sum_{j\in J_i}a_{ij}v_j,\qquad
+\sum_{j\in J_i}a_{ij}=1.
+\]
+Cada \(a_{ij}\) é não negativo.
+Com os valores fixos, variar a
+consulta move \(o_i\) dentro da
+envoltória convexa desses valores.
+Se todos são iguais, a cabeça
+devolve o mesmo vetor para qualquer
+consulta. A operação pode ser não
+linear nas entradas, pois os
+próprios pesos dependem delas.
+
+O bloco precisa acomodar três
+tarefas. A atenção reúne informação
+entre posições. Uma transformação
+por posição forma novas características
+com a informação já reunida. A
+conexão residual dá à posição uma
+via direta para carregar sua
+representação anterior. Ao final
+da pilha, uma projeção compara a
+representação com as alternativas
+de saída. Cada operação atua em
+um eixo diferente do problema.
+
+\subsection{Redes feedforward}
+\label{sec:feedforward-transformer}
+
+Escreva \(X\in\R^{n\times d}\)
+para o estado da sequência, com
+uma posição por linha e \(d\)
+coordenadas por posição. Queremos
+usar a mesma transformação em
+todas as linhas e manter a largura
+\(d\) na saída. Uma camada
+intermediária de largura \(f\)
+permite calcular um conjunto diferente
+de características antes de retornar
+ao espaço da representação.
+
+Use \(W_1\in\R^{d\times f}\) e
+\(W_2\in\R^{f\times d}\), com
+vieses \(b_1\in\R^f\) e
+\(b_2\in\R^d\) escritos como
+vetores coluna. Denote por
+\(\mathbf 1_n\) a coluna de
+\(n\) uns. A rede
+\emph{feedforward} aplica uma
+ativação \(\rho\) por coordenada.
+
+\phantomsection
+\label{eq:feedforward-transformer}
+\[
+\begin{aligned}
+U&=XW_1+\mathbf 1_n b_1^{\mathsf T},\\
+F(X)&=\rho(U)W_2+\mathbf 1_n b_2^{\mathsf T}.
+\end{aligned}
+\]
+Assim \(U\) tem \(f\) colunas e
+\(F(X)\) tem \(d\). Os mesmos
+parâmetros são usados em todas as
+posições de um bloco. Blocos
+diferentes podem ter parâmetros
+diferentes
+\citep[seção 3.3]{vaswani-atencao}.
+Como cada linha é transformada
+por conta própria, \(F(PX)=PF(X)\)
+para uma matriz de permutação \(P\).
+Aqui a \href{simetrias-posicoes.pdf#sec:equivariancia-autoatencao-posicoes}{equivariância}
+vem diretamente do compartilhamento
+de uma função por linha.
+
+\subsection{Transformações não lineares das representações}
+\label{sec:nao-linearidade-transformer}
+
+Se \(\rho\) for a identidade,
+as duas aplicações afins se
+reduzem a uma, pela
+\href{redes-neurais.pdf#sec:composicao-afim}{composição de mapas afins}.
+O termo linear efetivo é
+\(W_1W_2\). No Transformer de 2017,
+a ativação escolhida foi a
+ReLU, \(\rho(t)=\max(0,t)\)
+\citep[seção 3.3]{vaswani-atencao}.
+Cada coluna de \(W_1\), junto
+com seu viés, define uma
+combinação de características cuja
+contribuição depende do sinal.
+
+Por exemplo, \(g(x)=(x_1-x_2)_+\),
+onde \(t_+=\max(0,t)\), vale \(1\)
+em \((1,0)\) e \(0\) em \((0,1)\).
+Na soma dos dois vetores, \(g\)
+vale \(0\). Como \(g(0)=0\),
+a quebra da aditividade também
+exclui uma representação afim.
+Dentro de cada região onde os
+sinais das pré-ativações ficam
+fixos, a rede com ReLU é afim.
+Cruzar um hiperplano de ativação
+muda quais colunas participam
+da transformação. A atenção fornece
+um contexto à linha e a rede
+feedforward transforma esse contexto
+de acordo com suas coordenadas.
+
+\subsection{Conexões residuais}
+\label{sec:residuos-transformer}
+
+Suponha que uma subcamada \(B\)
+receba e devolva uma matriz
+\(n\times d\). A conexão
+residual soma a atualização
+à entrada, \(R(X)=X+B(X)\).
+Para um incremento \(\Delta\)
+de mesma forma, em um ponto
+onde \(B\) é diferenciável,
+\[
+DR(X)[\Delta]=\Delta+DB(X)[\Delta].
+\]
+A perturbação tem um caminho
+direto e um caminho pelo ramo.
+Na
+\href{redes-neurais.pdf#sec:backpropagation}{propagação reversa},
+as contribuições dos dois caminhos
+se somam pela regra da cadeia.
+Elas podem reforçar-se ou cancelar-se,
+conforme a derivada do ramo.
+O caminho direto explica como a
+entrada permanece disponível para
+o bloco seguinte.
+
+\subsection{Normalização de camadas}
+\label{sec:layernorm-transformer}
+
+Depois de somar um resíduo,
+uma linha pode ficar com um
+deslocamento comum ou com uma
+dispersão diferente em suas
+coordenadas. A \emph{LayerNorm}
+trata essas grandezas separadamente
+em cada posição
+\citep{ba-layernorm}.
+Para uma linha \(x\in\R^d\),
+escreva
+\[
+\begin{aligned}
+\mu(x)&=\frac1d\sum_{j=1}^d x_j,\\
+c(x)&=x-\mu(x)\mathbf 1_d^{\mathsf T},\\
+\sigma^2(x)&=\frac{c(x)\cdot c(x)}{d}.
+\end{aligned}
+\]
+Tomamos \(\varepsilon>0\) e
+\(s(x)=\sqrt{\sigma^2(x)+\varepsilon}\).
+O termo \(\varepsilon\) mantém
+o denominador positivo, inclusive
+quando todas as coordenadas são
+iguais. Com ganho \(\gamma\) e
+viés \(\delta\), ambos vetores
+de \(d\) coordenadas, a saída é
+
+\phantomsection
+\label{eq:layernorm-transformer}
+\[
+\widehat x=\frac{c(x)}{s(x)},\qquad
+\mathcal N(x)=\gamma\odot\widehat x+\delta .
+\]
+O símbolo \(\odot\) indica
+produto por coordenada.
+A parte \(\widehat x\) tem
+média zero e variância entre
+coordenadas igual a
+\(\sigma^2/(\sigma^2+\varepsilon)\).
+O ganho e o viés permitem
+transformar essa escala novamente.
+Já adicionar uma constante a
+todas as coordenadas de \(x\)
+deixa \(c(x)\), e portanto
+\(\mathcal N(x)\), iguais.
+A estatística usa as coordenadas
+da própria posição. A operação
+se estende a \(X\) linha a linha.
+
+A derivada esclarece o que a
+normalização faz a uma perturbação
+\(u\). Denote por \(u_c\) o vetor
+centrado de \(u\). Derivar
+\(s^2=c\cdot c/d+\varepsilon\)
+dá \(Ds(x)[u]=c\cdot u/(ds)\),
+pois \(c\) é centrado. Logo,
+\[
+D\widehat x[u]
+=\frac{u_c}{s}-\frac{c(c\cdot u)}{d\,s^3}.
+\]
+A direção constante desaparece,
+em acordo com a invariância
+por translação. Para obter
+\(D\mathcal N(x)[u]\), ainda
+se multiplica coordenada a
+coordenada por \(\gamma\).
+Essa derivada atuará em lugares
+diferentes conforme a posição
+da normalização no bloco.
+
+\subsection{Formulações pre-norm e post-norm}
+\label{sec:ordens-normalizacao-transformer}
+
+Podemos entregar uma entrada
+normalizada ao ramo e conservar
+a entrada direta na soma. Também
+podemos normalizar depois de
+somar. As duas ordens dão
+
+\phantomsection
+\label{eq:pre-pos-norm-transformer}
+\[
+\begin{aligned}
+R_{\mathrm{pre}}(X)
+  &=X+B(\mathcal N(X)),\\
+R_{\mathrm{post}}(X)
+  &=\mathcal N(X+B(X)).
+\end{aligned}
+\]
+Na primeira, a perturbação
+\(\Delta\) percorre o caminho
+direto intacta e também entra no
+ramo após \(D\mathcal N\).
+Na segunda, \(D\mathcal N\)
+atua sobre a soma
+\(\Delta+DB(X)[\Delta]\).
+Em particular, com \(B=0\),
+a primeira composição é a
+identidade e a segunda é
+\(\mathcal N\). A distinção
+se mantém ao empilhar blocos.
+
+Vaswani e colaboradores usaram
+post-norm em torno das subcamadas
+\citep[seção 3.1]{vaswani-atencao}.
+Pre-norm é uma variante posterior.
+No estudo de \citet{xiong-normalizacao},
+a posição da normalização altera
+a escala dos gradientes na
+inicialização sob as hipóteses
+do modelo analisado. A existência
+da parcela identidade explica um
+caminho diferencial. O comportamento
+do treino depende ainda dos
+pesos, da profundidade e do
+procedimento de otimização.
+
+\subsection{Composição dos blocos Transformer}
+\label{sec:bloco-transformer}
+
+Seja \(A_\ell\) a
+\href{mecanismo-atencao.pdf#eq:cabecas-mecanismo-atencao}{atenção
+multicabeças} do bloco \(\ell\),
+com a máscara escolhida para
+a tarefa e projeção de saída
+para \(d\) coordenadas. Começando
+com \(X^{(\ell-1)}\), a versão
+pre-norm usa duas normalizações,
+\(\mathcal N_{\ell,a}\) e
+\(\mathcal N_{\ell,f}\), com
+parâmetros próprios.
+Escreva \(X=X^{(\ell-1)}\).
+
+\phantomsection
+\label{eq:bloco-pre-transformer}
+\[
+\begin{aligned}
+Y &= X+A_\ell(\mathcal N_{\ell,a}(X)),\\
+X^{(\ell)} &=Y+F_\ell(\mathcal N_{\ell,f}(Y)).
+\end{aligned}
+\]
+Em post-norm, com as mesmas
+convenções de forma,
+
+\phantomsection
+\label{eq:bloco-post-transformer}
+\[
+\begin{aligned}
+Y &= \mathcal N_{\ell,a}(X+A_\ell(X)),\\
+X^{(\ell)} &= \mathcal N_{\ell,f}(Y+F_\ell(Y)).
+\end{aligned}
+\]
+Em ambos os casos a segunda
+subcamada recebe \(Y\). A
+sequência passa sucessivamente
+por \(L\) blocos, todos com
+saída \(n\times d\).
+Uma pilha pre-norm pode ter
+uma normalização final antes
+da projeção ao vocabulário.
+Nas fórmulas deste capítulo
+consideramos o passe determinístico.
+Durante treinamento, o modelo
+original aplicava \emph{dropout}
+nos ramos residuais e nas
+representações de entrada
+\citep[seção 5.4]{vaswani-atencao}.
+
+Para formar \(X^{(0)}\),
+podemos somar ao embedding
+de cada símbolo um vetor
+posicional de mesma dimensão.
+O Transformer original usou
+\href{simetrias-posicoes.pdf#sec:posicoes-senoidais}{os
+códigos senoidais} e escalou
+os embeddings por \(\sqrt d\)
+antes da soma
+\citep[seções 3.4 e 3.5]{vaswani-atencao}.
+No
+\href{simetrias-posicoes.pdf#sec:rope-posicoes}{RoPE},
+a posição atua nas consultas
+e chaves em cada cabeça.
+Por sua vez, o conjunto permitido
+pela máscara decide de que
+posições esses vetores podem vir.
+Essa última escolha muda de
+acordo com o que o modelo
+recebe e o que deve prever.
+
+\subsection{Arquiteturas encoder-decoder}
+\label{sec:encoder-decoder-transformer}
+
+Em tradução, a sequência de
+origem está dada quando começa
+a predição da sequência de
+destino. O \emph{encoder} produz
+uma matriz \(H_E\in\R^{n_s\times d}\)
+para os \(n_s\) tokens da origem.
+Na autoatenção desse encoder, cada
+posição válida pode ler toda a
+origem. As posições de
+preenchimento, se houver, são
+excluídas das leituras.
+
+No \emph{decoder}, a autoatenção
+usa uma máscara causal sobre
+os tokens de destino já fornecidos.
+Em seguida, a atenção cruzada
+busca informação na origem. Se
+\(Y\in\R^{n_t\times d}\) é a
+matriz de entrada dessa atenção,
+uma cabeça forma
+\[
+\begin{gathered}
+Q=YW_Q,\\
+K=H_E W_K,\qquad V=H_E W_V .
+\end{gathered}
+\]
+O produto \(QK^{\mathsf T}\)
+tem \(n_t\) linhas e \(n_s\)
+colunas. Uma distribuição de
+pesos por linha combina as
+\(n_s\) linhas de \(V\). A saída
+corresponde às \(n_t\) consultas
+do decoder, de modo que pode
+ser somada ao fluxo residual
+desse lado.
+
+O bloco decoder de 2017 usa,
+nessa ordem, autoatenção causal,
+atenção cruzada e feedforward.
+Cada subcamada tem uma conexão
+residual e uma normalização.
+Na sequência de destino
+deslocada, a posição que prevê
+\(y_t\) recebe apenas tokens
+anteriores do destino e tem
+acesso à origem inteira
+\citep[seções 3.1 e 3.2.3]{vaswani-atencao}.
+O modelo produz assim a lei
+condicional de cada \(y_t\)
+dado \(y_{<t}\) e a origem.
+
+\subsection{Arquiteturas encoder-only}
+\label{sec:encoder-only-transformer}
+
+Para representar uma sequência
+já observada, podemos empilhar
+somente blocos de encoder.
+A cabeça de saída pode ler
+cada linha, como no caso de
+rotular cada token, ou resumir
+várias linhas para classificar a
+sequência inteira. Em ambos os
+casos, a representação de uma
+posição pode depender de tokens
+em ambos os lados.
+
+O BERT exemplifica esse uso.
+No objetivo de reconstruir
+tokens selecionados, a entrada
+é preparada para dar um contexto
+à predição, inclusive por meio
+de substituições por um símbolo
+de máscara
+\citep[seção 3.1]{devlin-bert}.
+Esse símbolo modifica o conteúdo
+da entrada. A máscara de atenção
+modifica quais pares podem
+trocar informação. As duas
+escolhas operam em lugares
+diferentes do cálculo.
+
+\subsection{Arquiteturas decoder-only}
+\label{sec:decoder-only-transformer}
+
+Quando a tarefa é continuar um
+prefixo, uma única pilha causal
+pode representar o contexto e
+prever a próxima posição. Cada
+bloco tem autoatenção causal
+e uma rede feedforward por
+posição. O contexto de origem
+eventualmente fornecido ao
+modelo faz parte da própria
+sequência. A leitura da origem
+passa pela autoatenção sobre
+esse prefixo.
+
+Um exemplo inicial dessa
+configuração é o modelo de
+\citet[seção 3.1]{radford-pretreino}.
+Fixado \(x_1,\ldots,x_n\), a
+linha \(i\) se destina a
+parametrizar uma distribuição
+para \(x_{i+1}\) dado
+\(x_1,\ldots,x_i\).
+Na predição do primeiro token,
+um marcador de início pode
+representar a entrada antes
+de haver conteúdo. Mais adiante
+provaremos que a composição de
+blocos preserva essa dependência
+do prefixo.
+
+\subsection{Projeção para o espaço de saída}
+\label{sec:projecao-saida-transformer}
+
+Depois da pilha, temos uma
+matriz \(H\in\R^{n\times d}\)
+de representações. Seja
+\(\mathcal V\) o vocabulário
+com \(m=|\mathcal V|\) símbolos.
+Para atribuir um escore a cada
+símbolo, use \(W_U\in\R^{d\times m}\)
+e um viés \(b_U\in\R^m\).
+
+\phantomsection
+\label{eq:logits-transformer}
+\[
+Z=HW_U+\mathbf 1_n b_U^{\mathsf T}.
+\]
+A linha \(z_i\) contém
+\(m\) \emph{logits}. Na coluna
+do símbolo \(v\), o escore
+é o produto interno da
+representação \(h_i\) com
+a coluna correspondente de
+\(W_U\), mais o viés.
+
+Se os vocabulários de entrada
+e saída coincidem, uma opção
+é usar \(W_U=E^{\mathsf T}\),
+onde \(E\in\R^{m\times d}\)
+contém os embeddings em suas
+linhas. Nesse caso o mesmo
+vetor serve para representar
+um símbolo lido e para pontuar
+esse símbolo na saída.
+A partilha das matrizes foi
+uma escolha do Transformer
+original
+\citep[seção 3.4]{vaswani-atencao}.
+
+\subsection{Distribuição de probabilidade sobre o vocabulário}
+\label{sec:probabilidades-transformer}
+
+Para transformar os escores
+em uma lei, precisamos de
+pesos positivos cuja soma
+seja um. A
+\href{principios-variacionais.pdf#eq:log-sum-exp-variacional}{caracterização
+variacional da softmax} também
+motiva as escolhas intermediárias
+entre concentrar todo o peso
+no melhor escore e distribuir
+peso entre alternativas.
+O objetivo combina o escore
+médio \(p\cdot z_i\) com
+a entropia \(h(p)\).
+Aplicamos a softmax a cada
+linha dos logits.
+
+\phantomsection
+\label{eq:softmax-vocabulario-transformer}
+\[
+p_i(v)=
+\frac{\exp(z_{iv})}{\sum_{w\in\mathcal V}\exp(z_{iw})}.
+\]
+Somar o mesmo número a todos
+os escores da linha multiplica
+numerador e denominador pelo
+mesmo fator. Em particular,
+subtrair o maior escore faz
+com que a maior exponencial
+valha \(1\). Isso evita
+exponenciais muito grandes
+durante a normalização.
+
+Dado um alvo \(v\), a perda
+logarítmica é a diferença
+entre o \href{particao.pdf#sec:convexidade-log-particao}{log-normalizador}
+e o escore do alvo.
+\[
+-\ln p_i(v)=\ln\sum_{w\in\mathcal V}e^{z_{iw}}-z_{iv}.
+\]
+Essa é a
+\href{informacao.pdf#sec:entropia-cruzada}{entropia
+cruzada} quando a lei alvo
+põe toda a massa em \(v\).
+No decoder-only, ao emparelhar
+a linha \(i\) com \(x_{i+1}\),
+temos uma contribuição para
+a perda de predição do próximo
+token. Para isso, cada linha
+precisa ser construída com
+informação disponível no
+prefixo correspondente.
+
+\subsection{Contagem analítica dos parâmetros}
+\label{sec:parametros-transformer}
+
+A cabeça opera em muitos pares
+de posições, mas suas matrizes
+de projeção são compartilhadas.
+Para contar parâmetros, fixemos
+um bloco de largura \(d\), com
+\(h\) cabeças, dimensões
+\(d_k\) para consulta e chave,
+\(d_v\) para valor e largura
+feedforward \(f\). Nesta
+contagem todas as projeções
+afins têm viés, e cada LayerNorm
+tem ganho e viés próprios.
+
+As projeções de consulta e
+chave têm forma \(d\times (hd_k)\).
+A de valor tem forma
+\(d\times (hd_v)\), e a de
+saída, \((hd_v)\times d\).
+As duas primeiras acrescentam
+\(2hd_k\) vieses, a de valor
+acrescenta \(hd_v\) e a de
+saída acrescenta \(d\).
+O total da atenção é
+\[
+\begin{aligned}
+N_A&=2hd(d_k+d_v)\\
+   &\quad+h(2d_k+d_v)+d .
+\end{aligned}
+\]
+Na rede feedforward somamos
+as duas matrizes e os dois
+vieses, \(N_F=2df+f+d\).
+Duas normalizações acrescentam
+\(4d\) parâmetros. Quando
+\(hd_k=hd_v=d\), a soma
+fica
+
+\phantomsection
+\label{eq:parametros-bloco-transformer}
+\[
+N_{\mathrm{bloco}}=4d^2+2df+f+9d .
+\]
+Para \(L\) blocos com pesos
+distintos, multiplique por \(L\).
+Um decoder-only com \(m\)
+embeddings de tokens e \(P\)
+embeddings posicionais
+aprendidos, normalização final,
+projeção atada a \(E^{\mathsf T}\)
+e viés de saída tem, portanto,
+\[
+\begin{aligned}
+N_{\mathrm{total}}
+&=L N_{\mathrm{bloco}}\\
+&\quad+md+Pd+2d+m .
+\end{aligned}
+\]
+Cada parcela conta tensores
+treináveis distintos. Uma
+projeção de saída independente
+acrescenta \(dm\) pesos.
+Uma codificação posicional fixa
+retira a parcela \(Pd\).
+Na pilha encoder-decoder, para
+as mesmas larguras, a atenção
+cruzada e sua normalização
+acrescentam \(N_A+2d\) por
+bloco do decoder. Também
+devemos contar a pilha do
+encoder e as tabelas efetivamente
+aprendidas nos dois lados.
+
+Por exemplo, com \(d=256\),
+\(h=8\), \(d_k=d_v=32\) e
+\(f=1024\), cada bloco tem
+\(789\,760\) parâmetros.
+Para \(L=6\), \(m=8192\) e
+\(P=512\), as hipóteses de
+partilha acima dão
+\(6\,975\,488\) parâmetros no
+total. Dentro do limite \(P\),
+aumentar o comprimento da entrada
+reutiliza esses parâmetros em
+mais posições.
+
+\subsection{Derivação completa do fluxo de informação}
+\label{sec:fluxo-transformer}
+
+\begin{proposition}[Dependência do prefixo]
+\phantomsection
+\label{prop:prefixo-transformer}
+Suponha que a linha \(i\) de
+\(X^{(0)}\) dependa de \(x_i\)
+e da posição \(i\), e que a
+autoatenção de todos os blocos
+use a
+\href{simetrias-posicoes.pdf#eq:softmax-mascarada-posicoes}{máscara
+causal}, com \(J_i=\{1,\ldots,i\}\).
+Se as demais operações do
+bloco e da saída agem por
+posição, então a lei \(p_i\)
+depende somente de
+\(x_1,\ldots,x_i\), com os
+parâmetros e os índices fixados.
+\end{proposition}
+
+\begin{proof}
+A hipótese vale na entrada.
+Suponha que valha para as
+representações que chegam a
+um bloco. A consulta na linha
+\(i\) depende do prefixo até
+\(i\). Para todo \(j\le i\),
+a chave e o valor na linha
+\(j\) dependem do prefixo até
+\(j\), que está contido naquele
+até \(i\). A normalização dos
+pesos usa somente essas
+chaves. Portanto a saída de
+cada cabeça na linha \(i\)
+depende apenas do prefixo
+até \(i\). Concatenar cabeças,
+somar o resíduo e aplicar a
+rede feedforward e a LayerNorm
+por posição conservam essa
+propriedade em ambas as
+ordens de normalização.
+A indução cobre toda a pilha.
+A projeção e a softmax finais
+também agem por posição.
+\end{proof}
+
+Para ver o cálculo, use um
+bloco com \(n=d=3\), uma
+cabeça escalar
+\(d_k=d_v=1\) e \(f=2\).
+Em cada LayerNorm, o ganho
+vale um, o viés vale zero
+e \(\varepsilon=1/3\).
+Manteremos esses valores
+para comparar pre-norm e
+post-norm. Usaremos só
+a máscara causal para
+incorporar a ordem, com os
+embeddings a seguir.
+
+\phantomsection
+\label{eq:embeddings-exemplo-transformer}
+\[
+\begin{aligned}
+e_{\mathrm A}&=(1,0,-1),&
+e_{\mathrm B}&=(0,1,-1),\\
+e_{\mathrm C}&=(-1,0,1),&
+e_{\mathrm D}&=(0,-1,1).
+\end{aligned}
+\]
+Na entrada \(\mathrm{ABC}\)
+ou \(\mathrm{ABD}\), cada
+posição recebe seu embedding.
+Os quatro vetores têm média
+zero e variância \(2/3\).
+Assim a primeira normalização,
+quando aplicada antes da atenção,
+devolve esses mesmos vetores.
+
+Para uma linha \(z\) recebida
+pela atenção, as projeções
+selecionam \(q=z_1\), \(k=z_2\)
+e \(v=z_3\). Como \(d_k=1\),
+o escore permitido é \(q_i k_j\).
+Se \(t_i\) é a média dos
+valores com os pesos causais,
+a projeção de saída da cabeça
+é \((t_i,-t_i,0)\).
+A rede feedforward recebe
+uma linha \(u\) e usa duas
+ativações,
+\[
+\begin{aligned}
+g_1&=(u_1-u_2)_+,\\
+g_2&=(u_2-u_3)_+,\\
+F(u)&=(g_1,g_2,-g_1-g_2).
+\end{aligned}
+\]
+Essa é uma instância de
+\hyperref[eq:feedforward-transformer]{duas
+projeções com ReLU} e vieses
+nulos. Na saída, usamos
+\(W_U=E^{\mathsf T}\) e
+viés zero. A leitura vem
+diretamente do último estado
+do bloco, com uma única
+normalização em cada subcamada.
+
+Na primeira posição só há
+uma chave permitida. O peso
+é um e o valor de \(\mathrm A\)
+é \(-1\). A soma residual
+da atenção é \((0,1,-1)\),
+que já tem o fator de
+normalização \(s=1\).
+Logo a entrada da rede
+feedforward é \((0,1,-1)\)
+nas duas ordens. Obtemos
+\(g_1=0,\ g_2=2\), e a
+segunda soma residual é
+\(h=(0,3,-3)\).
+
+Em pre-norm, esse \(h\)
+chega à projeção de saída.
+Em post-norm há ainda
+a normalização da segunda
+soma. Sua média é zero,
+a variância é \(6\) e
+o divisor é \(\sqrt{19/3}\).
+Os produtos internos com
+\(e_{\mathrm A},\ldots,e_{\mathrm D}\)
+dão
+\[
+\begin{aligned}
+z_1^{\mathrm{pre}}&=(3,6,-3,-6),\\
+z_1^{\mathrm{post}}
+  &=\sqrt{3/19}\,z_1^{\mathrm{pre}} .
+\end{aligned}
+\]
+A softmax dá
+\(p_1(\mathrm B)\approx 0{,}95246\)
+em pre-norm e
+\(p_1(\mathrm B)\approx 0{,}74623\)
+em post-norm. A normalização
+em post-norm reduz as diferenças
+entre os logits deste exemplo
+e, assim, reduz o peso do
+símbolo de maior escore.
+
+Na segunda posição a
+consulta é zero e os dois
+valores permitidos valem
+\(-1\), de modo que \(t_2=-1\)
+nas duas sequências. Na
+terceira posição da entrada
+\(\mathrm{ABC}\), a consulta
+vale \(-1\), as chaves são
+\((0,1,0)\) e os valores
+são \((-1,-1,1)\).
+Para \(\kappa=2+e^{-1}\),
+os pesos são
+\((1,e^{-1},1)/\kappa\)
+e \(t_3=2/\kappa-1\).
+Com \(\mathrm{ABD}\), a
+consulta na terceira linha
+passa a zero. Os três pesos
+são \(1/3\), e \(t_3=-1/3\).
+Essas duas leituras entram
+na mesma composição de
+resíduos e normalizações
+dada acima.
+
+\hypertarget{lab-arquitetura-transformer}{\textbf{Bancada web.}
+Compare as duas sequências na terceira posição.
+Acompanhe os pesos de atenção, o estado após a
+primeira subcamada, a representação final e as
+probabilidades. Repita nas posições 1 e 2.
+O sufixo muda a leitura na terceira posição e
+as saídas anteriores coincidem. Alterne a ordem
+de normalização na primeira posição para conferir
+o cálculo dos logits.}
+
+Para a leitura estática,
+sejam \(p_i^{\mathrm C}\)
+e \(p_i^{\mathrm D}\) as leis
+de saída para as entradas
+\(\mathrm{ABC}\) e
+\(\mathrm{ABD}\). A distância
+em variação total é
+\[
+\operatorname{TV}(p,q)
+=\tfrac12\sum_{v\in\mathcal V}|p(v)-q(v)|.
+\]
+As duas primeiras linhas
+coincidem exatamente pela
+\hyperref[prop:prefixo-transformer]{dependência
+do prefixo}.
+Na terceira, a softmax dos
+logits calculados com as
+mesmas projeções dá os
+valores aproximados abaixo.
+
+\phantomsection
+\label{tab:distancias-transformer}
+\[
+\begin{array}{c|cc}
+i & \text{Pre-norm} & \text{Post-norm}\\
+\hline
+1 & 0 & 0\\
+2 & 0 & 0\\
+3 & 0{,}45996 & 0{,}47740
+\end{array}
+\]
+Cada entrada mede
+\(\operatorname{TV}(p_i^{\mathrm C},p_i^{\mathrm D})\).
+A diferença é calculada
+para um conjunto de pesos
+escolhido para exemplificar
+o fluxo, antes de qualquer
+aprendizagem.
+
+\subsection{Custo computacional e limitações arquiteturais}
+\label{sec:custo-transformer}
+
+A contagem de parâmetros
+mede o que precisamos
+armazenar para especificar
+o bloco. O custo por entrada
+depende também de quantas
+vezes reutilizamos esses
+parâmetros. Para multiplicações
+densas usuais, as projeções
+da atenção custam
+\(\Theta(ndh(d_k+d_v))\)
+operações aritméticas.
+Calcular os escores e
+combiná-los com os valores
+custa
+\(\Theta(hn^2(d_k+d_v))\).
+A softmax das cabeças
+acrescenta \(\Theta(hn^2)\)
+operações. A máscara causal
+permite usar somente o
+triângulo de pares
+\(n(n+1)/2\), que mantém
+a ordem quadrática em \(n\).
+
+Com \(hd_k=hd_v=d\),
+as projeções custam
+\(\Theta(nd^2)\) e a
+mistura entre posições
+custa \(\Theta(n^2d)\).
+As duas multiplicações
+da rede feedforward
+custam \(\Theta(ndf)\).
+LayerNorm e somas
+residuais custam
+\(\Theta(nd)\).
+Em atenção cruzada, a
+contagem de pares é
+\(n_t n_s\), pelo produto
+entre o número de consultas
+e de chaves. A projeção
+de todas as posições para
+o vocabulário custa
+\(\Theta(ndm)\) ao final
+da pilha.
+
+Uma implementação que
+materializa todos os pesos
+de atenção precisa de
+\(\Theta(hn^2)\) escalares
+para essas matrizes.
+Algoritmos por blocos,
+como o FlashAttention,
+realizam a atenção densa
+sem gravar a matriz
+completa na memória
+de alta largura de banda
+do acelerador
+\citep{dao-flashattention}.
+Essa mudança reduz
+a materialização e o
+tráfego de dados. O
+número de pares a
+processar na atenção densa
+continua quadrático.
+
+Em geração causal, adicionar
+um token de posição \(t\)
+preserva as representações
+anteriores se a máscara e as
+posições do prefixo forem
+mantidas. Por isso podemos
+guardar as chaves e os valores
+de cada camada e calcular
+as projeções novas só para
+a posição acrescentada.
+O \emph{cache} guarda
+\(th(d_k+d_v)\) escalares
+por camada para um prefixo
+de comprimento \(t\).
+A consulta nova ainda
+compara seus escores com
+as chaves acessíveis.
+Com as larguras usuais,
+esse trabalho da atenção
+custa \(\Theta(td)\) por
+camada para o token novo,
+além das projeções e
+da rede feedforward.
+
+O vocabulário fixa os
+símbolos que a saída pode
+representar. O limite de
+posições e a máscara
+determinam o contexto
+disponível. A quantidade
+de pares permitidos ajuda
+a determinar o custo.
+Dada a
+arquitetura que produz
+\(p_i\), o próximo passo
+é aprender os parâmetros
+a partir de sequências
+observadas e usar essas
+leis para gerar novas
+continuações.

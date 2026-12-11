@@ -1,0 +1,61 @@
+<div data-transformer-interactive hidden>
+<div class="fluctuations-controls microcanonical-controls">
+<div>
+<label for="transformer-position">Posição de leitura</label>
+<select id="transformer-position">
+<option value="1">Primeira</option>
+<option value="2">Segunda</option>
+<option value="3" selected>Terceira</option>
+</select>
+</div>
+<div>
+<label for="transformer-order">Ordem da normalização</label>
+<select id="transformer-order">
+<option value="pre">Pre-norm</option>
+<option value="post">Post-norm</option>
+</select>
+</div>
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 195" role="img" aria-label="Probabilidades do próximo símbolo para as entradas ABC e ABD" aria-describedby="transformer-probability-description">
+<desc id="transformer-probability-description"></desc>
+<path class="microcanonical-axes" d="M46 16H405 M46 91H405 M46 16V166H405"></path>
+<g class="microcanonical-labels">
+<text x="24" y="22">1</text>
+<text x="24" y="97">½</text>
+<text x="24" y="172">0</text>
+<text x="95" y="188">A</text>
+<text x="180" y="188">B</text>
+<text x="265" y="188">C</text>
+<text x="350" y="188">D</text>
+</g>
+<g class="canonical-finite">
+<rect x="67" width="25" data-transformer-bar="first"></rect>
+<rect x="152" width="25" data-transformer-bar="first"></rect>
+<rect x="237" width="25" data-transformer-bar="first"></rect>
+<rect x="322" width="25" data-transformer-bar="first"></rect>
+</g>
+<g class="canonical-approximation">
+<rect x="98" width="25" data-transformer-bar="second"></rect>
+<rect x="183" width="25" data-transformer-bar="second"></rect>
+<rect x="268" width="25" data-transformer-bar="second"></rect>
+<rect x="353" width="25" data-transformer-bar="second"></rect>
+</g>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span><i class="phase-legend-density" aria-hidden="true"></i> Entrada ABC</span>
+<span><i class="canonical-approximation-key" aria-hidden="true"></i> Entrada ABD</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Pesos de atenção para ABC</dt><dd data-transformer-weights></dd></div>
+<div><dt>Após a primeira subcamada para ABC</dt><dd data-transformer-after-attention></dd></div>
+<div><dt>Representação final para ABC</dt><dd data-transformer-hidden></dd></div>
+<div class="transformer-logits"><dt>Logits para ABC</dt><dd data-transformer-logits></dd></div>
+<div class="variance-total"><dt>Distância entre as leis de saída</dt><dd data-transformer-distance></dd></div>
+</dl>
+</div>
+</div>

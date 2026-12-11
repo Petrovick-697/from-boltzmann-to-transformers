@@ -186,6 +186,8 @@ export function webFiles() {
     ['attention-scale-lab.js', 'attention-scale-lab.js'],
     ['position-symmetry.cjs', 'position-symmetry.js'],
     ['position-symmetry-lab.js', 'position-symmetry-lab.js'],
+    ['transformer-architecture.cjs', 'transformer-architecture.js'],
+    ['transformer-architecture-lab.js', 'transformer-architecture-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

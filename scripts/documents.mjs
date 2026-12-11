@@ -211,5 +211,17 @@ export const documents = Object.freeze([
     label: 'Capítulo 26 · Simetrias, posições e estrutura sequencial', entry: 'sec:simetrias-posicoes',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'mecanismo-atencao.html', previousLabel: 'O mecanismo de atenção',
+    next: 'arquitetura-transformer.html', nextLabel: 'A arquitetura Transformer',
+  }),
+  Object.freeze({
+    id: 'arquitetura-transformer', source: 'arquitetura-transformer.tex',
+    html: 'arquitetura-transformer.html', pdf: 'arquitetura-transformer.pdf',
+    scripts: Object.freeze([
+      'continuous-hopfield.js', 'attention-memory.js',
+      'transformer-architecture.js', 'transformer-architecture-lab.js',
+    ]),
+    label: 'Capítulo 27 · A arquitetura Transformer', entry: 'sec:arquitetura-transformer',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'simetrias-posicoes.html', previousLabel: 'Simetrias, posições e estrutura sequencial',
   }),
 ]);

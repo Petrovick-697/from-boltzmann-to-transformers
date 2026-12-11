@@ -13,6 +13,16 @@
     return Array.isArray(value) && value.length === size && value.every(Number.isFinite);
   }
 
+  function softmax(scores) {
+    if (!Array.isArray(scores) || scores.length === 0 || !scores.every(Number.isFinite)) {
+      throw new RangeError('A softmax requer uma lista não vazia de escores finitos.');
+    }
+    const largest = scores.reduce((maximum, score) => Math.max(maximum, score), -Infinity);
+    const masses = scores.map(score => Math.exp(score - largest));
+    const total = masses.reduce((sum, mass) => sum + mass, 0);
+    return masses.map(mass => mass / total);
+  }
+
   function retrieve(query, keys, values, beta = 1) {
     const dimension = Array.isArray(query) ? query.length : 0;
     const count = Array.isArray(keys) ? keys.length : 0;
@@ -27,10 +37,7 @@
     const scores = keys.map(key =>
       beta * key.reduce((sum, coordinate, index) => sum + coordinate * query[index], 0));
     if (!scores.every(Number.isFinite)) throw new RangeError('Os escores excedem a faixa numérica.');
-    const largest = scores.reduce((maximum, score) => Math.max(maximum, score), -Infinity);
-    const masses = scores.map(score => Math.exp(score - largest));
-    const total = masses.reduce((sum, mass) => sum + mass, 0);
-    const weights = masses.map(mass => mass / total);
+    const weights = softmax(scores);
     const output = Array.from({ length: valueDimension }, (_, coordinate) =>
       values.reduce((sum, value, index) => sum + weights[index] * value[coordinate], 0));
     return { weights, output };
@@ -61,5 +68,5 @@
     return hopfield.energy(beta, key * query) + (1 - key * key) * query * query / 2;
   }
 
-  return { retrieve, pair, trajectory, referenceEnergy };
+  return { retrieve, softmax, pair, trajectory, referenceEnergy };
 });

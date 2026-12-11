@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{11 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A máscara causal determina quais posições uma consulta
+pode ler. A arquitetura Transformer combina essa leitura
+com transformações por posição, conexões residuais e
+normalização de camadas. Derivamos o fluxo até a
+distribuição sobre o vocabulário, comparamos as ordens de
+normalização e contamos parâmetros e operações. Um bloco
+com três posições permite acompanhar cada etapa e testar
+a dependência do prefixo.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{26}
+\input{sections/26-arquitetura-transformer}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}
