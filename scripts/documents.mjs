@@ -234,5 +234,17 @@ export const documents = Object.freeze([
     label: 'Capítulo 28 · Aprendizagem de modelos de linguagem', entry: 'sec:modelos-de-linguagem',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'arquitetura-transformer.html', previousLabel: 'A arquitetura Transformer',
+    next: 'transformer-treinavel.html', nextLabel: 'Construindo um Transformer do zero',
+  }),
+  Object.freeze({
+    id: 'transformer-treinavel', source: 'transformer-treinavel.tex',
+    html: 'transformer-treinavel.html', pdf: 'transformer-treinavel.pdf',
+    scripts: Object.freeze([
+      'continuous-hopfield.js', 'attention-memory.js',
+      'trainable-transformer.js', 'trainable-transformer-runs.js', 'trainable-transformer-lab.js',
+    ]),
+    label: 'Capítulo 29 · Construindo um Transformer do zero', entry: 'sec:transformer-treinavel',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'modelos-de-linguagem.html', previousLabel: 'Aprendizagem de modelos de linguagem',
   }),
 ]);

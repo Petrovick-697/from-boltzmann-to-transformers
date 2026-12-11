@@ -1,0 +1,89 @@
+<div data-trainable-interactive hidden>
+<div class="fluctuations-controls microcanonical-controls">
+<div>
+<label for="trainable-seed">Semente de inicialização</label>
+<select id="trainable-seed">
+<option value="19">19</option>
+<option value="29">29</option>
+<option value="41">41</option>
+</select>
+</div>
+<div>
+<label for="trainable-checkpoint">Passo do treino</label>
+<select id="trainable-checkpoint"></select>
+</div>
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 220" role="img" aria-label="Perda no treino e na validação" aria-describedby="trainable-loss-description">
+<desc id="trainable-loss-description"></desc>
+<path class="microcanonical-axes" d="M50 24H391 M50 72H391 M50 120H391 M50 24V168H391"></path>
+<g class="microcanonical-labels">
+<text x="28" y="30">3</text>
+<text x="28" y="78">2</text>
+<text x="28" y="126">1</text>
+<text x="28" y="174">0</text>
+<text x="50" y="194">0</text>
+<text x="164" y="194">80</text>
+<text x="277" y="194">160</text>
+<text x="391" y="194">240</text>
+<text x="220" y="215">Passo</text>
+</g>
+<polyline class="trainable-training-line" data-trainable-line="train"></polyline>
+<polyline class="trainable-validation-line" data-trainable-line="validation"></polyline>
+<circle class="trainable-training-point" r="4" data-trainable-point="train"></circle>
+<circle class="trainable-validation-point" r="4" data-trainable-point="validation"></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>Perda por token (nats)</span>
+<span><i class="trainable-training-key" aria-hidden="true"></i> Treino</span>
+<span><i class="trainable-validation-key" aria-hidden="true"></i> Validação</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<p data-trainable-progress></p>
+<dl>
+<div><dt>Perda de treino</dt><dd data-trainable-train></dd></div>
+<div><dt>Perda de validação</dt><dd data-trainable-validation></dd></div>
+<div><dt>Acertos do bit na validação</dt><dd data-trainable-correct></dd></div>
+</dl>
+</div>
+<div class="fluctuations-controls microcanonical-controls">
+<div>
+<label for="trainable-prefix">Prefixo de validação</label>
+<select id="trainable-prefix">
+<option>BOS 0 0 A B</option>
+<option>BOS 1 0 A B</option>
+</select>
+</div>
+<div>
+<label for="trainable-head">Cabeça</label>
+<select id="trainable-head">
+<option value="0">1</option>
+<option value="1" selected>2</option>
+</select>
+</div>
+<div>
+<label for="trainable-mask">Máscara de inspeção</label>
+<select id="trainable-mask">
+<option value="causal">Causal</option>
+<option value="diagonal">Só a diagonal</option>
+</select>
+</div>
+</div>
+<div class="trainable-matrix">
+<table>
+<caption>Pesos da atenção por consulta (linha) e chave (coluna)</caption>
+<thead></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Probabilidade de zero</dt><dd data-trainable-zero></dd></div>
+<div><dt>Probabilidade de um</dt><dd data-trainable-one></dd></div>
+<div><dt>Próximo token guloso</dt><dd data-trainable-token></dd></div>
+</dl>
+</div>
+</div>

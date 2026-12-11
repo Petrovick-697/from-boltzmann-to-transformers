@@ -236,6 +236,20 @@
 .language-model-actions button:disabled { opacity:.55; cursor:default }
 .chapter .language-model-status { font-size:15px; margin:12px 0 0 }
 .chapter .language-model-status:empty { margin:0 }
+.trainable-training-line,.trainable-validation-line { fill:none; stroke-width:2; vector-effect:non-scaling-stroke }
+.trainable-training-line,.trainable-training-point { stroke:var(--accent) }
+.trainable-training-point { fill:var(--accent) }
+.trainable-validation-line,.trainable-validation-point { stroke:var(--ink) }
+.trainable-validation-line { stroke-dasharray:5 4 }
+.trainable-validation-point { fill:var(--paper) }
+.plot-legend .trainable-training-key { height:0; border-top:2px solid var(--accent) }
+.plot-legend .trainable-validation-key { height:0; border-top:2px dashed var(--ink) }
+.chapter [data-trainable-progress] { margin:0 0 16px; font-size:15px }
+.trainable-matrix { padding:18px 12px; max-width:460px; margin:0 auto }
+.trainable-matrix table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(11px,2.4vw,16px); font-variant-numeric:tabular-nums }
+.trainable-matrix caption { padding:5px 0 12px; color:var(--muted); font-size:15px }
+.trainable-matrix :is(th,td) { border:1px solid var(--line); text-align:center; padding:5px 1px }
+.trainable-matrix td[data-weight] { background:color-mix(in srgb,var(--accent) var(--trainable-weight),var(--paper)) }
 .monte-carlo-visual { display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr); align-items:center; gap:16px }
 .monte-carlo-visual figcaption,.monte-carlo-count { grid-column:1 / -1 }
 .monte-carlo-lattice-label { color:var(--muted); font-size:14px; text-align:center; margin-top:8px }

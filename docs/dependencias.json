@@ -340,9 +340,27 @@
     {"from": "modelos-de-linguagem.html#eq:gradiente-atencao-linguagem", "to": "mecanismo-atencao.html#eq:matriz-mecanismo-atencao", "kind": "aplicação"},
     {"from": "modelos-de-linguagem.html#sec:temperatura-linguagem", "to": "canonico.html#sec:derivacao-gibbs", "kind": "lógica"},
     {"from": "modelos-de-linguagem.html#sec:temperatura-linguagem", "to": "particao.html#sec:flutuacoes-energia-particao", "kind": "aplicação"},
-    {"from": "modelos-de-linguagem.html#lab-modelos-de-linguagem", "to": "modelos-de-linguagem.html#tab:percursos-linguagem", "kind": "aplicação"}
+    {"from": "modelos-de-linguagem.html#lab-modelos-de-linguagem", "to": "modelos-de-linguagem.html#tab:percursos-linguagem", "kind": "aplicação"},
+    {"from": "modelos-de-linguagem.html#sec:geracao-linguagem", "to": "transformer-treinavel.html#sec:treino-transformer-treinavel", "kind": "antecipação"},
+    {"from": "transformer-treinavel.html#sec:tarefa-transformer-treinavel", "to": "redes-neurais.html#sec:xor", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#sec:dados-transformer-treinavel", "to": "modelos-de-linguagem.html#eq:alvos-deslocados-linguagem", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#sec:tokens-transformer-treinavel", "to": "modelos-de-linguagem.html#sec:tokenizacao-linguagem", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#sec:embeddings-transformer-treinavel", "to": "mecanismo-atencao.html#sec:embeddings-mecanismo-atencao", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:softmax-transformer-treinavel", "to": "principios-variacionais.html#eq:log-sum-exp-variacional", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:atencao-transformer-treinavel", "to": "mecanismo-atencao.html#eq:matriz-mecanismo-atencao", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:cabecas-transformer-treinavel", "to": "mecanismo-atencao.html#eq:cabecas-mecanismo-atencao", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#sec:mascara-transformer-treinavel", "to": "simetrias-posicoes.html#eq:softmax-mascarada-posicoes", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:entrada-transformer-treinavel", "to": "simetrias-posicoes.html#sec:posicoes-absolutas", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#eq:norma-transformer-treinavel", "to": "arquitetura-transformer.html#eq:layernorm-transformer", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:bloco-transformer-treinavel", "to": "arquitetura-transformer.html#eq:bloco-pre-transformer", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#eq:perda-transformer-treinavel", "to": "modelos-de-linguagem.html#eq:perda-media-linguagem", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#sec:perda-transformer-treinavel", "to": "modelos-de-linguagem.html#eq:gradiente-atencao-linguagem", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#sec:gradientes-transformer-treinavel", "to": "redes-neurais.html#sec:backpropagation", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#lab-transformer-treinavel", "to": "transformer-treinavel.html#tab:atencao-transformer-treinavel", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#sec:geracao-transformer-treinavel", "to": "modelos-de-linguagem.html#eq:sorteio-linguagem", "kind": "lógica"},
+    {"from": "transformer-treinavel.html#sec:generalizacao-transformer-treinavel", "to": "modelos-de-linguagem.html#sec:generalizacao-linguagem", "kind": "aplicação"}
   ],
   "pending": [
-    {"from": "modelos-de-linguagem.html#sec:geracao-linguagem", "question": "Como implementar e verificar um Transformer treinável com essa perda e esse procedimento de geração no capítulo 29?"}
+    {"from": "transformer-treinavel.html#sec:limites-transformer-treinavel", "question": "Como a largura e a parametrização alteram o regime de aprendizagem estudado no capítulo 30?"}
   ]
 }

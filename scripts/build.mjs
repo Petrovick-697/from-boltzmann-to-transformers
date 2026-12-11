@@ -13,6 +13,8 @@ const katexRoot = path.join(sourceRoot, 'vendor/katex');
 const katex = createRequire(import.meta.url)(path.join(katexRoot, 'katex.min.js'));
 const sha256 = data => crypto.createHash('sha256').update(data).digest('hex');
 const portablePath = (root, file) => path.relative(root, file).split(path.sep).join('/');
+const transformerRuns = [19, 29, 41].map(seed =>
+  path.join(sourceRoot, 'docs', 'experimentos', 'capitulo-29', 'semente-' + seed + '.json'));
 
 function walk(directory) {
   return fs.readdirSync(directory, { withFileTypes: true })
@@ -26,7 +28,7 @@ function walk(directory) {
 
 export function inputHashes() {
   const files = ['tex', 'assets', 'templates', 'scripts', 'vendor'].flatMap(dir => walk(path.join(sourceRoot, dir)));
-  files.push(path.join(sourceRoot, 'references.bib'));
+  files.push(path.join(sourceRoot, 'references.bib'), ...transformerRuns);
   return Object.fromEntries(files.sort().map(file => [portablePath(sourceRoot, file), sha256(fs.readFileSync(file))]));
 }
 
@@ -190,9 +192,18 @@ export function webFiles() {
     ['transformer-architecture-lab.js', 'transformer-architecture-lab.js'],
     ['language-model.cjs', 'language-model.js'],
     ['language-model-lab.js', 'language-model-lab.js'],
+    ['trainable-transformer.cjs', 'trainable-transformer.js'],
+    ['trainable-transformer-lab.js', 'trainable-transformer-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }
+  const checkpoints = Object.fromEntries(transformerRuns.map(file => {
+    const run = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return [run.config.seed, run.checkpoints];
+  }));
+  files['assets/trainable-transformer-runs.js'] = Buffer.from(
+    'globalThis.TrainableTransformerRuns = ' + JSON.stringify(checkpoints) + ';\n',
+  );
   return files;
 }
 

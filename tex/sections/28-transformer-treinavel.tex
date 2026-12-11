@@ -1,0 +1,795 @@
+\section{Construindo um Transformer do zero}
+\label{sec:transformer-treinavel}
+
+O capítulo anterior
+\href{modelos-de-linguagem.pdf#eq:gradiente-logits-linguagem}{calculou o
+gradiente dos logits}. Para treinar uma pilha concreta, falta
+construir o passe que produz esses logits, guardar as grandezas
+necessárias à volta do gradiente e verificar o resultado em
+sequências separadas. Faremos isso com um único bloco causal.
+A tarefa é pequena o bastante para enumerar todas as entradas e
+difícil o bastante para distinguir o ajuste dos distratores
+da recuperação do bit pedido.
+
+\subsection{Formulação de um problema de aprendizagem}
+\label{sec:tarefa-transformer-treinavel}
+
+Dois bits \(a,b\) aparecem no início de cada mensagem.
+Depois vêm dois símbolos distratores \(D_r,D_s\).
+A tarefa é prever \(y=(a+b)\bmod 2\) após o segundo
+distrator. Retomamos o
+\href{redes-neurais.pdf#sec:xor}{XOR}
+como uma relação entre dados em posições diferentes.
+Precisamos transmitir os bits até a posição da previsão
+e combiná-los de modo que \(01\) e \(10\) produzam o
+mesmo resultado.
+
+Cada registro tem a forma
+\[
+(\mathrm{BOS},\,a,\,b,\,D_r,\,D_s,\,y,\,\mathrm{EOS}).
+\]
+Com o prefixo terminando em \(D_s\), um preditor que lê
+apenas esse último símbolo recebe a mesma entrada para
+pares de bits com respostas opostas. Esse controle nos
+dará um limite de acerto por contexto. Ao mesmo tempo,
+treinamos um modelo de linguagem que atribui
+probabilidade a todos os alvos da cadeia, inclusive
+os distratores e o fim.
+
+\subsection{Preparação e representação dos dados}
+\label{sec:dados-transformer-treinavel}
+
+Tomamos \(a,b\in\{0,1\}\) e \(r,s\in\{0,1,2\}\).
+Cada uma das \(4\cdot 9=36\) combinações aparece uma
+vez. Os índices \(0,1,2\) dos distratores designam
+\(\mathrm A,\mathrm B,\mathrm C\). A partição é
+determinada pelo resto \(k=(r+s)\bmod 3\).
+
+\phantomsection
+\label{tab:divisao-transformer-treinavel}
+\[
+\begin{array}{c|l|c}
+k & \text{Partição} & \text{Sequências}\\
+\hline
+0 & \text{Treino} & 12\\
+1 & \text{Validação} & 12\\
+2 & \text{Teste} & 12
+\end{array}
+\]
+
+Para cada \(r\) e cada partição há exatamente
+um \(s\). Para cada par de distratores
+preservamos os quatro pares de bits.
+Assim cada partição contém seis respostas
+zero e seis respostas um, e cada símbolo
+distrator aparece nas duas posições.
+Os pares de distratores são disjuntos entre
+partições. Ao passar ao teste, muda a
+condicional de \(D_s\) dado \(D_r\), embora
+permaneça a função de paridade.
+
+O
+\href{modelos-de-linguagem.pdf#eq:alvos-deslocados-linguagem}{deslocamento
+dos alvos} usa as seis primeiras posições na entrada e
+as seis últimas na saída.
+\[
+\begin{aligned}
+\text{Entrada}&\quad(\mathrm{BOS},a,b,D_r,D_s,y),\\
+\text{Alvos}&\quad(a,b,D_r,D_s,y,\mathrm{EOS}).
+\end{aligned}
+\]
+A linha cinco recebe \(D_s\) e prevê \(y\).
+A linha seis recebe \(y\) e prevê o fim.
+Todos os registros têm o mesmo comprimento,
+o que dispensa preenchimento.
+
+\subsection{Tokenização}
+\label{sec:tokens-transformer-treinavel}
+
+A unidade de segmentação já foi
+definida pelo problema. Separamos os símbolos
+por espaço e substituímos cada um pelo índice
+na lista ordenada
+\[
+\begin{aligned}
+&(0,\,1,\,\mathrm A,\,\mathrm B,\,\mathrm C,\\
+&\hspace{2em}\mathrm{EOS},\,\mathrm{BOS}).
+\end{aligned}
+\]
+Os identificadores vão de zero a seis.
+Por exemplo, o prefixo \(\mathrm{BOS}\;1\;0\;\mathrm A\;\mathrm B\)
+vira \((6,1,0,2,3)\). O símbolo \(\mathrm{BOS}\)
+é reservado à entrada. A saída tem seis classes,
+na ordem dos seis primeiros símbolos.
+A escolha fixa do vocabulário torna a composição
+dos conjuntos verificável por enumeração.
+O
+\href{modelos-de-linguagem.pdf#sec:tokenizacao-linguagem}{problema
+de aprender um tokenizador de subpalavras}
+aparece quando os símbolos de entrada precisam ser
+descobertos em um corpus de texto.
+
+\subsection{Implementação dos embeddings}
+\label{sec:embeddings-transformer-treinavel}
+
+O identificador de um token só especifica qual
+linha consultar em uma tabela \(E\).
+Com largura \(d=8\), a tabela tem dimensão
+\(7\times 8\).
+A consulta descrita no
+\href{mecanismo-atencao.pdf#sec:embeddings-mecanismo-atencao}{capítulo
+sobre atenção} equivale a multiplicar um vetor indicador
+pela tabela. No código ela é feita pelo índice.
+
+Se \(\bar X_i\) é o adjunto da entrada na posição \(i\),
+cada ocorrência do token \(u_i\) contribui à mesma
+linha \(E[u_i,:]\). Por exemplo, quando \(a=b=0\)
+os adjuntos das posições dois e três entram na
+mesma linha. A soma do lote também acumula
+essas contribuições. Esse reaproveitamento é
+a primeira forma de partilha de parâmetros no passe.
+
+\subsection{Implementação numericamente estável da softmax}
+\label{sec:softmax-transformer-treinavel}
+
+Precisaremos normalizar escores dentro da atenção
+e na distribuição de saída. A
+\href{principios-variacionais.pdf#eq:log-sum-exp-variacional}{identidade
+da log-sum-exp} permite usar a mesma mudança de
+origem nos dois casos. Para uma lista finita não
+vazia de escores \(z\), defina \(m=\max_j z_j\).
+Então
+
+\phantomsection
+\label{eq:softmax-transformer-treinavel}
+\[
+p_j=\frac{\exp(z_j-m)}{\sum_k\exp(z_k-m)}.
+\]
+
+O fator \(e^{-m}\) aparece no numerador e no
+denominador e se cancela em aritmética exata.
+Na implementação, o maior expoente é zero e
+pelo menos uma massa vale um. Isso evita
+estouro nas exponenciais e conserva um
+denominador positivo. Pesos extremamente
+pequenos ainda podem arredondar para zero.
+Para \(z=(1000,1001)\) calculamos com as
+massas \(e^{-1},1\), obtendo o mesmo resultado
+que com \(z=(0,1)\).
+
+\subsection{Implementação do mecanismo de atenção}
+\label{sec:atencao-transformer-treinavel}
+
+Se \(U\in\R^{n\times d}\) é a matriz lida pela
+atenção, as projeções \(UW_Q,UW_K,UW_V\)
+produzem consultas, chaves e valores.
+Considere primeiro uma cabeça de largura \(d_h\).
+Se \(J_i\) é o conjunto de chaves admissíveis para
+a linha \(i\), calculamos para \(j\in J_i\)
+
+\phantomsection
+\label{eq:atencao-transformer-treinavel}
+\[
+\begin{aligned}
+s_{ij}&=q_i k_j^{\mathsf T}/\sqrt{d_h},\\
+a_{i,:}&=\operatorname{softmax}(s_{i,:}),\\
+o_i&=\sum_{j\in J_i} a_{ij}v_j .
+\end{aligned}
+\]
+
+A softmax na segunda linha se restringe aos
+índices admissíveis. A implementação usa
+o produto interno e a soma ponderada definidos
+no
+\href{mecanismo-atencao.pdf#eq:matriz-mecanismo-atencao}{mecanismo de
+atenção}. No caso em que duas chaves admissíveis dão
+escore zero, os dois valores entram com peso
+\(1/2\). A consulta seleciona pesos, e a informação
+que chega à próxima subcamada passa pelos valores.
+
+\subsection{Implementação da atenção multicabeças}
+\label{sec:cabecas-transformer-treinavel}
+
+Usamos \(h=2\) cabeças e \(d_h=d/h=4\).
+Cada \(W_Q,W_K,W_V\) tem dimensão \(8\times 8\).
+As quatro primeiras colunas pertencem à
+primeira cabeça, e as quatro últimas à segunda.
+A divisão em colunas implementa duas projeções
+independentes a partir da mesma entrada.
+Se \(O_1,O_2\in\R^{n\times 4}\) são as respostas,
+temos
+
+\phantomsection
+\label{eq:cabecas-transformer-treinavel}
+\[
+F_{\mathrm A}(U)=[O_1\mid O_2]W_O.
+\]
+
+A concatenação preserva as duas respostas até a
+projeção de saída \(W_O\in\R^{8\times 8}\).
+Cada cabeça tem seu próprio
+normalizador por consulta.
+Esta é a composição
+\href{mecanismo-atencao.pdf#eq:cabecas-mecanismo-atencao}{multicabeças}
+descrita em \citep[seção 3.2.2]{vaswani-atencao}, com duas
+cabeças e projeções lineares sem vieses na atenção.
+
+\subsection{Implementação das máscaras causais}
+\label{sec:mascara-transformer-treinavel}
+
+Na linha \(i\), só construímos a lista de escores
+para \(1\le j\le i\). O arranjo de pesos coloca zero
+nas entradas \(j>i\). Essa implementação coincide
+com a
+\href{simetrias-posicoes.pdf#eq:softmax-mascarada-posicoes}{softmax
+mascarada} em que os escores futuros são
+\(-\infty\). A primeira linha tem peso um na
+sua única chave admissível.
+
+As projeções, normalizações, somas residuais e
+redes feedforward são feitas por linha. Com a
+máscara, cada saída até a linha \(i\) só recebe
+variáveis das linhas até \(i\). Dessa maneira
+trocar \(y\) na entrada da linha seis conserva
+os logits das cinco primeiras linhas, em particular
+aqueles usados para prever \(y\). O teste do código
+compara os logits obtidos com o prefixo sozinho
+e com a cadeia completa.
+
+\subsection{Implementação das representações posicionais}
+\label{sec:posicoes-transformer-treinavel}
+
+Uma tabela treinável \(P\in\R^{6\times 8}\)
+dá uma segunda consulta, agora pela posição
+absoluta desde o início da mensagem.
+Somamos as duas linhas antes do primeiro bloco.
+
+\phantomsection
+\label{eq:entrada-transformer-treinavel}
+\[
+X_{i,:}=E[u_i,:]+P_{i,:},\qquad 1\le i\le n .
+\]
+
+Isso dá à rede uma forma de distinguir, por
+exemplo, um zero que é o primeiro bit de um
+zero fornecido na sexta posição. A máscara
+controla o acesso ao passado e a tabela
+introduz uma representação explícita da
+posição. A escolha de
+\href{simetrias-posicoes.pdf#sec:posicoes-absolutas}{posições
+absolutas aprendidas} fixa um limite de seis
+linhas neste experimento. O gradiente de
+cada \(X_{i,:}\) segue para as duas linhas
+somadas, com acúmulo na tabela de posições
+entre sequências.
+
+\subsection{Implementação da normalização}
+\label{sec:normalizacao-transformer-treinavel}
+
+Para cada linha \(x\) calculamos a
+média \(\mu\) e a variância \(v\) de suas \(d\)
+coordenadas. A
+\href{arquitetura-transformer.pdf#eq:layernorm-transformer}{LayerNorm}
+centra e reescala a linha antes de aplicar um
+ganho \(\gamma\) e um viés \(\beta\) por
+coordenada \citep[seção 3]{ba-layernorm}.
+
+\phantomsection
+\label{eq:norma-transformer-treinavel}
+\[
+\begin{aligned}
+\mu&=d^{-1}\sum_j x_j,\\
+v&=d^{-1}\sum_j(x_j-\mu)^2,\\
+\sigma&=\sqrt{v+\varepsilon},\\
+\widehat x_j&=(x_j-\mu)/\sigma,\\
+N(x)_j&=\gamma_j\widehat x_j+\beta_j .
+\end{aligned}
+\]
+
+Usamos \(\varepsilon=10^{-5}\). Uma linha
+constante tem \(\widehat x=0\) e saída
+\(\beta\). Em geral, a variância da linha
+padronizada é \(v/(v+\varepsilon)\).
+A média e a variância usam exclusivamente as
+oito coordenadas da linha. Os ganhos e vieses
+são partilhados entre posições, com um par
+de vetores próprio de cada subcamada.
+
+Na retropropagação, com adjunto \(g\) de \(N(x)\),
+seja \(w=g\odot\gamma\) e denote por
+\(\langle\cdot\rangle\) a média de coordenadas.
+Substituindo os diferenciais da média e da
+variância na regra da cadeia, obtemos
+
+\phantomsection
+\label{eq:adjunto-norma-transformer-treinavel}
+\[
+\bar x=\frac{w-\langle w\rangle\mathbf 1
+                 -\widehat x\langle w\odot\widehat x\rangle}{\sigma}.
+\]
+A segunda parcela vem da centragem.
+A terceira vem da variação do denominador.
+Na direção \(u\), a variação de \(\sigma\)
+é \(D\sigma(x)[u]=\langle\widehat x\odot u\rangle\).
+Os adjuntos de \(\gamma\) e \(\beta\)
+naquela linha são \(g\odot\widehat x\) e \(g\).
+
+\subsection{Construção dos blocos residuais}
+\label{sec:residuos-transformer-treinavel}
+
+A primeira subcamada lê uma cópia
+normalizada da entrada. Sua resposta é
+somada à entrada original. A segunda
+subcamada repete o arranjo, com uma
+rede feedforward por linha.
+Com as duas normalizações \(N_{\mathrm A}\)
+e \(N_{\mathrm F}\), o bloco é
+
+\phantomsection
+\label{eq:bloco-transformer-treinavel}
+\[
+\begin{aligned}
+R&=X+F_{\mathrm A}(N_{\mathrm A}(X)),\\
+H&=R+F_{\mathrm F}(N_{\mathrm F}(R)).
+\end{aligned}
+\]
+
+Essa é a ordem
+\href{arquitetura-transformer.pdf#eq:bloco-pre-transformer}{pre-norm}.
+A rede \(F_{\mathrm F}\) usa uma projeção de
+8 para 16 coordenadas, tangente hiperbólica
+por coordenada e uma projeção de volta para 8.
+
+\[
+\begin{aligned}
+T&=\tanh(UW_1+\mathbf 1 b_1^{\mathsf T}),\\
+F_{\mathrm F}(U)&=TW_2+\mathbf 1 b_2^{\mathsf T}.
+\end{aligned}
+\]
+
+Na volta do gradiente, a operação
+\(X+F(X)\) envia o mesmo adjunto da soma
+aos dois ramos. O caminho direto devolve
+essa parcela à entrada. O caminho por \(F\)
+acrescenta a parcela dada pelo diferencial
+da subcamada. Assim, somar resíduos na ida
+requer somar adjuntos na volta.
+
+\subsection{Implementação da arquitetura completa}
+\label{sec:arquitetura-transformer-treinavel}
+
+Com \(H\in\R^{n\times 8}\), a projeção de
+saída \(W_U\in\R^{8\times 6}\) produz
+uma linha de logits por posição.
+\[
+Z=HW_U+\mathbf 1 b_U^{\mathsf T}.
+\]
+A softmax por linha define as condicionais
+do próximo token. Temos um bloco
+\emph{decoder-only}, com uma
+projeção de saída própria e normalizações
+dentro das subcamadas. Para verificar a
+contagem, agrupamos os tensores usados
+pela implementação.
+
+\phantomsection
+\label{tab:parametros-transformer-treinavel}
+\[
+\begin{array}{l|r}
+\text{Parâmetros} & \text{Escalares}\\
+\hline
+E,\ P & 56+48\\
+W_Q,\ W_K,\ W_V,\ W_O & 256\\
+\text{Duas LayerNorms} & 32\\
+W_1,\ b_1,\ W_2,\ b_2 & 280\\
+W_U,\ b_U & 54\\
+\hline
+\text{Total armazenado} & 726
+\end{array}
+\]
+São contadas as oito coordenadas da
+linha de \(\mathrm{EOS}\) em \(E\),
+que ficam sem gradiente no corpus
+porque a geração termina nesse símbolo.
+A projeção de saída tem uma coluna de
+\(\mathrm{EOS}\) que participa do ajuste.
+
+O
+\href{https://github.com/Petrovick-697/from-boltzmann-to-transformers/blob/main/assets/trainable-transformer.cjs}{código
+da arquitetura} guarda matrizes como linhas de
+números, verifica as formas dos parâmetros e
+expõe as leituras intermediárias. Produtos,
+somas, normalização e adjuntos são avaliados
+explicitamente. A rotina de softmax
+reutiliza a normalização estável da
+bancada de atenção. As operações rodam no
+navegador e no Node.js com a mesma fonte.
+
+\subsection{Construção da função de perda}
+\label{sec:perda-transformer-treinavel}
+
+A linha \(i\) dá a distribuição para o alvo
+\(t_i\) da mesma linha da tabela de alvos.
+Com \(m_i=\max_k Z_{ik}\), calculamos
+
+\phantomsection
+\label{eq:perda-transformer-treinavel}
+\[
+\ell_i=(m_i-Z_{i,t_i})+
+             \ln\sum_k e^{Z_{ik}-m_i}.
+\]
+
+Essa forma avalia \(-\ln p_i(t_i)\) mesmo
+quando a massa do alvo arredonda para zero.
+A
+\href{modelos-de-linguagem.pdf#eq:perda-media-linguagem}{perda média da
+verossimilhança autorregressiva} soma \(\ell_i\)
+sobre os 72 alvos do treino e divide por 72.
+A unidade é nat por token. O erro da paridade
+entra em uma das seis posições de cada registro,
+e o acerto do bit usa o máximo entre as seis
+classes da saída, com desempate por identificador.
+
+O primeiro adjunto na volta é
+\[
+\bar Z_{ik}=\frac{p_i(k)-\mathbf 1\{k=t_i\}}{72}.
+\]
+Para uma projeção \(Z=XW+\mathbf 1 b^{\mathsf T}\)
+e adjunto \(G=\bar Z\), as contribuições são
+\[
+\begin{aligned}
+\bar W&=X^{\mathsf T}G,\\
+\bar X&=GW^{\mathsf T},\\
+\bar b&=G^{\mathsf T}\mathbf 1 .
+\end{aligned}
+\]
+A implementação acumula os produtos por índice.
+O adjunto da tangente hiperbólica multiplica
+pelo fator \(1-T^2\) por coordenada.
+A volta da atenção usa o
+\href{modelos-de-linguagem.pdf#eq:gradiente-atencao-linguagem}{adjunto
+do escore}. Numa cabeça, se \(g_i\) chega a
+\(o_i\), a contribuição do escore é
+\(a_{ij}\,g_i\cdot(v_j-o_i)\) e a contribuição
+ao valor é \(a_{ij}g_i\).
+O produto interno escalado envia então
+o adjunto do escore a \(q_i\) e \(k_j\).
+As três projeções contribuem à mesma entrada
+normalizada. Aplicamos os
+\href{redes-neurais.pdf#sec:backpropagation}{adjuntos em ordem reversa}
+e ao fim acumulamos nos embeddings.
+
+\subsection{Treinamento do modelo}
+\label{sec:treino-transformer-treinavel}
+
+A inicialização usa uma sequência de inteiros
+de 32 bits. Com a semente \(s_0\), cada chamada
+produz \(u_k=s_k/2^{32}\), onde
+\[
+\begin{aligned}
+M_k&=1664525s_k+1013904223,\\
+s_{k+1}&=M_k\bmod 2^{32},\\
+u_{k+1}&=s_{k+1}/2^{32}.
+\end{aligned}
+\]
+A sequência é usada na ordem dos tensores da
+implementação e, em cada matriz, na ordem das linhas.
+Para \(E,P\) as entradas começam em
+\(0{,}3(2u_k-1)\).
+Para projeções com \(m\) entradas e \(n\) saídas,
+o limite é \(\sqrt{6/(m+n)}\) na
+mesma transformação de \(u_k\)
+\citep[seção 4.2]{glorot-inicializacao}.
+Os ganhos começam em um e os vieses em
+zero. Essas são escolhas do experimento.
+
+A cada passo calculamos a perda e o
+gradiente no lote completo de 12 sequências,
+e atualizamos
+\[
+\theta_{j+1}=\theta_j-0{,}10\,\nabla_\theta\mathcal L(\theta_j).
+\]
+A aleatoriedade do treino vem da
+inicialização. São 240 passos, sem
+embaralhamento, e os parâmetros
+do passo zero ainda são os iniciais.
+As sementes usadas são 19, 29 e 41.
+A tabela registra perdas por token
+efetivamente medidas na execução com
+semente 19. A validação calcula a
+mesma média na partição reservada
+à medida que o treino avança.
+
+\phantomsection
+\label{tab:treino-transformer-treinavel}
+\[
+\begin{array}{r|rr}
+\text{Passo} & \text{Treino} & \text{Validação}\\
+\hline
+0   & 1{,}73638 & 1{,}76165\\
+10  & 0{,}89730 & 1{,}05630\\
+30  & 0{,}65017 & 0{,}83808\\
+80  & 0{,}57058 & 1{,}06169\\
+160 & 0{,}54966 & 1{,}23579\\
+240 & 0{,}54151 & 1{,}34041
+\end{array}
+\]
+
+Entre os pontos medidos, a menor perda de
+validação ocorre no passo 30 para essa
+semente. Usamos o passo 240 de todas as
+execuções como horizonte fixo para
+comparar as sementes. A tabela permite
+ver o que esse protocolo mede e o que
+mudaria se a parada fosse escolhida por
+validação.
+
+Na raiz do repositório, execute
+\texttt{node scripts/train-transformer.cjs}.
+O
+\href{https://github.com/Petrovick-697/from-boltzmann-to-transformers/blob/main/scripts/train-transformer.cjs}{programa de treinamento}
+emite os dados, a configuração e as leituras
+em JSON. A opção \texttt{--seed 41} muda
+a inicialização e \texttt{--steps} muda o
+horizonte. Com \texttt{--check-gradients}
+o relatório também inclui o erro da
+comparação numérica.
+Com \texttt{--weights}, cada ponto inclui
+os tensores daquele passo. Os
+\href{https://github.com/Petrovick-697/from-boltzmann-to-transformers/tree/main/docs/experimentos/capitulo-29}{relatórios
+das três execuções} registram o corpus,
+as medidas e os pesos em precisão completa.
+
+\subsection{Verificação numérica dos gradientes}
+\label{sec:gradientes-transformer-treinavel}
+
+Para conferir o gradiente da implementação,
+variamos uma coordenada \(\theta_j\) por vez
+com as mesmas entradas e alvos.
+O quociente central é
+
+\phantomsection
+\label{eq:diferenca-transformer-treinavel}
+\[
+g_j^{\mathrm{num}}=
+\frac{\mathcal L(\theta+\delta e_j)
+     -\mathcal L(\theta-\delta e_j)}{2\delta}.
+\]
+
+Em aritmética exata, para a perda suave
+com \(\varepsilon>0\), os termos de segunda
+ordem da expansão cancelam e o erro é
+da ordem de \(\delta^2\).
+Em ponto flutuante, a subtração de valores
+próximos pode amplificar o arredondamento após
+dividir por \(\delta\).
+Usamos \(\delta=10^{-5}\) e restauramos
+cada coordenada antes de avançar para
+a próxima.
+A maior diferença absoluta, entre as
+726 coordenadas na inicialização com
+semente 19, foi cerca de
+\(1{,}41\times 10^{-9}\). Ela ocorreu em
+\(P_{2,5}\). Para essa coordenada,
+o adjunto é aproximadamente
+\(-0{,}025252017\).
+Essa comparação confere os gradientes
+no ponto em que o treinamento começou.
+
+Os testes também verificam as formas
+das matrizes, o caso de uma linha constante
+na normalização, a invariância da softmax
+a um deslocamento comum dos escores e a
+igualdade do passe com e sem um sufixo
+causalmente excluído. Uma referência
+vetorizada em NumPy reproduziu os logits
+dos 36 registros na inicialização e após
+o treino, para as três sementes.
+Nas 216 comparações, o maior desvio
+absoluto dos logits ficou abaixo de
+\(8\times10^{-15}\).
+
+\subsection{Inspeção das matrizes de atenção}
+\label{sec:inspecao-transformer-treinavel}
+
+Retome dois prefixos de validação com
+final igual e paridades opostas.
+Escrevemos
+\[
+\begin{aligned}
+c_0&=(\mathrm{BOS},0,0,\mathrm A,\mathrm B),\\
+c_1&=(\mathrm{BOS},1,0,\mathrm A,\mathrm B).
+\end{aligned}
+\]
+Com a semente 41 no passo 240, a cabeça
+dois tem as seguintes leituras na linha
+cinco, arredondadas a três casas.
+A coluna de cada prefixo reúne os
+pesos das cinco chaves.
+
+\phantomsection
+\label{tab:atencao-transformer-treinavel}
+\[
+\begin{array}{r|rr}
+\text{Posição da chave} &c_0&c_1\\
+\hline
+1 & 0{,}440 & 0{,}292\\
+2 & 0{,}249 & 0{,}502\\
+3 & 0{,}167 & 0{,}111\\
+4 & 0{,}076 & 0{,}050\\
+5 & 0{,}068 & 0{,}045
+\end{array}
+\]
+
+A posição dois ganha peso quando trocamos
+o primeiro bit nesse par. No passe completo,
+a probabilidade de \(1\) passa de \(0{,}296\)
+a \(0{,}691\). O valor transportado pela
+posição, a outra cabeça e a projeção de
+saída também participam dessa leitura.
+
+Podemos intervir na máscara depois do treino.
+Se permitimos apenas \(j=i\) nas duas
+cabeças, todos os pesos da matriz ficam
+na diagonal. Nesse caso o único bloco
+faz todas as operações por linha.
+Os prefixos \(c_0,c_1\) têm a mesma
+entrada na linha cinco, logo passam a
+produzir a mesma saída nessa linha.
+Na execução descrita, a probabilidade
+de \(\mathrm{EOS}\) ali sobe para \(0{,}810\).
+A intervenção mede o efeito de bloquear
+todo o contexto na rede treinada.
+
+\hypertarget{lab-transformer-treinavel}{\textbf{Bancada web.}
+Compare as perdas de treino e validação
+em diferentes passos. Em seguida, selecione a semente 41
+e vá ao passo 240. Alterne os dois prefixos e examine
+a última linha de cada cabeça. A bancada lê os
+estados de treino arquivados nos relatórios.
+Na opção diagonal, recalculamos a inspeção
+com o mesmo conjunto de pesos.
+As curvas continuam mostrando o treino com a máscara causal.}
+
+\subsection{Experimentos de geração}
+\label{sec:geracao-transformer-treinavel}
+
+Para gerar, aplicamos o passe ao prefixo
+e lemos a última linha de logits.
+Acrescentamos o símbolo escolhido ao próprio
+prefixo e calculamos a próxima distribuição.
+A escolha gulosa usa o maior peso.
+A escolha por amostragem usa o
+\href{modelos-de-linguagem.pdf#eq:sorteio-linguagem}{sorteio
+pelos intervalos acumulados}, com temperatura
+um e semente de sorteio 73.
+O processo para em \(\mathrm{EOS}\) ou após a
+previsão feita a partir de um prefixo de
+seis tokens. A previsão do fim é uma
+saída do modelo.
+
+\phantomsection
+\label{tab:geracao-transformer-treinavel}
+\[
+\begin{array}{c|cc}
+ & \text{Gulosa} & \text{Amostragem}\\
+\hline
+c_0 & 0\ \mathrm{EOS} & 0\ \mathrm{EOS}\\
+c_1 & 1\ \mathrm{EOS} & 0\ \mathrm{EOS}
+\end{array}
+\]
+
+Os sufixos da tabela foram gerados
+pela execução com semente 41 ao fim do
+treino. Em \(c_1\), a lei ainda atribui
+\(0{,}303\) à resposta zero. O primeiro
+sorteio cai no intervalo desse símbolo,
+e a etapa seguinte condiciona a saída
+ao zero que acabou de ser gerado. A
+probabilidade do alvo observado e o
+acerto de uma amostra respondem a
+perguntas diferentes.
+
+\subsection{Avaliação da generalização}
+\label{sec:generalizacao-transformer-treinavel}
+
+A
+\href{modelos-de-linguagem.pdf#sec:generalizacao-linguagem}{perda de
+teste} usa a partição separada de pares de
+distratores. Reportamos a perda média em
+todas as posições e a contagem de bits
+corretos entre os 12 exemplos de teste.
+As medições ao passo 240 são
+
+\phantomsection
+\label{tab:teste-transformer-treinavel}
+\[
+\begin{array}{r|ccc}
+s_0 & \text{Treino} & \text{Teste} & \text{Bits}\\
+\hline
+19 & 0{,}54151 & 1{,}27457 & 6/12\\
+29 & 0{,}53690 & 1{,}46267 & 6/12\\
+41 & 0{,}48119 & 1{,}11713 & 12/12
+\end{array}
+\]
+
+O controle que lê só o último distrator
+tem acerto máximo de \(6/12\).
+De fato, para cada valor desse distrator,
+os quatro pares de bits geram duas
+respostas de cada classe.
+A intervenção diagonal com semente 41
+acertou \(0/12\) ao competir com todo
+o vocabulário, que inclui símbolos
+além dos bits. O preditor ainda podia
+escolher um desses símbolos como máximo.
+
+Uma segunda referência estima a lei
+marginal de cada posição no treino.
+As três posições de bits têm entropia
+\(\ln 2\), as duas de distratores têm
+entropia \(\ln 3\) e o fim tem entropia
+zero. Como as marginais coincidem nas
+três partições, sua perda de teste é
+\[
+\mathcal L_{\text{posição}}
+=\frac{3\ln 2+2\ln 3}{6}\approx 0{,}71278 .
+\]
+Essa referência tem perda global menor
+que a do Transformer nas três execuções.
+Na semente 41, a perda do bit em teste
+é \(0{,}35076\), abaixo de \(\ln 2\).
+Já a perda ao prever o segundo
+distrator é \(3{,}79408\).
+No treino, \(D_r\) determina \(D_s\)
+pela regra de partição. No teste o par
+pertence a outra classe de resto.
+A decomposição por posição explica como
+o acerto dos bits pode crescer enquanto
+a probabilidade da sequência cai.
+
+\subsection{Investigação das limitações do modelo construído}
+\label{sec:limites-transformer-treinavel}
+
+A semente 41 acertou as 12 paridades da
+partição de teste e 11 das 12 da validação.
+O teste mede transferência para pares de
+distratores reservados, com dois bits e
+seis posições. Comprimentos novos,
+distratores adicionais e mudanças na regra
+do problema exigiriam outros conjuntos
+de exemplos. A rede trabalha com posições
+absolutas e com um vocabulário fixo.
+A solução simbólica \(a\oplus b\), por
+construção, acerta todos os bits ao
+receber as duas entradas.
+
+A máscara diagonal é uma intervenção
+no passe de uma rede ajustada com
+contexto. Ela mostra dependência desse
+contexto. Para atribuir a decisão a uma
+cabeça específica, seria preciso
+isolar sua contribuição mantendo os
+outros caminhos e testar o efeito em
+mais prefixos. Os mapas de atenção
+mostram a distribuição dos pesos que
+misturam valores em cada cabeça.
+
+As três execuções mostram sensibilidade
+à inicialização sob o protocolo fixo.
+Uma estimativa da frequência de êxito
+exigiria uma distribuição de sementes
+e mais execuções. Neste laboratório os
+produtos e os pesos da atenção cabem
+em memória. Com comprimento \(n\), um
+bloco de \(h\) cabeças guarda até \(hn^2\)
+pesos na representação densa, e os
+produtos de atenção escalam como
+\(O(n^2d)\) a largura \(d\) fixa.
+A
+\href{arquitetura-transformer.pdf#sec:custo-transformer}{contagem de custo}
+delimita o que este exemplo de CPU permite
+inspecionar. A diferença entre os
+percursos de treino motiva investigar
+como largura e parametrização afetam
+a aprendizagem.

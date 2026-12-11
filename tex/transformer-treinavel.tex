@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{11 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Construímos um Transformer causal de duas cabeças e
+treinamos todos os parâmetros usados no passe direto.
+A tarefa exige recuperar dois bits separados dos alvos
+por símbolos distratores. Conferimos os adjuntos por
+diferenças centrais e comparamos perda e acerto em
+partições de combinações distintas. O experimento permite
+seguir a formação da distribuição de saída, a mudança dos
+pesos de atenção e o efeito de restringir o contexto.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{28}
+\input{sections/28-transformer-treinavel}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}
