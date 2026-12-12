@@ -246,5 +246,14 @@ export const documents = Object.freeze([
     label: 'Capítulo 29 · Construindo um Transformer do zero', entry: 'sec:transformer-treinavel',
     read: 'Ler o capítulo', outline: 'Neste capítulo',
     previous: 'modelos-de-linguagem.html', previousLabel: 'Aprendizagem de modelos de linguagem',
+    next: 'fisica-estatistica-redes.html', nextLabel: 'A física estatística das redes neurais contemporâneas',
+  }),
+  Object.freeze({
+    id: 'fisica-estatistica-redes', source: 'fisica-estatistica-redes.tex',
+    html: 'fisica-estatistica-redes.html', pdf: 'fisica-estatistica-redes.pdf',
+    scripts: Object.freeze(['neural-tangent.js', 'neural-tangent-lab.js']),
+    label: 'Capítulo 30 · A física estatística das redes neurais contemporâneas', entry: 'sec:fisica-estatistica-redes',
+    read: 'Ler o capítulo', outline: 'Neste capítulo',
+    previous: 'transformer-treinavel.html', previousLabel: 'Construindo um Transformer do zero',
   }),
 ]);

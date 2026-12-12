@@ -194,6 +194,8 @@ export function webFiles() {
     ['language-model-lab.js', 'language-model-lab.js'],
     ['trainable-transformer.cjs', 'trainable-transformer.js'],
     ['trainable-transformer-lab.js', 'trainable-transformer-lab.js'],
+    ['neural-tangent.cjs', 'neural-tangent.js'],
+    ['neural-tangent-lab.js', 'neural-tangent-lab.js'],
   ]) {
     files['assets/' + to] = fs.readFileSync(path.join(sourceRoot, 'assets', from));
   }

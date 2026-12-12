@@ -1,0 +1,835 @@
+\section{A física estatística das redes neurais contemporâneas}
+\label{sec:fisica-estatistica-redes}
+
+No \href{transformer-treinavel.pdf#tab:teste-transformer-treinavel}{Transformer
+do capítulo anterior}, várias sementes reduziram a perda de
+treino e produziram acertos diferentes no teste. Para explicar
+que regularidade podemos esperar de uma rede maior, precisamos
+especificar qual tamanho cresce, que quantidades ficam fixas e
+o que medimos durante a aprendizagem. Começaremos com uma rede
+em que se pode calcular a lei inicial e seguir a dinâmica do
+treino. As perguntas sobre Transformers serão retomadas a
+partir de resultados com hipóteses próprias.
+
+\subsection{Redes neurais no limite de largura infinita}
+\label{sec:largura-infinita-redes}
+
+Fixe entradas \(x_1,\ldots,x_n\in\R^d\). Aumentaremos apenas o
+número \(m\) de neurônios de uma camada oculta.
+A rede tem saída escalar e parâmetros
+\(\theta=(a_j,w_j)_{j=1}^m\), com \(w_j\in\R^d\).
+
+\phantomsection
+\label{eq:rede-senoidal-redes}
+\[
+f_m(x;\theta)=\frac{1}{\sqrt m}
+              \sum_{j=1}^m a_j\sin(w_j^{\mathsf T}x).
+\]
+
+Na inicialização, \(a_j\sim\mathcal N(0,1)\) e
+\(w_j\sim\mathcal N(0,I_d)\), independentes entre si e entre
+neurônios. Se \(h_j(x)=\sin(w_j^{\mathsf T}x)\), o vetor
+\(F_m=(f_m(x_i;\theta))_{i=1}^n\), condicionado aos \(w_j\),
+é uma combinação linear de gaussianas independentes.
+Portanto é gaussiano de média zero e covariância
+\[
+C_m(x,z)=\frac1m\sum_{j=1}^m h_j(x)h_j(z).
+\]
+A escala \(m^{-1/2}\) mantém a variância de uma previsão
+da ordem de um, pois as variâncias dos termos
+independentes se somam. Para \(m\) finito a covariância
+condicional é aleatória.
+
+A \href{regularidades.pdf#sec:lei-fraca}{lei dos grandes números}
+faz cada entrada da matriz convergir para
+\(C(x,z)=\E[h_1(x)h_1(z)]\). Para \(v\in\R^n\),
+a função característica condicional é
+\[
+\exp(-v^{\mathsf T}C_m v/2).
+\]
+Aqui \(C_m\) é a matriz na lista de entradas.
+O módulo da função característica é limitado por um.
+Tomar a esperança e passar ao limite dá a função
+característica de \(\mathcal N(0,C)\).
+Essa é a convergência para um processo gaussiano no
+sentido das distribuições finito-dimensionais. Limites
+análogos na inicialização de redes totalmente conectadas
+com mais camadas têm covariâncias recursivas
+\citep[seção 2]{lee-processo-gaussiano}.
+
+Neste exemplo a covariância pode ser calculada.
+O produto de senos é a metade da diferença entre
+o cosseno da diferença e o da soma dos argumentos.
+A identidade \(\E\cos(w^{\mathsf T}v)=e^{-\|v\|^2/2}\)
+para \(w\sim\mathcal N(0,I_d)\) dá
+
+\phantomsection
+\label{eq:covariancia-redes}
+\[
+C(x,z)=\tfrac12\bigl(e^{-\|x-z\|^2/2}-e^{-\|x+z\|^2/2}\bigr).
+\]
+A covariância descreve como previsões inicialmente aleatórias
+variam juntas. Para descrever como elas se movem quando
+ajustamos os pesos, precisaremos das derivadas da rede.
+
+\subsection{Concentração de medida em alta dimensão}
+\label{sec:concentracao-redes}
+
+O limite anterior fixa \(d\) e aumenta \(m\). Há também
+regularidades que dependem da dimensão de cada vetor.
+Se \(G\sim\mathcal N(0,I_d)\), então
+\[
+\E\frac{\|G\|^2}{d}=1,\qquad
+\Var\!\left(\frac{\|G\|^2}{d}\right)=\frac{2}{d}.
+\]
+Cada quadrado de uma coordenada tem média um e variância
+dois. Pela independência, a variância da média decai como
+\(1/d\). A \href{regularidades.pdf#prop:chebyshev}{desigualdade
+de Chebyshev} torna precisa a concentração num intervalo
+em torno de um.
+Para \(G,H\) gaussianos padrão independentes, cada
+\(G_jH_j\) tem média zero e variância um, de modo que
+\(\Var(G^{\mathsf T}H/\sqrt d)=1\).
+A \href{mecanismo-atencao.pdf#eq:variancia-mecanismo-atencao}{escala
+do produto interno na atenção} parte de um cálculo dessa
+forma, com hipóteses sobre os componentes.
+
+Na rede senoidal, o parâmetro de concentração de
+\(C_m(x,z)\) é \(m\). Escreva
+\(X=h_1(x)h_1(z)\in[-1,1]\) e
+\(\psi(b)=\ln\E\exp(b(X-\E X))\).
+Pelas derivadas do
+\href{particao.pdf#sec:flutuacoes-energia-particao}{log-normalizador},
+\(\psi''(b)\) é a variância sob a lei reponderada pelo
+fator exponencial. Ela é no máximo um, pois o suporte
+continua num intervalo de comprimento dois e o segundo
+momento em torno de seu ponto médio é no máximo um.
+Com \(\psi(0)=\psi'(0)=0\), temos
+\(\psi(b)\le b^2/2\).
+
+Para \(\epsilon>0\), aplicamos Markov à exponencial da
+soma de \(m\) cópias e obtemos para a cauda superior
+\(\exp(-mb\epsilon+mb^2/2)\) com \(b>0\).
+A escolha \(b=\epsilon\) minimiza o expoente.
+Aplicando o argumento a \(-X\) e somando as caudas,
+com \(\Delta_m=C_m(x,z)-C(x,z)\), segue que
+
+\phantomsection
+\label{eq:concentracao-redes}
+\[
+\Prob\bigl(\lvert\Delta_m\rvert>\epsilon\bigr)
+\le 2e^{-m\epsilon^2/2}.
+\]
+Para uma lista fixa de \(n\) entradas, a união das
+\(n^2\) possibilidades controla o maior erro da matriz,
+com fator \(2n^2\) no lugar de \(2\).
+É uma afirmação sobre a inicialização. Durante o
+ajuste, os neurônios passam a depender dos mesmos
+resíduos e o controle do kernel requer outro argumento.
+
+\subsection{Paisagens de perda em sistemas de muitos parâmetros}
+\label{sec:paisagem-redes}
+
+Fixe alvos \(y=(y_i)_{i=1}^n\) e a perda quadrática
+\(\mathcal L(\theta)=\|F_m(\theta)-y\|^2/2\).
+Se \(J\) é a jacobiana de \(F_m\) e \(r=F_m-y\),
+a regra da cadeia dá \(\nabla_\theta\mathcal L=J^{\mathsf T}r\).
+Ao derivar novamente,
+
+\phantomsection
+\label{eq:hessiana-redes}
+\[
+\nabla_\theta^2\mathcal L
+  =J^{\mathsf T}J+\sum_i r_i\nabla_\theta^2 f_m(x_i;\theta).
+\]
+O primeiro termo é semidefinido positivo.
+O segundo permite curvaturas negativas.
+Num ponto que interpola os alvos, resta \(J^{\mathsf T}J\),
+de posto no máximo \(n\). Ter mais parâmetros que
+observações deixa direções de curvatura quadrática
+nula nesse ponto. Para concluir que uma direção
+continua plana a deslocamentos finitos, precisamos
+conhecer a função além da hessiana.
+
+Um exemplo de duas coordenadas é
+\(\mathcal L(a,w)=(aw-y)^2/2\).
+Se \(y\ne0\), a origem é estacionária e sua hessiana
+tem autovalores \(+|y|\) e \(-|y|\).
+Nos pontos \(aw=y\), o único autovalor positivo é
+\(a^2+w^2\). A transformação
+\((a,w)\mapsto(a/c,cw)\), para \(c>0\),
+conserva a função de entrada \(x\mapsto awx\).
+Fazendo \(c\) crescer, podemos tornar a curvatura
+positiva arbitrariamente grande no mesmo preditor.
+A curvatura reportada depende das coordenadas.
+Simetrias de reescala análogas sustentam a análise
+de redes homogêneas de \citet[teorema 4]{dinh-curvatura}.
+Isso limita a inferência que se pode fazer sobre
+generalização a partir da curvatura sozinha.
+
+\subsection{Introdução ao Neural Tangent Kernel}
+\label{sec:ntk-redes}
+
+O \href{transformer-treinavel.pdf#sec:perda-transformer-treinavel}{cálculo
+dos adjuntos} dá o vetor que move os parâmetros. Queremos
+agora observar seu efeito nas previsões. No fluxo
+\(\dot\theta=-\nabla_\theta\mathcal L\),
+a regra da cadeia aplicada ao vetor de saídas dá
+\(\dot F_m=-JJ^{\mathsf T}r\). Assim,
+
+\phantomsection
+\label{eq:fluxo-ntk-redes}
+\[
+K_t=J_tJ_t^{\mathsf T},\qquad
+\dot r(t)=-K_t r(t).
+\]
+
+A entrada \(K_t(x_i,x_\ell)\) é o produto interno
+entre os gradientes das duas previsões em relação aos
+parâmetros compartilhados. Ela mede como uma correção
+induzida pelo erro em uma entrada altera a previsão
+em outra. Essa matriz é o kernel tangente neural
+(\emph{Neural Tangent Kernel}, NTK)
+\citep[seções 3 e 4]{jacot-ntk}.
+Por ser uma matriz de Gram,
+\(u^{\mathsf T}K_tu=\|J_t^{\mathsf T}u\|^2\ge0\).
+Temos \(\dot{\mathcal L}=-r^{\mathsf T}K_t r\le0\)
+em fluxo exato.
+
+Para a rede senoidal, ponha
+\(c_j(x)=\cos(w_j^{\mathsf T}x)\).
+Os gradientes de \(f_m(x)\) em relação a
+\(a_j\) e \(w_j\), respectivamente, são
+\(h_j(x)/\sqrt m\) e \(a_j c_j(x)x/\sqrt m\).
+Logo
+
+\phantomsection
+\label{eq:kernel-senoidal-redes}
+\[
+\begin{aligned}
+K_m(x,z)
+ &=\frac1m\sum_j h_j(x)h_j(z)\\
+ &\quad+\frac{x^{\mathsf T}z}{m}
+           \sum_j a_j^2 c_j(x)c_j(z).
+\end{aligned}
+\]
+A primeira parcela coincide na inicialização
+com \(C_m\). A segunda mede a contribuição das
+derivadas da camada oculta. Na inicialização,
+\(\E[a_j^2]=1\) e \(a_j\) é independente de \(w_j\).
+A soma de cossenos se calcula pela mesma identidade
+gaussiana usada na covariância. Com
+\(u_\pm=\|x\pm z\|^2/2\), a lei dos grandes números dá
+
+\phantomsection
+\label{eq:kernel-limite-redes}
+\[
+\begin{aligned}
+D(x,z)&=\tfrac12(e^{-u_-}+e^{-u_+}),\\
+K_\infty(x,z)&=C(x,z)+(x^{\mathsf T}z)D(x,z).
+\end{aligned}
+\]
+As parcelas do kernel têm variância finita, pois
+\(\E a_j^4=3\). Chebyshev dá concentração das entradas
+na escala \(m^{-1/2}\), sem precisar supor que os
+termos com \(a_j^2\) são limitados.
+
+Se \(K_t=K_0\) fica fixo, o resíduo tem solução
+\(r(t)=e^{-tK_0}r(0)\). Num autovetor de autovalor
+\(\lambda\), a componente decai como \(e^{-\lambda t}\).
+Se \(\lambda=0\), ela permanece constante.
+Para \(x_1=(1,0)\) e
+\(x_2=(1/2,\sqrt3/2)\), o kernel limite tem diagonal
+unitária e entrada fora da diagonal
+\[
+\rho=\tfrac34 e^{-1/2}-\tfrac14 e^{-3/2}
+     \approx 0{,}39912.
+\]
+Os modos soma e diferença têm taxas
+\(1+\rho\) e \(1-\rho\), respectivamente.
+Assim, mesmo o kernel fixo pode aprender
+componentes diferentes da resposta em tempos diferentes.
+
+\subsection{Aprendizagem de características e regime linearizado}
+\label{sec:linearizacao-redes}
+
+A linearização de \(F_m\) em \(\theta_0\) é
+\[
+F_m^{\mathrm{lin}}(\theta)
+  =F_m(\theta_0)+J_0(\theta-\theta_0).
+\]
+Treiná-la com a mesma perda mantém o kernel \(K_0\)
+fixo. Para justificar esse procedimento na rede
+original, precisamos controlar o deslocamento de
+\(J\) em um intervalo de treino. O cálculo abaixo
+faz isso para a rede senoidal. A norma de
+Frobenius de uma matriz é a raiz da soma dos
+quadrados de suas entradas.
+
+\begin{proposition}
+Fixe \(n,d\), entradas de norma no máximo um, o vetor
+de alvos e um horizonte de fluxo \(T<\infty\). Na rede
+senoidal inicializada como acima, o maior deslocamento
+de \(K_t\) em \(0\le t\le T\), em norma de Frobenius,
+é \(O_{\Prob}(m^{-1/2})\).
+A notação indica que o deslocamento multiplicado por
+\(\sqrt m\) permanece limitado em probabilidade.
+\end{proposition}
+
+\begin{proof}
+O fluxo diminui a perda. Com
+\(B=\sqrt n\,\|r(0)\|\), temos \(\|r(t)\|_1\le B\).
+Pelas derivadas dos neurônios e pelos limites
+\(|\sin|\le1\), \(|\cos|\le1\), obtemos
+\[
+\begin{aligned}
+|\dot a_j|&\le B/\sqrt m,\\
+\|\dot w_j\|&\le B|a_j|/\sqrt m .
+\end{aligned}
+\]
+Integrando, com \(b=BT/\sqrt m\), vale
+\[
+\begin{aligned}
+|a_j(t)-a_j(0)|&\le b,\\
+\|w_j(t)-w_j(0)\|&\le b|a_j(0)|+b^2/2 .
+\end{aligned}
+\]
+Esses limites também impedem divergência dos
+parâmetros em tempo finito. A variância inicial
+de cada previsão é no máximo um, logo
+\(\E B^2\le n(n+\|y\|^2)\) e \(B\) fica limitado
+em probabilidade.
+
+Seno e cosseno têm constante de Lipschitz um.
+Para duas entradas de norma no máximo um, a
+variação do produto de dois senos ou dois
+cossenos é limitada por \(2\|w_j(t)-w_j(0)\|\).
+No segundo termo de \(K_m\) separamos essa variação
+da variação de \(a_j^2\), que é limitada por
+\(b(2|a_j(0)|+b)\).
+Ao tomar a média dos neurônios, as potências até
+a terceira de \(|a_j(0)|\) têm médias limitadas
+em probabilidade pela lei dos grandes números.
+Com \(b=O_{\Prob}(m^{-1/2})\), cada entrada de
+\(K_t-K_0\) tem essa mesma ordem, uniformemente
+em \(t\le T\). Como \(n\) é fixo,
+a estimativa vale em norma de Frobenius.
+\end{proof}
+
+Para traduzir isso em erro de previsão, seja
+\(e(t)=r(t)-r^{\mathrm{lin}}(t)\). As duas
+trajetórias partem do mesmo resíduo.
+Subtrair as equações dá
+\[
+\dot e=-K_0e-(K_t-K_0)r(t).
+\]
+Como \(K_0\) é semidefinido positivo,
+o propagador \(e^{-sK_0}\) tem norma de operador
+no máximo um para \(s\ge0\). Integrar a equação
+forçada dá
+
+\phantomsection
+\label{eq:erro-linearizado-redes}
+\[
+\|e(t)\|\le
+t\|r(0)\|\sup_{0\le s\le t}\|K_s-K_0\|_{\mathrm F}.
+\]
+O controle exige que o horizonte permaneça fixo
+enquanto a largura cresce. A demonstração acima
+é para fluxo contínuo nesta parametrização.
+Ela indica quais parcelas precisam ser controladas
+ao estudar outros limites. Em redes mais profundas,
+mudanças na escala de inicialização e de atualização
+podem preservar a evolução das características no
+limite de largura \citep{yang-caracteristicas}.
+Já em dimensão finita, uma mudança de coordenadas
+\(\theta=\psi(u)\) substitui a jacobiana \(J\) por
+\(JD\psi\). O kernel do gradiente euclidiano em \(u\)
+passa a ser \(JD\psi(D\psi)^{\mathsf T}J^{\mathsf T}\).
+Conservar a função representada permite, portanto,
+alterar a dinâmica de ajuste.
+
+No experimento discreto usamos as duas entradas
+da seção anterior, \(y=(1,-1)\), taxa
+\(\eta=0{,}05\) e 160 passos.
+Atualizamos os parâmetros da rede com o
+gradiente quadrático e, em paralelo, propagamos
+\[
+r_{k+1}^{\mathrm{lin}}=(I-\eta K_0)r_k^{\mathrm{lin}}.
+\]
+A inicialização segue a ordem \(a_j,w_{j,1},w_{j,2}\)
+por neurônio. O
+\href{https://github.com/Petrovick-697/from-boltzmann-to-transformers/blob/main/assets/neural-tangent.cjs}{código
+da bancada} usa gaussianas geradas por Box--Muller,
+com as sementes 7, 30 e 67.
+Comparamos desvios de inicialização
+\(d_{\mathrm{ini}}=\|K_0-K_\infty\|_{\mathrm F}\),
+de percurso \(d_k=\|K_k-K_0\|_{\mathrm F}\)
+e de previsão \(e_k=\|r_k-r_k^{\mathrm{lin}}\|\).
+Com a semente 30 e no passo 80, obtemos
+
+\phantomsection
+\label{tab:linearizacao-redes}
+\[
+\begin{array}{r|rrr}
+m & d_{\mathrm{ini}} & d_{80} & e_{80}\\ \hline
+8   & 0{,}24014 & 0{,}20773 & 0{,}07497\\
+32  & 0{,}13422 & 0{,}12138 & 0{,}06429\\
+128 & 0{,}15136 & 0{,}03136 & 0{,}01352\\
+512 & 0{,}04093 & 0{,}00735 & 0{,}00249
+\end{array}
+\]
+
+Nessa execução, aumentar \(m\) de 32 para 128
+reduz o deslocamento no treino, mas aumenta o
+erro inicial. Concentração é um enunciado
+probabilístico. A mudança do kernel também
+depende dos coeficientes \(a_j\), além das
+características \(h_j\). Para investigar
+aprendizagem de características ligada a uma
+tarefa, precisamos examinar como \(h_j\) se
+reorganizam e como isso afeta o desempenho.
+
+\hypertarget{lab-linearizacao-redes}{\textbf{Bancada web.}
+Mude a largura e a semente para comparar os dois percursos
+a partir da mesma inicialização. O gráfico divide as perdas
+pelo valor comum no passo zero. Use o controle de passo para
+conferir o deslocamento do kernel e a diferença entre as
+previsões. Em \(m=32\), semente 30 e passo 80, as leituras
+reproduzem a linha correspondente da tabela.}
+
+\subsection{Relações entre transições de fase e aprendizagem}
+\label{sec:limiar-redes}
+
+Uma assinatura que lembra uma transição aparece
+quando uma pequena mudança na razão entre dimensões
+altera a possibilidade de interpolar e amplifica a
+resposta ao ruído. Podemos separar essas duas
+questões numa regressão sem sinal. Tome
+\(X\in\R^{n\times p}\) com entradas gaussianas
+padrão independentes. Observe alvos \(\varepsilon\)
+de média zero e covariância \(\sigma^2 I_n\),
+independentes de \(X\), com \(\sigma>0\).
+Para uma entrada nova independente, de média zero e
+covariância \(I_p\),
+o erro quadrático de prever o sinal nulo é
+\(R=\E\|\widehat w\|^2\), com esperança sobre
+\(X\) e \(\varepsilon\).
+
+Se \(n\ge p\), o estimador de mínimos quadrados
+é \((X^{\mathsf T}X)^{-1}X^{\mathsf T}\varepsilon\).
+Se \(p>n\), as linhas têm posto completo quase
+certamente e a solução interpolante de menor
+norma é \(X^{\mathsf T}(XX^{\mathsf T})^{-1}\varepsilon\).
+No primeiro caso, a esperança condicional de
+\(\|\widehat w\|^2\) é
+\(\sigma^2\operatorname{tr}((X^{\mathsf T}X)^{-1})\).
+No segundo, é
+\(\sigma^2\operatorname{tr}((XX^{\mathsf T})^{-1})\).
+Ambas decorrem de \(\E(\varepsilon\varepsilon^{\mathsf T})=\sigma^2 I_n\)
+e da multiplicação das matrizes.
+
+Para calcular a média de cada traço, considere
+uma matriz gaussiana \(G\) com \(q\) linhas e
+\(r\le q\) colunas. Pelo complemento de Schur,
+a primeira entrada diagonal de \((G^{\mathsf T}G)^{-1}\)
+é \(1/U\), onde \(U\) é a norma ao quadrado da parte
+da primeira coluna ortogonal às outras \(r-1\).
+Condicionada às outras colunas, essa projeção
+tem \(q-r+1\) coordenadas gaussianas padrão.
+Assim \(U\sim\chi^2_{q-r+1}\).
+Integrar \(1/u\) contra a densidade qui-quadrado
+dá \(1/(q-r-1)\) quando \(q-r>1\), pela
+recorrência da função gama. Para \(q-r\le1\)
+a integral diverge na origem. Como as colunas têm
+a mesma lei, o traço médio soma \(r\) contribuições.
+
+\phantomsection
+\label{eq:risco-interpolacao-redes}
+\[
+\frac{R}{\sigma^2}=
+\begin{cases}
+p/(n-p-1), & n>p+1,\\
++\infty,  & |n-p|\le 1,\\
+n/(p-n-1), & p>n+1 .
+\end{cases}
+\]
+
+A matriz relevante é invertível quase certamente
+mesmo no caso em que a esperança diverge.
+A divergência vem do peso das realizações com
+direções mal condicionadas. Ao tomar \(n,p\) grandes,
+com \(p/n\to\gamma\ne1\), o risco dividido por
+\(\sigma^2\) tende a \(\gamma/(1-\gamma)\) para
+\(0<\gamma<1\) e a \(1/(\gamma-1)\) para
+\(\gamma>1\). O pico de risco perto da
+interpolação exemplifica um mecanismo de
+dupla descida, estudado para modelos mais gerais
+por \citet{hastie-interpolacao}.
+Aqui o limiar é um resultado sobre posto e
+amplificação de ruído em um ensemble específico.
+Para caracterizar uma transição em outro modelo,
+é preciso escolher seu limite e identificar
+qual observável se torna singular ou muda de regime.
+
+\subsection{Leis de escala}
+\label{sec:leis-escala-redes}
+
+O cálculo anterior controla uma distribuição
+matemática de dados. Para modelos de linguagem,
+uma lei de escala costuma começar como ajuste
+de medidas. Considere uma família de treinos
+com \(N\) parâmetros, \(D\) tokens observados
+e perda preditiva ajustada pela forma
+
+\phantomsection
+\label{eq:lei-escala-redes}
+\[
+\widehat{\mathcal L}(N,D)=
+E+A N^{-\alpha}+B D^{-\beta},
+\]
+com \(A,B,\alpha,\beta>0\).
+A forma foi usada por
+\citet[seção 3.3]{hoffmann-escala}.
+Ela permite perguntar como repartir computação
+entre aumentar o modelo e aumentar os dados.
+Suponha um custo \(C\simeq\kappa ND\), com
+\(\kappa\) constante na família comparada.
+Substituir \(D=C/(\kappa N)\) e derivar em
+relação a \(\ln N\) dá no ponto ótimo
+
+\phantomsection
+\label{eq:balanco-escala-redes}
+\[
+\alpha A N^{-\alpha}=\beta B D^{-\beta}.
+\]
+A segunda derivada em \(\ln N\) é positiva.
+Como a perda ajustada diverge nos dois extremos,
+há um mínimo único em variáveis contínuas.
+
+A igualdade e a restrição de custo dão
+
+\[
+\begin{aligned}
+N_\ast&\propto C^{\beta/(\alpha+\beta)},\\
+D_\ast&\propto C^{\alpha/(\alpha+\beta)} .
+\end{aligned}
+\]
+
+Esses expoentes seguem da forma ajustada e da
+hipótese de custo. Sua aplicação depende do
+intervalo medido, da distribuição dos tokens, do
+otimizador e da família de arquiteturas.
+O parâmetro \(E\) é estimado a partir dos dados.
+Para lhe dar o sentido de uma entropia limite,
+seria preciso também justificar qual distribuição
+está sendo modelada e como o ajuste se comporta
+fora do intervalo de medições.
+
+\subsection{Expressividade dos Transformers}
+\label{sec:expressividade-redes}
+
+Uma pergunta de expressividade fixa o tipo
+de função de entrada e saída e a noção de erro.
+Para sequências de comprimento e largura de
+entrada fixos, \citet[teoremas 2 e 3]{yun-expressividade}
+provam aproximação em \(L^p\), \(1\le p<\infty\),
+para uma classe de Transformers com autoatenção
+de acesso a toda a entrada. Sem posições, o
+resultado trata funções contínuas
+\href{simetrias-posicoes.pdf#eq:equivariancia-autoatencao-posicoes}{equivariantes
+por permutação} de suporte compacto.
+Posições aditivas treináveis permitem tratar
+funções contínuas gerais num domínio compacto.
+A profundidade pode depender da função e da
+precisão requerida. O resultado é de existência
+de parâmetros. Para o decoder causal, a
+\href{arquitetura-transformer.pdf#prop:prefixo-transformer}{dependência
+do prefixo} restringe a classe de funções que
+cada saída pode representar.
+
+Um cálculo de uma cabeça explicita uma
+restrição no regime de entradas longas.
+Fixe a consulta e suponha \(n\ge 2\) chaves
+admissíveis, escores em \([-M,M]\) e
+valores de norma no máximo \(B\).
+Cada peso \(a_j\) é no máximo \(e^{2M}/n\).
+Troque apenas a chave e o valor de uma
+posição \(j\), preservando os mesmos limites.
+A lei normalizada entre as outras posições
+continua igual, pois seus escores são os mesmos.
+Se sua média ponderada é \(\bar v\), antes
+e depois temos
+
+\[
+\begin{aligned}
+o&=(1-a_j)\bar v+a_j v_j,\\
+o'&=(1-a'_j)\bar v+a'_j v'_j .
+\end{aligned}
+\]
+Como \(\|\bar v\|\le B\), subtrair as
+saídas e usar a desigualdade triangular dá
+\[
+\|o'-o\|\le 2B(a_j+a'_j)
+           \le 4B e^{2M}/n .
+\]
+A atenuação de uma perturbação isolada é
+estudada em outras profundidades por
+\citet[lema 5]{hahn-atencao}, com hipóteses
+próprias. Aqui ela vale sob limites fixos
+dos escores e da norma dos valores, em uma
+consulta com acesso a um número crescente
+de chaves. A aproximação para um
+comprimento fixo e esse controle para
+comprimentos crescentes respondem a
+perguntas distintas.
+
+\subsection{Aprendizagem em contexto}
+\label{sec:contexto-redes}
+
+Uma sequência pode conter pares
+\((x_i,y_i)\) que exemplificam uma tarefa e
+uma consulta \(x_\star\). O modelo produz
+\(q_\theta(y_\star\mid (x_i,y_i)_{i=1}^n,x_\star)\)
+com \(\theta\) fixado. Quando os exemplos
+mudam, muda a informação que entra no
+passe e podem mudar as ativações que
+carregam a solução da tarefa.
+É essa adaptação pela entrada que chamamos
+aqui de aprendizagem em contexto.
+
+Para dar conteúdo à hipótese de um
+algoritmo interno, use tarefas nas quais
+\(y_i\) depende linearmente de \(x_i\),
+com um vetor de coeficientes diferente em
+cada episódio. Se \(X\) reúne as linhas
+\(x_i^{\mathsf T}\) e \(\lambda>0\), a
+regressão com penalidade quadrática minimiza
+\(\|Xw-y\|^2/2+\lambda\|w\|^2/2\).
+A condição estacionária dá
+
+\phantomsection
+\label{eq:ridge-contexto-redes}
+\[
+(X^{\mathsf T}X+\lambda I)\widehat w=X^{\mathsf T}y.
+\]
+A matriz é definida positiva, logo determina
+uma solução única. A resposta de referência é
+\(x_\star^{\mathsf T}\widehat w\).
+Cada conjunto de demonstrações determina
+seus próprios \(X^{\mathsf T}X\) e \(X^{\mathsf T}y\),
+que são suficientes para esse cálculo.
+
+\citet{akyurek-contexto} comparam preditores
+em tarefas lineares sintéticas e mostram
+construções que realizam atualizações de
+aprendizagem por operações de Transformer.
+Para investigar um modelo treinado, podemos
+comparar suas previsões com o estimador
+acima ao trocar a quantidade de exemplos,
+o ruído ou as direções medidas por \(X\).
+Algoritmos distintos podem coincidir
+num conjunto de consultas. Variar as
+condições de teste e intervir nas
+ativações ajuda a separar as hipóteses.
+
+\subsection{Interpretabilidade mecanística}
+\label{sec:mecanismos-redes}
+
+Voltemos ao
+\href{transformer-treinavel.pdf#sec:inspecao-transformer-treinavel}{par
+de prefixos de validação} do Transformer treinável.
+Em \(c_0=(\mathrm{BOS},0,0,\mathrm A,\mathrm B)\)
+o alvo é zero. Em
+\(c_1=(\mathrm{BOS},1,0,\mathrm A,\mathrm B)\)
+o alvo é um. Podemos conservar os pesos
+e medir como substituir uma ativação
+desloca a previsão. Usaremos a diferença
+\(\Delta=z_1-z_0=\ln(q(1)/q(0))\)
+na quinta posição.
+
+Com os pesos arquivados da semente 41
+no passo 240, calculamos a saída de \(c_0\).
+Depois, na concatenação que precede \(W_O\),
+substituímos a resposta de uma cabeça pela
+resposta correspondente em \(c_1\).
+Mantemos o caminho residual da posição
+e recalculamos dali até os logits.
+Substituir uma ativação pela própria
+ativação é o controle de identidade.
+
+\phantomsection
+\label{tab:intervencao-redes}
+\[
+\begin{array}{l|r}
+\text{Ativações vindas de }c_1 & \Delta \\\hline
+\text{Nenhuma} & -0{,}86303\\
+\text{Só cabeça 1} & -0{,}14535\\
+\text{Só cabeça 2} & -0{,}51520\\
+\text{Ambas} & 0{,}82539
+\end{array}
+\]
+
+Cada intervenção isolada desloca a previsão
+em direção ao bit um.
+A intervenção conjunta coincide com
+\(\Delta(c_1)\) porque a quinta posição
+tem a mesma entrada nos dois prefixos e
+as operações seguintes são por linha.
+O contraste de interação
+\(\Delta_{12}-\Delta_1-\Delta_2+\Delta_0\)
+é aproximadamente \(0{,}62291\).
+A normalização e a rede feedforward passam
+pelas duas contribuições somadas, de modo
+que efeitos isolados podem compor-se de
+forma não aditiva. O experimento mede
+uma intervenção nesse par de prefixos.
+Para atribuir uma regra a uma cabeça,
+precisaríamos conferir sua ação em
+outros exemplos e contra intervenções de
+controle.
+
+Um exemplo de hipótese de circuito em
+modelos de linguagem é a cabeça de
+indução. Para um padrão
+\(\mathrm A\,\mathrm B\,\cdots\,\mathrm A\),
+um caminho transporta informação sobre o
+token anterior, e outro usa essa informação
+para recuperar \(\mathrm B\) como continuação.
+\citet{olsson-inducao} analisam mecanismos
+desse tipo em pequenos modelos de atenção
+e apresentam evidência adicional em modelos
+maiores. Cada atribuição de mecanismo depende
+do modelo e da família de entradas em
+que as intervenções sustentam a explicação.
+
+\subsection{Limitações das explicações baseadas em energia}
+\label{sec:energia-redes}
+
+Uma função escalar pode desempenhar papéis
+distintos. A \href{canonico.pdf#sec:derivacao-gibbs}{energia no
+ensemble canônico} entra numa distribuição derivada
+do contato com um reservatório.
+No fluxo de gradiente, a perda decresce ao
+longo da trajetória, pois
+\(\dot{\mathcal L}=-\|\nabla\mathcal L\|^2\).
+
+Uma densidade de Gibbs sobre os parâmetros da rede
+requer que se especifique uma dinâmica e se verifique sua
+\href{liouville.pdf#def:lei-estacionaria}{estacionariedade}.
+
+Um caso em que a verificação pode ser
+feita é a dinâmica de Langevin com
+mobilidade identidade e ruído isotrópico.
+Com \(T>0\) e \(W_t\) movimento browniano
+no espaço de parâmetros, ponha
+
+\phantomsection
+\label{eq:langevin-redes}
+\[
+d\theta_t=-\nabla\mathcal L(\theta_t)\,dt
+                    +\sqrt{2T}\,dW_t .
+\]
+
+Suponha uma solução global com densidades regulares
+e decaimento adequado no infinito. Considere ainda
+que \(Z_T=\int e^{-\mathcal L/T}\,d\theta\) é finita,
+para que \(p_T=e^{-\mathcal L/T}/Z_T\) seja uma
+densidade de probabilidade.
+A equação de Fokker--Planck tem a forma
+de uma continuidade para \(p\).
+Sua corrente é
+
+\[
+\begin{aligned}
+\partial_t p&=-\nabla\cdot j,\\
+j&=-p\nabla\mathcal L-T\nabla p .
+\end{aligned}
+\]
+
+Substituir \(\nabla p_T=-(p_T/T)\nabla\mathcal L\)
+zera a corrente. Logo \(p_T\) é estacionária sob
+essas hipóteses. A condição de normalização pode
+falhar mesmo para uma perda suave. Por exemplo,
+\(\mathcal L(u,v)=u^2/2\) em \(\R^2\) dá uma
+integral infinita ao longo de \(v\).
+Sobre estacionariedade ainda se podem fazer
+perguntas diferentes, como unicidade e
+velocidade de convergência.
+
+No treino por minilotes, a covariância do
+ruído dos gradientes depende da distribuição
+dos exemplos e pode variar com
+\(\theta\). Aproximações difusivas exigem
+controle dessas quantidades e do passo.
+\citet{mandt-sgd} estudam uma aproximação
+local com perda quadrática e covariância
+de ruído aproximadamente constante.
+Para derivar uma lei estacionária a partir de
+um modelo de SGD, é necessário verificar a
+corrente da dinâmica proposta.
+A
+\href{modelos-de-linguagem.pdf#eq:temperatura-linguagem}{temperatura de
+amostragem dos logits} reescala outra lei,
+sobre tokens. A correspondência algébrica
+com uma exponencial de Gibbs especifica
+pesos numa distribuição. A interpretação
+física depende do que esses pesos representam
+e de como a distribuição é produzida.
+
+\subsection{Problemas teóricos em aberto}
+\label{sec:questoes-redes}
+
+O controle da linearização sugere uma
+pergunta quantitativa. Se tamanho do
+conjunto e horizonte crescem com a
+largura, quais combinações ainda deixam
+pequenos o deslocamento do kernel e o
+erro nas previsões? No cálculo acima,
+\(T\), \(n\) e a norma do resíduo entram
+na estimativa. Estudar sua variação em
+conjunto exige limites que os controlem
+e uma descrição da parametrização usada.
+
+O limiar de interpolação e o ajuste de
+escala motivam outra pergunta. Quais
+observáveis capturam uma mudança de
+regime quando variam a largura, o ruído,
+a qualidade dos dados ou o esforço de
+otimização? A perda em treino, a perda
+fora da amostra e a distribuição de
+autovalores respondem a partes diferentes
+dessa investigação. No modelo gaussiano,
+o pico vem de uma inversa mal
+condicionada. Para transferir o
+mecanismo a um Transformer, seria preciso
+identificar a matriz que controla a
+resposta e medir seu espectro no regime
+em questão.
+
+Na aprendizagem em contexto, a questão
+é ligar a regra inferida das saídas a
+um circuito que a execute. Uma hipótese
+pode prever quais ativações devem mudar
+quando uma direção do conjunto de
+demonstrações é alterada. Comparações
+com regressão de referência, trocas de
+demonstrações e intervenções separadas
+por camada permitem testar essa
+previsão. O alcance da evidência é o
+conjunto de tarefas e de modelos
+para os quais os controles dão o
+resultado previsto.
+
+Ao longo da obra, lei dos grandes números,
+entropia, covariâncias e resposta aparecem
+em problemas de escalas diferentes. Aqui,
+a independência inicial sustentou a
+concentração. O gradiente e a
+parametrização determinaram a evolução.
+Uma densidade estacionária emergiu quando
+o ruído e a deriva satisfizeram uma
+equação de corrente. Cada conexão ganha
+força quando se especificam a dinâmica,
+o limite e o observável que a tornam
+calculável.

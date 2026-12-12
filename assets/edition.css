@@ -250,6 +250,17 @@
 .trainable-matrix caption { padding:5px 0 12px; color:var(--muted); font-size:15px }
 .trainable-matrix :is(th,td) { border:1px solid var(--line); text-align:center; padding:5px 1px }
 .trainable-matrix td[data-weight] { background:color-mix(in srgb,var(--accent) var(--trainable-weight),var(--paper)) }
+.ntk-controls .ntk-step { grid-column:1 / -1 }
+.ntk-step input { width:100%; min-width:0; margin:0 }
+.ntk-step label span { display:block }
+.ntk-network-line,.ntk-linear-line { fill:none; stroke-width:2; vector-effect:non-scaling-stroke }
+.ntk-network-line,.ntk-network-point { stroke:var(--accent) }
+.ntk-network-point { fill:var(--accent) }
+.ntk-linear-line,.ntk-linear-point { stroke:var(--ink) }
+.ntk-linear-line { stroke-dasharray:5 4 }
+.ntk-linear-point { fill:var(--paper) }
+.plot-legend .ntk-network-key { height:0; border-top:2px solid var(--accent) }
+.plot-legend .ntk-linear-key { height:0; border-top:2px dashed var(--ink) }
 .monte-carlo-visual { display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr); align-items:center; gap:16px }
 .monte-carlo-visual figcaption,.monte-carlo-count { grid-column:1 / -1 }
 .monte-carlo-lattice-label { color:var(--muted); font-size:14px; text-align:center; margin-top:8px }

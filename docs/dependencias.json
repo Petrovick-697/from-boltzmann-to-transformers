@@ -358,9 +358,22 @@
     {"from": "transformer-treinavel.html#sec:gradientes-transformer-treinavel", "to": "redes-neurais.html#sec:backpropagation", "kind": "aplicação"},
     {"from": "transformer-treinavel.html#lab-transformer-treinavel", "to": "transformer-treinavel.html#tab:atencao-transformer-treinavel", "kind": "aplicação"},
     {"from": "transformer-treinavel.html#sec:geracao-transformer-treinavel", "to": "modelos-de-linguagem.html#eq:sorteio-linguagem", "kind": "lógica"},
-    {"from": "transformer-treinavel.html#sec:generalizacao-transformer-treinavel", "to": "modelos-de-linguagem.html#sec:generalizacao-linguagem", "kind": "aplicação"}
+    {"from": "transformer-treinavel.html#sec:generalizacao-transformer-treinavel", "to": "modelos-de-linguagem.html#sec:generalizacao-linguagem", "kind": "aplicação"},
+    {"from": "transformer-treinavel.html#sec:limites-transformer-treinavel", "to": "fisica-estatistica-redes.html#sec:linearizacao-redes", "kind": "antecipação"},
+    {"from": "fisica-estatistica-redes.html#sec:fisica-estatistica-redes", "to": "transformer-treinavel.html#tab:teste-transformer-treinavel", "kind": "motivação"},
+    {"from": "fisica-estatistica-redes.html#sec:largura-infinita-redes", "to": "regularidades.html#sec:lei-fraca", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#sec:concentracao-redes", "to": "regularidades.html#prop:chebyshev", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#sec:concentracao-redes", "to": "mecanismo-atencao.html#eq:variancia-mecanismo-atencao", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#eq:concentracao-redes", "to": "particao.html#sec:flutuacoes-energia-particao", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#sec:ntk-redes", "to": "transformer-treinavel.html#sec:perda-transformer-treinavel", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#sec:linearizacao-redes", "to": "fisica-estatistica-redes.html#eq:kernel-limite-redes", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#lab-linearizacao-redes", "to": "fisica-estatistica-redes.html#tab:linearizacao-redes", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#sec:expressividade-redes", "to": "simetrias-posicoes.html#eq:equivariancia-autoatencao-posicoes", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#sec:expressividade-redes", "to": "arquitetura-transformer.html#prop:prefixo-transformer", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#sec:mecanismos-redes", "to": "transformer-treinavel.html#sec:inspecao-transformer-treinavel", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#sec:energia-redes", "to": "canonico.html#sec:derivacao-gibbs", "kind": "lógica"},
+    {"from": "fisica-estatistica-redes.html#eq:langevin-redes", "to": "liouville.html#def:lei-estacionaria", "kind": "aplicação"},
+    {"from": "fisica-estatistica-redes.html#sec:energia-redes", "to": "modelos-de-linguagem.html#eq:temperatura-linguagem", "kind": "aprofundamento"}
   ],
-  "pending": [
-    {"from": "transformer-treinavel.html#sec:limites-transformer-treinavel", "question": "Como a largura e a parametrização alteram o regime de aprendizagem estudado no capítulo 30?"}
-  ]
+  "pending": []
 }

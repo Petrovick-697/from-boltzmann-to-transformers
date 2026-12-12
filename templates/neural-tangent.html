@@ -1,0 +1,60 @@
+<div data-ntk-interactive hidden>
+<div class="fluctuations-controls microcanonical-controls ntk-controls">
+<div>
+<label for="ntk-width">Largura da rede</label>
+<select id="ntk-width">
+<option value="8">8</option>
+<option value="32" selected>32</option>
+<option value="128">128</option>
+<option value="512">512</option>
+</select>
+</div>
+<div>
+<label for="ntk-seed">Semente de inicialização</label>
+<select id="ntk-seed">
+<option value="7">7</option>
+<option value="30" selected>30</option>
+<option value="67">67</option>
+</select>
+</div>
+<div class="ntk-step">
+<label for="ntk-step">Passo do treino <span data-ntk-step aria-hidden="true"></span></label>
+<input type="range" id="ntk-step" min="0" max="160" step="1" value="80">
+</div>
+</div>
+<figure class="fluctuations-plot">
+<div class="microcanonical-chart">
+<svg viewBox="0 0 420 220" role="img" aria-label="Perda relativa da rede e da sua linearização" aria-describedby="ntk-loss-description">
+<desc id="ntk-loss-description"></desc>
+<path class="microcanonical-axes" d="M50 24H391 M50 96H391 M50 24V168H391"></path>
+<g class="microcanonical-labels">
+<text x="28" y="30">1</text>
+<text x="28" y="102">½</text>
+<text x="28" y="174">0</text>
+<text x="50" y="194">0</text>
+<text x="135" y="194">40</text>
+<text x="220" y="194">80</text>
+<text x="306" y="194">120</text>
+<text x="391" y="194">160</text>
+<text x="220" y="215">Passo</text>
+</g>
+<polyline class="ntk-network-line" data-ntk-line="loss"></polyline>
+<polyline class="ntk-linear-line" data-ntk-line="linearLoss"></polyline>
+<circle class="ntk-network-point" r="4" data-ntk-point="loss"></circle>
+<circle class="ntk-linear-point" r="4" data-ntk-point="linearLoss"></circle>
+</svg>
+</div>
+<figcaption class="plot-legend">
+<span>Perda relativa ao passo zero</span>
+<span><i class="ntk-network-key" aria-hidden="true"></i> Rede</span>
+<span><i class="ntk-linear-key" aria-hidden="true"></i> Linearização</span>
+</figcaption>
+</figure>
+<div class="fluctuations-results" role="status" aria-atomic="true">
+<dl>
+<div><dt>Distância inicial ao kernel limite</dt><dd data-ntk-initial></dd></div>
+<div><dt>Deslocamento do kernel no treino</dt><dd data-ntk-drift></dd></div>
+<div><dt>Distância entre as previsões</dt><dd data-ntk-gap></dd></div>
+</dl>
+</div>
+</div>

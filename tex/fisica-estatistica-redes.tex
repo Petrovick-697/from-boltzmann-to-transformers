@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\renewcommand{\bibfont}{\normalfont\raggedright}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.2em}}
+\makeatother
+\title{From Boltzmann to Transformers}
+\author{Gabriel}
+\date{12 de dezembro de 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A largura de uma rede pode simplificar suas flutuações
+iniciais e a dinâmica de suas previsões. Demonstramos essas
+duas passagens em uma rede senoidal e comparamos o treino
+com a linearização em largura finita. Em seguida, examinamos
+o limiar de interpolação, as leis de escala e a evidência
+sobre expressividade, aprendizagem em contexto e circuitos
+de atenção. Uma condição de corrente nula delimita quando
+uma descrição por energia corresponde a uma lei estacionária.
+\end{abstract}
+\tableofcontents
+\setcounter{section}{29}
+\input{sections/29-fisica-estatistica-redes}
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}
